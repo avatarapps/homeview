@@ -14,6 +14,26 @@ const HOUSES = C.houses;
 const BUILD = C.build || '1';                            // bump in client.js on every model update (cache)
 const KEY = 'hv5-' + C.id;                               // per-client storage: clients never see each other's state
 
+// ---- open log (Second Sun): which demo was opened, AR presses and inquiries; no cookies, no personal data.
+// A personal link ?k=<code> says who the general demo was sent to (the code is kept for the whole visit).
+const LOG_URL = 'https://homeview.secondsun.ee/api/hv-event';
+const OPENED = Date.now();
+const ss = (k, v) => { try { if (v !== undefined) sessionStorage.setItem(k, v); return sessionStorage.getItem(k); } catch { return v || null; } };
+const VISIT = ss('hv-visit') || ss('hv-visit', Math.random().toString(36).slice(2, 12));
+const LINK_K = (new URLSearchParams(location.search).get('k') || '').slice(0, 12);
+const VISIT_K = LINK_K ? ss('hv-k', LINK_K) : (ss('hv-k') || '');
+function logEv(ev, extra) {
+  try {
+    let hn = ''; try { hn = house ? house.name : ''; } catch {}
+    const body = JSON.stringify({ ev, visit: VISIT, site: C.id, k: VISIT_K, house: hn,
+      dur: Math.round((Date.now() - OPENED) / 1000), ref: (document.referrer || '').slice(0, 200), ...(extra || {}) });
+    if (!(navigator.sendBeacon && navigator.sendBeacon(LOG_URL, body))) fetch(LOG_URL, { method: 'POST', body, keepalive: true, mode: 'no-cors' });
+  } catch {}
+}
+logEv('open');
+addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') logEv('leave'); });
+addEventListener('pagehide', () => logEv('leave'));
+
 // ---- page --------------------------------------------------------------------------
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const head = (tag, attrs) => { const e = document.createElement(tag); Object.assign(e, attrs); document.head.appendChild(e); return e; };
@@ -243,7 +263,7 @@ function persist() {
   updateQR();
 }
 function useHouse(h) {
-  house = h; OPTIONS.size = h.sizes;
+  house = h; OPTIONS.size = h.sizes; logEv('house');
   const row = document.querySelector('.panel [data-bind="size"]'); if (row) buildRow(row);
 }
 const fresh = h => Object.assign(state, h.defaults, { custom:{} }, Object.fromEntries(EXTRAS.map(x => [x.id, false])));
@@ -350,6 +370,7 @@ document.getElementById('qform').addEventListener('submit', async e => {
     if (res.ok && out.ok) {
       form.reset(); document.getElementById('thumbs').innerHTML = '';
       btn.textContent = 'Päring saadetud ✓';
+      logEv('inquiry');
       msg.textContent = T.sent;
       return;
     }
@@ -438,6 +459,7 @@ async function startWebAR() {
 }
 
 async function startAR() {
+  logEv('ar');
   if (IS_IOS && (APP_CLIP_READY || new URLSearchParams(location.search).has('clip'))) {
     location.href = clipLink(); return;
   }

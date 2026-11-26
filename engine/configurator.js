@@ -74,7 +74,6 @@ document.body.insertAdjacentHTML('afterbegin', `
     <div id="qr"></div>
     <div class="qr-sub">${esc(T.qrSub)}</div>
   </aside>
-  <div class="group" id="grp-ardist"><div class="label">${esc(T.arDist)} <b id="lbl-ardist"></b></div><div class="row" id="ardist"></div></div>
   ${GROUPS.filter(g => !HIDDEN.has(g.key)).map(groupHtml).join('\n  ')}
   <div class="group"><div class="label">${esc(T.extras)}</div><div class="row" id="extras"></div></div>
   <p class="note">${esc(T.note)}</p>
@@ -386,20 +385,7 @@ if (IS_IOS) document.body.classList.add('is-ios');
 const hdrAr = document.getElementById('hdr-ar');
 // --- AR distance: the house is pushed this far away from the point where AR anchors it,
 // so it lands where it should stand on the plot instead of on top of the viewer.
-const AR_DISTS = [3, 10, 20, 30];
-let arDist = +(localStorage.getItem('hv-ardist') || 10);
-if (!AR_DISTS.includes(arDist)) arDist = 10;
-const distRow = document.getElementById('ardist');
-const drawDist = () => {
-  distRow.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === arDist));
-  document.getElementById('lbl-ardist').textContent = arDist + ' m';
-};
-for (const m of AR_DISTS) {
-  const b = document.createElement('button'); b.className = 'chip'; b.dataset.m = m; b.textContent = m + ' m';
-  b.addEventListener('click', () => { arDist = m; try { localStorage.setItem('hv-ardist', m); } catch (e) {} drawDist(); });
-  distRow.appendChild(b);
-}
-drawDist();
+const arDist = 10;                     // the house's front is placed 10 m away; the viewer moves it in AR
 const sceneOf = v => { const k = Object.getOwnPropertySymbols(v).find(x => x.description === 'scene'); return k ? v[k] : null; };
 let arShift = 0;
 const shiftHouse = dz => {

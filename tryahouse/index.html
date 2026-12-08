@@ -403,7 +403,7 @@ class Component extends DCLogic {
   componentWillUnmount() { window.removeEventListener('resize', this.onR); clearInterval(this.iv); }
   renderVals() {
     const s = this.state, mob = s.w < 760;
-    const H = [['sume', 'Sume', '162 m²', 'wood', 'boards_v', 'black', '41220000'], ['kuma', 'Kuma', '144 m²', 'slate', 'boards_v', 'graphite', '41220000'], ['sade', 'Säde', '118 m²', 'ochre', 'boards_v', 'black', '01400000'], ['hobe', 'Hõbe', '222 m²', 'snow', 'boards_h', 'silver', '40001000']];
+    const H = [['sume', 'Sume', '162 m²', 'wood', 'boards_v', 'black', '41220000'], ['kuma', 'Kuma', '144 m²', 'slate', 'boards_v', 'graphite', '41220000'], ['sade', 'Mist', '118 m²', 'ochre', 'boards_v', 'black', '01400000'], ['hobe', 'Moon', '222 m²', 'snow', 'boards_h', 'silver', '40001000']];
     const F = { wood: ['Natural wood', '#CC9A5E', 'b'], storm: ['Storm blue', '#2C3243', '0'], ochre: ['Red ochre', '#7A2E22', '9'], forest: ['Forest green', '#3D4A3E', '3'], slate: ['Slate', '#5E6B78', '4'], snow: ['Snow white', '#F2F0EA', '8'] };
     const M = { boards_v: ['Vertical boards', '0'], boards_h: ['Horizontal boards', '1'], plaster: ['Plaster', '2'], logs: ['Log', '3'] };
     const R = { black: ['Black', '#1C1D1F', '1'], graphite: ['Graphite', '#2E3136', '2'], silver: ['Silver', '#A7AAAD', '5'], red: ['Red', '#8E3B2A', '7'], green: ['Green', '#2F3D33', '9'] };

@@ -41,10 +41,6 @@ export default {
     ],
   },
   houses: [
-    { id:'ruhnu', name:'Ruhnu', extras:[],
-      sizes:[ { id:'20', name:'Ehitisealune pind 19,8 m² · kasulik pind 23,2 m²', short:'19,8', brutto:'19,8', netto:'23,2' } ],
-      cam:{ '20':[17,-6,-28,24,2.4] },
-      defaults:{ size:'20', facadeMat:'boards_v', facadeColor:'poletatud', roofMat:'valts', roofColor:'grafiit', frame:'tumehall', muntins:'ei', fascia:'tume', door:'grafiit', garage:'fassaad', deck:'lehis' } },
     { id:'stella', name:'Stella', extras:[],
       sizes:[ { id:'112', name:'Eritasandiline kaldkatus · 112,0 m²', short:'112,0', brutto:'112,0', netto:'92,2' },
               { id:'112g', name:'Viilkatus · 112,0 m²', short:'112,0', brutto:'112,0', netto:'92,2' } ],
@@ -55,5 +51,9 @@ export default {
               { id:'2', name:'Paarismaja, 2 kodu', short:'2 × 92,9', brutto:'2 × 63,0', netto:'2 × 92,9' } ],
       cam:{ '4':[44,-9,-30,54,3.5], '2':[34,-9,-30,42,3.5] },
       defaults:{ size:'4', facadeMat:'plaster', facadeColor:'lumivalge', roofMat:'valts', roofColor:'tumehall', frame:'tumehall', muntins:'ei', fascia:'tume', door:'grafiit', garage:'fassaad', deck:'pahkel' } },
+    { id:'ruhnu', name:'Ruhnu', extras:[],
+      sizes:[ { id:'20', name:'Ehitisealune pind 19,8 m² · kasulik pind 23,2 m²', short:'19,8', brutto:'19,8', netto:'23,2' } ],
+      cam:{ '20':[17,-6,-28,24,2.4] },
+      defaults:{ size:'20', facadeMat:'boards_v', facadeColor:'poletatud', roofMat:'valts', roofColor:'grafiit', frame:'tumehall', muntins:'ei', fascia:'tume', door:'grafiit', garage:'fassaad', deck:'lehis' } },
   ],
 };

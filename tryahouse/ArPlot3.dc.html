@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AR on the plot, live v3</title>
+<script src="./support.js"></script>
+<script src="./a/tah-render.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.a3-range{-webkit-appearance:none;appearance:none;background:transparent;cursor:grab}
+.a3-range:active{cursor:grabbing}
+.a3-range::-webkit-slider-thumb{-webkit-appearance:none;width:200px;height:400px;background:transparent}
+.a3-range::-moz-range-thumb{width:200px;height:400px;background:transparent;border:0}
+.a3-range:focus-visible{outline:2px solid #ECEAE2;outline-offset:-6px}
+.a3-shut{transition:transform .12s ease}
+.a3-shut:active{transform:scale(.92)}
+@keyframes a3Flash{0%{opacity:.85}100%{opacity:0}}
+@keyframes a3Hint{0%,100%{transform:translateX(-50%)}50%{transform:translateX(calc(-50% + 8px))}}
+@keyframes a3Reticle{0%,100%{opacity:.55}50%{opacity:1}}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #6E7B5C; font-family: inherit; user-select: none">
+  <img src="./a/053f0eeea38670c74ffb1c5898d6545d.jpg" alt="An empty plot at the edge of a forest" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; filter: saturate(0.82) brightness(0.84)">
+
+  <div style="position: absolute; inset: 0; clip-path: {{ clip }}; -webkit-clip-path: {{ clip }}">
+    <img src="./a/053f0eeea38670c74ffb1c5898d6545d.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+    <div style="position: absolute; inset: 0; filter: saturate(0.9) contrast(0.96)">
+      <dc-import name="Viewer3" mode="ar" house="{{ house }}" facade="{{ facade }}" facade-mat="{{ facadeMat }}" roof="{{ roof }}" roof-mat="{{ roofMat }}" bg="transparent" height="100%" on-snap="{{ onSnap }}" on-ready="{{ onReady }}" hint-size="100%,100%"></dc-import>
+    </div>
+    <img src="{{ fb }}" alt="{{ label }} standing on the plot" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: {{ fbO }}; transition: opacity 0.7s ease; pointer-events: none">
+    <sc-if value="{{ flash }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; background: #FFFFFF; animation: a3Flash 0.45s ease-out forwards"></div></sc-if>
+  </div>
+
+  <div style="position: absolute; top: {{ top }}%; left: {{ left }}%; width: {{ pw }}%; height: {{ ph }}%; border-radius: 4.2% / 8.6%; box-shadow: 0 0 0 7px #0B0C0E, 0 0 0 8px #3A3D42, 0 40px 90px rgba(0,0,0,0.5); pointer-events: none">
+    <div style="position: absolute; left: 1.6%; top: 50%; transform: translateY(-50%); width: 2.2%; height: 26%; border-radius: 999px; background: #0B0C0E"></div>
+    <div style="position: absolute; top: 7%; left: 0; right: 0; display: flex; justify-content: center">
+      <span style="background: rgba(11,12,14,0.6); color: #FFFFFF; font-size: clamp(9px, 0.9vw, 12px); letter-spacing: 0.03em; padding: 6px 11px; border-radius: 999px; white-space: nowrap; backdrop-filter: blur(6px)">{{ label }} · true scale</span>
+    </div>
+    <div style="position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%); display: flex; gap: 6px; align-items: center">
+      <span style="width: 5px; height: 5px; border-radius: 50%; background: #7FD18B; animation: a3Reticle 1.8s ease-in-out infinite"></span>
+      <span style="color: #FFFFFF; font-size: clamp(8px, 0.8vw, 11px); letter-spacing: 0.04em; text-shadow: 0 1px 3px rgba(0,0,0,0.6)">Placed on the ground</span>
+    </div>
+  </div>
+
+  <input class="a3-range" type="range" min="0" max="{{ maxLeft }}" step="0.1" value="{{ left }}" onInput="{{ onMove }}" aria-label="Move the phone across the plot" style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; touch-action: pan-y">
+
+  <div style="position: absolute; top: {{ top }}%; left: {{ shutLeft }}%; height: {{ ph }}%; width: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; pointer-events: none">
+    <button type="button" class="a3-shut" onClick="{{ shoot }}" aria-label="Take a photo" style="pointer-events: auto; flex: 0 0 auto; width: clamp(34px, 4.2vw, 56px); height: clamp(34px, 4.2vw, 56px); border-radius: 50%; border: 3px solid #FFFFFF; background: rgba(255,255,255,0.28); cursor: pointer; padding: 0"></button>
+    <span style="white-space: nowrap; color: #FFFFFF; font-size: clamp(9px, 0.85vw, 12px); background: rgba(11,12,14,0.55); border-radius: 999px; padding: 4px 8px">{{ count }}</span>
+  </div>
+
+  <sc-if value="{{ hint }}" hint-placeholder-val="{{ true }}">
+    <span style="position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%); animation: a3Hint 2.4s ease-in-out infinite; background: rgba(11,12,14,0.62); color: #FFFFFF; font-size: 12px; letter-spacing: 0.04em; padding: 7px 12px; border-radius: 999px; pointer-events: none; white-space: nowrap">Drag to move the phone · tap the shutter</span>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"house":{"editor":"enum","options":["sume","kuma","sade","hobe"],"default":"sume"},"facade":{"editor":"color","default":"#CC9A5E"},"facadeMat":{"editor":"text","default":"boards_v"},"roof":{"editor":"color","default":"#1C1D1F"},"roofMat":{"editor":"text","default":"seam"},"label":{"editor":"text","default":"Sume 162 m²"},"phoneW":{"editor":"float","default":58,"min":40,"max":80,"step":1},"onSnap":{"editor":null},"onPhoto":{"editor":null},"$preview":{"width":960,"height":720}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { off: 0, touched: false, shots: 0, flash: false, ready: null, left: null };
+    this.dir = 1;
+  }
+  static get C() { return { sume: 0.366, kuma: 0.377, sade: 0.303, hobe: 0.365 }; }
+  static get FB() {
+    return { sume: './a/c92022c53263fec277ea2464ad474f50.jpg', kuma: './a/3a8990564b6470802b6e1fe5ad8d2788.jpg', sade: './a/9463401dbeb6b2f51a085b5fee17d45a.jpg', hobe: './a/8680f646e12acf200a8381bfc633e0e8.jpg' };
+  }
+  key() { return Component.C[this.props.house] ? this.props.house : 'sume'; }
+  componentDidMount() {
+    this.iv = setInterval(() => {
+      if (this.state.touched) return;
+      let o = this.state.off + this.dir * 0.05;
+      if (o > 2) { o = 2; this.dir = -1; }
+      if (o < -2) { o = -2; this.dir = 1; }
+      this.setState({ off: o });
+    }, 50);
+  }
+  componentDidUpdate(prev) {
+    if (prev.house !== this.props.house && this.state.touched) this.setState({ left: null, touched: false });
+  }
+  componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.ft); }
+  renderVals() {
+    const k = this.key();
+    const pw = this.props.phoneW ?? 58;
+    const ph = pw * 0.638;
+    const top = 44.5 - ph / 2;
+    const auto = Component.C[k] * 100 - pw / 2 + this.state.off;
+    const l = Math.max(0, Math.min(100 - pw, this.state.left ?? auto));
+    const r = 100 - l - pw, b = 100 - top - ph;
+    const ready = this.state.ready === k;
+    return {
+      house: k, facade: this.props.facade ?? '#CC9A5E', facadeMat: this.props.facadeMat ?? 'boards_v', roof: this.props.roof ?? '#1C1D1F', roofMat: this.props.roofMat ?? 'seam',
+      label: this.props.label ?? 'Sume 162 m²',
+      fb: Component.FB[k], fbO: ready ? 0 : 1,
+      left: l.toFixed(2), pw, ph: ph.toFixed(2), top: top.toFixed(2), maxLeft: 100 - pw,
+      shutLeft: (l + pw - 4.2).toFixed(2),
+      clip: 'inset(' + top.toFixed(2) + '% ' + r.toFixed(2) + '% ' + b.toFixed(2) + '% ' + l.toFixed(2) + '% round 2.4% / 3.2%)',
+      hint: !this.state.touched,
+      flash: this.state.flash,
+      count: this.state.shots ? this.state.shots + (this.state.shots === 1 ? ' photo' : ' photos') : '0 photos',
+      onSnap: this.props.onSnap,
+      onReady: (h) => this.setState({ ready: h }),
+      onMove: (e) => this.setState({ left: parseFloat(e.target.value), touched: true }),
+      shoot: () => {
+        const n = this.state.shots + 1;
+        this.setState({ shots: n, flash: true, touched: true });
+        clearTimeout(this.ft); this.ft = setTimeout(() => this.setState({ flash: false }), 480);
+        if (this.props.onPhoto) this.props.onPhoto(n);
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

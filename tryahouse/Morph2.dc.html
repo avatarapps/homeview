@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>From drawings to inquiry v2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.m2-step{transition:color .25s}
+.m2-step:hover .m2-lab{text-decoration:underline;text-underline-offset:3px}
+@keyframes m2FillA{from{width:0}to{width:100%}}
+@keyframes m2FillB{from{width:0}to{width:100%}}
+</style>
+</helmet>
+<div id="{{ uid }}" style="width: 100%; font-family: inherit; color: {{ ink }}" onMouseEnter="{{ hold }}" onMouseLeave="{{ release }}">
+  <div style="position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #F4F1E9">
+    <div style="position: absolute; inset: 0; background-image: linear-gradient(#E9E4D8 1px, transparent 1px), linear-gradient(90deg, #E9E4D8 1px, transparent 1px); background-size: 2.5% 4%"></div>
+    <img src="./a/589e8b995a8c52a3cb4444cb3ea11d59.svg" alt="Floor plan of Sume, 18 000 by 9 000 mm" style="position: absolute; left: 50%; top: 50%; height: 84%; transform: translate(-50%, -50%) scale({{ s0 }}); opacity: {{ o0 }}; transition: opacity 0.7s ease, transform 1.2s cubic-bezier(.2,.7,.2,1)">
+    <img src="./a/7cd379a28d21be17cc7bb524531ce909.png" alt="Front elevation of Sume" style="position: absolute; left: 50%; top: 50%; width: 86%; transform: translate(-50%, -50%) scale({{ s1 }}); opacity: {{ o1 }}; transition: opacity 0.7s ease, transform 1.2s cubic-bezier(.2,.7,.2,1)">
+    <img src="./a/a43c831127a04afa55affcce6003c46b.png" alt="Sume as a finished 3D house" style="position: absolute; left: 50%; top: 52%; width: 86%; transform: translate(-50%, -50%); opacity: {{ o3 }}; clip-path: {{ clip3 }}; -webkit-clip-path: {{ clip3 }}; transition: clip-path 1.6s cubic-bezier(.6,.1,.2,1), opacity 0.6s ease">
+    <img src="./a/37331db27319dcba29f195db5c39128e.png" alt="Sume drawn in three dimensions" style="position: absolute; left: 50%; top: 52%; width: 86%; transform: translate(-50%, -50%); opacity: {{ o2 }}; transition: opacity 0.9s ease">
+    <img src="./a/d18ef2b0f2cc387edd21c870147bb0ea.jpg" alt="Sume on a real plot, seen in AR" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{ o4 }}; transform: scale({{ s4 }}); transform-origin: 36% 44%; transition: opacity 0.9s ease, transform 1.8s cubic-bezier(.2,.7,.2,1)">
+    <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: {{ o5 }}; transition: opacity 0.6s ease; background: rgba(15,31,53,0.28); pointer-events: none">
+      <div style="width: min(66%, 440px); background: #FFFFFF; color: #13263F; box-shadow: 0 24px 60px rgba(0,0,0,0.3); padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; transform: translateY({{ y5 }}px); transition: transform 0.7s cubic-bezier(.2,.7,.2,1)">
+        <div style="display: flex; justify-content: space-between; gap: 10px"><strong style="font-size: 15px">New inquiry · Sume 162 m²</strong><span style="color: #55606E">08:30</span></div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; border-top: 1px solid #E3E6EA; padding-top: 10px">
+          <span style="color: #55606E">Facade</span><span>Natural wood, vertical</span>
+          <span style="color: #55606E">Roof</span><span>Black standing seam</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+          <img src="./a/d18ef2b0f2cc387edd21c870147bb0ea.jpg" alt="Plot photo with the house" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 36% 44%">
+          <img src="./a/d18ef2b0f2cc387edd21c870147bb0ea.jpg" alt="Plot photo, wide" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover">
+          <img src="./a/053f0eeea38670c74ffb1c5898d6545d.jpg" alt="Plot photo, empty" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover">
+        </div>
+      </div>
+    </div>
+    <div style="position: absolute; left: 2.5%; top: 4%; display: flex; align-items: baseline; gap: 10px; background: #F4F1E9; padding: 6px 10px; opacity: {{ capO }}; transition: opacity 0.4s">
+      <span style="font-family: {{ mono }}; font-size: clamp(10px, 1.05vw, 13px); letter-spacing: 0.06em; color: #13263F">{{ caption }}</span>
+    </div>
+    <span style="position: absolute; right: 2.5%; bottom: 3%; font-family: {{ mono }}; font-size: 12px; color: #13263F; background: #F4F1E9; padding: 4px 8px; opacity: {{ capO }}">{{ num }} / 06</span>
+  </div>
+  <div role="tablist" aria-label="Stages" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); margin-top: 12px; gap: 4px 8px">
+    <sc-for list="{{ steps }}" as="s" hint-placeholder-count="6">
+      <button type="button" role="tab" aria-selected="{{ s.on }}" class="m2-step" onClick="{{ s.pick }}" style="{{ s.style }}">
+        <span style="display: block; height: 2px; background: {{ track }}; margin-bottom: 9px; position: relative; overflow: hidden"><span style="{{ s.fill }}"></span></span>
+        <span style="display: block; font-family: {{ mono }}; font-size: 11px; letter-spacing: 0.06em">{{ s.n }}</span>
+        <span class="m2-lab" style="display: block; font-size: 13px; margin-top: 2px; line-height: 1.25">{{ s.label }}</span>
+      </button>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"ink":{"editor":"color","default":"#1B1D1C"},"muted":{"editor":"color","default":"#6A6E70"},"accent":{"editor":"color","default":"#A5532E"},"mono":{"editor":"text","default":"ui-monospace, monospace"},"$preview":{"width":960,"height":700}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.uid = 'm2' + Math.random().toString(36).slice(2, 9); this.state = { step: 0, auto: true, hold: false, tick: 0, seen: false }; }
+  componentDidMount() {
+    this.iv = setInterval(() => {
+      if (!this.state.auto || this.state.hold || !this.state.seen) return;
+      this.setState({ step: (this.state.step + 1) % 6, tick: this.state.tick + 1 });
+    }, 3600);
+    this.watch(0);
+  }
+  watch(n) {
+    const el = document.getElementById(this.uid);
+    if (!el) { if (n < 60) this.wt = setTimeout(() => this.watch(n + 1), 150); return; }
+    if (!('IntersectionObserver' in window)) { this.setState({ seen: true }); return; }
+    // every time the section scrolls into view, the story starts again from the drawing
+    this.io = new IntersectionObserver((es) => {
+      es.forEach((e) => {
+        if (e.isIntersecting && e.intersectionRatio >= 0.35) {
+          if (!this.state.seen) this.setState({ seen: true, step: 0, auto: true, tick: this.state.tick + 1 });
+        } else if (!e.isIntersecting || e.intersectionRatio < 0.05) {
+          if (this.state.seen) this.setState({ seen: false, step: 0, auto: true });
+        }
+      });
+    }, { threshold: [0, 0.05, 0.35, 0.6] });
+    this.io.observe(el);
+  }
+  componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.wt); if (this.io) this.io.disconnect(); }
+  renderVals() {
+    const st = this.state.step;
+    const ink = this.props.ink ?? '#1B1D1C', muted = this.props.muted ?? '#6A6E70', accent = this.props.accent ?? '#A5532E';
+    const L = [
+      ['01', 'Floor plan', 'YOUR DRAWING · PLAN 1:100'],
+      ['02', 'Elevations', 'YOUR DRAWING · FRONT ELEVATION'],
+      ['03', 'In three dimensions', 'BUILT FROM THE DRAWINGS · 1:1'],
+      ['04', 'Materials', 'YOUR CLADDING, ROOF AND COLOURS'],
+      ['05', 'On their plot', 'AR · THE BUYER’S LAND · TRUE SCALE'],
+      ['06', 'Inquiry', 'IN YOUR SALES INBOX'],
+    ];
+    const anim = this.state.auto && !this.state.hold && this.state.seen;
+    return {
+      uid: this.uid, ink, mono: this.props.mono ?? 'ui-monospace, monospace', track: 'rgba(127,127,127,0.25)',
+      caption: L[st][2], num: L[st][0], capO: st === 4 || st === 5 ? 0 : 1,
+      o0: st === 0 ? 1 : 0, s0: st === 0 ? 1 : 0.94,
+      o1: st === 1 ? 1 : 0, s1: st === 1 ? 1 : 1.05,
+      o2: st === 2 ? 1 : st === 3 ? 0.18 : 0,
+      o3: st === 3 ? 1 : 0, clip3: st === 3 ? 'inset(0 0% 0 0)' : 'inset(0 100% 0 0)',
+      o4: st >= 4 ? 1 : 0, s4: st === 4 ? 1 : 1.12,
+      o5: st === 5 ? 1 : 0, y5: st === 5 ? 0 : 22,
+      hold: () => this.setState({ hold: true }), release: () => this.setState({ hold: false }),
+      steps: L.map((l, i) => ({
+        n: l[0], label: l[1], on: i === st,
+        fill: 'position: absolute; left: 0; top: 0; bottom: 0; background: ' + accent + '; ' + (i < st ? 'width: 100%' : i === st ? (anim ? 'animation: m2Fill' + (this.state.tick % 2 ? 'A' : 'B') + ' 3.6s linear forwards' : 'width: 100%') : 'width: 0'),
+        pick: () => this.setState({ step: i, auto: false }),
+        style: 'font: inherit; text-align: left; background: transparent; border: 0; padding: 0 0 4px; cursor: pointer; min-height: 48px; color: ' + (i === st ? ink : muted),
+      })),
+    };
+  }
+}
+</script>
+</body>
+</html>

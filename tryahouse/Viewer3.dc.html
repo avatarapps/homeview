@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>House viewer v3</title>
+<script src="./support.js"></script>
+<script src="./a/tah-render.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: {{ pos }}; top: 0; left: 0; width: 100%; height: {{ height }}; background: {{ bg }}; overflow: hidden">
+  <sc-if value="{{ showPoster }}" hint-placeholder-val="{{ true }}">
+    <img src="{{ poster }}" alt="{{ alt }}" style="position: absolute; left: 50%; top: 50%; width: 82%; max-height: 78%; object-fit: contain; transform: translate(-50%, -50%); opacity: {{ posterO }}; transition: opacity 0.6s ease; pointer-events: none">
+  </sc-if>
+  <sc-if value="{{ showDusk }}" hint-placeholder-val="{{ false }}">
+    <img src="{{ duskPoster }}" alt="{{ alt }}, in the evening" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{ posterO }}; transition: opacity 0.6s ease; pointer-events: none">
+  </sc-if>
+  <div style="position: absolute; inset: 0; opacity: {{ glO }}; transition: opacity 0.6s ease">
+    <canvas id="{{ uid }}" aria-label="{{ alt }}" role="img" style="display: block; width: 100%; height: 100%; touch-action: {{ touch }}; cursor: {{ cursor }}"></canvas>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"house":{"editor":"enum","options":["sume","kuma","sade","hobe"],"default":"sume"},"facade":{"editor":"color","default":"#CC9A5E"},"facadeMat":{"editor":"enum","options":["boards_v","boards_h","plaster","logs"],"default":"boards_v"},"roof":{"editor":"color","default":"#1C1D1F"},"roofMat":{"editor":"enum","options":["seam","metaltile"],"default":"seam"},"mode":{"editor":"enum","options":["hero","ar"],"default":"hero"},"mood":{"editor":"enum","options":["day","dusk"],"default":"day"},"zoomable":{"editor":"boolean","default":true},"bg":{"editor":"color","default":"#E3E0D7"},"height":{"editor":"text","default":"560px"},"zoom":{"editor":"float","default":1,"min":0.6,"max":1.6,"step":0.05},"resetKey":{"editor":null},"onSnap":{"editor":null},"onTouch":{"editor":null},"onReady":{"editor":null},"$preview":{"width":900,"height":560}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.uid = 'th' + Math.random().toString(36).slice(2, 9);
+    this.state = { loaded: null, failed: false };
+  }
+  static get H() {
+    return {
+      sume: { src: './a/970c97dc2c6b51e7d87ecb338c71010f.glb', az: -30, arX: -7, arD: 44, arYaw: 30, frame: '#1C1D1F', fascia: '#2A2D31', door: '#1C1D1F', deck: '#C79F76', name: 'Sume', poster: './a/3ea191dd0062a3ec7dcfcbaef47c302e.jpg', dusk: './a/ee02b95ec3a00e434444f367d40bfd4a.jpg' },
+      kuma: { src: './a/ce6d11d439b52df42de1553ddce747e0.glb', az: -27, arX: -6.3, arD: 40, arYaw: 27, frame: '#1C1D1F', fascia: '#2A2D31', door: '#1C1D1F', deck: '#C79F76', name: 'Kuma', poster: './a/fb3029a81f11423ab7a67fb8d82ffc7b.jpg', dusk: './a/84cf931c3ffe3dc825df6b79a8e05941.jpg' },
+      sade: { src: './a/1b87c642b95ef0f2cf61d6513e638ba6.glb', az: -32, arX: -8.9, arD: 34, arYaw: 32, frame: '#F2F0EA', fascia: '#F2F0EA', door: '#F2F0EA', deck: '#C79F76', name: 'Säde', poster: './a/ef31ba6778d4cdda18e20feb8db63160.jpg', dusk: './a/6e7c261aff7ed6119471cb2e21f3e7d8.jpg' },
+      hobe: { src: './a/ad6145b8da3d364ec0a1a48c91c93f25.glb', az: -30, arX: -7.6, arD: 48, arYaw: 30, frame: '#1C1D1F', fascia: '#F2F0EA', door: '#8A6A4C', deck: '#C9A36C', name: 'Hõbe', poster: './a/12e8828ab2ffcef9634bd1d717f2f9d3.jpg', dusk: './a/0b13257de73af0e909cfa63e604f0952.jpg' },
+    };
+  }
+  static get T() {
+    return {
+      boards_v: './a/be95b7388c5e58c7cd4f09610c027129.png', boards_v_n: './a/95cac16a3c7a2425770b0cf291fc2213.png',
+      boards_h: './a/fb4bf990e70d5d85bf578a4a884a1231.png', boards_h_n: './a/72f6b16a113fa2ce9c4fc1bab11b7360.png',
+      soffit: './a/5627d76d2a7c2a17618d436374e36eaa.png', soffit_n: './a/1707e97f6623d44f3a79ab3f000290a0.png',
+      plaster: './a/85d4be5ca9d13f8b257fc8311caca698.png', plaster_n: './a/24f7fdb4bde96d3c89d0c3b5f7bf8228.png',
+      logs: './a/6ff1a3277de25a356550b991c4d4922e.png', logs_n: './a/1410c00e0c36cb0232c1b463efa999a6.png',
+      seam: './a/af99e5e950e97534be6d3386860fba6e.png', seam_n: './a/799d8e60ed3ea5cb58ef2ce27054ac12.png',
+      metaltile: './a/b8feb29ac689f4b792802ec18284cc86.png', metaltile_n: './a/9d01b4762aad3c64e5d995ad435ea19c.png',
+      deck: './a/f53c245a69a85aab6adb9355ef1682a6.png', deck_n: './a/cc4938275074664e2b3c52207146f113.png',
+      curtain: './a/e8c46116f6a59f86d8945df58c655198.png',
+    };
+  }
+  isAr() { return this.props.mode === 'ar'; }
+  isDusk() { return this.props.mood === 'dusk' && !this.isAr(); }
+  key() { return Component.H[this.props.house] ? this.props.house : 'sume'; }
+  cfg() {
+    const p = this.props;
+    return { facade: p.facade || '#CC9A5E', facadeMat: p.facadeMat || 'boards_v', roof: p.roof || '#1C1D1F', roofMat: p.roofMat || 'seam' };
+  }
+  componentDidMount() { this.boot(0); }
+  componentDidUpdate(prev) {
+    const p = this.props;
+    if (!this.v) return;
+    if (prev.house !== p.house) { this.load(); return; }
+    if (prev.facade !== p.facade || prev.facadeMat !== p.facadeMat || prev.roof !== p.roof || prev.roofMat !== p.roofMat) this.v.applyConfig(this.cfg());
+    if (prev.resetKey !== p.resetKey) this.v.reset();
+    if (prev.zoom !== p.zoom) this.v.setZoom(p.zoom ?? 1);
+  }
+  componentWillUnmount() { clearTimeout(this.t); try { this.v && this.v.dispose(); } catch (e) {} this.v = null; }
+  boot(n) {
+    const el = document.getElementById(this.uid);
+    if (!el || !window.TAHouse) {
+      if (n > 60) { this.setState({ failed: true }); return; }
+      this.t = setTimeout(() => this.boot(n + 1), 150); return;
+    }
+    try {
+      this.v = window.TAHouse.create(el, {
+        mode: this.isAr() ? 'ar' : 'hero',
+        mood: this.isDusk() ? 'dusk' : 'day',
+        polar: this.isDusk() ? 77 : undefined,
+        zoomable: this.props.zoomable !== false,
+        textures: Component.T,
+        zoom: this.props.zoom ?? 1,
+        horizonY: 0.47,
+        // the picture stays until the first real 3D frame (textures included) is on screen
+        onFrame: () => { const k = this.key(); this.setState({ loaded: k, failed: false }); if (this.props.onReady) this.props.onReady(k); },
+        onLost: () => this.setState({ failed: true, loaded: null }),
+        onSnap: this.isDusk() ? undefined : (u) => { if (this.props.onSnap) this.props.onSnap(u); },
+        onTouch: () => { if (this.props.onTouch) this.props.onTouch(); },
+      });
+      this.v.applyConfig(this.cfg());
+      this.load();
+    } catch (e) { this.setState({ failed: true }); }
+  }
+  load() {
+    if (!this.v) return;
+    this.v.applyConfig(this.cfg());
+    this.v.setHouse(Object.assign({}, Component.H[this.key()])).catch(() => this.setState({ failed: true }));
+  }
+  renderVals() {
+    const h = Component.H[this.key()];
+    const loaded = this.state.loaded === this.key() && !this.state.failed;
+    const ar = this.isAr();
+    return {
+      uid: this.uid,
+      alt: h.name + ' house, 3D model',
+      bg: this.props.bg ?? '#E3E0D7',
+      height: this.props.height ?? '560px',
+      // a viewer told to fill its box pins itself to that box, so it never collapses to zero height
+      pos: (this.props.height ?? '560px') === '100%' ? 'absolute' : 'relative',
+      poster: h.poster,
+      showPoster: !ar && !this.isDusk(),
+      showDusk: this.isDusk(),
+      duskPoster: h.dusk,
+      posterO: loaded ? 0 : 1,
+      glO: loaded ? 1 : 0,
+      touch: ar ? 'auto' : 'pan-y',
+      cursor: ar ? 'default' : 'grab',
+    };
+  }
+}
+</script>
+</body>
+</html>

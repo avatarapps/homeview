@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Try a House</title>
+<script src="./support.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="./a/tah-render.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EEECE6}
+a{color:#1B1D1C}a:hover{color:#A5532E}
+.g2-l{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .3s ease,color .2s}
+.g2-l:hover{background-size:100% 1px}
+.g2-b{transition:background-color .2s,color .2s,transform .2s}
+.g2-b:hover{background-color:#A5532E !important;color:#FFFFFF !important}
+.g2-sw{position:relative;transition:transform .15s ease,outline-offset .15s ease}
+.g2-sw:hover{transform:scale(1.08)}
+.g2-tip{position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);opacity:0;pointer-events:none;transition:opacity .15s;background:#1B1D1C;color:#EEECE6;font:500 11px/1 'Inter Tight',sans-serif;padding:5px 7px;white-space:nowrap;z-index:3}
+.g2-sw:hover .g2-tip,.g2-sw:focus-visible .g2-tip{opacity:1}
+.g2-plate{transition:flex-grow .7s cubic-bezier(.6,.1,.2,1),background-color .7s ease,color .7s ease}
+@keyframes g2In{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes g2Glow{0%,100%{opacity:.85}50%{opacity:1}}
+</style>
+</helmet>
+<div style="font-family: 'Inter Tight', system-ui, sans-serif; color: #1B1D1C; background: #EEECE6; overflow-x: hidden">
+
+<header style="position: relative; z-index: 5; border-bottom: 1px solid #1B1D1C; background: #EEECE6">
+  <div style="max-width: 1440px; margin: 0 auto; height: 56px; padding: 0 clamp(16px, 2.4vw, 32px); display: flex; align-items: center; justify-content: space-between; gap: 16px">
+    <a href="#" aria-label="Try a House" style="text-decoration: none; font-family: 'Instrument Serif', serif; font-size: 30px; line-height: 1; letter-spacing: -0.015em; display: flex; align-items: flex-start; gap: 5px; white-space: nowrap">Try <em style="color: #A5532E">a</em> House<span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.04em; border: 1px solid #1B1D1C; padding: 2px 3px; margin-top: 3px">1:1</span></a>
+    <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}">
+      <nav style="display: flex; align-items: center; gap: 26px; font-size: 14px">
+        <a href="#g2-demo" class="g2-l">Demo</a>
+        <a href="#g2-plot" class="g2-l">AR</a>
+        <a href="#g2-drawings" class="g2-l">How it works</a>
+        <a href="#g2-price" class="g2-l">Pricing</a>
+        <a href="#g2-faq" class="g2-l">FAQ</a>
+        <a href="#" class="g2-l">Log in</a>
+        <button type="button" class="g2-b" onClick="{{ openTrial }}" style="font: inherit; font-size: 14px; font-weight: 500; background: #1B1D1C; color: #EEECE6; border: 0; padding: 10px 14px; cursor: pointer">Try one house free</button>
+      </nav>
+    </sc-if>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; align-items: center; gap: 14px; font-size: 14px">
+        <a href="#" class="g2-l">Log in</a>
+        <button type="button" class="g2-b" onClick="{{ openTrial }}" style="font: inherit; font-size: 14px; font-weight: 500; background: #1B1D1C; color: #EEECE6; border: 0; padding: 10px 12px; cursor: pointer">Try free</button>
+      </div>
+    </sc-if>
+  </div>
+</header>
+
+<sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}">
+<section id="g2-demo" style="max-width: 1440px; margin: 0 auto; padding: 14px clamp(16px, 2.4vw, 32px) 18px; display: flex; gap: clamp(24px, 3vw, 48px); align-items: stretch">
+  <div style="flex: 0 0 clamp(360px, 29vw, 580px); display: flex; flex-direction: column; gap: 22px; padding: 10px 0 2px; animation: g2In 0.8s ease both">
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em">I. — THE HOUSE</span>
+    <h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(56px, 5.9vw, 112px); line-height: 0.88; letter-spacing: -0.035em; text-wrap: balance">Buyers <em style="color: #A5532E">fall in love</em> before the first call.</h1>
+    <p style="margin: 0; max-width: 34em; font-size: clamp(17px, 1.25vw, 20px); line-height: 1.5; color: #44484A">Your houses on your website, in every finish you sell. Then on the buyer’s own plot, at true scale, from a link on their phone.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center">
+      <button type="button" class="g2-b" onClick="{{ openTrial }}" style="font: inherit; font-size: 15px; font-weight: 500; background: #1B1D1C; color: #EEECE6; border: 0; padding: 13px 18px; cursor: pointer">Try one house free</button>
+      <a href="#g2-plot" class="g2-l" style="font-size: 15px">See it on a plot ↓</a>
+    </div>
+    <div style="margin-top: auto; display: flex; gap: 16px; align-items: center; border-top: 1px solid #C9C5BA; padding-top: 16px">
+      <div style="flex: 0 0 96px; background: #FFFFFF; padding: 5px"><dc-import name="Qr" text="{{ arLink }}" color="#1B1D1C" bg="#FFFFFF" hint-size="86px,86px"></dc-import></div>
+      <div style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+        <span style="font-size: 15px; font-weight: 500; line-height: 1.3">Scan to stand this house on your own plot.</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.5; color: #55595A">{{ specLine }}</span>
+      </div>
+    </div>
+  </div>
+
+  <figure style="flex: 1 1 auto; min-width: 0; margin: 0; position: relative; background: #E3E0D7">
+    <dc-import name="Viewer3" house="{{ house }}" facade="{{ facadeHex }}" facade-mat="{{ facadeMat }}" roof="{{ roofHex }}" roof-mat="{{ roofMat }}" bg="#E3E0D7" height="clamp(520px, calc(100vh - 88px), 880px)" reset-key="{{ resetKey }}" on-snap="{{ onHeroSnap }}" on-touch="{{ onTouch }}" hint-size="100%,712px"></dc-import>
+    <div style="position: absolute; left: 14px; right: 14px; top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 12px; pointer-events: none">
+    <div role="tablist" aria-label="Houses" style="display: flex; background: #EEECE6; border: 1px solid #C9C5BA; pointer-events: auto">
+      <sc-for list="{{ houses }}" as="h" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{ h.on }}" onClick="{{ h.pick }}" style="{{ h.style }}">{{ h.name }}<span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; margin-left: 6px; opacity: 0.7">{{ h.area }}</span></button></sc-for>
+    </div>
+    <div style="margin-left: auto; display: flex; align-items: center; gap: 10px; pointer-events: auto">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #44484A; opacity: {{ hintO }}; transition: opacity 0.6s; white-space: nowrap">Drag to turn · scroll to zoom</span>
+      <button type="button" onClick="{{ reset }}" aria-label="Reset view" style="font: inherit; width: 36px; height: 36px; border: 1px solid #C9C5BA; background: #EEECE6; color: #1B1D1C; cursor: pointer; font-size: 16px; line-height: 1">↺</button>
+    </div>
+    </div>
+    <div style="position: absolute; left: 0; right: 0; bottom: 0; background: rgba(238,236,230,0.94); border-top: 1px solid #C9C5BA; padding: 11px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; backdrop-filter: blur(6px)">
+      <div style="display: flex; align-items: center; gap: 9px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.04em">FACADE</span>
+        <sc-for list="{{ facades }}" as="c" hint-placeholder-count="6"><button type="button" class="g2-sw" aria-label="{{ c.name }}" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="{{ c.style }}"><span class="g2-tip">{{ c.name }}</span></button></sc-for>
+      </div>
+      <div style="display: flex; align-items: center; gap: 2px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.04em; margin-right: 8px">CLADDING</span>
+        <sc-for list="{{ mats }}" as="m" hint-placeholder-count="4"><button type="button" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}" style="{{ m.style }}">{{ m.label }}</button></sc-for>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.04em">ROOF</span>
+        <sc-for list="{{ roofs }}" as="c" hint-placeholder-count="5"><button type="button" class="g2-sw" aria-label="{{ c.name }}" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="{{ c.style }}"><span class="g2-tip">{{ c.name }}</span></button></sc-for>
+      </div>
+    </div>
+  </figure>
+</section>
+</sc-if>
+
+<sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+<section id="g2-demo" style="padding: 18px 16px 8px">
+  <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.08em">I. — THE HOUSE</span>
+  <h1 style="margin: 8px 0 14px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 48px; line-height: 0.9; letter-spacing: -0.03em">Buyers <em style="color: #A5532E">fall in love</em> before the first call.</h1>
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding-bottom: 8px">
+    <sc-for list="{{ houses }}" as="h" hint-placeholder-count="4"><button type="button" onClick="{{ h.pick }}" style="{{ h.mStyle }}">{{ h.name }}<span style="display: block; font-family: 'IBM Plex Mono', monospace; font-size: 10px; opacity: 0.7">{{ h.area }}</span></button></sc-for>
+  </div>
+  <div style="position: relative; margin: 0 -16px; background: #E3E0D7">
+    <dc-import name="Viewer3" house="{{ house }}" facade="{{ facadeHex }}" facade-mat="{{ facadeMat }}" roof="{{ roofHex }}" roof-mat="{{ roofMat }}" bg="#E3E0D7" height="clamp(300px, 52vh, 440px)" reset-key="{{ resetKey }}" on-snap="{{ onHeroSnap }}" on-touch="{{ onTouch }}" hint-size="100%,380px"></dc-import>
+    <span style="position: absolute; left: 12px; top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #44484A; opacity: {{ hintO }}; transition: opacity 0.6s">Drag to turn · pinch to zoom</span>
+    <a href="{{ arLink }}" target="_blank" rel="noopener" class="g2-b" style="position: absolute; right: 12px; bottom: 12px; background: #A5532E; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 500; padding: 12px 14px">View on my plot · AR</a>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 12px; padding: 14px 0 4px; border-bottom: 1px solid #C9C5BA">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.04em">FACADE · <span style="color: #A5532E">{{ facadeName }}</span></span>
+      <div style="display: flex; gap: 12px"><sc-for list="{{ facades }}" as="c" hint-placeholder-count="6"><button type="button" aria-label="{{ c.name }}" onClick="{{ c.pick }}" style="{{ c.mStyle }}"></button></sc-for></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.04em">CLADDING</span>
+      <div style="display: flex; gap: 2px; flex-wrap: wrap"><sc-for list="{{ mats }}" as="m" hint-placeholder-count="4"><button type="button" onClick="{{ m.pick }}" style="{{ m.style }}">{{ m.label }}</button></sc-for></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px; padding-bottom: 12px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.04em">ROOF · <span style="color: #A5532E">{{ roofName }}</span></span>
+      <div style="display: flex; gap: 12px"><sc-for list="{{ roofs }}" as="c" hint-placeholder-count="5"><button type="button" aria-label="{{ c.name }}" onClick="{{ c.pick }}" style="{{ c.mStyle }}"></button></sc-for></div>
+    </div>
+  </div>
+  <p style="margin: 14px 0 12px; font-size: 16px; line-height: 1.5; color: #44484A">Your houses on your website, in every finish you sell. Then on the buyer’s own plot, at true scale.</p>
+  <button type="button" class="g2-b" onClick="{{ openTrial }}" style="font: inherit; font-size: 15px; font-weight: 500; background: #1B1D1C; color: #EEECE6; border: 0; padding: 13px 18px; cursor: pointer">Try one house free</button>
+</section>
+</sc-if>
+
+<section style="max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 2.4vw, 32px)">
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); border-top: 1px solid #1B1D1C; border-bottom: 1px solid #1B1D1C">
+    <div style="padding: clamp(14px, 2vw, 24px) 18px clamp(14px, 2vw, 24px) 0; border-right: 1px solid #C9C5BA"><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(48px, 6vw, 96px); line-height: 0.9">1 <em>day</em></p><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: #44484A">From your drawings to up to three finished houses.</p></div>
+    <div style="padding: clamp(14px, 2vw, 24px) 18px; border-right: 1px solid #C9C5BA"><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(48px, 6vw, 96px); line-height: 0.9">1:1</p><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: #44484A">Every measurement from your plans.</p></div>
+    <div style="padding: clamp(14px, 2vw, 24px) 18px; border-right: 1px solid #C9C5BA"><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(48px, 6vw, 96px); line-height: 0.9">0 <em>apps</em></p><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: #44484A">AR opens from a link, iPhone and Android.</p></div>
+    <div style="padding: clamp(14px, 2vw, 24px) 0 clamp(14px, 2vw, 24px) 18px"><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(48px, 6vw, 96px); line-height: 0.9; color: #A5532E">€0</p><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: #44484A">Setup fee. A monthly plan, nothing up front.</p></div>
+  </div>
+</section>
+
+<section id="g2-plot" style="background: #1F2A24; color: #ECEAE2; margin-top: clamp(28px, 4vw, 56px)">
+  <div style="max-width: 1440px; margin: 0 auto; padding: clamp(36px, 5vw, 72px) clamp(16px, 2.4vw, 32px); display: flex; flex-wrap: wrap; gap: 28px clamp(28px, 4vw, 64px); align-items: center">
+    <div style="flex: 1 1 280px; min-width: 0; max-width: 380px; display: flex; flex-direction: column; gap: 16px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #B9C2BA">II. — THE PLOT</span>
+      <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 4.4vw, 68px); line-height: 0.96">On their plot. <em>At true scale.</em></h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #CFD6CF">Standing on their own land, buyers see the house they configured: {{ houseFull }} in {{ facadeLower }}. They walk around it, take photos, and send them to you.</p>
+      <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: #B9C2BA">OPENS FROM A LINK · IPHONE APP CLIP · ANDROID WEBXR</p>
+      <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; gap: 14px; align-items: center; margin-top: 8px">
+          <div style="flex: 0 0 84px; background: #FFFFFF; padding: 5px"><dc-import name="Qr" text="{{ arLink }}" color="#1F2A24" bg="#FFFFFF" hint-size="74px,74px"></dc-import></div>
+          <span style="font-size: 14px; line-height: 1.4; color: #CFD6CF">Try it for real: scan, then point your phone at the ground.</span>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+        <a href="{{ arLink }}" target="_blank" rel="noopener" style="align-self: flex-start; background: #ECEAE2; color: #1F2A24; text-decoration: none; font-size: 15px; font-weight: 500; padding: 13px 16px">Open {{ houseShort }} in AR</a>
+      </sc-if>
+    </div>
+    <figure style="flex: 2.4 1 560px; min-width: 0; margin: 0">
+      <dc-import name="ArPlot3" house="{{ house }}" facade="{{ facadeHex }}" facade-mat="{{ facadeMat }}" roof="{{ roofHex }}" roof-mat="{{ roofMat }}" label="{{ houseFull }}" phone-w="{{ phoneW }}" on-snap="{{ onArSnap }}" on-photo="{{ onPhoto }}" hint-size="100%,640px"></dc-import>
+      <figcaption style="margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #B9C2BA">Fig. 2 — {{ houseFull }} on an empty plot, seen through the buyer’s phone.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="g2-drawings" style="max-width: 1440px; margin: 0 auto; padding: clamp(36px, 5vw, 72px) clamp(16px, 2.4vw, 32px); display: flex; flex-wrap: wrap; gap: 24px clamp(28px, 4vw, 64px); border-bottom: 1px solid #1B1D1C">
+  <div style="flex: 1 1 260px; min-width: 0; max-width: 340px; display: flex; flex-direction: column; gap: 14px">
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em">III. — FROM DRAWINGS</span>
+    <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(38px, 4vw, 60px); line-height: 0.98">From drawings <em>to real scale.</em></h2>
+    <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #44484A">Upload the plans you already send to customers. The same house becomes a model, then a configurator, a house on a real plot and an inquiry.</p>
+    <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; color: #55595A">PLANS · ELEVATIONS · SECTION<br>PDF, DWG OR IFC</p>
+  </div>
+  <div style="flex: 2.6 1 560px; min-width: 0">
+    <dc-import name="Morph2" ink="#1B1D1C" muted="#6A6E70" accent="#A5532E" mono="'IBM Plex Mono', monospace" hint-size="100%,720px"></dc-import>
+  </div>
+</section>
+
+<section id="g2-week" style="max-width: 1440px; margin: 0 auto; padding: clamp(36px, 5vw, 72px) clamp(16px, 2.4vw, 32px) clamp(28px, 4vw, 56px)">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 32px; margin-bottom: 22px">
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 1080px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em">IV. — AFTER HOURS</span>
+      <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(44px, 6.2vw, 112px); line-height: 0.9; letter-spacing: -0.03em; text-wrap: balance">Your sales team goes home. <em style="color: #A5532E">Your website keeps selling.</em></h2>
+    </div>
+    <p style="margin: 0; max-width: 340px; font-size: 15px; line-height: 1.5; color: #44484A">One buyer, one week, the house you just configured above.</p>
+  </div>
+
+  <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; gap: 0; height: 600px; border: 1px solid #1B1D1C">
+      <sc-for list="{{ plates }}" as="p" hint-placeholder-count="3">
+        <div class="g2-plate" style="{{ p.style }}">
+          <button type="button" onClick="{{ p.pick }}" aria-expanded="{{ p.on }}" style="font: inherit; color: inherit; background: transparent; border: 0; padding: 0; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; opacity: 0.75">{{ p.day }}</span>
+            <span style="font-family: 'Instrument Serif', serif; font-size: {{ p.timeSize }}; line-height: 0.85; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; transition: font-size 0.7s cubic-bezier(.6,.1,.2,1)">{{ p.time }}</span>
+          </button>
+          <sc-if value="{{ p.on }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; gap: 28px; flex: 1 1 auto; min-height: 0; margin-top: 18px; animation: g2In 0.7s ease both">
+              <div style="flex: 0 0 250px; display: flex; flex-direction: column; gap: 14px">
+                <p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 28px; line-height: 1.08"><em>{{ p.line }}</em></p>
+                <p style="margin: 0; font-size: 15px; line-height: 1.55; opacity: 0.82">{{ p.text }}</p>
+                <div style="margin-top: auto; display: flex; flex-direction: column; gap: 7px; border-top: 1px solid {{ p.rule }}; padding-top: 12px">
+                  <sc-for list="{{ p.gains }}" as="g" hint-placeholder-count="2"><span style="font-size: 13px; line-height: 1.4">— {{ g }}</span></sc-for>
+                </div>
+              </div>
+              <div style="flex: 1 1 auto; min-width: 0; position: relative; display: flex; align-items: center; justify-content: center">
+                <sc-if value="{{ p.isTue }}" hint-placeholder-val="{{ false }}">
+                  <div style="position: absolute; inset: -10% -6%; background: radial-gradient(closest-side, rgba(233,178,107,0.28), rgba(233,178,107,0)); animation: g2Glow 4s ease-in-out infinite; pointer-events: none"></div>
+                  <div style="position: relative; width: 92%; max-width: 560px; aspect-ratio: 4 / 3; background: #0E1210; border-radius: 18px; padding: 12px; box-shadow: 0 30px 70px rgba(0,0,0,0.5)">
+                    <div style="width: 100%; height: 100%; border-radius: 8px; background: #1B2338; overflow: hidden; position: relative">
+                      <div style="position: absolute; left: 0; right: 0; top: 0; height: 82%">
+                        <dc-import name="Viewer3" mood="dusk" zoomable="{{ false }}" house="{{ house }}" facade="{{ facadeHex }}" facade-mat="{{ facadeMat }}" roof="{{ roofHex }}" roof-mat="{{ roofMat }}" bg="#1B2338" height="100%" hint-size="100%,100%"></dc-import>
+                      </div>
+                      <span style="position: absolute; left: 10px; top: 10px; display: flex; align-items: center; gap: 6px; background: rgba(14,18,16,0.55); color: #F3D9B1; font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.06em; padding: 5px 8px; border-radius: 999px; pointer-events: none">☾ EVENING LIGHT</span>
+                      <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 18%; background: #EEECE6; border-top: 1px solid #C9C5BA; display: flex; align-items: center; gap: 8px; padding: 0 12px">
+                        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #1B1D1C">{{ houseFull }}</span>
+                        <span style="margin-left: auto; width: 14px; height: 14px; background: {{ facadeHex }}; outline: 1px solid #1B1D1C; outline-offset: 2px"></span>
+                        <span style="width: 14px; height: 14px; background: {{ roofHex }}"></span>
+                      </div>
+                    </div>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ p.isSat }}" hint-placeholder-val="{{ false }}">
+                  <div style="display: flex; gap: 22px; align-items: center; justify-content: center; width: 100%; height: 100%">
+                    <div style="height: min(440px, 100%); aspect-ratio: 9 / 19; flex: 0 0 auto; border-radius: 30px; background: #0B0C0E; padding: 8px; box-shadow: 0 30px 60px rgba(0,0,0,0.25)">
+                      <div style="width: 100%; height: 100%; border-radius: 23px; overflow: hidden; position: relative">
+                        <div style="position: absolute; top: 0; bottom: 0; left: {{ satLeft }}; width: 300%">
+                          <div style="position: relative; width: 100%; height: 100%">
+                            <img src="./a/053f0eeea38670c74ffb1c5898d6545d.jpg" alt="" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
+                            <sc-if value="{{ hasArSnap }}" hint-placeholder-val="{{ false }}"><img src="{{ arSnap }}" alt="{{ houseFull }} on the plot" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transform: translate({{ arDx }}%, {{ arDy }}%)"></sc-if>
+                            <sc-if value="{{ noArSnap }}" hint-placeholder-val="{{ true }}"><img src="{{ arFb }}" alt="A house on the plot" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></sc-if>
+                          </div>
+                        </div>
+                        <span style="position: absolute; top: 9%; left: 50%; transform: translateX(-50%); background: rgba(11,12,14,0.6); color: #FFFFFF; font-size: 10px; padding: 5px 9px; border-radius: 999px; white-space: nowrap">{{ houseFull }} · 1:1</span>
+                      </div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px; width: 150px">
+                      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.06em; opacity: 0.7">CAMERA ROLL</span>
+                      <sc-for list="{{ rollShots }}" as="r" hint-placeholder-count="3">
+                        <div style="position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #6E7B5C">
+                          <div style="position: absolute; inset: 0; transform: scale({{ r.z }}); transform-origin: {{ r.o }}">
+                            <img src="./a/053f0eeea38670c74ffb1c5898d6545d.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+                            <sc-if value="{{ hasArSnap }}" hint-placeholder-val="{{ false }}"><img src="{{ arSnap }}" alt="Plot photo with the house" style="position: absolute; inset: 0; width: 100%; height: 100%; transform: translate({{ arDx }}%, {{ arDy }}%)"></sc-if>
+                            <sc-if value="{{ noArSnap }}" hint-placeholder-val="{{ true }}"><img src="{{ arFb }}" alt="Plot photo with a house" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if>
+                          </div>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ p.isMon }}" hint-placeholder-val="{{ false }}">
+                  <div style="width: 100%; max-width: 620px; background: #FFFFFF; color: #1B1D1C; box-shadow: 0 24px 60px rgba(27,29,28,0.16); font-size: 13px">
+                    <div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 18px; border-bottom: 1px solid #E5E2DA"><span><strong style="font-weight: 600">New inquiry · {{ houseFull }}</strong> <span style="color: #6A6E70">· from your website</span></span><span style="font-family: 'IBM Plex Mono', monospace; color: #6A6E70">Mon 08:30</span></div>
+                    <div style="display: flex; gap: 18px; padding: 14px 18px">
+                      <div style="flex: 0 0 42%; display: flex; flex-direction: column; gap: 8px">
+                        <div style="aspect-ratio: 4 / 3; background: #E3E0D7; overflow: hidden"><img src="{{ heroImg }}" alt="{{ houseFull }}, buyer’s configuration" style="width: 100%; height: 100%; object-fit: cover"></div>
+                        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px">
+                          <sc-for list="{{ rollShots }}" as="r" hint-placeholder-count="3">
+                            <div style="position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #6E7B5C">
+                              <div style="position: absolute; inset: 0; transform: scale({{ r.z }}); transform-origin: {{ r.o }}">
+                                <img src="./a/053f0eeea38670c74ffb1c5898d6545d.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+                                <sc-if value="{{ hasArSnap }}" hint-placeholder-val="{{ false }}"><img src="{{ arSnap }}" alt="AR photo from the plot" style="position: absolute; inset: 0; width: 100%; height: 100%; transform: translate({{ arDx }}%, {{ arDy }}%)"></sc-if>
+                                <sc-if value="{{ noArSnap }}" hint-placeholder-val="{{ true }}"><img src="{{ arFb }}" alt="AR photo from the plot" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if>
+                              </div>
+                            </div>
+                          </sc-for>
+                        </div>
+                        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #6A6E70">{{ photoNote }}</span>
+                      </div>
+                      <div style="flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; align-content: start; line-height: 1.35">
+                        <span style="color: #6A6E70">House</span><span>{{ houseFull }}</span>
+                        <span style="color: #6A6E70">Facade</span><span>{{ facadeName }}, {{ matLower }}</span>
+                        <span style="color: #6A6E70">Roof</span><span>{{ roofName }}, {{ roofMatName }}</span>
+                        <span style="color: #6A6E70">Plot</span><span>Espoo, Finland · 1 640 m²</span>
+                        <span style="color: #6A6E70">Finish</span><span>Weathertight shell</span>
+                        <span style="color: #6A6E70">Timing</span><span>Build in spring 2027</span>
+                        <span style="color: #6A6E70">Buyer</span><span>Emma Virtanen<br>emma.virtanen@example.com<br>+358 40 555 0100</span>
+                        <span style="color: #6A6E70">Saved</span><a href="{{ arLink }}" target="_blank" rel="noopener" class="g2-l" style="color: #A5532E; word-break: break-all">tryahouse.com/c/{{ code }}</a>
+                      </div>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+    <div role="tablist" aria-label="A buyer’s week" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #1B1D1C">
+      <sc-for list="{{ plates }}" as="p" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{ p.on }}" onClick="{{ p.pick }}" style="{{ p.mTab }}"><span style="display: block; font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.06em; opacity: 0.7">{{ p.dayShort }}</span><span style="display: block; font-family: 'Instrument Serif', serif; font-size: 30px; line-height: 1">{{ p.time }}</span></button></sc-for>
+    </div>
+    <div style="background: {{ mBg }}; color: {{ mFg }}; padding: 20px 16px; transition: background-color 0.6s, color 0.6s">
+      <p style="margin: 0 0 8px; font-family: 'Instrument Serif', serif; font-size: 26px; line-height: 1.1"><em>{{ mLine }}</em></p>
+      <p style="margin: 0 0 16px; font-size: 15px; line-height: 1.5; opacity: 0.85">{{ mText }}</p>
+      <sc-if value="{{ mTue }}" hint-placeholder-val="{{ false }}"><div style="background: #0E1210; border-radius: 14px; padding: 8px"><div style="position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: #1B2338"><dc-import name="Viewer3" mood="dusk" zoomable="{{ false }}" house="{{ house }}" facade="{{ facadeHex }}" facade-mat="{{ facadeMat }}" roof="{{ roofHex }}" roof-mat="{{ roofMat }}" bg="#1B2338" height="100%" hint-size="100%,100%"></dc-import><span style="position: absolute; left: 8px; top: 8px; background: rgba(14,18,16,0.55); color: #F3D9B1; font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.06em; padding: 4px 7px; border-radius: 999px; pointer-events: none">☾ EVENING LIGHT</span></div></div></sc-if>
+      <sc-if value="{{ mSat }}" hint-placeholder-val="{{ false }}"><div style="position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden"><img src="./a/053f0eeea38670c74ffb1c5898d6545d.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><sc-if value="{{ hasArSnap }}" hint-placeholder-val="{{ false }}"><img src="{{ arSnap }}" alt="{{ houseFull }} on the plot" style="position: absolute; inset: 0; width: 100%; height: 100%; transform: translate({{ arDx }}%, {{ arDy }}%)"></sc-if><sc-if value="{{ noArSnap }}" hint-placeholder-val="{{ true }}"><img src="{{ arFb }}" alt="A house on the plot" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if></div></sc-if>
+      <sc-if value="{{ mMon }}" hint-placeholder-val="{{ false }}">
+        <div style="background: #FFFFFF; color: #1B1D1C; font-size: 13px; box-shadow: 0 16px 40px rgba(0,0,0,0.12)">
+          <div style="padding: 10px 14px; border-bottom: 1px solid #E5E2DA; display: flex; justify-content: space-between; gap: 8px"><strong style="font-weight: 600">New inquiry · {{ houseFull }}</strong><span style="font-family: 'IBM Plex Mono', monospace; color: #6A6E70">08:30</span></div>
+          <img src="{{ heroImg }}" alt="{{ houseFull }}, buyer’s configuration" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #E3E0D7">
+          <div style="padding: 12px 14px; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 12px; line-height: 1.35">
+            <span style="color: #6A6E70">Facade</span><span>{{ facadeName }}, {{ matLower }}</span>
+            <span style="color: #6A6E70">Roof</span><span>{{ roofName }}, {{ roofMatName }}</span>
+            <span style="color: #6A6E70">Plot</span><span>Espoo, Finland · 1 640 m² · {{ photoNote }}</span>
+            <span style="color: #6A6E70">Finish</span><span>Weathertight shell, spring 2027</span>
+            <span style="color: #6A6E70">Buyer</span><span>Emma Virtanen · emma.virtanen@example.com</span>
+            <span style="color: #6A6E70">Saved</span><a href="{{ arLink }}" target="_blank" rel="noopener" style="color: #A5532E; word-break: break-all">tryahouse.com/c/{{ code }}</a>
+          </div>
+        </div>
+      </sc-if>
+      <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 6px"><sc-for list="{{ mGains }}" as="g" hint-placeholder-count="2"><span style="font-size: 13px">— {{ g }}</span></sc-for></div>
+    </div>
+  </sc-if>
+</section>
+
+<section id="g2-trial" style="max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 2.4vw, 32px) clamp(28px, 4vw, 56px)">
+  <div style="display: flex; flex-wrap: wrap; border: 1px solid #1B1D1C">
+    <div style="flex: 1 1 280px; min-width: 0; padding: clamp(20px, 3vw, 36px); display: flex; flex-direction: column; gap: 12px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em">V. — BEGIN · NO SIGN-UP</span>
+      <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(32px, 3vw, 44px); line-height: 1">Try a demo.</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #44484A; max-width: 360px">Four sample houses. Turn them, change them, stand one on your own plot.</p>
+      <a href="#g2-demo" class="g2-l" style="font-size: 15px; align-self: flex-start; margin-top: auto">Back to the demo ↑</a>
+    </div>
+    <div style="flex: 2 1 460px; min-width: 0; background: #A5532E; color: #FFFFFF; padding: clamp(20px, 3vw, 36px); display: flex; flex-wrap: wrap; gap: 20px 36px">
+      <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #F6DCCD">FREE · YOUR OWN HOUSE</span>
+        <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 4.2vw, 64px); line-height: 0.95">Try one of your houses, <em>free.</em></h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #FBEDE5">Upload drawings today. See your house in 3D and on your own plot tomorrow.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 6px">
+          <button type="button" onClick="{{ openTrial }}" style="font: inherit; font-size: 15px; font-weight: 600; background: #FFFFFF; color: #1B1D1C; border: 0; padding: 14px 18px; cursor: pointer">Upload drawings</button>
+          <span style="font-size: 13px; color: #FBEDE5">Google, Apple or work email</span>
+        </div>
+      </div>
+      <dl style="flex: 1 1 240px; min-width: 0; margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 9px 16px; align-content: start; font-size: 14px; line-height: 1.4; border-top: 1px solid rgba(255,255,255,0.35); padding-top: 14px">
+        <dt style="color: #F6DCCD">Cost</dt><dd style="margin: 0">One house free. No card, no call.</dd>
+        <dt style="color: #F6DCCD">You</dt><dd style="margin: 0">Upload drawings, pick materials and colours.</dd>
+        <dt style="color: #F6DCCD">You get</dt><dd style="margin: 0">Your house in 3D and in AR.</dd>
+        <dt style="color: #F6DCCD">Preview</dt><dd style="margin: 0">Private, 7 days from when it’s ready.</dd>
+        <dt style="color: #F6DCCD">Meanwhile</dt><dd style="margin: 0">Your dashboard, with a sample house to try.</dd>
+        <dt style="color: #F6DCCD">Publish</dt><dd style="margin: 0">On your site, with a plan.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="g2-price" style="max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 2.4vw, 32px) clamp(28px, 4vw, 56px)">
+  <div style="display: flex; flex-wrap: wrap; align-items: stretch; border-top: 1px solid #1B1D1C; border-bottom: 1px solid #1B1D1C">
+    <div style="flex: 1 1 200px; padding: 18px 20px 18px 0; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em">VI. — PRICING</span><span style="font-family: 'Instrument Serif', serif; font-size: 30px; line-height: 1.05">Plainly priced.</span></div>
+    <div style="flex: 1.6 1 260px; padding: 18px 20px; border-left: 1px solid #C9C5BA"><span style="display: block; font-family: 'Instrument Serif', serif; font-size: clamp(36px, 3.4vw, 52px); line-height: 1">€99–299</span><span style="font-size: 13px; color: #55595A">per month, by houses you publish</span></div>
+    <div style="flex: 1 1 140px; padding: 18px 20px; border-left: 1px solid #C9C5BA"><span style="display: block; font-family: 'Instrument Serif', serif; font-size: 36px; line-height: 1">€0</span><span style="font-size: 13px; color: #55595A">setup</span></div>
+    <div style="flex: 1 1 160px; padding: 18px 20px; border-left: 1px solid #C9C5BA"><span style="display: block; font-family: 'Instrument Serif', serif; font-size: 36px; line-height: 1"><em>2 months</em></span><span style="font-size: 13px; color: #55595A">free when paid yearly</span></div>
+    <div style="flex: 1 1 180px; padding: 18px 0 18px 20px; border-left: 1px solid #C9C5BA"><span style="display: block; font-family: 'Instrument Serif', serif; font-size: 36px; line-height: 1">Done for you</span><span style="font-size: 13px; color: #55595A">optional setup service</span></div>
+  </div>
+</section>
+
+<section id="g2-faq" style="max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 2.4vw, 32px) clamp(32px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 20px clamp(28px, 4vw, 64px)">
+  <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 10px">
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em">VII. — QUESTIONS</span>
+    <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(34px, 3.4vw, 52px); line-height: 1">Asked <em>often.</em></h2>
+    <p style="margin: 4px 0 0; font-size: 14px; color: #44484A">Anything else: <a href="mailto:hello@tryahouse.com" class="g2-l">hello@tryahouse.com</a></p>
+  </div>
+  <div style="flex: 3 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); column-gap: 40px; border-top: 1px solid #1B1D1C">
+    <sc-for list="{{ faq }}" as="q" hint-placeholder-count="6">
+      <div style="border-bottom: 1px solid #C9C5BA">
+        <button type="button" onClick="{{ q.pick }}" aria-expanded="{{ q.open }}" style="font: inherit; width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-align: left; background: transparent; border: 0; padding: 14px 0; min-height: 48px; cursor: pointer; color: #1B1D1C; font-family: 'Instrument Serif', serif; font-size: 22px; line-height: 1.15">{{ q.q }}<span aria-hidden="true" style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #A5532E">{{ q.sign }}</span></button>
+        <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 14px; font-size: 15px; line-height: 1.5; color: #44484A; animation: g2In 0.35s ease both">{{ q.a }}</p></sc-if>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<footer style="border-top: 1px solid #1B1D1C">
+  <div style="max-width: 1440px; margin: 0 auto; padding: 22px clamp(16px, 2.4vw, 32px) 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 28px">
+    <span style="font-family: 'Instrument Serif', serif; font-size: 26px; line-height: 1">Try <em style="color: #A5532E">a</em> House</span>
+    <span style="font-size: 13px; color: #44484A">Made in Estonia by Second Sun OÜ</span>
+    <span style="display: flex; gap: 20px; font-size: 13px"><a href="#" class="g2-l">Terms</a><a href="#" class="g2-l">Privacy</a><a href="mailto:hello@tryahouse.com" class="g2-l">Contact</a></span>
+  </div>
+</footer>
+
+<sc-if value="{{ trial }}" hint-placeholder-val="{{ false }}">
+  <div style="position: fixed; inset: 0; z-index: 50; background: rgba(27,29,28,0.6); display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto">
+    <dc-import name="Onboard" ink="#1B1D1C" paper="#EEECE6" accent="#A5532E" accent-ink="#FFFFFF" line="#C9C5BA" display="'Instrument Serif', serif" radius="2px" btn-radius="0px" on-close="{{ closeTrial }}" hint-size="760px,460px"></dc-import>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4600}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { house: 'sume', facade: 'wood', mat: 'boards_v', roof: 'black', roofMat: 'seam', trial: false, faq: -1, w: window.innerWidth, resetKey: 0, touched: false, heroSnap: null, arSnap: null, photos: 0, plate: 0, plateAuto: true };
+  }
+  componentDidMount() {
+    this.onR = () => this.setState({ w: window.innerWidth });
+    window.addEventListener('resize', this.onR);
+    this.iv = setInterval(() => { if (this.state.plateAuto) this.setState({ plate: (this.state.plate + 1) % 3 }); }, 7000);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onR); clearInterval(this.iv); }
+  renderVals() {
+    const s = this.state, mob = s.w < 760;
+    const H = [['sume', 'Sume', '162 m²', 'wood', 'boards_v', 'black', '41220000'], ['kuma', 'Kuma', '144 m²', 'slate', 'boards_v', 'graphite', '41220000'], ['sade', 'Säde', '118 m²', 'ochre', 'boards_v', 'black', '01400000'], ['hobe', 'Hõbe', '222 m²', 'snow', 'boards_h', 'silver', '40001000']];
+    const F = { wood: ['Natural wood', '#CC9A5E', 'b'], storm: ['Storm blue', '#2C3243', '0'], ochre: ['Red ochre', '#7A2E22', '9'], forest: ['Forest green', '#3D4A3E', '3'], slate: ['Slate', '#5E6B78', '4'], snow: ['Snow white', '#F2F0EA', '8'] };
+    const M = { boards_v: ['Vertical boards', '0'], boards_h: ['Horizontal boards', '1'], plaster: ['Plaster', '2'], logs: ['Log', '3'] };
+    const R = { black: ['Black', '#1C1D1F', '1'], graphite: ['Graphite', '#2E3136', '2'], silver: ['Silver', '#A7AAAD', '5'], red: ['Red', '#8E3B2A', '7'], green: ['Green', '#2F3D33', '9'] };
+    const AR = { sume: [0, 0], kuma: [0, 0], sade: [0, 0], hobe: [0, 0] };
+    const ARFB = { sume: './a/c92022c53263fec277ea2464ad474f50.jpg', kuma: './a/3a8990564b6470802b6e1fe5ad8d2788.jpg', sade: './a/9463401dbeb6b2f51a085b5fee17d45a.jpg', hobe: './a/8680f646e12acf200a8381bfc633e0e8.jpg' };
+    const POST = { sume: './a/3ea191dd0062a3ec7dcfcbaef47c302e.jpg', kuma: './a/fb3029a81f11423ab7a67fb8d82ffc7b.jpg', sade: './a/ef31ba6778d4cdda18e20feb8db63160.jpg', hobe: './a/12e8828ab2ffcef9634bd1d717f2f9d3.jpg' };
+    const hi = H.findIndex(h => h[0] === s.house), h = H[hi];
+    const state = hi + '0' + M[s.mat][1] + F[s.facade][2] + (s.roofMat === 'metaltile' ? '2' : '1') + R[s.roof][2] + h[6];
+    const link = 'https://homeview.secondsun.ee/#h' + state;
+    const roofMatName = s.roofMat === 'metaltile' ? 'metal tile' : 'standing seam';
+    const sw = (on, hex, size) => 'width: ' + size + 'px; height: ' + size + 'px; padding: 0; cursor: pointer; background: ' + hex + '; border: 1px solid rgba(27,29,28,0.28); outline: ' + (on ? '1.5px solid #1B1D1C' : '1.5px solid transparent') + '; outline-offset: ' + (on ? 3 : 0) + 'px';
+    const P = [
+      { day: 'TUESDAY', dayShort: 'TUE', time: '21:40', line: 'She’s on the sofa, designing her future home.', text: 'Your office closed hours ago. She tries every facade and roof you offer, in her own time.', gains: ['Buyers try every option themselves', 'Fewer one-off render requests'], bg: '#18211D', fg: '#ECEAE2', rule: 'rgba(236,234,226,0.25)' },
+      { day: 'SATURDAY', dayShort: 'SAT', time: '10:15', line: 'She’s standing on her own land, looking at it.', text: 'The same house, opened from a link on her phone, at its real size. She takes photos for later.', gains: ['True scale, on the buyer’s plot', 'No app to install'], bg: '#F3F0E8', fg: '#1B1D1C', rule: '#C9C5BA' },
+      { day: 'MONDAY', dayShort: 'MON', time: '08:30', line: 'It’s in your inbox.', text: 'A detailed inquiry: her configuration, her plot, her photos and how to reach her. Your team starts where she left off.', gains: ['Inquiries with choices, photos and contact', 'Views per house in your dashboard', 'On your site, under your brand, in her language'], bg: '#E2E7E9', fg: '#1B1D1C', rule: '#B9C2C6' },
+    ];
+    const pl = P[s.plate];
+    const FAQ = [
+      ['Do buyers need an app?', 'No. AR opens from a link: an App Clip on iPhone, WebXR on Android. On a computer they scan a QR code.'],
+      ['Which drawings do you need?', 'Floor plans, elevations and a section, the drawings you already send customers. PDF, DWG or IFC.'],
+      ['How fast is it?', 'Up to three houses within one day of your upload. We email you when they are ready.'],
+      ['Can buyers only pick what I sell?', 'Yes. You choose the claddings, colours and roofs for each house.'],
+      ['How does it reach my website?', 'One line of code. It runs under your brand, in your languages, and sends inquiries to your sales email.'],
+      ['What happens after the free 7 days?', 'The private preview closes. Choose a plan to publish the house on your website.'],
+    ];
+    const heroImg = s.heroSnap || POST[s.house];
+    return {
+      isMobile: mob, notMobile: !mob,
+      house: s.house, houseShort: h[1], houseFull: h[1] + ' ' + h[2],
+      facadeHex: F[s.facade][1], facadeName: F[s.facade][0], facadeLower: F[s.facade][0].toLowerCase(),
+      facadeMat: s.mat, matLower: M[s.mat][0].toLowerCase(), roofHex: R[s.roof][1], roofName: R[s.roof][0], roofMat: s.roofMat, roofMatName,
+      specLine: h[1] + ' ' + h[2] + ' · ' + F[s.facade][0] + ' · ' + M[s.mat][0].toLowerCase() + ' · ' + R[s.roof][0].toLowerCase() + ' ' + roofMatName,
+      arLink: link, code: state.toUpperCase().slice(0, 9),
+      resetKey: s.resetKey, reset: () => this.setState({ resetKey: s.resetKey + 1 }),
+      hintO: s.touched ? 0 : 1, onTouch: () => { if (!this.state.touched) this.setState({ touched: true }); },
+      onHeroSnap: (u) => this.setState({ heroSnap: u }),
+      onArSnap: (u) => this.setState({ arSnap: u }),
+      onPhoto: (n) => this.setState({ photos: n }),
+      heroImg,
+      hasArSnap: !!s.arSnap, noArSnap: !s.arSnap, arSnap: s.arSnap || '', arDx: AR[s.house][0], arDy: AR[s.house][1], arFb: ARFB[s.house], satLeft: ({ sume: -59.8, kuma: -63.1, sade: -40.9, hobe: -59.5 })[s.house] + '%',
+      photoNote: s.photos ? s.photos + ' AR photo' + (s.photos === 1 ? '' : 's') + ' from the plot' : '3 AR photos from the plot',
+      rollShots: [{ z: 2.2, o: '31% 55%' }, { z: 1.5, o: '28% 60%' }, { z: 1, o: '50% 50%' }],
+      phoneW: mob ? 70 : 58,
+      trial: s.trial, openTrial: () => this.setState({ trial: true }), closeTrial: () => this.setState({ trial: false }),
+      houses: H.map(x => ({ name: x[1], area: x[2], on: x[0] === s.house,
+        pick: () => this.setState({ house: x[0], facade: x[3], mat: x[4], roof: x[5], roofMat: 'seam', heroSnap: null, arSnap: null }),
+        style: 'font: inherit; font-size: 13px; padding: 9px 13px; min-height: 40px; cursor: pointer; border: 0; border-right: 1px solid #C9C5BA; transition: background-color .2s, color .2s; ' + (x[0] === s.house ? 'background: #1B1D1C; color: #EEECE6' : 'background: #EEECE6; color: #1B1D1C'),
+        mStyle: 'font: inherit; font-size: 14px; line-height: 1.2; padding: 7px 4px; min-height: 48px; text-align: center; cursor: pointer; border: 1px solid ' + (x[0] === s.house ? '#1B1D1C' : '#C9C5BA') + '; ' + (x[0] === s.house ? 'background: #1B1D1C; color: #EEECE6' : 'background: transparent; color: #1B1D1C') })),
+      facades: Object.keys(F).map(k => ({ name: F[k][0], on: k === s.facade, pick: () => this.setState({ facade: k }), style: sw(k === s.facade, F[k][1], 22), mStyle: sw(k === s.facade, F[k][1], 34) })),
+      roofs: Object.keys(R).map(k => ({ name: R[k][0], on: k === s.roof, pick: () => this.setState({ roof: k }), style: sw(k === s.roof, R[k][1], 22), mStyle: sw(k === s.roof, R[k][1], 34) })),
+      mats: Object.keys(M).map(k => ({ label: M[k][0].split(' ')[0], on: k === s.mat, pick: () => this.setState({ mat: k }),
+        style: 'font: inherit; font-size: 13px; padding: 7px 8px; min-height: 36px; cursor: pointer; background: transparent; border: 0; border-bottom: 1.5px solid ' + (k === s.mat ? '#A5532E' : 'transparent') + '; color: ' + (k === s.mat ? '#1B1D1C' : '#55595A') + '; transition: color .2s, border-color .2s' })),
+      plates: P.map((p, i) => {
+        const on = i === s.plate;
+        return { day: p.day, dayShort: p.dayShort, time: p.time, line: p.line, text: p.text, gains: p.gains, rule: p.rule, on,
+          isTue: i === 0, isSat: i === 1, isMon: i === 2,
+          timeSize: on ? '112px' : '64px',
+          pick: () => this.setState({ plate: i, plateAuto: false }),
+          style: 'flex: ' + (on ? '1 1 0' : '0 0 150px') + '; min-width: 0; display: flex; flex-direction: column; padding: 22px 24px; overflow: hidden; background-color: ' + p.bg + '; color: ' + p.fg + '; border-right: 1px solid #1B1D1C; ' + (on ? '' : 'cursor: pointer'),
+          mTab: 'font: inherit; text-align: left; padding: 10px 10px 12px; min-height: 56px; cursor: pointer; border: 0; border-right: 1px solid #C9C5BA; ' + (on ? 'background: ' + p.bg + '; color: ' + p.fg : 'background: transparent; color: #1B1D1C') };
+      }),
+      mBg: pl.bg, mFg: pl.fg, mLine: pl.line, mText: pl.text, mGains: pl.gains, mTue: s.plate === 0, mSat: s.plate === 1, mMon: s.plate === 2,
+      faq: FAQ.map((f, i) => ({ q: f[0], a: f[1], open: s.faq === i, sign: s.faq === i ? '–' : '+', pick: () => this.setState({ faq: s.faq === i ? -1 : i }) })),
+    };
+  }
+}
+</script>
+</body>
+</html>

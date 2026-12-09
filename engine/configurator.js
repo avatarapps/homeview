@@ -39,7 +39,10 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '
 const head = (tag, attrs) => { const e = document.createElement(tag); Object.assign(e, attrs); document.head.appendChild(e); return e; };
 head('link', { rel:'stylesheet', href:'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,500&display=swap' });
 const qrLib = new Promise(r => { const s = head('script', { src:'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js' }); s.onload = r; s.onerror = r; });
-await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4/dist/model-viewer.min.js');
+// 3D view: the Try a House renderer (client.js renderer:'tah') or model-viewer (every other client for now)
+const TAH = C.renderer === 'tah';
+if (TAH) await new Promise((res, rej) => { const s = head('script', { src: new URL('tah-render.js?v=3b', ENGINE).href }); s.onload = res; s.onerror = rej; });
+else await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4/dist/model-viewer.min.js');
 
 const groupHtml = g => {
   const label = (C.labels || {})[g.key] || g.label;
@@ -52,12 +55,13 @@ document.body.insertAdjacentHTML('afterbegin', `
   <h1><span class="hn"></span><span class="tail"> – ${esc(T.tagline)}</span></h1>
   <button class="hdr-ar" type="button" id="hdr-ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3z"/><path d="M4 7.3l8 4.5 8-4.5M12 11.8v9.4"/></svg>${esc(T.arButton)}</button>
 </header>
-<model-viewer id="mv" alt="Maja 3D-mudel"
+${TAH ? `<model-viewer id="mv" class="tah">
+  <div class="tah-stage"><img class="tah-poster" alt=""><canvas aria-label="Maja 3D-mudel" role="img"></canvas></div>` : `<model-viewer id="mv" alt="Maja 3D-mudel"
   ar ar-modes="webxr quick-look scene-viewer" ar-scale="fixed" ar-placement="floor"
   camera-controls touch-action="pan-y" shadow-intensity="1" shadow-softness="0.35"
   tone-mapping="aces" exposure="0.95"
   camera-orbit="-25deg 74deg 30m" field-of-view="32deg" camera-target="0m 2m -7m" min-camera-orbit="auto auto 10m" max-camera-orbit="auto 88deg 80m"
-  interaction-prompt="none">
+  interaction-prompt="none">`}
   <button class="house-nav prev" type="button" id="nav-prev" aria-label="Eelmine maja"><span class="arr">←</span><span class="nm"></span></button>
   <button class="house-nav next" type="button" id="nav-next" aria-label="Järgmine maja"><span class="nm"></span><span class="arr">→</span></button>
   <span class="lock">${esc(T.lock)}</span>
@@ -131,9 +135,43 @@ async function setTex(m, base, normal = true) {
 }
 const col = (name, hex) => mat(name)?.pbrMetallicRoughness.setBaseColorFactor(hex);
 
+// ---- Try a House renderer ------------------------------------------------------------
+// The house sits in a canvas below the header; the poster (house.poster, the house's default look)
+// stays until the first real 3D frame, textures included.
+let view = null, tahLoading = Promise.resolve();
+if (TAH) {
+  const T = {}, tx = n => new URL(`tex/${n}.png`, ENGINE).href;
+  for (const n of ['boards_v','boards_h','plaster','logs','seam','metaltile','shingle','tile','claytile','woodshingle','deck']) { T[n] = tx(n); T[n + '_n'] = tx(n + '_n'); }
+  T.soffit = tx('boards_h'); T.soffit_n = tx('boards_h_n'); T.curtain = tx('curtain');
+  const canvas = mv.querySelector('canvas');
+  view = window.TAHouse.create(canvas, { mode:'hero', textures:T, zoomable:true, onFrame: () => mv.classList.add('ready') });
+  canvas.style.touchAction = 'pan-y';   // vertical swipes scroll the page, sideways ones turn the house
+}
+const isDefaultLook = () => Object.entries(house.defaults).every(([k, v]) => state[k] === v) && !Object.keys(state.custom).length && !EXTRAS.some(x => state[x.id]);
+function tahLoad(n, newHouse) {
+  if (newHouse) {
+    mv.classList.remove('ready');
+    const p = mv.querySelector('.tah-poster');
+    if (house.poster && isDefaultLook()) { p.src = new URL(house.poster, PAGE).href; p.hidden = false; } else { p.removeAttribute('src'); p.hidden = true; }
+  }
+  const [, , az = -25] = house.cam[state.size];
+  tahLoading = view.setHouse({ src: glbUrl(n), az, keepCam: !newHouse }).catch(() => {});
+  apply();
+}
+function tahApply() {
+  const fm = find('facadeMat', state.facadeMat), rm = find('roofMat', state.roofMat);
+  view.applyConfig({
+    facade: colourOf('facadeColor'), facadeMat: fm.tex,
+    roof: colourOf('roofColor'), roofMat: rm.tex, roofRough: rm.rough, roofMetal: rm.metal,
+    frame: colourOf('frame'), fascia: find('fascia', state.fascia).hex ?? colourOf('facadeColor'), deck: colourOf('deck'),
+    door: state.custom.door ?? find('door', state.door).hex ?? colourOf('facadeColor'), garage: colourOf('garage'),
+  });
+}
+
 let applying = Promise.resolve();   // the AR export waits for colours and textures to be in place
 function apply() { applying = applyNow(); return applying; }
 async function applyNow() {
+  if (TAH) { tahApply(); render(); return; }
   if (!mv.model) return;
   const fm = find('facadeMat', state.facadeMat), rm = find('roofMat', state.roofMat);
   await setTex(mat('wall'), fm.tex);
@@ -157,6 +195,7 @@ function setModel() {
   const n = glbName();
   if (mv.dataset.glb !== n) {
     const camKey = house.id + state.size;
+    if (TAH) { const nh = mv.dataset.cam !== camKey; mv.dataset.cam = camKey; mv.dataset.glb = n; tahLoad(n, nh); return; }
     if (mv.dataset.cam !== camKey) { mv.dataset.cam = camKey; const [d0, tz, az = -25, dm, ty = 2] = house.cam[state.size]; const d = innerWidth < 700 ? (dm ?? d0) : d0; pendingCam = [`${az}deg 74deg ${d}m`, `0m ${ty}m ${tz}m`]; }
     mv.dataset.glb = n; mv.src = glbUrl(n);
     mv.alt = `${house.name} 3D-mudel`;
@@ -438,7 +477,10 @@ async function startWebAR() {
     await webar.startWebAR({
       title: `${house.name} ${sz.short} m²`,
       distance: arDist,
-      getModel: async () => { try { await applying; } catch (e) {} return mv.exportScene({ binary: true }); },
+      getModel: async () => {
+        try { await applying; await tahLoading; } catch (e) {}
+        return TAH ? view.exportGLB() : mv.exportScene({ binary: true });
+      },
       onEnd: () => { webarOn = false; },
     });
   } catch (e) { webarOn = false; if (mv.canActivateAR) mv.activateAR(); }
@@ -460,6 +502,8 @@ hdrAr.addEventListener('click', startAR);
 const slotBtn = document.querySelector('.ar-btn');
 slotBtn.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); startAR(); }, true);
 mv.addEventListener('load', e => { const ok = !!e.target.canActivateAR || !!webar; if (!ok) hdrAr.style.display = 'none'; document.body.classList.toggle('can-ar', ok); });
+// Try a House view: AR is the App Clip on iPhone and our WebXR view on Android (shown once it is known to work)
+if (TAH) { document.body.classList.toggle('can-ar', IS_IOS); if (!IS_IOS && !webar) hdrAr.style.display = 'none'; }
 const setHH = () => document.documentElement.style.setProperty('--hh', document.querySelector('header').offsetHeight + 'px');
 new ResizeObserver(setHH).observe(document.querySelector('header')); setHH();
 addEventListener('scroll', () => document.body.classList.toggle('scrolled', scrollY > 40), { passive:true });

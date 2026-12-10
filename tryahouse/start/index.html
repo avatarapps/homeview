@@ -58,6 +58,7 @@
   .go { font:inherit; font-size:15px; font-weight:500; background:var(--ink); color:var(--paper); border:0; padding:13px 18px; cursor:pointer; transition:background-color .2s; }
   .go:hover { background:var(--accent); }
   .go:disabled { opacity:.5; cursor:default; }
+  .when { font:500 10.5px/1.5 'IBM Plex Mono', monospace; letter-spacing:.05em; color:var(--mute); }
   .err { color:#B3261E; font-size:14px; min-height:0; }
   .err:empty { display:none; }
   .hp { position:absolute; left:-9999px; }
@@ -100,7 +101,7 @@
           <ul class="files" id="list" style="margin-top:8px"></ul>
         </div>
         <div class="err" id="err" role="alert"></div>
-        <div class="act"><button class="go" id="go" type="submit">Upload drawings</button></div>
+        <div class="act"><button class="go" id="go" type="submit">Upload drawings</button><span class="when">READY IN MINUTES, AT MOST A FEW HOURS</span></div>
         <div class="bar2" id="prog" hidden><i></i></div>
       </form>
     </div>

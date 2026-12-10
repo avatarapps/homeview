@@ -136,12 +136,15 @@ function render() {
   });
 }
 function add(list) {
+  let skipped = 0;
   for (const f of list) {
-    if (!/\.(pdf|ifc)$/i.test(f.name)) continue;
+    if (!/\.(pdf|ifc)$/i.test(f.name)) { skipped++; continue; }
     if (!files.some(x => x.name === f.name && x.size === f.size)) files.push(f);
   }
-  files = files.slice(0, 8); render(); $('err').textContent = '';
+  files = files.slice(0, 8); render(); $('err').textContent = skipped ? 'Only IFC or PDF files.' : '';
 }
+// iPhone/iPad: .ifc has no system file type, so an accept filter greys IFC files out in the picker; check in add() instead
+if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) $('pick').removeAttribute('accept');
 $('drop').onclick = () => $('pick').click();
 $('drop').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('pick').click(); } };
 $('pick').onchange = (e) => { add(e.target.files); e.target.value = ''; };

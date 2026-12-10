@@ -174,7 +174,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em">III. — FROM DRAWINGS</span>
     <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(38px, 4vw, 60px); line-height: 0.98">From drawings <em>to real scale.</em></h2>
     <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #44484A">Upload the plans you already send to customers. The same house becomes a model, then a configurator, a house on a real plot and an inquiry.</p>
-    <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; color: #55595A">PLANS · ELEVATIONS · SECTION<br>PDF, DWG OR IFC</p>
+    <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; color: #55595A">PLANS · ELEVATIONS · SECTION<br>IFC OR PDF</p>
   </div>
   <div style="flex: 2.6 1 560px; min-width: 0">
     <dc-import name="Morph2" ink="#1B1D1C" muted="#6A6E70" accent="#A5532E" mono="'IBM Plex Mono', monospace" hint-size="100%,720px"></dc-import>
@@ -332,7 +332,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
       <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
         <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #F6DCCD">FREE · YOUR OWN HOUSE</span>
         <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 4.2vw, 64px); line-height: 0.95">Try one of your houses, <em>free.</em></h2>
-        <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #FBEDE5">Upload drawings today. See your house in 3D and on your own plot tomorrow.</p>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #FBEDE5">Upload drawings today. See your house in 3D and on your own plot today.</p>
         <div style="display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 6px">
           <button type="button" onClick="{{ openTrial }}" style="font: inherit; font-size: 15px; font-weight: 600; background: #FFFFFF; color: #1B1D1C; border: 0; padding: 14px 18px; cursor: pointer">Upload drawings</button>
           <span style="font-size: 13px; color: #FBEDE5">Google, Apple or work email</span>
@@ -342,7 +342,6 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
         <dt style="color: #F6DCCD">Cost</dt><dd style="margin: 0">One house free. No card, no call.</dd>
         <dt style="color: #F6DCCD">You</dt><dd style="margin: 0">Upload drawings, pick materials and colours.</dd>
         <dt style="color: #F6DCCD">You get</dt><dd style="margin: 0">Your house in 3D and in AR.</dd>
-        <dt style="color: #F6DCCD">Preview</dt><dd style="margin: 0">Private, 7 days from when it’s ready.</dd>
         <dt style="color: #F6DCCD">Meanwhile</dt><dd style="margin: 0">Your dashboard, with a sample house to try.</dd>
         <dt style="color: #F6DCCD">Publish</dt><dd style="margin: 0">On your site, with a plan.</dd>
       </dl>
@@ -425,8 +424,8 @@ class Component extends DCLogic {
     const pl = P[s.plate];
     const FAQ = [
       ['Do buyers need an app?', 'No. AR opens from a link: an App Clip on iPhone, WebXR on Android. On a computer they scan a QR code.'],
-      ['Which drawings do you need?', 'Floor plans, elevations and a section, the drawings you already send customers. PDF, DWG or IFC.'],
-      ['How fast is it?', 'Up to three houses within one day of your upload. We email you when they are ready.'],
+      ['Which drawings do you need?', 'Floor plans, elevations and a section, the drawings you already send customers. IFC or PDF.'],
+      ['How fast is it?', 'Usually the same day. We email you when it’s ready.'],
       ['Can buyers only pick what I sell?', 'Yes. You choose the claddings, colours and roofs for each house.'],
       ['How does it reach my website?', 'One line of code. It runs under your brand, in your languages, and sends inquiries to your sales email.'],
       ['What happens after the free 7 days?', 'The private preview closes. Choose a plan to publish the house on your website.'],

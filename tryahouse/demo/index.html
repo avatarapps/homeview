@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Try a House – demo</title>
+<!-- Try a House's own demo: the shared house engine (Homeview), every option group, in English. Houses and texts: client.js -->
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="module">
+const V = '20261210b';
+const E = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? '/engine/' : 'https://homeview.secondsun.ee/engine/';
+const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = E + 'configurator.css?v=' + V; document.head.prepend(l);
+await import(E + 'configurator.js?v=' + V);
+const a = document.createElement('a'); a.className = 'tah-logo'; a.href = '/'; a.innerHTML = 'Try <em>a</em> House<span>1:1</span>';
+document.querySelector('header').prepend(a);
+</script>
+<script src="/a/ev.js"></script>
+</head>
+<body></body>
+</html>

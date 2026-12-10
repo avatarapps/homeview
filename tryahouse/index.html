@@ -76,8 +76,9 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     </div>
   </div>
 
-  <figure style="flex: 1 1 auto; min-width: 0; margin: 0; position: relative; background: #E3E0D7">
-    <dc-import name="Viewer3" house="{{ house }}" facade="{{ facadeHex }}" facade-mat="{{ facadeMat }}" roof="{{ roofHex }}" roof-mat="{{ roofMat }}" bg="#E3E0D7" height="clamp(520px, calc(100vh - 88px), 880px)" reset-key="{{ resetKey }}" on-snap="{{ onHeroSnap }}" on-touch="{{ onTouch }}" hint-size="100%,712px"></dc-import>
+  <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column">
+  <figure style="margin: 0; position: relative; background: #E3E0D7">
+    <dc-import name="Viewer3" house="{{ house }}" facade="{{ facadeHex }}" facade-mat="{{ facadeMat }}" roof="{{ roofHex }}" roof-mat="{{ roofMat }}" bg="#E3E0D7" height="clamp(520px, calc(100vh - 120px), 880px)" reset-key="{{ resetKey }}" on-snap="{{ onHeroSnap }}" on-touch="{{ onTouch }}" hint-size="100%,712px"></dc-import>
     <div style="position: absolute; left: 14px; right: 14px; top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 12px; pointer-events: none">
     <div role="tablist" aria-label="Houses" style="display: flex; background: #EEECE6; border: 1px solid #C9C5BA; pointer-events: auto">
       <sc-for list="{{ houses }}" as="h" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{ h.on }}" onClick="{{ h.pick }}" style="{{ h.style }}">{{ h.name }}<span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; margin-left: 6px; opacity: 0.7">{{ h.area }}</span></button></sc-for>
@@ -102,6 +103,11 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
       </div>
     </div>
   </figure>
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; padding: 10px 0 0">
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.5; color: #6A6E70">Your options, not ours: add what you sell, hide what you don’t.</span>
+    <a href="{{ demoLink }}" class="g2-l" style="font-size: 14px; white-space: nowrap">All options →</a>
+  </div>
+  </div>
 </section>
 </sc-if>
 
@@ -131,6 +137,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
       <div style="display: flex; gap: 12px"><sc-for list="{{ roofs }}" as="c" hint-placeholder-count="5"><button type="button" aria-label="{{ c.name }}" onClick="{{ c.pick }}" style="{{ c.mStyle }}"></button></sc-for></div>
     </div>
   </div>
+  <p style="margin: 10px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; color: #6A6E70">Your options, not ours: add what you sell, hide what you don’t. <a href="{{ demoLink }}" class="g2-l" style="font-family: 'Inter Tight', sans-serif; font-size: 14px; color: #1B1D1C; white-space: nowrap">All options →</a></p>
   <p style="margin: 14px 0 12px; font-size: 16px; line-height: 1.5; color: #44484A">Your houses on your website, in every finish you sell. Then on the buyer’s own plot, at true scale.</p>
   <button type="button" class="g2-b" onClick="{{ openTrial }}" style="font: inherit; font-size: 15px; font-weight: 500; background: #1B1D1C; color: #EEECE6; border: 0; padding: 13px 18px; cursor: pointer">Try one house free</button>
 </section>
@@ -437,7 +444,7 @@ class Component extends DCLogic {
       facadeHex: F[s.facade][1], facadeName: F[s.facade][0], facadeLower: F[s.facade][0].toLowerCase(),
       facadeMat: s.mat, matLower: M[s.mat][0].toLowerCase(), roofHex: R[s.roof][1], roofName: R[s.roof][0], roofMat: s.roofMat, roofMatName,
       specLine: h[1] + ' ' + h[2] + ' · ' + F[s.facade][0] + ' · ' + M[s.mat][0].toLowerCase() + ' · ' + R[s.roof][0].toLowerCase() + ' ' + roofMatName,
-      arLink: link, code: state.toUpperCase().slice(0, 9),
+      arLink: link, demoLink: '/demo/#h' + state, code: state.toUpperCase().slice(0, 9),
       resetKey: s.resetKey, reset: () => this.setState({ resetKey: s.resetKey + 1 }),
       hintO: s.touched ? 0 : 1, onTouch: () => { if (!this.state.touched) this.setState({ touched: true }); },
       onHeroSnap: (u) => this.setState({ heroSnap: u }),

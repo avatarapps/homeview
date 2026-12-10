@@ -6,6 +6,7 @@ import { LIBRARY, GROUPS, TEXTS } from './options.js';
 const ENGINE = new URL('./', import.meta.url);           // .../engine/
 const PAGE = new URL('./', document.baseURI);            // the client's folder
 const C = (await import(new URL('client.js', PAGE).href)).default;
+const FILES = C.files ? new URL(C.files, PAGE) : PAGE;   // models, posters and app files (a client may use another folder's)
 const T = { ...TEXTS, ...(C.texts || {}) };
 const OPTIONS = { ...structuredClone(LIBRARY), ...(C.options || {}) };
 const HIDDEN = new Set(C.hidden || []);
@@ -38,6 +39,7 @@ addEventListener('pagehide', () => logEv('leave'));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const head = (tag, attrs) => { const e = document.createElement(tag); Object.assign(e, attrs); document.head.appendChild(e); return e; };
 head('link', { rel:'stylesheet', href:'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,500&display=swap' });
+if (C.css) head('link', { rel:'stylesheet', href: new URL(C.css, PAGE).href });   // a client's own look on top of configurator.css
 const qrLib = new Promise(r => { const s = head('script', { src:'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js' }); s.onload = r; s.onerror = r; });
 // 3D view: the Try a House renderer (client.js renderer:'tah') or model-viewer (every other client for now)
 const TAH = C.renderer === 'tah';
@@ -46,7 +48,7 @@ else await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4/dist/mode
 
 const groupHtml = g => {
   const label = (C.labels || {})[g.key] || g.label;
-  const custom = g.custom ? `<label class="custom"><input type="color" data-custom="${g.key}"><input type="text" maxlength="7" data-custom-hex="${g.key}" placeholder="#2C3243"><span>Oma värvikood</span></label>` : '';
+  const custom = g.custom ? `<label class="custom"><input type="color" data-custom="${g.key}"><input type="text" maxlength="7" data-custom-hex="${g.key}" placeholder="#2C3243"><span>${esc(T.customColour)}</span></label>` : '';
   return `<div class="group" id="grp-${g.key}"><div class="label">${esc(label)} <b id="lbl-${g.key}"></b></div><div class="row" data-bind="${g.key}"></div>${custom}</div>`;
 };
 const opts = list => list.map(o => `<option>${esc(o)}</option>`).join('');
@@ -56,14 +58,14 @@ document.body.insertAdjacentHTML('afterbegin', `
   <button class="hdr-ar" type="button" id="hdr-ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3z"/><path d="M4 7.3l8 4.5 8-4.5M12 11.8v9.4"/></svg>${esc(T.arButton)}</button>
 </header>
 ${TAH ? `<model-viewer id="mv" class="tah">
-  <div class="tah-stage"><img class="tah-poster" alt=""><canvas aria-label="Maja 3D-mudel" role="img"></canvas></div>` : `<model-viewer id="mv" alt="Maja 3D-mudel"
+  <div class="tah-stage"><img class="tah-poster" alt=""><canvas aria-label="${esc(T.modelAlt)}" role="img"></canvas></div>` : `<model-viewer id="mv" alt="${esc(T.modelAlt)}"
   ar ar-modes="webxr quick-look scene-viewer" ar-scale="fixed" ar-placement="floor"
   camera-controls touch-action="pan-y" shadow-intensity="1" shadow-softness="0.35"
   tone-mapping="aces" exposure="0.95"
   camera-orbit="-25deg 74deg 30m" field-of-view="32deg" camera-target="0m 2m -7m" min-camera-orbit="auto auto 10m" max-camera-orbit="auto 88deg 80m"
   interaction-prompt="none">`}
-  <button class="house-nav prev" type="button" id="nav-prev" aria-label="Eelmine maja"><span class="arr">←</span><span class="nm"></span></button>
-  <button class="house-nav next" type="button" id="nav-next" aria-label="Järgmine maja"><span class="nm"></span><span class="arr">→</span></button>
+  <button class="house-nav prev" type="button" id="nav-prev" aria-label="${esc(T.navPrev)}"><span class="arr">←</span><span class="nm"></span></button>
+  <button class="house-nav next" type="button" id="nav-next" aria-label="${esc(T.navNext)}"><span class="nm"></span><span class="arr">→</span></button>
   <span class="lock">${esc(T.lock)}</span>
   <button slot="ar-button" class="ar-btn">${esc(T.arButton)}</button>
   <div class="ar-bar">
@@ -79,6 +81,7 @@ ${TAH ? `<model-viewer id="mv" class="tah">
     <div class="qr-sub">${esc(T.qrSub)}</div>
   </aside>
   ${GROUPS.filter(g => !HIDDEN.has(g.key)).map(groupHtml).join('\n  ')}
+  ${C.dayNight && TAH ? `<div class="group" id="grp-mood"><div class="label">${esc(T.mood)}</div><div class="row">${T.moods.map((m, i) => `<button type="button" class="chip" data-mood="${i ? 'dusk' : 'day'}" aria-pressed="${!i}">${esc(m)}</button>`).join('')}</div></div>` : ''}
   <div class="group"><div class="label">${esc(T.extras)}</div><div class="row" id="extras"></div></div>
   <p class="note">${esc(T.note)}</p>
   <div class="group">
@@ -89,7 +92,7 @@ ${TAH ? `<model-viewer id="mv" class="tah">
     </div>
   </div>
 </div>
-<section class="quote" id="pakkumine">
+<section class="quote" id="pakkumine"${C.quote === false ? ' hidden' : ''}>
   <h2>${esc(T.askQuote)}</h2>
   <form id="qform">
     <label>Nimi<input name="nimi" required autocomplete="name"></label>
@@ -126,7 +129,7 @@ const colourOf = k => state.custom[k] ?? find(k, state[k] ?? OPTIONS[k][0].id)?.
 const hasExtra = id => house.extras.includes(id) && state[id];
 const hasGarage = () => (house.garage || []).includes(state.size);
 const glbName = () => `${house.id}${state.size}_c${+hasExtra('carport')}_p${+hasExtra('panels')}_m${state.muntins === 'jah' ? 1 : 0}`;
-const glbUrl = n => new URL(`${n}.glb?v=${BUILD}`, PAGE).href;
+const glbUrl = n => new URL(`${n}.glb?v=${BUILD}`, FILES).href;
 
 async function setTex(m, base, normal = true) {
   if (!m) return;
@@ -147,12 +150,30 @@ if (TAH) {
   view = window.TAHouse.create(canvas, { mode:'hero', textures:T, zoomable:true, onFrame: () => mv.classList.add('ready') });
   canvas.style.touchAction = 'pan-y';   // vertical swipes scroll the page, sideways ones turn the house
 }
+// day / evening (client.js dayNight:true): a fresh canvas and view in the other mood, same house
+function tahCreate(mood) {
+  const old = mv.querySelector('.tah-stage canvas'), canvas = old.cloneNode(false);
+  if (view) { try { view.dispose(); } catch (e) {} }
+  old.replaceWith(canvas);
+  const T = {}, tx = n => new URL(`tex/${n}.png`, ENGINE).href;
+  for (const n of ['boards_v','boards_h','plaster','logs','seam','metaltile','shingle','tile','claytile','woodshingle','deck']) { T[n] = tx(n); T[n + '_n'] = tx(n + '_n'); }
+  T.soffit = tx('boards_h'); T.soffit_n = tx('boards_h_n'); T.curtain = tx('curtain');
+  view = window.TAHouse.create(canvas, { mode:'hero', mood, textures:T, zoomable:true, onFrame: () => mv.classList.add('ready') });
+  canvas.style.touchAction = 'pan-y';
+  mv.classList.toggle('dusk', mood === 'dusk');
+}
+if (TAH && C.dayNight) document.querySelectorAll('[data-mood]').forEach(b => b.addEventListener('click', () => {
+  if (b.getAttribute('aria-pressed') === 'true') return;
+  document.querySelectorAll('[data-mood]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  tahCreate(b.dataset.mood === 'dusk' ? 'dusk' : undefined);
+  tahLoad(mv.dataset.glb, false);
+}));
 const isDefaultLook = () => Object.entries(house.defaults).every(([k, v]) => state[k] === v) && !Object.keys(state.custom).length && !EXTRAS.some(x => state[x.id]);
 function tahLoad(n, newHouse) {
   if (newHouse) {
     mv.classList.remove('ready');
     const p = mv.querySelector('.tah-poster');
-    if (house.poster && isDefaultLook()) { p.src = new URL(house.poster, PAGE).href; p.hidden = false; } else { p.removeAttribute('src'); p.hidden = true; }
+    if (house.poster && isDefaultLook()) { p.src = new URL(house.poster, FILES).href; p.hidden = false; } else { p.removeAttribute('src'); p.hidden = true; }
   }
   const [, , az = -25] = house.cam[state.size];
   tahLoading = view.setHouse({ src: glbUrl(n), az, keepCam: !newHouse }).catch(() => {});
@@ -324,6 +345,10 @@ if (location.hash.startsWith('#h')) {
   if (h) { useHouse(h); fromHash = loadState(location.hash.slice(3)); }
 } else if (location.hash.startsWith('#c')) {
   fromHash = loadState(location.hash.slice(2));            // older single-house links
+} else if (location.hash.length > 1) {                      // #moon: a house by its id or name, default look
+  const q = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+  const h = HOUSES.find(x => x.id.toLowerCase() === q || x.name.toLowerCase() === q);
+  if (h) { useHouse(h); fresh(h); fromHash = true; }
 }
 if (!fromHash) {
   const h = HOUSES.find(x => x.id === recall('house', null));
@@ -336,17 +361,17 @@ const labelOf = k => (C.labels || {})[k] || GROUPS.find(g => g.key === k).label;
 const SUMMARY = ['facadeMat','facadeColor','roofMat','roofColor','frame','muntins','door','fascia','deck'].filter(k => !HIDDEN.has(k));
 function summaryRows() {
   const sz = find('size', state.size);
-  const rows = [['Maja', `${house.name} ${sz.short} m² – ${T.areaA} ${sz.brutto} m², ${T.areaB} ${sz.netto} m²${hasGarage() ? ', garaažiga' : ''}`]];
+  const rows = [[T.houseRow, `${house.name} ${sz.short} m²` + (sz.brutto ? ` – ${T.areaA} ${sz.brutto} m²` : '') + (sz.netto ? `, ${T.areaB} ${sz.netto} m²` : '') + (hasGarage() ? T.withGarage : '')]];
   for (const k of SUMMARY) {
     const o = find(k, state[k]);
-    const v = state.custom[k] ? `oma toon ${state.custom[k]}` : (o.name + (o.hex ? ` (${o.hex})` : ''));
+    const v = state.custom[k] ? `${T.ownTone} ${state.custom[k]}` : (o.name + (o.hex ? ` (${o.hex})` : ''));
     rows.push([labelOf(k), v]);
   }
   if (hasGarage() && !HIDDEN.has('garage')) {
     const o = find('garage', state.garage);
-    rows.push([labelOf('garage'), state.custom.garage ? `oma toon ${state.custom.garage}` : o.name + (o.hex ? ` (${o.hex})` : '')]);
+    rows.push([labelOf('garage'), state.custom.garage ? `${T.ownTone} ${state.custom.garage}` : o.name + (o.hex ? ` (${o.hex})` : '')]);
   }
-  if (house.extras.length) rows.push([T.extras, EXTRAS.filter(x => hasExtra(x.id)).map(x => x.name.toLowerCase()).join(', ') || 'ei']);
+  if (house.extras.length) rows.push([T.extras, EXTRAS.filter(x => hasExtra(x.id)).map(x => x.name.toLowerCase()).join(', ') || T.none]);
   return rows;
 }
 function renderSummary() {
@@ -447,7 +472,7 @@ function clipLink() {
   const roof = find('roofMat', state.roofMat), fm = find('facadeMat', state.facadeMat);
   const p = new URLSearchParams({
     n: `${house.name} ${sz.short} m²`,
-    m: new URL(`app/${glbName()}.usdz`, PAGE).href,
+    m: new URL(`app/${glbName()}.usdz`, FILES).href,
     t: new URL('tex/', ENGINE).href,
     d: String(arDist),
     wall: hexOf(colourOf('facadeColor')), wallTex: fm.tex,

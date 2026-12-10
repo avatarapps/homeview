@@ -18,26 +18,48 @@
   .logo em { color:var(--accent); }
   .logo span { font:9px 'IBM Plex Mono', monospace; letter-spacing:.04em; border:1px solid var(--ink); padding:2px 3px; margin-top:3px; }
   main { max-width:720px; margin:0 auto; padding:clamp(28px,6vw,72px) clamp(16px,2.4vw,32px) 80px; }
+  main.up { max-width:1440px; padding-top:clamp(20px,3vw,40px); }
   h1 { font:400 clamp(40px,7vw,64px)/1 'Instrument Serif', serif; letter-spacing:-0.02em; margin:0 0 clamp(24px,4vw,40px); }
   h1 em { color:var(--accent); }
-  form { display:grid; gap:18px; }
-  label { display:grid; gap:6px; }
+  /* upload: headline + form on the left, the house (drawing | plot) on the right */
+  .up-grid { display:grid; grid-template-columns:minmax(340px,500px) minmax(0,1fr); grid-template-areas:"head fig" "form fig"; column-gap:clamp(28px,4vw,64px); align-items:start; }
+  .up-head { grid-area:head; }
+  .up-head h1 { font-size:clamp(46px,4.8vw,84px); line-height:.9; letter-spacing:-0.03em; margin:0 0 clamp(20px,2.4vw,32px); text-wrap:balance; }
+  .up-form { grid-area:form; }
+  .fig { grid-area:fig; align-self:stretch; position:relative; margin:0; border:1px solid var(--ink); background:#E3E0D7; min-height:440px; overflow:hidden; }
+  .fig img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 62%; display:block; }
+  .fig .tag { position:absolute; bottom:12px; font:500 10.5px/1 'IBM Plex Mono', monospace; letter-spacing:.08em; padding:5px 7px; }
+  .fig .t1 { left:12px; color:var(--ink); }
+  .fig .t2 { left:calc(50% + 12px); color:#fff; background:rgba(27,29,28,.45); }
+  @media (max-width:860px) {
+    .up-grid { grid-template-columns:1fr; grid-template-areas:"head" "fig" "form"; }
+    .up-head h1 { font-size:clamp(40px,11vw,56px); margin-bottom:18px; }
+    .fig { min-height:0; aspect-ratio:12/5; margin:0 calc(-1 * clamp(16px,2.4vw,32px)) 24px; border-left:0; border-right:0; }
+    .fig .tag { bottom:8px; font-size:9px; padding:4px 5px; } .fig .t1 { left:8px; } .fig .t2 { left:calc(50% + 8px); }
+    .fig img { object-position:50% 50%; }
+  }
+  .lead { margin:0 0 18px; font-size:17px; line-height:1.5; color:#44484A; max-width:30em; }
+  form { display:grid; gap:12px; }
+  label { display:grid; gap:5px; }
   .k { font:500 11px/1 'IBM Plex Mono', monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); }
-  input[type=text], input[type=email] { font:inherit; font-size:17px; padding:12px 14px; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:2px; width:100%; }
+  input[type=text], input[type=email] { font:inherit; font-size:15px; height:40px; padding:0 12px; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:0; width:100%; }
   input:focus { outline:2px solid var(--ink); outline-offset:-1px; }
-  .row { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
-  @media (max-width:560px) { .row { grid-template-columns:1fr; } }
-  .drop { border:1px dashed var(--ink); background:#F6F5F1; padding:28px 18px; text-align:center; cursor:pointer; display:grid; gap:6px; place-items:center; transition:background-color .2s; }
-  .drop.over { background:#F6DCCD; }
-  .drop b { font-weight:600; }
-  .drop small { color:var(--mute); font-size:13px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:340px) { .row { grid-template-columns:1fr; } }
+  .drop { border:1px dashed var(--ink); background:#F6F5F1; padding:18px 16px; text-align:center; cursor:pointer; display:grid; gap:5px; place-items:center; transition:background-color .2s; }
+  .drop:hover, .drop.over { background:#F6DCCD; }
+  .drop b { font-weight:500; font-size:15px; }
+  .drop b u { text-underline-offset:3px; text-decoration-color:var(--accent); }
+  .drop small { color:var(--mute); font:500 10.5px/1.6 'IBM Plex Mono', monospace; letter-spacing:.05em; }
   .files { list-style:none; margin:0; padding:0; display:grid; gap:6px; font-size:14px; }
   .files li { display:flex; justify-content:space-between; gap:10px; border-bottom:1px solid var(--line); padding:6px 0; }
   .files button { font:inherit; border:0; background:none; color:var(--mute); cursor:pointer; padding:0 4px; }
-  .go { font:inherit; font-size:16px; font-weight:600; background:var(--ink); color:var(--paper); border:0; padding:15px 20px; cursor:pointer; justify-self:start; transition:background-color .2s; }
+  .act { display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin-top:4px; }
+  .go { font:inherit; font-size:15px; font-weight:500; background:var(--ink); color:var(--paper); border:0; padding:13px 18px; cursor:pointer; transition:background-color .2s; }
   .go:hover { background:var(--accent); }
   .go:disabled { opacity:.5; cursor:default; }
-  .err { color:#B3261E; font-size:14px; min-height:1em; }
+  .err { color:#B3261E; font-size:14px; min-height:0; }
+  .err:empty { display:none; }
   .hp { position:absolute; left:-9999px; }
   .done p { font-size:18px; color:#44484A; margin:0 0 14px; }
   .viewer { position:relative; height:min(62vh,560px); background:#E3E0D7; margin:0 calc(-1 * clamp(16px,2.4vw,32px)) 18px; }
@@ -51,27 +73,37 @@
 <body>
 <header><div class="bar"><a class="logo" href="/" aria-label="Try a House">Try <em>a</em> House<span>1:1</span></a></div></header>
 <main id="main">
-  <section id="up" hidden>
-    <h1>Your house, <em>today</em></h1>
-    <form id="f" novalidate>
-      <div class="row">
-        <label><span class="k">Company</span><input type="text" name="maker" autocomplete="organization" required maxlength="120"></label>
-        <label><span class="k">House name</span><input type="text" name="house" required maxlength="120"></label>
-      </div>
-      <label><span class="k">E-mail</span><input type="email" name="email" autocomplete="email" required maxlength="200"></label>
-      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div>
-        <span class="k">Drawings</span>
-        <div class="drop" id="drop" role="button" tabindex="0" style="margin-top:6px">
-          <b>IFC or PDF</b><small>Floor plans, elevations and sections</small>
+  <section id="up" class="up-grid" hidden>
+    <div class="up-head"><h1>Which house will your buyers <em>try first?</em></h1></div>
+    <figure class="fig">
+      <picture>
+        <source media="(max-width:860px)" srcset="hero-wide.jpg">
+        <img src="hero-desk.jpg" alt="Sume: the facade drawing on the left, the same house on a real plot on the right" width="2400" height="1500" fetchpriority="high">
+      </picture>
+      <span class="tag t1">DRAWING</span><span class="tag t2">ON THE PLOT</span>
+    </figure>
+    <div class="up-form">
+      <p class="lead">Upload one house for free. We’ll email you a private link to explore it in 3D and AR.</p>
+      <form id="f" novalidate>
+        <div class="row">
+          <label><span class="k">Company</span><input type="text" name="maker" autocomplete="organization" required maxlength="120"></label>
+          <label><span class="k">House name</span><input type="text" name="house" required maxlength="120"></label>
         </div>
-        <input id="pick" type="file" accept=".pdf,.ifc,application/pdf" multiple hidden>
-        <ul class="files" id="list" style="margin-top:10px"></ul>
-      </div>
-      <div class="err" id="err" role="alert"></div>
-      <button class="go" id="go" type="submit">Upload</button>
-      <div class="bar2" id="prog" hidden><i></i></div>
-    </form>
+        <label><span class="k">E-mail</span><input type="email" name="email" autocomplete="email" required maxlength="200"></label>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div>
+          <div class="drop" id="drop" role="button" tabindex="0">
+            <b>Drop drawings or <u>browse</u></b>
+            <small>IFC OR PDF · UP TO 8 FILES<br>PDF: PLANS, ELEVATIONS AND A SECTION</small>
+          </div>
+          <input id="pick" type="file" accept=".pdf,.ifc,application/pdf" multiple hidden>
+          <ul class="files" id="list" style="margin-top:8px"></ul>
+        </div>
+        <div class="err" id="err" role="alert"></div>
+        <div class="act"><button class="go" id="go" type="submit">Upload drawings</button></div>
+        <div class="bar2" id="prog" hidden><i></i></div>
+      </form>
+    </div>
   </section>
   <section id="wait" class="done" hidden>
     <h1 id="wt">Your house is <em>in the works</em></h1>
@@ -90,7 +122,7 @@ const API = '/api/tah';
 const MAX_FILE = 24 * 1024 * 1024, MAX_TOTAL = 60 * 1024 * 1024;
 let files = [];
 
-function show(id) { for (const s of ['up', 'wait', 'ready']) $(s).hidden = s !== id; }
+function show(id) { for (const s of ['up', 'wait', 'ready']) $(s).hidden = s !== id; $('main').classList.toggle('up', id === 'up'); }
 function render() {
   $('list').innerHTML = '';
   files.forEach((f, i) => {

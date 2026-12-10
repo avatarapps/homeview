@@ -357,9 +357,19 @@ class HouseView {
     const vf = THREE.MathUtils.degToRad(this.camera.fov);
     const hf = 2 * Math.atan(Math.tan(vf / 2) * this.camera.aspect);
     // fit the footprint both ways: keep ~8% side margin, and never closer than the wide-screen framing
-    const d = Math.max(1.08 * r / Math.tan(hf / 2), 0.8 * r / Math.tan(vf * 1.15 / 2)) * (this.o.zoom || 1);
     const az = THREE.MathUtils.degToRad(s.az ?? -32), pol = THREE.MathUtils.degToRad(this.o.polar ?? 76);
     const t = new THREE.Vector3(c.x, size.y * (this.o.targetY ?? 0.34), c.z);
+    // tall or deep houses: every corner of the box must also fit (margins 10% up/down, 6% sideways)
+    const dir = new THREE.Vector3(Math.sin(pol) * Math.sin(az), Math.cos(pol), Math.sin(pol) * Math.cos(az));
+    const right = new THREE.Vector3(0, 1, 0).cross(dir).normalize(), up = dir.clone().cross(right).normalize();
+    const tv = Math.tan(vf / 2) * 0.84, th = Math.tan(hf / 2) * 0.94;
+    let fit = 0; const b = this.box, p = new THREE.Vector3();
+    for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) {
+      p.set(x, y, z).sub(t);
+      const toward = p.dot(dir);   // how far the corner sits toward the camera
+      fit = Math.max(fit, toward + Math.abs(p.dot(up)) / tv, toward + Math.abs(p.dot(right)) / th);
+    }
+    const d = Math.max(1.08 * r / Math.tan(hf / 2), 0.8 * r / Math.tan(vf * 1.15 / 2), fit) * (this.o.zoom || 1);
     this.controls.target.copy(t);
     this.controls.minDistance = d * 0.45; this.controls.maxDistance = d * 1.8;
     this.camera.position.set(t.x + d * Math.sin(pol) * Math.sin(az), t.y + d * Math.cos(pol), t.z + d * Math.sin(pol) * Math.cos(az));
@@ -392,7 +402,7 @@ class HouseView {
       };
       switch (n) {
         case 'wall': set(k.facadeMat || 'boards_v', 0.78, 0, k.facade || '#CC9A5E', 1.3); m.envMapIntensity = 0.85; if (!m.userData.w) { weather(m, 0.07, 0.16); m.userData.w = 1; } break;
-        case 'garage': set(k.facadeMat || 'boards_v', 0.8, 0, k.garage || k.facade || '#CC9A5E', 1.3); if (!m.userData.w) { weather(m, 0.07, 0.16); m.userData.w = 1; } break;
+        case 'garage': m.color = new THREE.Color(k.garage || k.facade || '#CC9A5E'); m.needsUpdate = true; break;   // the door keeps its own panel texture
         case 'roof': {
           const col = k.roof || '#1C1D1F';
           if (metalRoof) {

@@ -5,6 +5,7 @@ export default {
   name: 'Timbeco',
   publicUrl: 'https://homeview.secondsun.ee/05rtgwxie2/',
   build: '20261125a',
+  renderer: 'tah',                 // Try a House 3D look (engine/tah-render.js)
   extras: [],
   hidden: ['garage'],
   texts: { areaA: 'elamispind', areaB: 'terrass' },

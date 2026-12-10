@@ -5,6 +5,7 @@ export default {
   name: 'Finnlog',
   publicUrl: 'https://homeview.secondsun.ee/v22afzyw8l/',
   build: '20261118a',
+  renderer: 'tah',                 // Try a House 3D look (engine/tah-render.js)
   extras: [],
   hidden: ['garage'],
   texts: { areaA: 'kogupind', areaB: 'põrandapind' },   // Finnlog: kogupind includes terraces

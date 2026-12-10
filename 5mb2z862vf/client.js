@@ -7,6 +7,7 @@ export default {
   name: 'Kodumo',
   publicUrl: 'https://homeview.secondsun.ee/5mb2z862vf/',
   build: '20261208a',
+  renderer: 'tah',                 // Try a House 3D look (engine/tah-render.js)
   extras: [],
   hidden: ['garage', 'muntins'],
   labels: { size: 'Variant', fascia: 'Liistud ja otsalauad' },

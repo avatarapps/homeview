@@ -10,6 +10,7 @@ export default {
   name: 'Soome Maja',
   publicUrl: 'https://homeview.secondsun.ee/i0k9g95har/',
   build: '20261119b',
+  renderer: 'tah',                 // Try a House 3D look (engine/tah-render.js)
   extras: [ { id:'carport', name:'Autovarjualune' }, { id:'panels', name:'Terrassi ribiseinad' } ],
   houses: [
     { id:'teder', name:'Teder', extras:['carport','panels'], sizes: SIZES_TEDER, garage:['270'],

@@ -6,6 +6,7 @@ export default {
   name: 'Palmatin',
   publicUrl: 'https://homeview.secondsun.ee/gj7eiq9bns/',
   build: '20261208a',
+  renderer: 'tah',                 // Try a House 3D look (engine/tah-render.js)
   extras: [],
   hidden: ['garage'],
   texts: { areaA: 'üldpind', areaB: 'eluruumide pind' },

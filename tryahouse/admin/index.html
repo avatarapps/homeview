@@ -38,6 +38,10 @@
   button:disabled { opacity:.45; cursor:default; }
   .msg { min-height:1.2em; font-size:14px; color:var(--mute); }
   .files a { margin-right:12px; }
+  #funnel { margin-bottom:34px; max-width:760px; }
+  .fun div { display:grid; grid-template-columns:170px 1fr 48px; align-items:center; gap:12px; padding:5px 0; }
+  .fun i { display:block; height:10px; background:var(--ink); }
+  .fun b { font:500 13px/1 'IBM Plex Mono', monospace; text-align:right; }
   #login { display:flex; gap:8px; max-width:420px; margin-top:40px; }
   #login[hidden] { display:none; }
   #login input { flex:1; font:inherit; padding:10px 12px; border:1px solid var(--line); }
@@ -47,7 +51,7 @@
 <header><div class="bar"><a class="logo" href="#">Try <em>a</em> House</a><span class="k" id="who"></span></div></header>
 <main>
   <form id="login" hidden><input id="tok" type="password" placeholder="Võti" autocomplete="current-password"><button>Ava</button></form>
-  <section id="list" hidden></section>
+  <section id="list" hidden><div id="funnel"></div><div id="jobs"></div></section>
   <section id="one" hidden></section>
 </main>
 <script>
@@ -61,24 +65,34 @@ const T = {
   deck: '/a/f53c245a69a85aab6adb9355ef1682a6.png', deck_n: '/a/cc4938275074664e2b3c52207146f113.png',
   curtain: '/a/e8c46116f6a59f86d8945df58c655198.png',
 };
-let token = ''; try { token = localStorage.getItem('tah-admin') || ''; } catch {}
+let token = '', needLogin = false; try { token = localStorage.getItem('tah-admin') || ''; localStorage.setItem('tah-me', '1'); } catch {}
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const when = (ms) => new Date(ms).toLocaleString('et-EE', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' });
 async function call(path, opts = {}) {
-  const r = await fetch(API + '/admin/' + path, { ...opts, headers: { 'x-tah-token': token, ...(opts.headers || {}) }, cache: 'no-store' });
-  if (r.status === 401 || r.status === 503) { token = ''; try { localStorage.removeItem('tah-admin'); } catch {} route(); throw new Error('auth'); }
+  // Cloudflare Access login rides along as a cookie; the key is only a fallback
+  const r = await fetch(API + '/admin/' + path, { ...opts, headers: { ...(token ? { 'x-tah-token': token } : {}), ...(opts.headers || {}) }, cache: 'no-store' });
+  if (r.status === 401) { token = ''; needLogin = true; try { localStorage.removeItem('tah-admin'); } catch {} route(); throw new Error('auth'); }
   return r;
 }
 async function blobUrl(path) { const r = await call(path); return r.ok ? URL.createObjectURL(await r.blob()) : null; }
 
-$('login').onsubmit = (e) => { e.preventDefault(); token = $('tok').value.trim(); try { localStorage.setItem('tah-admin', token); } catch {} route(); };
+$('login').onsubmit = (e) => { e.preventDefault(); token = $('tok').value.trim(); needLogin = false; try { localStorage.setItem('tah-admin', token); } catch {} route(); };
 
+const STEPS = [['home', 'Avaleht'], ['cta', 'Start free trial'], ['start', '/start'], ['attempt', 'Üleslaadimise katse'], ['ok', 'Õnnestus']];
+async function showFunnel() {
+  const f = await (await call('funnel?days=30')).json();
+  const top = Math.max(1, ...STEPS.map(([k]) => f.steps[k] || 0));
+  $('funnel').innerHTML = `<div class="k" style="margin-bottom:10px">Lehter · 30 päeva · külastused</div>
+    <div class="fun">${STEPS.map(([k, l]) => `<div><span>${l}</span><i style="width:${Math.max(2, 100 * (f.steps[k] || 0) / top)}%"></i><b>${f.steps[k] || 0}</b></div>`).join('')}</div>
+    ${f.fails.length ? `<div class="k" style="margin:18px 0 6px">Ebaõnnestunud katsed</div><ul class="r">${f.fails.map(x => `<li><span class="k">${when(x.ts)}${x.country ? ' · ' + esc(x.country) : ''}</span> ${esc(x.d)}</li>`).join('')}</ul>` : ''}`;
+}
 async function showList() {
+  showFunnel().catch(() => {});
   const r = await (await call('jobs')).json();
   const rows = r.jobs.map(j => `<tr class="j" data-id="${j.id}"><td>${when(j.ts)}</td><td>${esc(j.maker)}</td><td>${esc(j.house)}</td>
     <td><span class="chip s-${j.status}">${ST[j.status] || j.status}</span></td><td>${esc((j.reasons || [])[0] || '')}</td><td class="k">${j.files.length} f · ${j.runs}×</td></tr>`).join('');
-  $('list').innerHTML = `<table><thead><tr><th class="k">Aeg</th><th class="k">Tootja</th><th class="k">Maja</th><th class="k">Olek</th><th class="k">Põhjus</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
-  $('list').querySelectorAll('tr.j').forEach(tr => tr.onclick = () => { location.hash = tr.dataset.id; });
+  $('jobs').innerHTML = `<table><thead><tr><th class="k">Aeg</th><th class="k">Tootja</th><th class="k">Maja</th><th class="k">Olek</th><th class="k">Põhjus</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+  $('jobs').querySelectorAll('tr.j').forEach(tr => tr.onclick = () => { location.hash = tr.dataset.id; });
 }
 
 let view = null;
@@ -140,8 +154,8 @@ async function showOne(id) {
 }
 
 async function route() {
-  $('login').hidden = !!token; $('list').hidden = true; $('one').hidden = true;
-  if (!token) return;
+  $('login').hidden = !needLogin; $('list').hidden = true; $('one').hidden = true;
+  if (needLogin) return;
   const id = location.hash.slice(1);
   try {
     if (/^[a-z0-9]{12}$/.test(id)) { $('one').hidden = false; await showOne(id); }

@@ -41,7 +41,7 @@ head('link', { rel:'stylesheet', href:'https://fonts.googleapis.com/css2?family=
 const qrLib = new Promise(r => { const s = head('script', { src:'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js' }); s.onload = r; s.onerror = r; });
 // 3D view: the Try a House renderer (client.js renderer:'tah') or model-viewer (every other client for now)
 const TAH = C.renderer === 'tah';
-if (TAH) await new Promise((res, rej) => { const s = head('script', { src: new URL('tah-render.js?v=3e', ENGINE).href }); s.onload = res; s.onerror = rej; });
+if (TAH) await new Promise((res, rej) => { const s = head('script', { src: new URL('tah-render.js?v=3f', ENGINE).href }); s.onload = res; s.onerror = rej; });
 else await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4/dist/model-viewer.min.js');
 
 const groupHtml = g => {

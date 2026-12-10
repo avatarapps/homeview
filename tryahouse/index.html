@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Try a House</title>
+<script src="/a/ev.js"></script>
+<script>tahEv('home');</script>
 <script src="./support.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="./a/tah-render.js"></script>
@@ -447,7 +449,7 @@ class Component extends DCLogic {
       photoNote: s.photos ? s.photos + ' AR photo' + (s.photos === 1 ? '' : 's') + ' from the plot' : '3 AR photos from the plot',
       rollShots: [{ z: 2.2, o: '31% 55%' }, { z: 1.5, o: '28% 60%' }, { z: 1, o: '50% 50%' }],
       phoneW: mob ? 70 : 58,
-      trial: s.trial, openTrial: () => { location.href = '/start/'; }, closeTrial: () => this.setState({ trial: false }),
+      trial: s.trial, openTrial: () => { window.tahEv && tahEv('cta'); location.href = '/start/'; }, closeTrial: () => this.setState({ trial: false }),
       houses: H.map(x => ({ name: x[1], area: x[2], on: x[0] === s.house,
         pick: () => this.setState({ house: x[0], facade: x[3], mat: x[4], roof: x[5], roofMat: 'seam', heroSnap: null, arSnap: null }),
         style: 'font: inherit; font-size: 13px; padding: 9px 13px; min-height: 40px; cursor: pointer; border: 0; border-right: 1px solid #C9C5BA; transition: background-color .2s, color .2s; ' + (x[0] === s.house ? 'background: #1B1D1C; color: #EEECE6' : 'background: #EEECE6; color: #1B1D1C'),

@@ -46,23 +46,24 @@
   .bar2 { height:2px; background:var(--line); overflow:hidden; margin-top:6px; }
   .bar2 i { display:block; height:100%; width:0; background:var(--ink); transition:width .2s; }
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
 <header><div class="bar"><a class="logo" href="/" aria-label="Try a House">Try <em>a</em> House<span>1:1</span></a></div></header>
 <main id="main">
   <section id="up" hidden>
-    <h1>Your house, <em>tomorrow</em></h1>
+    <h1>Your house, <em>today</em></h1>
     <form id="f" novalidate>
       <div class="row">
         <label><span class="k">Company</span><input type="text" name="maker" autocomplete="organization" required maxlength="120"></label>
-        <label><span class="k">House</span><input type="text" name="house" required maxlength="120"></label>
+        <label><span class="k">House name</span><input type="text" name="house" required maxlength="120"></label>
       </div>
       <label><span class="k">E-mail</span><input type="email" name="email" autocomplete="email" required maxlength="200"></label>
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div>
         <span class="k">Drawings</span>
         <div class="drop" id="drop" role="button" tabindex="0" style="margin-top:6px">
-          <b>PDF or IFC</b><small>Floor plans, elevations, sections</small>
+          <b>IFC or PDF</b><small>Floor plans, elevations and sections</small>
         </div>
         <input id="pick" type="file" accept=".pdf,.ifc,application/pdf" multiple hidden>
         <ul class="files" id="list" style="margin-top:10px"></ul>
@@ -74,13 +75,15 @@
   </section>
   <section id="wait" class="done" hidden>
     <h1 id="wt">Your house is <em>in the works</em></h1>
-    <p>Ready within one day. We email you when it is.</p>
+    <p>Ready in minutes, at most a few hours. We email you when it is.</p>
   </section>
   <section id="ready" class="done" hidden>
     <h1 id="rt"></h1>
     <div class="viewer"><canvas id="cv"></canvas></div>
+    <button type="button" class="go" id="ar" hidden>See it on your plot</button>
   </section>
 </main>
+<script src="/a/ev.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const API = '/api/tah';
@@ -113,24 +116,26 @@ $('pick').onchange = (e) => { add(e.target.files); e.target.value = ''; };
 ['dragleave', 'drop'].forEach(t => $('drop').addEventListener(t, (e) => { e.preventDefault(); $('drop').classList.remove('over'); }));
 $('drop').addEventListener('drop', (e) => add(e.dataTransfer.files));
 
+const failEv = (m) => { tahEv('fail', m); return m; };
 $('f').onsubmit = (e) => {
   e.preventDefault();
+  tahEv('attempt', files.length + ' f, ' + (files.reduce((a, f) => a + f.size, 0) / 1048576).toFixed(1) + ' MB');
   const fd = new FormData($('f')), err = $('err');
-  if (!fd.get('maker').trim() || !fd.get('house').trim()) return err.textContent = 'Company and house name.';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fd.get('email').trim())) return err.textContent = 'Check the e-mail address.';
-  if (!files.length) return err.textContent = 'Add the drawings.';
-  if (files.some(f => f.size > MAX_FILE)) return err.textContent = 'One file is over 24 MB.';
-  if (files.reduce((a, f) => a + f.size, 0) > MAX_TOTAL) return err.textContent = 'Files over 60 MB in total.';
+  if (!fd.get('maker').trim() || !fd.get('house').trim()) return err.textContent = failEv('Add the company and house name.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fd.get('email').trim())) return err.textContent = failEv('Check the e-mail address.');
+  if (!files.length) return err.textContent = failEv('Add the drawings.');
+  if (files.some(f => f.size > MAX_FILE)) return err.textContent = failEv('One file is over 24 MB.');
+  if (files.reduce((a, f) => a + f.size, 0) > MAX_TOTAL) return err.textContent = failEv('Files over 60 MB in total.');
   files.forEach(f => fd.append('files', f, f.name));
   const xhr = new XMLHttpRequest();
   $('go').disabled = true; $('prog').hidden = false; err.textContent = '';
   xhr.upload.onprogress = (ev) => { if (ev.lengthComputable) $('prog').firstChild.style.width = (100 * ev.loaded / ev.total) + '%'; };
   xhr.onload = () => {
     let r = {}; try { r = JSON.parse(xhr.responseText); } catch {}
-    if (r.ok && r.id) { location.hash = r.id; try { localStorage.setItem('tah-last', r.id); } catch {} route(); }
-    else { err.textContent = r.message || 'Upload failed. Please try again.'; $('go').disabled = false; $('prog').hidden = true; }
+    if (r.ok && r.id) { tahEv('ok'); location.hash = r.id; try { localStorage.setItem('tah-last', r.id); } catch {} route(); }
+    else { err.textContent = r.message || 'Upload failed. Please try again.'; tahEv('fail', (r.message || 'HTTP ' + xhr.status)); $('go').disabled = false; $('prog').hidden = true; }
   };
-  xhr.onerror = () => { err.textContent = 'Upload failed. Please try again.'; $('go').disabled = false; $('prog').hidden = true; };
+  xhr.onerror = () => { tahEv('fail', 'network'); err.textContent = 'Upload failed. Please try again.'; $('go').disabled = false; $('prog').hidden = true; };
   xhr.open('POST', API + '/upload'); xhr.send(fd);
 };
 
@@ -142,25 +147,39 @@ const T = {
   deck: '/a/f53c245a69a85aab6adb9355ef1682a6.png', deck_n: '/a/cc4938275074664e2b3c52207146f113.png',
   curtain: '/a/e8c46116f6a59f86d8945df58c655198.png',
 };
-let view = null, timer = 0;
+let view = null, timer = 0, started = false;
+// AR on the buyer's own plot: iPhone = AR Quick Look (USDZ made from the 3D view), Android = WebXR (engine/webar.js)
+const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let webar = null, usdz = null, house = '';
+async function setupAR() {
+  if (IS_IOS) {
+    try { const u = await view.exportUSDZ(10); usdz = URL.createObjectURL(new Blob([u], { type: 'model/vnd.usdz+zip' })); $('ar').hidden = false; } catch (e) {}
+  } else if (navigator.xr) {
+    try { const m = await import('https://avatarapps.github.io/homeview/engine/webar.js'); if (await m.webARSupported()) { webar = m; $('ar').hidden = false; } } catch (e) {}
+  }
+}
+$('ar').onclick = () => {
+  if (usdz) { const a = document.createElement('a'); a.rel = 'ar'; a.href = usdz + '#allowsContentScaling=0'; a.appendChild(document.createElement('img')); a.click(); }
+  else if (webar) webar.startWebAR({ title: house, distance: 10, getModel: () => view.exportGLB(), onEnd: () => {} }).catch(() => {});
+};
 async function route() {
   clearTimeout(timer);
   const id = location.hash.slice(1);
-  if (!/^[a-z0-9]{12}$/.test(id)) return show('up');
+  if (!/^[a-z0-9]{12}$/.test(id)) { if (!started) { started = true; tahEv('start'); } return show('up'); }
   let r = {}; try { r = await (await fetch(`${API}/job/${id}`, { cache: 'no-store' })).json(); } catch {}
   if (!r.ok) return show('up');
   if (r.status !== 'ready') {
     $('wt').innerHTML = ''; $('wt').append(r.house + ' is '); const em = document.createElement('em'); em.textContent = 'in the works'; $('wt').append(em);
-    show('wait'); timer = setTimeout(route, 60000); return;
+    show('wait'); timer = setTimeout(route, 20000); return;
   }
-  $('rt').textContent = r.house;
+  $('rt').textContent = house = r.house;
   show('ready');
   if (!view) {
     await new Promise((res, rej) => { const s = document.createElement('script'); s.src = '/a/tah-render-3.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
     view = TAHouse.create($('cv'), { mode: 'hero', textures: T });
     $('cv').style.touchAction = 'pan-y';
   }
-  view.setHouse({ src: r.model });
+  view.setHouse({ src: r.model }).then(setupAR).catch(() => {});
 }
 addEventListener('hashchange', route);
 route();

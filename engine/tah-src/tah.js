@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
+import { USDZExporter } from 'three/examples/jsm/exporters/USDZExporter.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
@@ -109,7 +110,7 @@ function contactShadow() {
   g.shadowColor = '#fff'; g.shadowBlur = 40; g.shadowOffsetX = 1000;
   g.fillStyle = '#fff'; g.fillRect(56 - 1000, 56, 144, 144);
   const t = new THREE.CanvasTexture(c);
-  return new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0x000000, alphaMap: t, transparent: true, opacity: 0.55, depthWrite: false }));
+  return new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0x000000, alphaMap: t, transparent: true, opacity: 0.34, depthWrite: false }));
 }
 
 const NOISE = `
@@ -167,7 +168,7 @@ class HouseView {
     r.toneMapping = THREE.ACESFilmicToneMapping;
     r.toneMappingExposure = this.o.exp ?? (this.dusk ? 0.9 : this.ar ? 0.7 : 0.66);
     r.shadowMap.enabled = true;
-    r.shadowMap.type = THREE.PCFSoftShadowMap;
+    r.shadowMap.type = THREE.PCFShadowMap;   // PCF honours shadow.radius (soft edge); PCFSoft ignores it
     r.setClearColor(0x000000, 0);
     this.scene = new THREE.Scene();
     // sun (or the last of the evening sky)
@@ -181,12 +182,12 @@ class HouseView {
     const sun = this.sun = new THREE.DirectionalLight(this.dusk ? 0x9fb0d6 : 0xfff0dc, this.dusk ? 0.7 : this.ar ? 2.6 : (this.o.sunI ?? 5.2));
     sun.castShadow = !this.dusk;
     sun.shadow.mapSize.set(this.hq ? 4096 : 2048, this.hq ? 4096 : 2048);
-    sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.04; sun.shadow.radius = 3;
-    const sc = sun.shadow.camera; sc.left = -18; sc.right = 18; sc.top = 18; sc.bottom = -18; sc.near = 1; sc.far = 120;
+    sun.shadow.bias = -0.0002; sun.shadow.normalBias = 0.015; sun.shadow.radius = this.hq ? 4 : 3;
+    const sc = sun.shadow.camera; sc.left = -18; sc.right = 18; sc.top = 18; sc.bottom = -18; sc.near = 1; sc.far = 120;   // refitted to the house in setHouse
     this.scene.add(sun); this.scene.add(sun.target);
     if (this.dusk) this.scene.add(new THREE.HemisphereLight(0x6a7cb4, 0x1c1a16, 1.6));
     // ground: shadow catcher + footprint contact shadow
-    const ground = this.ground = new THREE.Mesh(new THREE.CircleGeometry(60, 64), new THREE.ShadowMaterial({ opacity: this.dusk ? 0.25 : this.ar ? 0.5 : 0.38, color: 0x1a1a14 }));
+    const ground = this.ground = new THREE.Mesh(new THREE.CircleGeometry(60, 64), new THREE.ShadowMaterial({ opacity: this.dusk ? 0.25 : this.ar ? 0.42 : 0.28, color: 0x1a1a14 }));
     ground.rotation.x = -Math.PI / 2; ground.position.y = 0.002; ground.receiveShadow = true;
     if (this.dusk) {
       // evening lawn that fades into the sky; catches the warm light from the windows
@@ -326,7 +327,7 @@ class HouseView {
       this.ground.position.set(holder.position.x, 0.002, holder.position.z);
       // contact shadow follows the house
       this.contact.position.set(fc.x - c.x, 0.004, fc.z - c.z);
-      this.contact.scale.set(fs.x * 1.35, fs.z * 1.35, 1);
+      this.contact.scale.set(fs.x * 1.18, fs.z * 1.18, 1);
       holder.add(this.contact);
     } else {
       this.group.add(root);
@@ -335,7 +336,7 @@ class HouseView {
       this.sun.position.copy(this.lightDir).multiplyScalar(60).add(c); this.sun.target.position.copy(c);
       this.ground.position.set(c.x, 0.002, c.z);
       this.contact.position.set(fc.x, 0.004, fc.z);
-      this.contact.scale.set(fs.x * 1.35, fs.z * 1.35, 1);
+      this.contact.scale.set(fs.x * 1.18, fs.z * 1.18, 1);
       if (this.contact.parent !== this.scene) this.scene.add(this.contact);
       if (!keep) { this.userMoved = false; this.resetCam(true); }
     }
@@ -348,6 +349,9 @@ class HouseView {
         root.add(l); this.lamps.push(l);
       });
     }
+    // shadow map only has to cover the house itself (its shadow on the ground maps to the same texels): tight fit = sharper map
+    { const R = box.getBoundingSphere(new THREE.Sphere()).radius + 0.6, sc = this.sun.shadow.camera;
+      sc.left = -R; sc.right = R; sc.top = R; sc.bottom = -R; sc.near = Math.max(1, 60 - R - 2); sc.far = 60 + R + 40; }
     this.sun.shadow.camera.updateProjectionMatrix();
     this.house = root;
     this.awaitFirst = performance.now();
@@ -460,6 +464,27 @@ class HouseView {
     lamps.forEach(l => l.parent && l.parent.remove(l));
     return new GLTFExporter().parseAsync(root, { binary: true, onlyVisible: true, maxTextureSize: 1024 });
   }
+  // the configured house as USDZ for iPhone AR Quick Look; front face pushed `away` metres from the anchor
+  async exportUSDZ(away = 0) {
+    if (!this.house) throw new Error('no house');
+    for (let i = 0; i < 50 && pendingTex > 0; i++) await new Promise(r => setTimeout(r, 100));
+    const root = this.house.clone(true);
+    root.position.set(0, 0, 0); root.rotation.set(0, 0, 0); root.updateMatrixWorld(true);
+    const glass = new THREE.MeshStandardMaterial({ name: 'glass', color: 0x1a2328, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.45 });
+    const drop = [];
+    root.traverse(o => {
+      if (o.isLight || (o.isMesh && !(o.material && o.material.isMeshStandardMaterial))) drop.push(o);
+      if (o.isMesh && o.material && o.material.name === 'glass') o.material = glass;
+    });
+    drop.forEach(o => o.parent && o.parent.remove(o));
+    const b = new THREE.Box3();
+    root.traverse(o => { if (o.isMesh && o.material.name !== 'earth') b.expandByObject(o); });
+    const scene = new THREE.Scene(), holder = new THREE.Group();
+    holder.add(root); scene.add(holder);
+    root.position.set(-(b.min.x + b.max.x) / 2, -b.min.y, -away - b.max.z);
+    scene.updateMatrixWorld(true);
+    return new USDZExporter().parseAsync(scene, { quickLookCompatible: true, maxTextureSize: 1024, ar: { anchoring: { type: 'plane' }, planeAnchoring: { alignment: 'horizontal' } } });
+  }
   snapNow() {
     try { this.render(); const u = this.canvas.toDataURL('image/png'); if (u && u.length > 3000 && this.o.onSnap) this.o.onSnap(u); } catch (e) {}
   }
@@ -469,4 +494,4 @@ class HouseView {
   dispose() { listeners.delete(this.onTex); cancelAnimationFrame(this.raf); this.ro.disconnect(); this.controls && this.controls.dispose(); this.renderer.dispose(); try { this.renderer.forceContextLoss(); } catch (e) {} }
 }
 
-window.TAHouse = { create: (canvas, opts) => new HouseView(canvas, opts), version: '3e' };
+window.TAHouse = { create: (canvas, opts) => new HouseView(canvas, opts), version: '3f' };

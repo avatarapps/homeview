@@ -118,3 +118,7 @@
   .tah-poster { position:absolute; left:50%; top:50%; width:82%; max-height:84%; object-fit:contain; transform:translate(-50%, -50%); pointer-events:none; transition:opacity .6s ease; }
   .tah.ready canvas { opacity:1; } .tah.ready .tah-poster { opacity:0; }
   body:not(.can-ar) model-viewer.tah .ar-btn { display:none; }
+  /* "Made with Try a House" at the foot of the options (client.js madeWith:false hides it) */
+  .made-with-foot { position:relative; z-index:1; background:rgba(246,245,242,.55); padding:18px 16px 22px; text-align:right; }
+  .made-with { display:inline-block; font-size:12px; color:var(--muted); text-decoration:none; letter-spacing:.02em; }
+  .made-with:hover { color:var(--ink); text-decoration:underline; text-underline-offset:3px; }

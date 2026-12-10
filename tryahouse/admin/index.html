@@ -44,6 +44,7 @@
   .fun b { font:500 13px/1 'IBM Plex Mono', monospace; text-align:right; }
   #login { display:flex; gap:8px; max-width:420px; margin-top:40px; }
   #login[hidden] { display:none; }
+  table.refs { max-width:560px; } table.refs td, table.refs th { padding:7px 8px; } table.refs td:not(:first-child), table.refs th:not(:first-child) { text-align:right; font-family:'IBM Plex Mono', monospace; font-size:13px; }
   #login input { flex:1; font:inherit; padding:10px 12px; border:1px solid var(--line); }
 </style>
 </head>
@@ -78,12 +79,15 @@ async function blobUrl(path) { const r = await call(path); return r.ok ? URL.cre
 
 $('login').onsubmit = (e) => { e.preventDefault(); token = $('tok').value.trim(); needLogin = false; try { localStorage.setItem('tah-admin', token); } catch {} route(); };
 
+const REF_NAMES = { timbeco: 'Timbeco', kodumo: 'Kodumo', palmatin: 'Palmatin', soomemaja: 'Soome Maja', finnlog: 'Finnlog', demo: 'Homeview demo' };
 const STEPS = [['home', 'Avaleht'], ['cta', 'Start free trial'], ['start', '/start'], ['attempt', 'Üleslaadimise katse'], ['ok', 'Õnnestus']];
 async function showFunnel() {
   const f = await (await call('funnel?days=30')).json();
   const top = Math.max(1, ...STEPS.map(([k]) => f.steps[k] || 0));
   $('funnel').innerHTML = `<div class="k" style="margin-bottom:10px">Lehter · 30 päeva · külastused</div>
     <div class="fun">${STEPS.map(([k, l]) => `<div><span>${l}</span><i style="width:${Math.max(2, 100 * (f.steps[k] || 0) / top)}%"></i><b>${f.steps[k] || 0}</b></div>`).join('')}</div>
+    <div class="k" style="margin:22px 0 6px">Made with links · 30 päeva</div>
+    ${f.refs && f.refs.length ? `<table class="refs"><thead><tr><th class="k">Tootja</th><th class="k">Külastused</th><th class="k">/start</th><th class="k">Üleslaadimised</th></tr></thead><tbody>${f.refs.map(r => `<tr><td>${esc(REF_NAMES[r.src] || r.src)}</td><td>${r.visits}</td><td>${r.starts}</td><td>${r.uploads}</td></tr>`).join('')}</tbody></table>` : '<p class="k" style="margin:0">—</p>'}
     ${f.fails.length ? `<div class="k" style="margin:18px 0 6px">Ebaõnnestunud katsed</div><ul class="r">${f.fails.map(x => `<li><span class="k">${when(x.ts)}${x.country ? ' · ' + esc(x.country) : ''}</span> ${esc(x.d)}</li>`).join('')}</ul>` : ''}`;
 }
 async function showList() {

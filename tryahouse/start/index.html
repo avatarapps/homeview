@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Upload drawings – Try a House</title>
+<link rel="canonical" href="https://tryahouse.com/start/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -163,6 +164,7 @@ $('f').onsubmit = (e) => {
   if (files.some(f => f.size > MAX_FILE)) return err.textContent = failEv('One file is over 24 MB.');
   if (files.reduce((a, f) => a + f.size, 0) > MAX_TOTAL) return err.textContent = failEv('Files over 60 MB in total.');
   files.forEach(f => fd.append('files', f, f.name));
+  if (window.tahRef) fd.append('ref', window.tahRef);
   const xhr = new XMLHttpRequest();
   $('go').disabled = true; $('prog').hidden = false; err.textContent = '';
   xhr.upload.onprogress = (ev) => { if (ev.lengthComputable) $('prog').firstChild.style.width = (100 * ev.loaded / ev.total) + '%'; };

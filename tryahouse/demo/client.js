@@ -11,6 +11,7 @@ export default {
   renderer: 'tah',
   dayNight: true,
   quote: false,
+  madeWith: false,
   css: 'demo.css',
   extras: [],
   houses: [

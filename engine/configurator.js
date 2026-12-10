@@ -108,7 +108,8 @@ ${TAH ? `<model-viewer id="mv" class="tah">
     <button class="primary" type="submit">${esc(T.askQuote)}</button>
     <div class="sub" id="qmsg"></div>
   </form>
-</section>`);
+</section>
+${C.madeWith === false ? '' : `<footer class="made-with-foot"><a class="made-with" href="https://tryahouse.com/?ref=${encodeURIComponent(C.id)}" target="_blank" rel="noopener">Made with Try a House</a></footer>`}`);
 
 // ---- state -------------------------------------------------------------------------
 if (HOUSES.length < 2) document.documentElement.classList.add('single-house');

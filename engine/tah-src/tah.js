@@ -296,15 +296,20 @@ class HouseView {
         o.material = o.material.clone();
         o.material.shadowSide = THREE.DoubleSide;
         const n = o.material.name;
-        o.castShadow = !['glass', 'curtain', 'veil', 'sheer', 'glow'].includes(n);
+        o.castShadow = !['glass', 'curtain', 'veil', 'sheer', 'glow', 'earth'].includes(n);
         if (n === 'glass') o.renderOrder = 3; else if (n === 'veil' || n === 'sheer') o.renderOrder = 2;
-        o.receiveShadow = true;
+        o.receiveShadow = n !== 'earth';
+        if (n === 'earth') { const m = o.material; m.map = null; m.normalMap = null; m.roughness = 1; m.metalness = 0; m.envMapIntensity = 0.4; m.needsUpdate = true; }
         if (n === 'paving') { o.visible = false; o.userData.drop = 1; }
         if (n === 'plinth' || n === 'wall') { o.geometry.computeBoundingBox(); foot.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)); }
       }
     });
     const drop = []; root.traverse(o => { if (o.userData.drop) drop.push(o); }); drop.forEach(o => o.parent.remove(o));
-    const box = new THREE.Box3().setFromObject(root);
+    // hillside ground ('earth') stays out of the camera fit and footprint
+    const box = new THREE.Box3();
+    root.updateMatrixWorld(true);
+    root.traverse(o => { if (o.isMesh && o.material.name !== 'earth') box.expandByObject(o); });
+    if (box.isEmpty()) box.setFromObject(root);
     this.box = box;
     if (foot.isEmpty()) foot.copy(box);
     const fc = foot.getCenter(new THREE.Vector3()), fs = foot.getSize(new THREE.Vector3());
@@ -464,4 +469,4 @@ class HouseView {
   dispose() { listeners.delete(this.onTex); cancelAnimationFrame(this.raf); this.ro.disconnect(); this.controls && this.controls.dispose(); this.renderer.dispose(); try { this.renderer.forceContextLoss(); } catch (e) {} }
 }
 
-window.TAHouse = { create: (canvas, opts) => new HouseView(canvas, opts), version: '3' };
+window.TAHouse = { create: (canvas, opts) => new HouseView(canvas, opts), version: '3e' };

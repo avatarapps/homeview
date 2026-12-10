@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Järjekord – Try a House</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1B1D1C; --paper:#EEECE6; --accent:#A5532E; --line:#C9C5BA; --mute:#6A6E70; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.45 'Inter Tight', system-ui, sans-serif; }
+  a { color:var(--ink); }
+  header { border-bottom:1px solid var(--ink); }
+  .bar { max-width:1300px; margin:0 auto; height:56px; padding:0 24px; display:flex; align-items:center; justify-content:space-between; }
+  .logo { text-decoration:none; font:28px/1 'Instrument Serif', serif; }
+  .logo em { color:var(--accent); }
+  main { max-width:1300px; margin:0 auto; padding:24px; }
+  .k { font:500 11px/1 'IBM Plex Mono', monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); }
+  table { width:100%; border-collapse:collapse; }
+  td, th { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  tr.j { cursor:pointer; } tr.j:hover { background:#F6F5F1; }
+  .chip { display:inline-block; font:500 11px/1 'IBM Plex Mono', monospace; padding:4px 6px; border:1px solid currentColor; white-space:nowrap; }
+  .s-review, .s-failed { color:#B3261E; } .s-ready { color:#2E6B3A; } .s-published { color:var(--paper); background:var(--ink); border-color:var(--ink); } .s-working, .s-queued { color:var(--mute); }
+  h1 { font:400 40px/1.05 'Instrument Serif', serif; margin:0 0 6px; }
+  .grid { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:28px; margin-top:20px; }
+  @media (max-width:900px) { .grid { grid-template-columns:1fr; } }
+  .viewer { position:relative; height:420px; background:#E3E0D7; }
+  .viewer canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .checks { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px; margin-top:12px; }
+  .checks img { width:100%; border:1px solid var(--line); background:#fff; cursor:zoom-in; }
+  ul.r { margin:8px 0 0; padding-left:18px; }
+  textarea { width:100%; min-height:340px; font:12px/1.4 'IBM Plex Mono', monospace; border:1px solid var(--line); padding:10px; background:#fff; }
+  .btns { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+  button { font:inherit; font-weight:600; background:var(--ink); color:var(--paper); border:0; padding:10px 14px; cursor:pointer; }
+  button.ghost { background:transparent; color:var(--ink); border:1px solid var(--ink); }
+  button:disabled { opacity:.45; cursor:default; }
+  .msg { min-height:1.2em; font-size:14px; color:var(--mute); }
+  .files a { margin-right:12px; }
+  #login { display:flex; gap:8px; max-width:420px; margin-top:40px; }
+  #login[hidden] { display:none; }
+  #login input { flex:1; font:inherit; padding:10px 12px; border:1px solid var(--line); }
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="#">Try <em>a</em> House</a><span class="k" id="who"></span></div></header>
+<main>
+  <form id="login" hidden><input id="tok" type="password" placeholder="Võti" autocomplete="current-password"><button>Ava</button></form>
+  <section id="list" hidden></section>
+  <section id="one" hidden></section>
+</main>
+<script>
+const API = '/api/tah', $ = (id) => document.getElementById(id);
+const ST = { queued: 'järjekorras', working: 'töös', ready: 'valmis', review: 'vaata üle', failed: 'katkes', published: 'avaldatud' };
+const T = {
+  boards_v: '/a/be95b7388c5e58c7cd4f09610c027129.png', boards_v_n: '/a/95cac16a3c7a2425770b0cf291fc2213.png',
+  soffit: '/a/5627d76d2a7c2a17618d436374e36eaa.png', soffit_n: '/a/1707e97f6623d44f3a79ab3f000290a0.png',
+  plaster: '/a/85d4be5ca9d13f8b257fc8311caca698.png', plaster_n: '/a/24f7fdb4bde96d3c89d0c3b5f7bf8228.png',
+  seam: '/a/af99e5e950e97534be6d3386860fba6e.png', seam_n: '/a/799d8e60ed3ea5cb58ef2ce27054ac12.png',
+  deck: '/a/f53c245a69a85aab6adb9355ef1682a6.png', deck_n: '/a/cc4938275074664e2b3c52207146f113.png',
+  curtain: '/a/e8c46116f6a59f86d8945df58c655198.png',
+};
+let token = ''; try { token = localStorage.getItem('tah-admin') || ''; } catch {}
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const when = (ms) => new Date(ms).toLocaleString('et-EE', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' });
+async function call(path, opts = {}) {
+  const r = await fetch(API + '/admin/' + path, { ...opts, headers: { 'x-tah-token': token, ...(opts.headers || {}) }, cache: 'no-store' });
+  if (r.status === 401 || r.status === 503) { token = ''; try { localStorage.removeItem('tah-admin'); } catch {} route(); throw new Error('auth'); }
+  return r;
+}
+async function blobUrl(path) { const r = await call(path); return r.ok ? URL.createObjectURL(await r.blob()) : null; }
+
+$('login').onsubmit = (e) => { e.preventDefault(); token = $('tok').value.trim(); try { localStorage.setItem('tah-admin', token); } catch {} route(); };
+
+async function showList() {
+  const r = await (await call('jobs')).json();
+  const rows = r.jobs.map(j => `<tr class="j" data-id="${j.id}"><td>${when(j.ts)}</td><td>${esc(j.maker)}</td><td>${esc(j.house)}</td>
+    <td><span class="chip s-${j.status}">${ST[j.status] || j.status}</span></td><td>${esc((j.reasons || [])[0] || '')}</td><td class="k">${j.files.length} f · ${j.runs}×</td></tr>`).join('');
+  $('list').innerHTML = `<table><thead><tr><th class="k">Aeg</th><th class="k">Tootja</th><th class="k">Maja</th><th class="k">Olek</th><th class="k">Põhjus</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+  $('list').querySelectorAll('tr.j').forEach(tr => tr.onclick = () => { location.hash = tr.dataset.id; });
+}
+
+let view = null;
+async function showOne(id) {
+  const d = await (await call('job/' + id)).json();
+  if (!d.ok) { location.hash = ''; return; }
+  const j = d.job;
+  $('one').innerHTML = `
+    <a href="#" class="k">← Järjekord</a>
+    <h1 style="margin-top:14px">${esc(j.maker)} · ${esc(j.house)}</h1>
+    <div><span class="chip s-${j.status}">${ST[j.status] || j.status}</span> <span class="k">${when(j.ts)} · ${j.runs}× ${j.gross ? '· ' + j.gross + ' m²' : ''}</span> <a href="mailto:${esc(j.email)}">${esc(j.email)}</a></div>
+    ${j.note ? `<p>${esc(j.note)}</p>` : ''}
+    ${j.reasons.length ? `<ul class="r">${j.reasons.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    <div class="btns">
+      <button id="pub" ${d.model && j.status !== 'published' ? '' : 'disabled'}>Avalda</button>
+      ${j.status === 'published' ? '<button id="unpub" class="ghost">Võta maha</button>' : ''}
+      <button id="rerun" class="ghost">Käivita uuesti</button>
+      <button id="rerunSpec" class="ghost">Käivita parandatud spec-iga</button>
+      ${d.specGiven ? '<button id="rerunRead" class="ghost">Loe joonised uuesti</button>' : ''}
+    </div>
+    <div class="msg" id="msg"></div>
+    <div class="grid">
+      <div>
+        <div class="viewer">${d.model ? '<canvas id="cv"></canvas>' : ''}</div>
+        <div class="checks" id="checks"></div>
+        <p class="files" id="files"></p>
+      </div>
+      <div><span class="k">Spec${d.specGiven ? ' (Eva parandus)' : ''}</span><textarea id="spec" spellcheck="false">${esc(d.spec ? JSON.stringify(d.spec, null, 1) : '')}</textarea></div>
+    </div>`;
+  const msg = (t) => { $('msg').textContent = t; };
+  const act = async (path, body) => {
+    msg('…');
+    const r = await call(path + '/' + id, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body || {}) });
+    const x = await r.json().catch(() => ({}));
+    if (x.ok) { msg('Tehtud.'); setTimeout(() => showOne(id), 600); } else msg(x.message || 'Ei õnnestunud.');
+  };
+  if ($('pub')) $('pub').onclick = () => act('publish');
+  if ($('unpub')) $('unpub').onclick = () => act('unpublish');
+  $('rerun').onclick = () => act('rerun');
+  if ($('rerunRead')) $('rerunRead').onclick = () => act('rerun', { spec: null });
+  $('rerunSpec').onclick = () => { let s; try { s = JSON.parse($('spec').value); } catch (e) { return msg('Spec ei ole korrektne JSON: ' + e.message); } act('rerun', { spec: s }); };
+  for (const n of d.checks) {
+    const u = await blobUrl(`file/${id}/out/checks/${encodeURIComponent(n)}`);
+    if (u) { const img = new Image(); img.src = u; img.alt = n; img.onclick = () => window.open(u); $('checks').appendChild(img); }
+  }
+  const links = [...j.files.map(f => [`in/${f.name}`, f.name]), ['out/log.txt', 'logi']];
+  for (const [p, label] of links) {
+    const a = document.createElement('a'); a.href = '#'; a.textContent = label;
+    a.onclick = async (e) => { e.preventDefault(); const u = await blobUrl(`file/${id}/${p.split('/').map(encodeURIComponent).join('/')}`); if (u) window.open(u); else msg('Faili pole.'); };
+    $('files').appendChild(a);
+  }
+  if (d.model) {
+    const u = await blobUrl(`file/${id}/out/model.glb`);
+    if (!window.TAHouse) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = '/a/tah-render-3.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    if (view) view.dispose();
+    view = TAHouse.create($('cv'), { mode: 'hero', textures: T });
+    view.setHouse({ src: u }).catch(() => msg('Mudel ei avane.'));
+  }
+}
+
+async function route() {
+  $('login').hidden = !!token; $('list').hidden = true; $('one').hidden = true;
+  if (!token) return;
+  const id = location.hash.slice(1);
+  try {
+    if (/^[a-z0-9]{12}$/.test(id)) { $('one').hidden = false; await showOne(id); }
+    else { $('list').hidden = false; if (view) { view.dispose(); view = null; } await showList(); }
+  } catch (e) { if (e.message !== 'auth') console.error(e); }
+}
+addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>

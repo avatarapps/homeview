@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Upload drawings – Try a House</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1B1D1C; --paper:#EEECE6; --accent:#A5532E; --line:#C9C5BA; --mute:#6A6E70; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 'Inter Tight', system-ui, sans-serif; }
+  a { color:var(--ink); }
+  header { border-bottom:1px solid var(--ink); }
+  .bar { max-width:1440px; margin:0 auto; height:56px; padding:0 clamp(16px,2.4vw,32px); display:flex; align-items:center; }
+  .logo { text-decoration:none; font:30px/1 'Instrument Serif', serif; letter-spacing:-0.015em; display:flex; align-items:flex-start; gap:5px; white-space:nowrap; }
+  .logo em { color:var(--accent); }
+  .logo span { font:9px 'IBM Plex Mono', monospace; letter-spacing:.04em; border:1px solid var(--ink); padding:2px 3px; margin-top:3px; }
+  main { max-width:720px; margin:0 auto; padding:clamp(28px,6vw,72px) clamp(16px,2.4vw,32px) 80px; }
+  h1 { font:400 clamp(40px,7vw,64px)/1 'Instrument Serif', serif; letter-spacing:-0.02em; margin:0 0 clamp(24px,4vw,40px); }
+  h1 em { color:var(--accent); }
+  form { display:grid; gap:18px; }
+  label { display:grid; gap:6px; }
+  .k { font:500 11px/1 'IBM Plex Mono', monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); }
+  input[type=text], input[type=email] { font:inherit; font-size:17px; padding:12px 14px; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:2px; width:100%; }
+  input:focus { outline:2px solid var(--ink); outline-offset:-1px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:560px) { .row { grid-template-columns:1fr; } }
+  .drop { border:1px dashed var(--ink); background:#F6F5F1; padding:28px 18px; text-align:center; cursor:pointer; display:grid; gap:6px; place-items:center; transition:background-color .2s; }
+  .drop.over { background:#F6DCCD; }
+  .drop b { font-weight:600; }
+  .drop small { color:var(--mute); font-size:13px; }
+  .files { list-style:none; margin:0; padding:0; display:grid; gap:6px; font-size:14px; }
+  .files li { display:flex; justify-content:space-between; gap:10px; border-bottom:1px solid var(--line); padding:6px 0; }
+  .files button { font:inherit; border:0; background:none; color:var(--mute); cursor:pointer; padding:0 4px; }
+  .go { font:inherit; font-size:16px; font-weight:600; background:var(--ink); color:var(--paper); border:0; padding:15px 20px; cursor:pointer; justify-self:start; transition:background-color .2s; }
+  .go:hover { background:var(--accent); }
+  .go:disabled { opacity:.5; cursor:default; }
+  .err { color:#B3261E; font-size:14px; min-height:1em; }
+  .hp { position:absolute; left:-9999px; }
+  .done p { font-size:18px; color:#44484A; margin:0 0 14px; }
+  .viewer { position:relative; height:min(62vh,560px); background:#E3E0D7; margin:0 calc(-1 * clamp(16px,2.4vw,32px)) 18px; }
+  .viewer canvas { position:absolute; inset:0; width:100%; height:100%; display:block; cursor:grab; }
+  .wide { max-width:1100px; }
+  .bar2 { height:2px; background:var(--line); overflow:hidden; margin-top:6px; }
+  .bar2 i { display:block; height:100%; width:0; background:var(--ink); transition:width .2s; }
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="/" aria-label="Try a House">Try <em>a</em> House<span>1:1</span></a></div></header>
+<main id="main">
+  <section id="up" hidden>
+    <h1>Your house, <em>tomorrow</em></h1>
+    <form id="f" novalidate>
+      <div class="row">
+        <label><span class="k">Company</span><input type="text" name="maker" autocomplete="organization" required maxlength="120"></label>
+        <label><span class="k">House</span><input type="text" name="house" required maxlength="120"></label>
+      </div>
+      <label><span class="k">E-mail</span><input type="email" name="email" autocomplete="email" required maxlength="200"></label>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div>
+        <span class="k">Drawings</span>
+        <div class="drop" id="drop" role="button" tabindex="0" style="margin-top:6px">
+          <b>PDF or IFC</b><small>Floor plans, elevations, sections</small>
+        </div>
+        <input id="pick" type="file" accept=".pdf,.ifc,application/pdf" multiple hidden>
+        <ul class="files" id="list" style="margin-top:10px"></ul>
+      </div>
+      <div class="err" id="err" role="alert"></div>
+      <button class="go" id="go" type="submit">Upload</button>
+      <div class="bar2" id="prog" hidden><i></i></div>
+    </form>
+  </section>
+  <section id="wait" class="done" hidden>
+    <h1 id="wt">Your house is <em>in the works</em></h1>
+    <p>Ready within one day. We email you when it is.</p>
+  </section>
+  <section id="ready" class="done" hidden>
+    <h1 id="rt"></h1>
+    <div class="viewer"><canvas id="cv"></canvas></div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const API = '/api/tah';
+const MAX_FILE = 24 * 1024 * 1024, MAX_TOTAL = 60 * 1024 * 1024;
+let files = [];
+
+function show(id) { for (const s of ['up', 'wait', 'ready']) $(s).hidden = s !== id; }
+function render() {
+  $('list').innerHTML = '';
+  files.forEach((f, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<span></span><span><span class="k"></span><button type="button" aria-label="Remove">×</button></span>`;
+    li.firstChild.textContent = f.name;
+    li.querySelector('.k').textContent = (f.size / 1048576).toFixed(1) + ' MB';
+    li.querySelector('button').onclick = () => { files.splice(i, 1); render(); };
+    $('list').appendChild(li);
+  });
+}
+function add(list) {
+  for (const f of list) {
+    if (!/\.(pdf|ifc)$/i.test(f.name)) continue;
+    if (!files.some(x => x.name === f.name && x.size === f.size)) files.push(f);
+  }
+  files = files.slice(0, 8); render(); $('err').textContent = '';
+}
+$('drop').onclick = () => $('pick').click();
+$('drop').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('pick').click(); } };
+$('pick').onchange = (e) => { add(e.target.files); e.target.value = ''; };
+['dragenter', 'dragover'].forEach(t => $('drop').addEventListener(t, (e) => { e.preventDefault(); $('drop').classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => $('drop').addEventListener(t, (e) => { e.preventDefault(); $('drop').classList.remove('over'); }));
+$('drop').addEventListener('drop', (e) => add(e.dataTransfer.files));
+
+$('f').onsubmit = (e) => {
+  e.preventDefault();
+  const fd = new FormData($('f')), err = $('err');
+  if (!fd.get('maker').trim() || !fd.get('house').trim()) return err.textContent = 'Company and house name.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fd.get('email').trim())) return err.textContent = 'Check the e-mail address.';
+  if (!files.length) return err.textContent = 'Add the drawings.';
+  if (files.some(f => f.size > MAX_FILE)) return err.textContent = 'One file is over 24 MB.';
+  if (files.reduce((a, f) => a + f.size, 0) > MAX_TOTAL) return err.textContent = 'Files over 60 MB in total.';
+  files.forEach(f => fd.append('files', f, f.name));
+  const xhr = new XMLHttpRequest();
+  $('go').disabled = true; $('prog').hidden = false; err.textContent = '';
+  xhr.upload.onprogress = (ev) => { if (ev.lengthComputable) $('prog').firstChild.style.width = (100 * ev.loaded / ev.total) + '%'; };
+  xhr.onload = () => {
+    let r = {}; try { r = JSON.parse(xhr.responseText); } catch {}
+    if (r.ok && r.id) { location.hash = r.id; try { localStorage.setItem('tah-last', r.id); } catch {} route(); }
+    else { err.textContent = r.message || 'Upload failed. Please try again.'; $('go').disabled = false; $('prog').hidden = true; }
+  };
+  xhr.onerror = () => { err.textContent = 'Upload failed. Please try again.'; $('go').disabled = false; $('prog').hidden = true; };
+  xhr.open('POST', API + '/upload'); xhr.send(fd);
+};
+
+const T = {
+  boards_v: '/a/be95b7388c5e58c7cd4f09610c027129.png', boards_v_n: '/a/95cac16a3c7a2425770b0cf291fc2213.png',
+  soffit: '/a/5627d76d2a7c2a17618d436374e36eaa.png', soffit_n: '/a/1707e97f6623d44f3a79ab3f000290a0.png',
+  plaster: '/a/85d4be5ca9d13f8b257fc8311caca698.png', plaster_n: '/a/24f7fdb4bde96d3c89d0c3b5f7bf8228.png',
+  seam: '/a/af99e5e950e97534be6d3386860fba6e.png', seam_n: '/a/799d8e60ed3ea5cb58ef2ce27054ac12.png',
+  deck: '/a/f53c245a69a85aab6adb9355ef1682a6.png', deck_n: '/a/cc4938275074664e2b3c52207146f113.png',
+  curtain: '/a/e8c46116f6a59f86d8945df58c655198.png',
+};
+let view = null, timer = 0;
+async function route() {
+  clearTimeout(timer);
+  const id = location.hash.slice(1);
+  if (!/^[a-z0-9]{12}$/.test(id)) return show('up');
+  let r = {}; try { r = await (await fetch(`${API}/job/${id}`, { cache: 'no-store' })).json(); } catch {}
+  if (!r.ok) return show('up');
+  if (r.status !== 'ready') {
+    $('wt').innerHTML = ''; $('wt').append(r.house + ' is '); const em = document.createElement('em'); em.textContent = 'in the works'; $('wt').append(em);
+    show('wait'); timer = setTimeout(route, 60000); return;
+  }
+  $('rt').textContent = r.house;
+  show('ready');
+  if (!view) {
+    await new Promise((res, rej) => { const s = document.createElement('script'); s.src = '/a/tah-render-3.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    view = TAHouse.create($('cv'), { mode: 'hero', textures: T });
+    $('cv').style.touchAction = 'pan-y';
+  }
+  view.setHouse({ src: r.model });
+}
+addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>

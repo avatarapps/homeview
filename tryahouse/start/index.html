@@ -211,7 +211,7 @@ async function route() {
   $('rt').textContent = house = r.house;
   show('ready');
   if (!view) {
-    await new Promise((res, rej) => { const s = document.createElement('script'); s.src = '/a/tah-render-3.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    await new Promise((res, rej) => { const s = document.createElement('script'); s.src = '/a/tah-render-3.js?v=3g'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
     view = TAHouse.create($('cv'), { mode: 'hero', textures: T });
     $('cv').style.touchAction = 'pan-y';
   }

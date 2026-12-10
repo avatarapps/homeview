@@ -103,14 +103,45 @@ function makeEnv(renderer, sunDir, o) {
   return rt.texture;
 }
 
-// soft footprint shadow under the house (ambient occlusion where it meets the ground)
+// soft contact shadow in the shape of the real footprint (an L-shaped house gets an L, not its bounding box)
 function contactShadow() {
-  const c = document.createElement('canvas'); c.width = c.height = 256;
-  const g = c.getContext('2d');
-  g.shadowColor = '#fff'; g.shadowBlur = 40; g.shadowOffsetX = 1000;
-  g.fillStyle = '#fff'; g.fillRect(56 - 1000, 56, 144, 144);
-  const t = new THREE.CanvasTexture(c);
-  return new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0x000000, alphaMap: t, transparent: true, opacity: 0.34, depthWrite: false }));
+  return new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.36, depthWrite: false }));
+}
+function footprintMask(meshes, foot) {
+  const m = 0.9, x0 = foot.min.x - m, z0 = foot.min.z - m, w = foot.max.x - foot.min.x + 2 * m, d = foot.max.z - foot.min.z + 2 * m;
+  const N = 256, px = N / Math.max(w, d), W = Math.max(8, Math.round(w * px)), H = Math.max(8, Math.round(d * px));
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'); g.fillStyle = g.strokeStyle = '#fff'; g.lineWidth = 2; g.lineJoin = 'round';
+  const v = new THREE.Vector3();
+  // walls are vertical, so from above they are lines: draw their edges, fill decks, then everything the
+  // outside cannot reach (flood fill from the border) is under the house
+  for (const o of meshes) {
+    const pos = o.geometry.attributes.position, idx = o.geometry.index, n = idx ? idx.count : pos.count;
+    const P = (i) => { v.fromBufferAttribute(pos, idx ? idx.getX(i) : i).applyMatrix4(o.matrixWorld); return [(v.x - x0) * px, (v.z - z0) * px]; };
+    g.beginPath();
+    for (let i = 0; i + 2 < n; i += 3) { const a = P(i), b = P(i + 1), e = P(i + 2); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(e[0], e[1]); g.closePath(); }
+    if (o.material.name === 'deck') g.fill(); else g.stroke();
+  }
+  const img = g.getImageData(0, 0, W, H), out = new Uint8Array(W * H), st = [];
+  const open = (i) => img.data[i * 4 + 3] < 40;
+  for (let x = 0; x < W; x++) { st.push(x, (H - 1) * W + x); }
+  for (let y = 0; y < H; y++) { st.push(y * W, y * W + W - 1); }
+  while (st.length) { const i = st.pop(); if (out[i] || !open(i)) continue; out[i] = 1; const x = i % W, y = (i / W) | 0;
+    if (x > 0) st.push(i - 1); if (x < W - 1) st.push(i + 1); if (y > 0) st.push(i - W); if (y < H - 1) st.push(i + W); }
+  const a = new Float32Array(W * H), t = new Float32Array(W * H);
+  for (let i = 0; i < W * H; i++) a[i] = out[i] ? 0 : 255;
+  // box blur (3 passes ~ gaussian), radius ~0.35 m: works the same in every browser
+  const r = Math.max(1, Math.round(0.35 * px));
+  for (let pass = 0; pass < 3; pass++) {
+    for (let y = 0; y < H; y++) { let acc = 0; for (let x = -r; x <= r; x++) acc += a[y * W + Math.min(W - 1, Math.max(0, x))];
+      for (let x = 0; x < W; x++) { t[y * W + x] = acc / (2 * r + 1); acc += a[y * W + Math.min(W - 1, x + r + 1)] - a[y * W + Math.max(0, x - r)]; } }
+    for (let x = 0; x < W; x++) { let acc = 0; for (let y = -r; y <= r; y++) acc += t[Math.min(H - 1, Math.max(0, y)) * W + x];
+      for (let y = 0; y < H; y++) { a[y * W + x] = acc / (2 * r + 1); acc += t[Math.min(H - 1, y + r + 1) * W + x] - t[Math.max(0, y - r) * W + x]; } }
+  }
+  for (let i = 0; i < W * H; i++) { const k = a[i] | 0; img.data[i * 4] = img.data[i * 4 + 1] = img.data[i * 4 + 2] = k; img.data[i * 4 + 3] = 255; }
+  g.putImageData(img, 0, 0);
+  const tex = new THREE.CanvasTexture(c);
+  return { tex, cx: x0 + w / 2, cz: z0 + d / 2, w, d };
 }
 
 const NOISE = `
@@ -168,12 +199,12 @@ class HouseView {
     r.toneMapping = THREE.ACESFilmicToneMapping;
     r.toneMappingExposure = this.o.exp ?? (this.dusk ? 0.9 : this.ar ? 0.7 : 0.66);
     r.shadowMap.enabled = true;
-    r.shadowMap.type = THREE.PCFShadowMap;   // PCF honours shadow.radius (soft edge); PCFSoft ignores it
+    r.shadowMap.type = THREE.VSMShadowMap;   // variance shadows: a wide, even penumbra like an overcast day, not a hard cut-out
     r.setClearColor(0x000000, 0);
     this.scene = new THREE.Scene();
     // sun (or the last of the evening sky)
     const sunAz = THREE.MathUtils.degToRad(this.dusk ? 150 : this.ar ? (this.o.sunAz ?? -55) : (this.o.sunAz ?? -40));
-    const sunEl = THREE.MathUtils.degToRad(this.dusk ? -4 : this.ar ? 40 : (this.o.sunEl ?? 33));
+    const sunEl = THREE.MathUtils.degToRad(this.dusk ? -4 : this.ar ? 40 : (this.o.sunEl ?? 50));
     this.sunDir = new THREE.Vector3(Math.sin(sunAz) * Math.cos(sunEl), Math.sin(sunEl), Math.cos(sunAz) * Math.cos(sunEl));
     this.scene.environment = makeEnv(r, this.sunDir, this.dusk ? { turbidity: 2, rayleigh: 3.2, dusk: true } : { turbidity: this.ar ? 6 : 3.5, rayleigh: 1.6 });
     this.scene.environmentIntensity = this.dusk ? 2.2 : this.ar ? 0.7 : (this.o.envI ?? 0.42);
@@ -181,13 +212,13 @@ class HouseView {
     this.lightDir = lightDir;
     const sun = this.sun = new THREE.DirectionalLight(this.dusk ? 0x9fb0d6 : 0xfff0dc, this.dusk ? 0.7 : this.ar ? 2.6 : (this.o.sunI ?? 5.2));
     sun.castShadow = !this.dusk;
-    sun.shadow.mapSize.set(this.hq ? 4096 : 2048, this.hq ? 4096 : 2048);
-    sun.shadow.bias = -0.0002; sun.shadow.normalBias = 0.015; sun.shadow.radius = this.hq ? 4 : 3;
+    sun.shadow.mapSize.set(1024, 1024);   // with VSM a coarser map + blur gives the soft edge
+    sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.02; sun.shadow.radius = 12; sun.shadow.blurSamples = 16;
     const sc = sun.shadow.camera; sc.left = -18; sc.right = 18; sc.top = 18; sc.bottom = -18; sc.near = 1; sc.far = 120;   // refitted to the house in setHouse
     this.scene.add(sun); this.scene.add(sun.target);
     if (this.dusk) this.scene.add(new THREE.HemisphereLight(0x6a7cb4, 0x1c1a16, 1.6));
     // ground: shadow catcher + footprint contact shadow
-    const ground = this.ground = new THREE.Mesh(new THREE.CircleGeometry(60, 64), new THREE.ShadowMaterial({ opacity: this.dusk ? 0.25 : this.ar ? 0.42 : 0.28, color: 0x1a1a14 }));
+    const ground = this.ground = new THREE.Mesh(new THREE.CircleGeometry(60, 64), new THREE.ShadowMaterial({ opacity: this.dusk ? 0.25 : this.ar ? 0.36 : 0.22, color: 0x1a1a14 }));
     ground.rotation.x = -Math.PI / 2; ground.position.y = 0.002; ground.receiveShadow = true;
     if (this.dusk) {
       // evening lawn that fades into the sky; catches the warm light from the windows
@@ -285,7 +316,7 @@ class HouseView {
     this.group.clear();
     this.lamps.forEach(l => this.scene.remove(l)); this.lamps = [];
     const root = g.scene.clone(true);
-    const foot = new THREE.Box3();
+    const foot = new THREE.Box3(), footMeshes = [];
     root.updateMatrixWorld(true);
     root.traverse(o => {
       if (o.isMesh) {
@@ -303,6 +334,7 @@ class HouseView {
         if (n === 'earth') { const m = o.material; m.map = null; m.normalMap = null; m.roughness = 1; m.metalness = 0; m.envMapIntensity = 0.4; m.needsUpdate = true; }
         if (n === 'paving') { o.visible = false; o.userData.drop = 1; }
         if (n === 'plinth' || n === 'wall') { o.geometry.computeBoundingBox(); foot.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)); }
+        if (['plinth', 'wall', 'garage', 'deck', 'door'].includes(n)) footMeshes.push(o);
       }
     });
     const drop = []; root.traverse(o => { if (o.userData.drop) drop.push(o); }); drop.forEach(o => o.parent.remove(o));
@@ -314,6 +346,9 @@ class HouseView {
     this.box = box;
     if (foot.isEmpty()) foot.copy(box);
     const fc = foot.getCenter(new THREE.Vector3()), fs = foot.getSize(new THREE.Vector3());
+    const fm = footprintMask(footMeshes, foot);
+    if (this.contact.material.alphaMap) this.contact.material.alphaMap.dispose();
+    this.contact.material.alphaMap = fm.tex; this.contact.material.needsUpdate = true;
     let holder = root;
     if (this.ar) {
       const c = box.getCenter(new THREE.Vector3());
@@ -326,8 +361,8 @@ class HouseView {
       this.sun.position.copy(this.lightDir).multiplyScalar(60).add(holder.position); this.sun.target.position.copy(holder.position);
       this.ground.position.set(holder.position.x, 0.002, holder.position.z);
       // contact shadow follows the house
-      this.contact.position.set(fc.x - c.x, 0.004, fc.z - c.z);
-      this.contact.scale.set(fs.x * 1.18, fs.z * 1.18, 1);
+      this.contact.position.set(fm.cx - c.x, 0.004, fm.cz - c.z);
+      this.contact.scale.set(fm.w, fm.d, 1);
       holder.add(this.contact);
     } else {
       this.group.add(root);
@@ -335,8 +370,8 @@ class HouseView {
       this.center = c;
       this.sun.position.copy(this.lightDir).multiplyScalar(60).add(c); this.sun.target.position.copy(c);
       this.ground.position.set(c.x, 0.002, c.z);
-      this.contact.position.set(fc.x, 0.004, fc.z);
-      this.contact.scale.set(fs.x * 1.18, fs.z * 1.18, 1);
+      this.contact.position.set(fm.cx, 0.004, fm.cz);
+      this.contact.scale.set(fm.w, fm.d, 1);
       if (this.contact.parent !== this.scene) this.scene.add(this.contact);
       if (!keep) { this.userMoved = false; this.resetCam(true); }
     }

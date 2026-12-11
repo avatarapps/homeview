@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Your account – Try a House</title>
+<!-- tryahouse.com/account/: the maker's account. No password: a link by e-mail (#t=…), then a 30-day session in this browser. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/legal.css">
+<style>
+  h1 em { color:var(--accent); }
+  form { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  input[type=email] { flex:1 1 260px; font:16px 'Inter Tight', sans-serif; padding:12px; border:1px solid var(--line); background:#F6F4EF; color:var(--ink); border-radius:0; }
+  .btn { font:500 15px 'Inter Tight', sans-serif; background:var(--ink); color:var(--paper); border:0; padding:13px 18px; cursor:pointer; text-decoration:none; display:inline-block; }
+  .btn.acc { background:var(--accent); color:#fff; }
+  .btn.ghost { background:transparent; color:var(--ink); border:1px solid var(--ink); }
+  .msg { font-size:14px; color:#44484A; min-height:1.4em; margin-top:10px; }
+  .plan { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; padding:16px 0; border-top:1px solid var(--ink); border-bottom:1px solid var(--line); margin-bottom:8px; }
+  .plan b { font-weight:500; }
+  ul.h { list-style:none; padding:0; margin:0 0 28px; }
+  ul.h li { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:12px 0; border-bottom:1px solid var(--line); }
+  ul.h a { font:400 26px/1.1 'Instrument Serif', serif; text-decoration:none; }
+  .tag { font:500 11px 'IBM Plex Mono', monospace; letter-spacing:.06em; text-transform:uppercase; color:#55595A; white-space:nowrap; }
+  .tag.live { color:var(--accent); }
+  .out { background:none; border:0; padding:0; font:13px 'Inter Tight', sans-serif; color:#55595A; text-decoration:underline; cursor:pointer; margin-top:24px; }
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="/">Try <em>a</em> House<span>1:1</span></a></div></header>
+<main id="m"></main>
+<footer><div class="bar">
+  <span>Second Sun OÜ · reg. 12818929 · Kõrkja tee 3, 74009 Viimsi, Estonia</span>
+  <span class="links"><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refunds/">Refunds</a><a href="mailto:hello@tryahouse.com">Contact</a></span>
+</div></footer>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const store = (v) => { try { if (v === null) localStorage.removeItem('tah-s'); else if (v) localStorage.setItem('tah-s', v); return localStorage.getItem('tah-s') || ''; } catch (e) { return v || ''; } };
+const post = (p, body, s) => fetch('/api/tah/' + p, { method: 'POST', headers: { 'content-type': 'application/json', ...(s ? { authorization: 'Bearer ' + s } : {}) }, body: JSON.stringify(body || {}) }).then(r => r.json()).catch(() => ({}));
+
+function signIn(note) {
+  $('#m').innerHTML = `<h1>Your <em>account</em></h1><p>${note || 'We’ll email you a link to sign in. No password.'}</p>
+    <form id="f"><input type="email" name="email" placeholder="you@company.com" autocomplete="email" required><button class="btn" type="submit">Email me a link</button></form><p class="msg" id="msg" role="status"></p>`;
+  $('#f').onsubmit = async (e) => {
+    e.preventDefault(); const email = e.target.email.value.trim();
+    $('#msg').textContent = 'Sending…';
+    const r = await post('login', { email });
+    $('#msg').textContent = r.ok ? `If ${email} has a house with us, a link is on its way. Check your inbox.` : (r.message || 'Could not send. Please try again.');
+  };
+}
+async function show() {
+  const s = store();
+  if (!s) return signIn();
+  const r = await fetch('/api/tah/account', { headers: { authorization: 'Bearer ' + s } }).then(r => r.json()).catch(() => ({}));
+  if (!r.ok) { store(null); return signIn(r.error === 'signin' ? 'Your sign-in has expired. We’ll email you a new link.' : ''); }
+  const p = r.plan && ['active', 'trialing', 'past_due'].includes(r.plan.status) ? r.plan : null;
+  const live = r.houses.filter(h => h.live).length;
+  $('#m').innerHTML = `<h1>Your <em>houses</em></h1>
+    <div class="plan">${p ? `<span><b>${p.houses} houses</b> · ${p.period === 'y' ? 'yearly' : 'monthly'} · ${live} of ${p.houses} live${p.ends ? ` · renews ${new Date(p.ends).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}${p.status === 'past_due' ? ' · <b>payment due</b>' : ''}</span>
+      <button class="btn ghost" type="button" id="bill">Billing</button>`
+      : `<span>No plan yet. Your houses are previews.</span><a class="btn acc" href="/go/${r.houses[0] ? '?h=' + r.houses[0].id : ''}">Go live</a>`}</div>
+    <ul class="h">${r.houses.map(h => `<li><a href="/h/${h.id}">${esc(h.house)}</a><span class="tag ${h.live ? 'live' : ''}">${esc(h.state)}</span></li>`).join('') || '<li>No houses yet. <a href="/start/" style="font:inherit">Upload drawings</a></li>'}</ul>
+    <a class="btn" href="/start/">Add a house</a>
+    <p class="msg" id="msg" role="status"></p>
+    <button class="out" type="button" id="out">Sign out (${esc(r.email)})</button>`;
+  if ($('#bill')) $('#bill').onclick = async () => { $('#msg').textContent = 'Opening billing…'; const x = await post('portal', {}, s); if (x.url) location.href = x.url; else $('#msg').textContent = x.message || 'Could not open billing.'; };
+  $('#out').onclick = () => { store(null); signIn(); };
+}
+(async () => {
+  const t = (location.hash.match(/^#t=(.+)$/) || [])[1];
+  if (t) {
+    history.replaceState(null, '', location.pathname);
+    const r = await post('session', { t });
+    if (r.ok) store(r.s); else return signIn('This link has expired. We’ll email you a new one.');
+  }
+  show();
+})();
+</script>
+</body>
+</html>

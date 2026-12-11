@@ -116,7 +116,7 @@ const id = location.pathname.split('/')[2] || '';
 const API = (p) => `/api/tah/${p}/${id}`;
 const LINK = `https://tryahouse.com/h/${id}`;
 const PRICE = () => `<b>Put this house on your website.</b> €149 a month, up to 5 houses.`;
-const goLive = (h) => `mailto:hello@tryahouse.com?subject=${encodeURIComponent('Go live: ' + h)}`;   // Stripe checkout comes here
+const goLive = () => `/go/?h=${id}`;   // plan → Stripe Checkout
 const NEED = { elevations: 'Add elevations', scale: 'Add a drawing with a scale', vector_pdf: 'Add the original PDF', file_type: 'Add a PDF or IFC file', drawings: 'Add drawings' };
 const CUBE = '<svg viewBox="0 0 24 24" width="WH" height="WH" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3z"/><path d="M4 7.3l8 4.5 8-4.5M12 11.8v9.4"/></svg>';
 const T = { boards_v:'be95b7388c5e58c7cd4f09610c027129.png', boards_v_n:'95cac16a3c7a2425770b0cf291fc2213.png', boards_h:'fb4bf990e70d5d85bf578a4a884a1231.png', boards_h_n:'72f6b16a113fa2ce9c4fc1bab11b7360.png',

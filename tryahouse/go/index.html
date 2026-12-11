@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Go live – Try a House</title>
+<!-- tryahouse.com/go/?h=<house id>: pick a plan → Stripe Checkout. From the house page's "Go live" or the account. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/legal.css">
+<style>
+  main { max-width:1100px; }
+  h1 em { color:var(--accent); font-style:italic; }
+  .lead { font-size:18px; color:#44484A; margin:-8px 0 28px; }
+  .per { display:inline-flex; border:1px solid var(--ink); margin-bottom:22px; }
+  .per button { font:500 14px 'Inter Tight', sans-serif; background:transparent; border:0; padding:10px 16px; cursor:pointer; color:var(--ink); }
+  .per button[aria-pressed=true] { background:var(--ink); color:var(--paper); }
+  .per small { font:11px 'IBM Plex Mono', monospace; letter-spacing:.04em; opacity:.75; margin-left:6px; }
+  .plans { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); }
+  .plan { padding:22px 20px 20px; border-left:1px solid var(--line); display:grid; gap:6px; align-content:start; }
+  .plan:first-child { border-left:0; padding-left:0; }
+  .plan .n { font:500 11px 'IBM Plex Mono', monospace; letter-spacing:.08em; }
+  .plan .p { font:400 clamp(40px,4vw,56px)/1 'Instrument Serif', serif; margin:6px 0 2px; }
+  .plan .s { font-size:13px; color:#55595A; min-height:2.6em; }
+  .plan button { margin-top:10px; justify-self:start; font:500 15px 'Inter Tight', sans-serif; background:var(--ink); color:var(--paper); border:0; padding:13px 18px; cursor:pointer; }
+  .plan button:hover { background:var(--accent); }
+  .plan button:disabled { opacity:.5; cursor:default; }
+  .inst { display:flex; gap:10px; align-items:flex-start; margin:22px 0 8px; font-size:15px; cursor:pointer; }
+  .inst input { width:18px; height:18px; margin:2px 0 0; accent-color:var(--accent); }
+  .inst span small { display:block; color:#55595A; font-size:13px; }
+  .more { font-size:15px; color:#44484A; margin-top:22px; }
+  .fine { font:11px/1.6 'IBM Plex Mono', monospace; color:#44484A; margin-top:18px; }
+  .msg { color:var(--accent); font-size:14px; min-height:1.4em; margin-top:10px; }
+  @media (max-width:760px) { .plans { grid-template-columns:1fr; } .plan, .plan:first-child { border-left:0; border-top:1px solid var(--line); padding:18px 0; } .plan:first-child { border-top:0; } }
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="/">Try <em>a</em> House<span>1:1</span></a></div></header>
+<main>
+<h1>Put your houses <em>on your website.</em></h1>
+<p class="lead">Every plan has every feature. Paste once; every new house and every change appears on its own.</p>
+<div class="per" role="group" aria-label="Billing period">
+  <button type="button" data-per="m" aria-pressed="true">Monthly</button>
+  <button type="button" data-per="y" aria-pressed="false">Yearly<small>2 months free</small></button>
+</div>
+<div class="plans" id="plans"></div>
+<label class="inst"><input type="checkbox" id="install"><span>We’ll install it for you — €99 one-off<small>We put the configurator on your website for you.</small></span></label>
+<p class="msg" id="msg" role="status"></p>
+<p class="more">More than 50 houses, several brands or something special? <a href="mailto:hello@tryahouse.com?subject=Try%20a%20House%20%E2%80%93%20custom%20plan">Let’s talk</a>.</p>
+<p class="fine">Prices excl. VAT · cancel any time · <a href="/terms/">Terms</a> · <a href="/refunds/">Refunds</a></p>
+</main>
+<footer><div class="bar">
+  <span>Second Sun OÜ · reg. 12818929 · Kõrkja tee 3, 74009 Viimsi, Estonia</span>
+  <span class="links"><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refunds/">Refunds</a><a href="mailto:hello@tryahouse.com">Contact</a></span>
+</div></footer>
+<script>
+const P = { 5: { m: 149, y: 1490 }, 15: { m: 299, y: 2990 }, 50: { m: 590, y: 5900 } };
+const house = (new URLSearchParams(location.search).get('h') || '').toLowerCase();
+let per = 'm';
+const $ = (s) => document.querySelector(s);
+const money = (n) => '€' + n.toLocaleString('en-US');
+function draw() {
+  $('#plans').innerHTML = Object.entries(P).map(([n, p]) => `<div class="plan"><span class="n">${n} HOUSES</span>
+    <span class="p">${money(p[per])}</span><span class="s">${per === 'm' ? 'per month' : 'per year'} · ${money(Math.round(p.m / n))} a house a month${per === 'y' ? ', 2 months free' : ''}</span>
+    <button type="button" data-n="${n}">Choose ${n} houses</button></div>`).join('');
+}
+document.querySelectorAll('.per button').forEach(b => b.onclick = () => {
+  per = b.dataset.per; document.querySelectorAll('.per button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw();
+});
+$('#plans').onclick = async (e) => {
+  const b = e.target.closest('button[data-n]'); if (!b) return;
+  const btns = document.querySelectorAll('.plan button'); btns.forEach(x => x.disabled = true);
+  $('#msg').textContent = 'Opening secure payment…';
+  let s = ''; try { s = localStorage.getItem('tah-s') || ''; } catch (err) {}
+  try {
+    const r = await fetch('/api/tah/checkout', { method: 'POST', headers: { 'content-type': 'application/json', ...(s ? { authorization: 'Bearer ' + s } : {}) },
+      body: JSON.stringify({ id: /^[a-z0-9]{8,12}$/.test(house) ? house : undefined, houses: Number(b.dataset.n), period: per, install: $('#install').checked }) });
+    const d = await r.json().catch(() => ({}));
+    if (d.ok && d.url) { location.href = d.url; return; }
+    $('#msg').textContent = d.message || 'Could not open payment. Please try again.';
+  } catch (err) { $('#msg').textContent = 'Could not open payment. Please check your connection.'; }
+  btns.forEach(x => x.disabled = false);
+};
+draw();
+</script>
+</body>
+</html>

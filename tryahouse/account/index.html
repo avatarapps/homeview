@@ -27,6 +27,16 @@
   ul.h a { font:400 26px/1.1 'Instrument Serif', serif; text-decoration:none; }
   .tag { font:500 11px 'IBM Plex Mono', monospace; letter-spacing:.06em; text-transform:uppercase; color:#55595A; white-space:nowrap; }
   .tag.live { color:var(--accent); }
+  .site { margin-top:40px; padding-top:18px; border-top:1px solid var(--ink); display:grid; gap:12px; }
+  .site .k { margin:0; }
+  .site h2 { font:400 34px/1.05 'Instrument Serif', serif; letter-spacing:-.01em; margin:0; text-transform:none; }
+  .site textarea, .site input { width:100%; font:12px/1.5 'IBM Plex Mono', monospace; padding:10px; border:1px solid var(--line); background:#F6F4EF; color:var(--ink); border-radius:0; }
+  .site textarea { height:96px; resize:none; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .row input { flex:1 1 240px; width:auto; font:15px 'Inter Tight', sans-serif; }
+  .sm { font:500 14px 'Inter Tight', sans-serif; padding:10px 14px; }
+  .links a { font-size:14px; }
+  .guides { font-size:14px; color:#44484A; margin:0; padding-left:0; list-style:none; display:grid; gap:4px; }
   .out { background:none; border:0; padding:0; font:13px 'Inter Tight', sans-serif; color:#55595A; text-decoration:underline; cursor:pointer; margin-top:24px; }
 </style>
 </head>
@@ -66,10 +76,34 @@ async function show() {
       : `<span>No plan yet. Your houses are previews.</span><a class="btn acc" href="/go/${r.houses[0] ? '?h=' + r.houses[0].id : ''}">Go live</a>`}</div>
     <ul class="h">${r.houses.map(h => `<li><a href="/h/${h.id}">${esc(h.house)}</a><span class="tag ${h.live ? 'live' : ''}">${esc(h.state)}</span></li>`).join('') || '<li>No houses yet. <a href="/start/" style="font:inherit">Upload drawings</a></li>'}</ul>
     <a class="btn" href="/start/">Add a house</a>
+    ${p && r.site ? `<section class="site">
+      <p class="k">On your website</p>
+      <h2>Paste once. Every new house and every change appears on its own.</h2>
+      <textarea readonly id="code" aria-label="Code for your website">${esc(r.site.snippet)}</textarea>
+      <div class="row"><button class="btn sm" type="button" id="copy">Copy code</button><button class="btn ghost sm" type="button" id="mail">Email setup instructions</button></div>
+      <form class="row" id="send" hidden><input type="email" name="to" placeholder="Send to: email" required><button class="btn sm" type="submit">Send</button></form>
+      <p class="k" style="margin-top:10px">Or link a button to</p>
+      <div class="row"><input readonly value="${esc(r.site.page)}" aria-label="Link"><button class="btn ghost sm" type="button" data-copy="${esc(r.site.page)}">Copy link</button></div>
+      ${r.site.links.length > 1 ? `<div class="links">${r.site.links.map(l => `<div class="row"><input readonly value="${esc(l.url)}" aria-label="${esc(l.house)}"><button class="btn ghost sm" type="button" data-copy="${esc(l.url)}">${esc(l.house)}</button></div>`).join('')}</div>` : ''}
+      <ul class="guides">
+        <li><b>WordPress</b> · add a “Custom HTML” block, paste, Update.</li>
+        <li><b>Wix</b> · Add → Embed Code → Embed HTML, paste, make it full width, Publish.</li>
+        <li><b>Squarespace</b> · add a Code block, paste, Save.</li>
+        <li><b>Webflow</b> · add a Code Embed, paste, Publish.</li>
+      </ul>
+      <p class="k" style="margin-top:10px">Your websites</p>
+      <form class="row" id="doms"><input name="d" value="${esc(r.site.domains.join(', '))}" aria-label="Your websites"><button class="btn ghost sm" type="submit">Save</button></form>
+    </section>` : ''}
     <p class="msg" id="msg" role="status"></p>
     <button class="out" type="button" id="out">Sign out (${esc(r.email)})</button>`;
   if ($('#bill')) $('#bill').onclick = async () => { $('#msg').textContent = 'Opening billing…'; const x = await post('portal', {}, s); if (x.url) location.href = x.url; else $('#msg').textContent = x.message || 'Could not open billing.'; };
   $('#out').onclick = () => { store(null); signIn(); };
+  const copy = async (t, b) => { try { await navigator.clipboard.writeText(t); const o = b.textContent; b.textContent = 'Copied ✓'; setTimeout(() => { b.textContent = o; }, 1800); } catch (e) { prompt('Copy:', t); } };
+  if ($('#copy')) $('#copy').onclick = (e) => copy($('#code').value, e.target);
+  document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy(b.dataset.copy, b));
+  if ($('#mail')) $('#mail').onclick = () => { $('#send').hidden = false; $('#send').to.focus(); };
+  if ($('#send')) $('#send').onsubmit = async (e) => { e.preventDefault(); $('#msg').textContent = 'Sending…'; const x = await post('instructions', { to: e.target.to.value.trim() }, s); $('#msg').textContent = x.ok ? 'Sent.' : (x.message || 'Could not send.'); };
+  if ($('#doms')) $('#doms').onsubmit = async (e) => { e.preventDefault(); const x = await post('domains', { domains: e.target.d.value }, s); if (x.ok) { e.target.d.value = x.domains.join(', '); $('#msg').textContent = 'Saved.'; } else $('#msg').textContent = x.message || 'Could not save.'; };
 }
 (async () => {
   const t = (location.hash.match(/^#t=(.+)$/) || [])[1];

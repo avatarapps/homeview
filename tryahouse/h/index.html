@@ -36,6 +36,10 @@ button{font:inherit;color:inherit}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .6s ease}
 .stage.on canvas{opacity:1}
 .hint{position:absolute;right:14px;top:12px;color:var(--ink2)}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:1px solid var(--line);background:rgba(246,244,239,.85);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.nav.prev{left:14px}.nav.next{right:14px}
+.count{position:absolute;right:14px;bottom:12px;color:var(--ink2)}
+@media (hover:hover){.nav:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}}
 .made{position:absolute;left:14px;bottom:12px;display:flex;align-items:center;gap:8px;color:var(--ink2);text-decoration:none;font-size:12px}
 .made svg{opacity:.8}
 .side{flex:0 0 clamp(340px,26vw,420px);display:flex;flex-direction:column;gap:16px;overflow:auto;padding:4px 2px 4px 0}
@@ -112,9 +116,11 @@ form textarea{min-height:48px;resize:vertical}
 <script>
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const id = location.pathname.split('/')[2] || '';
+// /h/<id> = one house (preview or live); /m/<slug>/ = the maker's page for their website: all live houses, arrows between them
+const MK = (location.pathname.match(/^\/m\/([a-z0-9]{6,12})/) || [])[1] || '';
+let id = MK ? '' : location.pathname.split('/')[2] || '';
 const API = (p) => `/api/tah/${p}/${id}`;
-const LINK = `https://tryahouse.com/h/${id}`;
+let LINK = `https://tryahouse.com/h/${id}`;
 const PRICE = () => `<b>Put this house on your website.</b> €149 a month, up to 5 houses.`;
 const goLive = () => `/go/?h=${id}`;   // plan → Stripe Checkout
 const NEED = { elevations: 'Add elevations', scale: 'Add a drawing with a scale', vector_pdf: 'Add the original PDF', file_type: 'Add a PDF or IFC file', drawings: 'Add drawings' };
@@ -132,14 +138,23 @@ const TOUCH = matchMedia('(pointer: coarse)').matches;
 const ev = (s) => { try { window.tahEv && tahEv('h-' + s, id); } catch (e) {} };
 
 let timer = 0;
+async function loadMaker() {
+  let d = {};
+  try { d = await (await fetch(`/api/tah/maker/${MK}`, { cache: 'no-store' })).json(); } catch (e) {}
+  if (!d.ok) return page(`<h1>Not <em>found</em></h1><p>This link doesn’t lead to any houses.</p>`);
+  if (!d.houses.length) return page(`<h1>Coming <em>soon</em></h1><p>These houses are not online yet.</p>`);
+  document.title = `${(d.brand && d.brand.name) || d.maker} · houses in 3D`;
+  boot({ status: 'live', brand: d.brand, maker: d.maker }, d.houses);
+}
 async function load() {
+  if (MK) return loadMaker();
   clearTimeout(timer);
   let d = {};
   try { d = await (await fetch(API('house'), { cache: 'no-store' })).json(); } catch (e) {}
   if (d.status === 'moved' && d.id) { location.replace('/h/' + d.id); return; }
   if (!d.ok) return page(`<h1>Not <em>found</em></h1><p>This link doesn’t lead to a house.</p>`);
   document.title = `${d.house} · ${(d.brand && d.brand.name) || d.maker || 'Try a House'}`;
-  if (d.status === 'ready' || d.status === 'live') return boot(d);
+  if (d.status === 'ready' || d.status === 'live') return boot(d, [{ id: d.id, house: d.house, area: d.area, model: d.model }]);
   if (d.status === 'ended') return page(`<h1>This preview has <em>ended</em></h1><p>${PRICE(d.house)}</p><a class="st-go acc" href="${goLive(d.house)}">Go live</a>`);
   if (d.status === 'extra') return page(`<h1>Your free house is <em>${esc(d.free ? d.free.house : '')}</em></h1><p>Want more houses? We’ll be in touch.</p>` +
     (d.free ? `<a class="st-go" href="/h/${esc(d.free.id)}">See ${esc(d.free.house)}</a>` : ''));
@@ -191,10 +206,13 @@ function applyBrand(b) {
 
 const s = { facade: 'wood', mat: 'boards_v', roof: 'black' };
 const cfg = () => ({ facade: F[s.facade][1], facadeMat: s.mat, roof: R[s.roof][1], roofMat: 'seam' });
-let view = null, D = null;
+let view = null, D = null, LIST = [], CUR = 0;
 
-function boot(d) {
-  D = d;
+function boot(d, list) {
+  D = d; LIST = list;
+  const want = decodeURIComponent(location.hash.slice(1));
+  CUR = Math.max(0, list.findIndex(x => x.slug === want));
+  const h0 = list[CUR];
   const live = d.status === 'live';
   document.body.className = live ? 'live' : '';
   const logo = applyBrand(d.brand);
@@ -208,12 +226,13 @@ function boot(d) {
   </div>`}
   <main class="pg">
     <section class="stage" id="stage">
-      <canvas id="cv" aria-label="${esc(d.house)}, 3D model" role="img"></canvas>
+      <canvas id="cv" aria-label="3D model of the house" role="img"></canvas>
       <span class="hint mono">${TOUCH ? 'Drag to turn · pinch to zoom' : 'Drag to turn · scroll to zoom'}</span>
-      <a class="made" href="https://tryahouse.com/?ref=${encodeURIComponent(id)}" target="_blank" rel="noopener">${CUBE.replace(/WH/g, 14)}Made with Try a House</a>
+      ${list.length > 1 ? `<button class="nav prev" type="button" id="prev" aria-label="Previous house">←</button><button class="nav next" type="button" id="next" aria-label="Next house">→</button><span class="count mono" id="count"></span>` : ''}
+      <a class="made" href="https://tryahouse.com/?ref=${encodeURIComponent(MK || id)}" target="_blank" rel="noopener">${CUBE.replace(/WH/g, 14)}Made with Try a House</a>
     </section>
     <aside class="side">
-      <div>${logo}<h1>${esc(d.house)}</h1>${d.area ? `<div class="meta mono">${Math.round(d.area)} m²</div>` : ''}</div>
+      <div>${logo}<h1 id="hname"></h1><div class="meta mono" id="hmeta"></div></div>
       ${live ? '' : `<div class="note"><p>These options are examples. You choose every cladding, colour and roof your buyers can pick, add your own, and hide what you don’t sell.</p></div>`}
       <div class="grp"><div class="lab"><span class="mono">Facade</span><span class="val" id="fv"></span></div><div class="sws" id="fac"></div></div>
       <div class="grp"><div class="lab"><span class="mono">Cladding</span></div><div class="seg" id="mat"></div></div>
@@ -238,6 +257,9 @@ function boot(d) {
   $('#roof').onclick = (e) => { const k = e.target.dataset.k; if (k) { s.roof = k; ui(); view && view.applyConfig(cfg()); } };
   $('#mat').onclick = (e) => { const k = e.target.dataset.k; if (k) { s.mat = k; ui(); view && view.applyConfig(cfg()); } };
   if ($('#share')) $('#share').onclick = share;
+  if ($('#prev')) { $('#prev').onclick = () => go(CUR - 1); $('#next').onclick = () => go(CUR + 1); }
+  addEventListener('hashchange', () => { const i = LIST.findIndex(x => x.slug === decodeURIComponent(location.hash.slice(1))); if (i >= 0 && i !== CUR) go(i); });
+  name();
   $('#ar').onclick = startAR;
   $('#q').onsubmit = send;
   setupAR();
@@ -246,9 +268,30 @@ function boot(d) {
   js.onload = () => {
     view = TAHouse.create($('#cv'), { mode: 'hero', textures: T, zoomable: true, horizonY: 0.47, onFrame: () => $('#stage').classList.add('on') });
     view.applyConfig(cfg());
-    view.setHouse({ src: d.model, az: -30, frame: '#1C1D1F', fascia: '#2A2D31', door: '#1C1D1F', deck: '#C79F76', name: d.house }).catch(() => {});
+    put();
   };
   document.head.appendChild(js);
+}
+// the house on show: name, area, link, and the model
+function name() {
+  const h = LIST[CUR];
+  id = h.id; LINK = MK ? `https://tryahouse.com/m/${MK}/${h.slug ? '#' + h.slug : ''}` : `https://tryahouse.com/h/${h.id}`;
+  $('#hname').textContent = h.house;
+  $('#hmeta').textContent = h.area ? `${Math.round(h.area)} m²` : '';
+  if ($('#count')) $('#count').textContent = `${CUR + 1} / ${LIST.length}`;
+  if (MK) document.title = `${h.house} · ${(D.brand && D.brand.name) || D.maker}`;
+}
+function put() {
+  const h = LIST[CUR];
+  $('#stage').classList.remove('on');
+  view.setHouse({ src: h.model, az: -30, frame: '#1C1D1F', fascia: '#2A2D31', door: '#1C1D1F', deck: '#C79F76', name: h.house }).catch(() => {});
+}
+function go(i) {
+  CUR = (i + LIST.length) % LIST.length;
+  if (MK) history.replaceState(null, '', '#' + LIST[CUR].slug);
+  name(); if (view) put();
+  const f = $('#q'); if (f) { $('.ask').disabled = false; $('.ask').textContent = 'Send with my choices'; $('#fmsg').textContent = ''; }
+  ev('open');
 }
 function ui() {
   $('#fac').innerHTML = Object.keys(F).map(k => `<button class="sw" type="button" aria-label="${F[k][0]}" aria-pressed="${k === s.facade}" data-k="${k}" style="background:${F[k][1]}"></button>`).join('');
@@ -282,7 +325,7 @@ async function startAR() {
     a.appendChild(document.createElement('img')); a.click();
     return;
   }
-  if (webar) webar.startWebAR({ lang: 'en', title: D.house, distance: 10, getModel: () => view.exportGLB() }).catch(() => {});
+  if (webar) webar.startWebAR({ lang: 'en', title: LIST[CUR].house, distance: 10, getModel: () => view.exportGLB() }).catch(() => {});
 }
 let qrLib = null;
 async function showQR() {
@@ -294,7 +337,7 @@ async function showQR() {
   const o = document.createElement('div'); o.className = 'qr';
   o.innerHTML = `<div class="box" role="dialog" aria-label="View on my plot"><button class="x" type="button" aria-label="Close">×</button>
     <h2>Scan with your <em>phone</em></h2><div class="code"><svg viewBox="-2 -2 ${n + 4} ${n + 4}" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${n + 4}" height="${n + 4}" fill="#fff"/><path d="${p}" fill="#1B1D1C"/></svg></div>
-    <span class="mono" style="color:var(--ink2)">${esc(D.house)} on your own plot</span></div>`;
+    <span class="mono" style="color:var(--ink2)">${esc(LIST[CUR].house)} on your own plot</span></div>`;
   const close = () => { o.remove(); removeEventListener('keydown', key); };
   const key = (e) => { if (e.key === 'Escape') close(); };
   o.onclick = (e) => { if (e.target === o || e.target.classList.contains('x')) close(); };
@@ -308,7 +351,7 @@ async function send(e) {
   const contact = String(f.get('contact') || '').trim();
   if (!String(f.get('name') || '').trim()) { msg.textContent = 'Please add your name.'; $('[name=name]').focus(); return; }
   if (!/^\S+@\S+\.\S+$/.test(contact) && !/^[+()\d][\d\s()+.\-]{5,}$/.test(contact)) { msg.textContent = 'Please add your e-mail or phone.'; $('[name=contact]').focus(); return; }
-  const meta = { house: D.house, name: f.get('name'), contact, info: f.get('info'), website: f.get('website'), link: LINK,
+  const meta = { house: LIST[CUR].house, name: f.get('name'), contact, info: f.get('info'), website: f.get('website'), link: LINK,
     summary: [['Facade', F[s.facade][0]], ['Cladding', M[s.mat]], ['Roof', R[s.roof][0]]] };
   const body = new FormData(); body.append('meta', JSON.stringify(meta));
   btn.disabled = true; btn.textContent = 'Sending…'; msg.textContent = '';

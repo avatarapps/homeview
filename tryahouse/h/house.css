@@ -1,0 +1,28 @@
+/* tryahouse.com/h/<id>: the house page. Try a House look (demo.css) + the manufacturer's own brand when we have it */
+@import url('/demo/demo.css');
+header { flex-wrap:wrap; }
+.owner-bar { flex:1 1 100%; order:-1; margin:-12px calc(-1 * clamp(16px,2.4vw,32px)) 8px; position:relative; z-index:5; display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px; padding:10px clamp(16px,2.4vw,32px); background:var(--ink); color:var(--bg); font-size:14px; }
+.owner-bar .tag { font:500 10.5px/1 'IBM Plex Mono', monospace; letter-spacing:.08em; text-transform:uppercase; opacity:.8; }
+.owner-bar .pitch { flex:1 1 320px; min-width:0; }
+.owner-bar .pitch b { font-weight:600; }
+.owner-bar .acts { display:flex; gap:10px; }
+.owner-bar button, .owner-bar a.btn { font:inherit; font-size:14px; font-weight:500; cursor:pointer; padding:9px 14px; border:1px solid var(--bg); background:transparent; color:var(--bg); text-decoration:none; white-space:nowrap; }
+.owner-bar a.btn.go { background:var(--accent); border-color:var(--accent); color:#fff; }
+.owner-note { border:1px dashed var(--ink); background:#F6F5F1; padding:14px 16px; margin:14px 0 4px; font-size:14px; line-height:1.5; }
+.owner-note .tag { display:block; font:500 10.5px/1 'IBM Plex Mono', monospace; letter-spacing:.08em; color:var(--accent); margin-bottom:6px; }
+.owner-note label { display:inline-block; margin-top:8px; font-weight:500; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.owner-note input { display:none; }
+.inquiry-note { margin:0 0 6px; font:500 11px/1.5 'IBM Plex Mono', monospace; letter-spacing:.03em; color:var(--accent); }
+.brand-logo { flex:0 0 auto; display:flex; align-items:center; max-width:180px; }
+.brand-logo img { display:block; max-height:36px; max-width:180px; width:auto; }
+@media (max-width:700px) { .owner-bar .pitch { flex-basis:100%; } .brand-logo img { max-height:28px; max-width:120px; } }
+/* the buyer's inquiry form, Try a House look */
+.quote { padding:28px clamp(16px,2.4vw,32px) 44px; border-top:1px solid var(--ink); background:rgba(238,236,230,.97); }
+.quote h2 { font:400 34px/1 'Instrument Serif', serif; letter-spacing:-0.01em; margin:0 0 8px; }
+.quote label { color:var(--muted); font:500 11px/1.3 'IBM Plex Mono', monospace; letter-spacing:.05em; text-transform:uppercase; }
+.quote input, .quote select, .quote textarea { border-radius:0; border-color:var(--line); font:15px/1.4 'Inter Tight', sans-serif; text-transform:none; letter-spacing:0; color:var(--ink); }
+.quote .flabel { font:500 11px/1.3 'IBM Plex Mono', monospace; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); }
+.quote .file-btn { border-radius:0; background:#F6F5F1; color:var(--ink); border:1px solid var(--line); font:500 14px/1 'Inter Tight', sans-serif; padding:11px 14px; }
+.primary { border-radius:0; background:var(--ink); color:var(--bg); font:500 15px/1 'Inter Tight', sans-serif; padding:14px 18px; justify-self:start; }
+@media (hover: hover) { .primary:hover { background:var(--accent); } .quote .file-btn:hover { background:#F6DCCD; } }
+@media (max-width:700px) { .owner-bar { margin:-10px -12px 8px -16px; } }

@@ -129,4 +129,9 @@ export const TEXTS = {
   none: 'ei',
   mood: 'Valgus',
   moods: ['Päev', 'Õhtu'],
+  fName: 'Nimi', fEmail: 'E-post', fPhone: 'Telefon (soovi korral)', fPlot: 'Krundi asukoht', fPlotPh: 'aadress või katastritunnus',
+  fStage: 'Valmidusaste', fWhen: 'Millal soovid ehitada?', fPhotos: 'Pildid krundilt', fAddPhotos: '+ Lisa pildid',
+  fInfo: 'Lisainfo', fInfoPh: 'nt soovin saunat, laiemat terrassi …',
+  sending: 'Saadan…', sentBtn: 'Päring saadetud ✓', sendFail: 'Saatmine ebaõnnestus. Proovi uuesti.',
+  sendFailNet: 'Saatmine ebaõnnestus – kontrolli internetiühendust ja proovi uuesti.',
 };

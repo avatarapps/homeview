@@ -111,7 +111,8 @@ async function showOne(id) {
   $('one').innerHTML = `
     <a href="#" class="k">← Järjekord</a>
     <h1 style="margin-top:14px">${esc(j.maker)} · ${esc(j.house)}</h1>
-    <div><span class="chip s-${j.status}">${ST[j.status] || j.status}</span> <span class="k">${when(j.ts)} · ${j.runs}× ${j.gross ? '· ' + j.gross + ' m²' : ''}</span> <a href="mailto:${esc(j.email)}">${esc(j.email)}</a></div>
+    <div><span class="chip s-${j.status}">${ST[j.status] || j.status}</span> <span class="k">${when(j.ts)} · ${j.runs}× ${j.gross ? '· ' + j.gross + ' m²' : ''}</span> <a href="mailto:${esc(j.email)}">${esc(j.email)}</a>${j.website ? ` · <a href="https://${esc(j.website)}" target="_blank" rel="noopener">${esc(j.website)}</a>` : ''}</div>
+    <div class="k" style="margin-top:8px"><a href="/h/${j.id}" target="_blank" rel="noopener">Ostja vaade</a>${j.okey ? ` · <a href="/h/${j.id}?o=${esc(j.okey)}" target="_blank" rel="noopener">Tootja vaade</a>` : ''}${j.pub ? ` · prooviaeg ${new Date(j.pub + 7 * 864e5).toLocaleDateString('et-EE')}` : ''}${j.paid ? ' · makstud' : ''}</div>
     ${j.note ? `<p>${esc(j.note)}</p>` : ''}
     ${j.reasons.length ? `<ul class="r">${j.reasons.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     <div class="btns">
@@ -166,7 +167,7 @@ async function route() {
   if (needLogin) return;
   const id = location.hash.slice(1);
   try {
-    if (/^[a-z0-9]{12}$/.test(id)) { $('one').hidden = false; await showOne(id); }
+    if (/^[a-z0-9]{8,12}$/.test(id)) { $('one').hidden = false; await showOne(id); }
     else { $('list').hidden = false; if (view) { view.dispose(); view = null; } await showList(); }
   } catch (e) { if (e.message !== 'auth') console.error(e); }
 }

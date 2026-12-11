@@ -95,15 +95,16 @@ ${TAH ? `<model-viewer id="mv" class="tah">
 <section class="quote" id="pakkumine"${C.quote === false ? ' hidden' : ''}>
   <h2>${esc(T.askQuote)}</h2>
   <form id="qform">
-    <label>Nimi<input name="nimi" required autocomplete="name"></label>
-    <label>E-post<input name="email" type="email" required autocomplete="email"></label>
-    <label>Telefon (soovi korral)<input name="tel" type="tel" autocomplete="tel"></label>
-    <label>Krundi asukoht<input name="krunt" placeholder="aadress või katastritunnus"></label>
-    <label>Valmidusaste<select name="valmidus">${opts(T.stages)}</select></label>
-    <label>Millal soovid ehitada?<select name="aeg">${opts(T.timings)}</select></label>
-    <div class="files"><span class="flabel">Pildid krundilt</span><label class="secondary file-btn">+ Lisa pildid<input name="pildid" type="file" accept="image/*" multiple></label></div>
+    ${C.inquiryNote ? `<p class="inquiry-note">${esc(C.inquiryNote)}</p>` : ''}
+    <label>${esc(T.fName)}<input name="nimi" required autocomplete="name"></label>
+    <label>${esc(T.fEmail)}<input name="email" type="email" required autocomplete="email"></label>
+    <label>${esc(T.fPhone)}<input name="tel" type="tel" autocomplete="tel"></label>
+    <label>${esc(T.fPlot)}<input name="krunt" placeholder="${esc(T.fPlotPh)}"></label>
+    <label>${esc(T.fStage)}<select name="valmidus">${opts(T.stages)}</select></label>
+    <label>${esc(T.fWhen)}<select name="aeg">${opts(T.timings)}</select></label>
+    <div class="files"><span class="flabel">${esc(T.fPhotos)}</span><label class="secondary file-btn">${esc(T.fAddPhotos)}<input name="pildid" type="file" accept="image/*" multiple></label></div>
     <div id="thumbs"></div>
-    <label>Lisainfo<textarea name="info" rows="3" placeholder="nt soovin saunat, laiemat terrassi …"></textarea></label>
+    <label>${esc(T.fInfo)}<textarea name="info" rows="3" placeholder="${esc(T.fInfoPh)}"></textarea></label>
     <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <button class="primary" type="submit">${esc(T.askQuote)}</button>
     <div class="sub" id="qmsg"></div>
@@ -129,8 +130,10 @@ const find = (k, id) => OPTIONS[k].find(o => o.id === id);
 const colourOf = k => state.custom[k] ?? find(k, state[k] ?? OPTIONS[k][0].id)?.hex ?? (k === 'facadeColor' ? '#2C3243' : colourOf('facadeColor'));
 const hasExtra = id => house.extras.includes(id) && state[id];
 const hasGarage = () => (house.garage || []).includes(state.size);
-const glbName = () => `${house.id}${state.size}_c${+hasExtra('carport')}_p${+hasExtra('panels')}_m${state.muntins === 'jah' ? 1 : 0}`;
-const glbUrl = n => new URL(`${n}.glb?v=${BUILD}`, FILES).href;
+// house.glb: one finished model (Try a House pipeline) instead of the size/extras/muntins variants
+const houseTitle = sz => sz && sz.short ? `${house.name} ${sz.short} m²` : house.name;   // a pipeline house may have no area
+const glbName = () => house.glb ? house.id : `${house.id}${state.size}_c${+hasExtra('carport')}_p${+hasExtra('panels')}_m${state.muntins === 'jah' ? 1 : 0}`;
+const glbUrl = n => { const h = HOUSES.find(x => x.id === n && x.glb); return h ? new URL(h.glb, PAGE).href : new URL(`${n}.glb?v=${BUILD}`, FILES).href; };
 
 async function setTex(m, base, normal = true) {
   if (!m) return;
@@ -362,7 +365,7 @@ const labelOf = k => (C.labels || {})[k] || GROUPS.find(g => g.key === k).label;
 const SUMMARY = ['facadeMat','facadeColor','roofMat','roofColor','frame','muntins','door','fascia','deck'].filter(k => !HIDDEN.has(k));
 function summaryRows() {
   const sz = find('size', state.size);
-  const rows = [[T.houseRow, `${house.name} ${sz.short} m²` + (sz.brutto ? ` – ${T.areaA} ${sz.brutto} m²` : '') + (sz.netto ? `, ${T.areaB} ${sz.netto} m²` : '') + (hasGarage() ? T.withGarage : '')]];
+  const rows = [[T.houseRow, `${houseTitle(sz)}` + (sz.brutto ? ` – ${T.areaA} ${sz.brutto} m²` : '') + (sz.netto ? `, ${T.areaB} ${sz.netto} m²` : '') + (hasGarage() ? T.withGarage : '')]];
   for (const k of SUMMARY) {
     const o = find(k, state[k]);
     const v = state.custom[k] ? `${T.ownTone} ${state.custom[k]}` : (o.name + (o.hex ? ` (${o.hex})` : ''));
@@ -382,8 +385,8 @@ const _render = render;
 render = function () {
   _render(); renderSummary(); persist();
   const sz = find('size', state.size);
-  document.querySelector('h1 .hn').textContent = `${house.name} ${sz.short} m²`;
-  document.title = `${house.name} ${sz.short} m² – ${T.tagline}`;
+  document.querySelector('h1 .hn').textContent = `${houseTitle(sz)}`;
+  document.title = `${houseTitle(sz)} – ${T.tagline}`;
   const ex = document.getElementById('extras');
   ex.closest('.group').style.display = house.extras.length ? '' : 'none';
   const gg = document.getElementById('grp-garage'); if (gg) gg.style.display = hasGarage() ? '' : 'none';
@@ -412,7 +415,7 @@ fileInput.addEventListener('change', () => {
   [...fileInput.files].forEach(f => { const i = document.createElement('img'); i.src = URL.createObjectURL(f); t.appendChild(i); });
 });
 const STARTED = Date.now();
-const API = 'https://www.secondsun.ee/api/homeview-paring';
+const API = C.inquiryApi || 'https://www.secondsun.ee/api/homeview-paring';
 document.getElementById('qform').addEventListener('submit', async e => {
   e.preventDefault();
   const form = e.target, f = new FormData(form), msg = document.getElementById('qmsg');
@@ -420,27 +423,27 @@ document.getElementById('qform').addEventListener('submit', async e => {
   const sz = find('size', state.size);
   const meta = {
     client: C.id, clientName: C.name,
-    house: `${house.name} ${sz.short} m²`, summary: summaryRows(), link: configLink(),
+    house: `${houseTitle(sz)}`, summary: summaryRows(), link: configLink(),
     name: f.get('nimi'), email: f.get('email'), phone: f.get('tel'), plot: f.get('krunt'),
     stage: f.get('valmidus'), timing: f.get('aeg'), info: f.get('info'), website: f.get('website'), startedAt: STARTED,
   };
   const body = new FormData();
   body.append('meta', JSON.stringify(meta));
   [...fileInput.files].slice(0, 5).forEach(file => body.append('files', file, file.name));
-  btn.disabled = true; btn.textContent = 'Saadan…'; msg.textContent = '';
+  btn.disabled = true; btn.textContent = T.sending; msg.textContent = '';
   try {
     const res = await fetch(API, { method: 'POST', body });
     const out = await res.json().catch(() => ({}));
     if (res.ok && out.ok) {
       form.reset(); document.getElementById('thumbs').innerHTML = '';
-      btn.textContent = 'Päring saadetud ✓';
+      btn.textContent = T.sentBtn;
       logEv('inquiry');
       msg.textContent = T.sent;
       return;
     }
-    msg.textContent = out.message || 'Saatmine ebaõnnestus. Proovi uuesti.';
+    msg.textContent = out.message || T.sendFail;
   } catch {
-    msg.textContent = 'Saatmine ebaõnnestus – kontrolli internetiühendust ja proovi uuesti.';
+    msg.textContent = T.sendFailNet;
   }
   btn.disabled = false; btn.textContent = T.askQuote;
 });
@@ -472,7 +475,7 @@ function clipLink() {
   const sz = find('size', state.size);
   const roof = find('roofMat', state.roofMat), fm = find('facadeMat', state.facadeMat);
   const p = new URLSearchParams({
-    n: `${house.name} ${sz.short} m²`,
+    n: `${houseTitle(sz)}`,
     m: new URL(`app/${glbName()}.usdz`, FILES).href,
     t: new URL('tex/', ENGINE).href,
     d: String(arDist),
@@ -501,7 +504,7 @@ async function startWebAR() {
   const sz = find('size', state.size);
   try {
     await webar.startWebAR({
-      title: `${house.name} ${sz.short} m²`,
+      title: `${houseTitle(sz)}`,
       distance: arDist,
       getModel: async () => {
         try { await applying; await tahLoading; } catch (e) {}
@@ -512,8 +515,16 @@ async function startWebAR() {
   } catch (e) { webarOn = false; if (mv.canActivateAR) mv.activateAR(); }
 }
 
+async function quickLook() {
+  try { await applying; await tahLoading; } catch (e) {}
+  const u = await view.exportUSDZ(arDist);
+  const a = document.createElement('a'); a.rel = 'ar';
+  a.href = URL.createObjectURL(new Blob([u], { type: 'model/vnd.usdz+zip' })) + '#allowsContentScaling=0';
+  a.appendChild(document.createElement('img')); a.click();
+}
 async function startAR() {
   logEv('ar');
+  if (IS_IOS && TAH && house.glb) { quickLook().catch(() => {}); return; }   // no App Clip model for a single pipeline house
   if (IS_IOS && (APP_CLIP_READY || new URLSearchParams(location.search).has('clip'))) {
     location.href = clipLink(); return;
   }

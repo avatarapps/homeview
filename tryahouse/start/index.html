@@ -47,6 +47,7 @@
   .lead { margin:0 0 18px; font-size:17px; line-height:1.5; color:#44484A; max-width:30em; }
   form { display:grid; gap:12px; }
   label { display:grid; gap:5px; }
+  .hint { font-size:13px; color:var(--mute); }
   .k { font:500 11px/1 'IBM Plex Mono', monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); }
   input[type=text], input[type=email] { font:inherit; font-size:15px; height:40px; padding:0 12px; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:0; width:100%; }
   input:focus { outline:2px solid var(--ink); outline-offset:-1px; }
@@ -97,6 +98,7 @@
           <label><span class="k">House name</span><input type="text" name="house" required maxlength="120"></label>
         </div>
         <label><span class="k">E-mail</span><input type="email" name="email" autocomplete="email" required maxlength="200"></label>
+        <label><span class="k">Your website · optional</span><input type="text" name="site" inputmode="url" autocomplete="url" maxlength="200" placeholder="yourcompany.com"><small class="hint">We’ll show your house in your logo and colours.</small></label>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div>
           <div class="drop" id="drop" role="button" tabindex="0">
@@ -112,20 +114,6 @@
       </form>
     </div>
   </section>
-  <section id="wait" class="done" hidden>
-    <h1 id="wt">Your house is <em>in the works</em></h1>
-    <p>Ready in minutes, at most a few hours. We email you when it is.</p>
-  </section>
-  <section id="extra" class="done" hidden>
-    <h1 id="xt">Your free house is <em></em></h1>
-    <p>Want more houses? We’ll be in touch.</p>
-    <a id="xl" class="go" style="display: inline-block; text-decoration: none" href="#"></a>
-  </section>
-  <section id="ready" class="done" hidden>
-    <h1 id="rt"></h1>
-    <div class="viewer"><canvas id="cv"></canvas></div>
-    <button type="button" class="go" id="ar" hidden>See it on your plot</button>
-  </section>
 </main>
 <script src="/a/ev.js"></script>
 <script>
@@ -134,7 +122,7 @@ const API = '/api/tah';
 const MAX_FILE = 24 * 1024 * 1024, MAX_TOTAL = 60 * 1024 * 1024;
 let files = [];
 
-function show(id) { for (const s of ['up', 'wait', 'extra', 'ready']) $(s).hidden = s !== id; $('main').classList.toggle('up', id === 'up'); }
+function show(id) { for (const s of ['up']) $(s).hidden = s !== id; $('main').classList.toggle('up', id === 'up'); }
 function render() {
   $('list').innerHTML = '';
   files.forEach((f, i) => {
@@ -180,60 +168,20 @@ $('f').onsubmit = (e) => {
   xhr.upload.onprogress = (ev) => { if (ev.lengthComputable) $('prog').firstChild.style.width = (100 * ev.loaded / ev.total) + '%'; };
   xhr.onload = () => {
     let r = {}; try { r = JSON.parse(xhr.responseText); } catch {}
-    if (r.ok && r.id) { tahEv('ok'); location.hash = r.id; try { localStorage.setItem('tah-last', r.id); } catch {} route(); }
+    if (r.ok && r.id) { tahEv('ok'); try { localStorage.setItem('tah-last', r.id); if (r.o) localStorage.setItem('tah-o-' + r.id, r.o); } catch {} location.href = '/h/' + r.id; }
     else { err.textContent = r.message || 'Upload failed. Please try again.'; tahEv('fail', (r.message || 'HTTP ' + xhr.status)); $('go').disabled = false; $('prog').hidden = true; }
   };
   xhr.onerror = () => { tahEv('fail', 'network'); err.textContent = 'Upload failed. Please try again.'; $('go').disabled = false; $('prog').hidden = true; };
   xhr.open('POST', API + '/upload'); xhr.send(fd);
 };
 
-const T = {
-  boards_v: '/a/be95b7388c5e58c7cd4f09610c027129.png', boards_v_n: '/a/95cac16a3c7a2425770b0cf291fc2213.png',
-  soffit: '/a/5627d76d2a7c2a17618d436374e36eaa.png', soffit_n: '/a/1707e97f6623d44f3a79ab3f000290a0.png',
-  plaster: '/a/85d4be5ca9d13f8b257fc8311caca698.png', plaster_n: '/a/24f7fdb4bde96d3c89d0c3b5f7bf8228.png',
-  seam: '/a/af99e5e950e97534be6d3386860fba6e.png', seam_n: '/a/799d8e60ed3ea5cb58ef2ce27054ac12.png',
-  deck: '/a/f53c245a69a85aab6adb9355ef1682a6.png', deck_n: '/a/cc4938275074664e2b3c52207146f113.png',
-  curtain: '/a/e8c46116f6a59f86d8945df58c655198.png',
-};
-let view = null, timer = 0, started = false;
-// AR on the buyer's own plot: iPhone = AR Quick Look (USDZ made from the 3D view), Android = WebXR (engine/webar.js)
-const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-let webar = null, usdz = null, house = '';
-async function setupAR() {
-  if (IS_IOS) {
-    try { const u = await view.exportUSDZ(10); usdz = URL.createObjectURL(new Blob([u], { type: 'model/vnd.usdz+zip' })); $('ar').hidden = false; } catch (e) {}
-  } else if (navigator.xr) {
-    try { const m = await import('https://avatarapps.github.io/homeview/engine/webar.js'); if (await m.webARSupported()) { webar = m; $('ar').hidden = false; } } catch (e) {}
-  }
-}
-$('ar').onclick = () => {
-  if (usdz) { const a = document.createElement('a'); a.rel = 'ar'; a.href = usdz + '#allowsContentScaling=0'; a.appendChild(document.createElement('img')); a.click(); }
-  else if (webar) webar.startWebAR({ title: house, distance: 10, getModel: () => view.exportGLB(), onEnd: () => {} }).catch(() => {});
-};
-async function route() {
-  clearTimeout(timer);
+let started = false;
+// the upload form only; a house (also from older /start#<id> links) lives on its own page /h/<id>
+function route() {
   const id = location.hash.slice(1);
-  if (!/^[a-z0-9]{12}$/.test(id)) { if (!started) { started = true; tahEv('start'); } return show('up'); }
-  let r = {}; try { r = await (await fetch(`${API}/job/${id}`, { cache: 'no-store' })).json(); } catch {}
-  if (!r.ok) return show('up');
-  if (r.status === 'moved' && r.id) { location.replace('#' + r.id); return; }   // an older version of this house
-  if (r.status === 'extra') {   // one free house per company: this is the second one
-    $('xt').querySelector('em').textContent = r.free ? r.free.house : '';
-    $('xl').hidden = !r.free; if (r.free) { $('xl').href = '#' + r.free.id; $('xl').textContent = 'See ' + r.free.house; }
-    return show('extra');
-  }
-  if (r.status !== 'ready') {
-    $('wt').innerHTML = ''; $('wt').append(r.house + ' is '); const em = document.createElement('em'); em.textContent = 'in the works'; $('wt').append(em);
-    show('wait'); timer = setTimeout(route, 20000); return;
-  }
-  $('rt').textContent = house = r.house;
-  show('ready');
-  if (!view) {
-    await new Promise((res, rej) => { const s = document.createElement('script'); s.src = '/a/tah-render-3.js?v=3g'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
-    view = TAHouse.create($('cv'), { mode: 'hero', textures: T });
-    $('cv').style.touchAction = 'pan-y';
-  }
-  view.setHouse({ src: r.model }).then(setupAR).catch(() => {});
+  if (/^[a-z0-9]{8,12}$/.test(id)) { location.replace('/h/' + id); return; }
+  if (!started) { started = true; tahEv('start'); }
+  show('up');
 }
 addEventListener('hashchange', route);
 route();

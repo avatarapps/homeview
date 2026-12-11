@@ -15,70 +15,33 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
-:root{--bg:#EEECE6;--ink:#1B1D1C;--ink2:#44484A;--mut:#6A6E70;--line:#C9C5BA;--acc:#A5532E;--stage:#E3E0D7;--blush:#FBEDE5;--field:#F6F4EF;--head:'Instrument Serif',serif;--body:'Inter Tight',system-ui,sans-serif}
-*{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}
-a{color:var(--ink)}
+body.st-body{margin:0;background:#EEECE6;color:#1B1D1C;font-family:'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body.st-body *{box-sizing:border-box}
+:root{--acc:#A5532E}
+.mk *,.gl,.gl *{box-sizing:border-box}
 .mono{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
-button{font:inherit;color:inherit}
 /* preview bar */
-.mk{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:20px;padding:10px clamp(16px,2.4vw,32px);background:var(--ink);color:var(--bg);min-height:52px}
+.mk{position:fixed;top:0;left:0;right:0;z-index:100;box-sizing:border-box;font-family:'Inter Tight',system-ui,sans-serif;display:flex;align-items:center;gap:20px;padding:10px clamp(16px,2.4vw,32px);background:#1B1D1C;color:#EEECE6;min-height:52px}
 .mk .left{display:flex;align-items:center;gap:10px;white-space:nowrap}
 .mk .dot{width:7px;height:7px;border-radius:50%;background:#E59A6E}
 .mk .price{margin-left:auto;font-size:14px;color:#C9C5BA;white-space:nowrap}
-.mk .price b{color:var(--bg);font-weight:500}
-.mk .share{background:transparent;border:1px solid rgba(238,236,230,.35);color:var(--bg);padding:8px 12px;cursor:pointer;font-size:14px;white-space:nowrap}
+.mk .price b{color:#EEECE6;font-weight:500}
+.mk .share{background:transparent;border:1px solid rgba(238,236,230,.35);color:#EEECE6;padding:8px 12px;cursor:pointer;font-size:14px;white-space:nowrap}
 .mk .go{background:var(--acc);border:0;color:#fff;padding:9px 14px;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;text-decoration:none}
-/* page */
-.pg{display:flex;gap:clamp(20px,2.4vw,36px);padding:16px clamp(16px,2.4vw,32px);max-width:1600px;margin:0 auto;height:calc(100vh - 52px);height:calc(100dvh - 52px)}
-.stage{position:relative;flex:1 1 auto;min-width:0;background:var(--stage);overflow:hidden}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .6s ease}
-.stage.on canvas{opacity:1}
-.hint{position:absolute;right:14px;top:12px;color:var(--ink2)}
-.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:1px solid var(--line);background:rgba(246,244,239,.85);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.nav.prev{left:14px}.nav.next{right:14px}
-.count{position:absolute;right:14px;bottom:12px;color:var(--ink2)}
-@media (hover:hover){.nav:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}}
-.made{position:absolute;left:14px;bottom:12px;display:flex;align-items:center;gap:8px;color:var(--ink2);text-decoration:none;font-size:12px}
-.made svg{opacity:.8}
-.side{flex:0 0 clamp(340px,26vw,420px);display:flex;flex-direction:column;gap:16px;overflow:auto;padding:4px 2px 4px 0}
-.logo img{display:block;max-height:34px;max-width:220px;margin-bottom:14px}
-h1{margin:0;font-family:var(--head);font-weight:400;font-size:clamp(64px,5.4vw,96px);line-height:.86;letter-spacing:-.03em;overflow-wrap:anywhere}
-.meta{color:var(--mut);margin-top:10px}
-.note{border:1px dashed var(--acc);background:var(--blush);background:color-mix(in srgb,var(--acc) 9%,#fff);padding:12px 14px}
-.note p{margin:0;font-size:14px;line-height:1.45;color:var(--ink)}
-.grp{display:grid;gap:9px;padding-top:14px;border-top:1px solid var(--line)}
-.grp .lab{display:flex;justify-content:space-between;align-items:baseline}
-.grp .lab .val{font-size:13px;color:var(--acc);text-transform:none;letter-spacing:0;font-family:var(--body)}
-.sws{display:flex;gap:10px;flex-wrap:wrap}
-.sw{width:30px;height:30px;padding:0;border:1px solid rgba(27,29,28,.28);cursor:pointer;outline:1.5px solid transparent;outline-offset:0;transition:outline-offset .15s}
-.sw[aria-pressed=true]{outline-color:var(--ink);outline-offset:3px}
-.seg{display:flex;gap:2px;flex-wrap:wrap}
-.seg button{background:transparent;border:1px solid var(--line);padding:7px 10px;font-size:13px;cursor:pointer;color:var(--ink2)}
-.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.cta{display:grid;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
-.ar{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--acc);color:#fff;border:0;padding:14px;font-size:15px;font-weight:500;cursor:pointer}
-.ask{background:transparent;border:1px solid var(--ink);padding:13px;font-size:15px;font-weight:500;cursor:pointer}
-.ask:disabled{opacity:.6;cursor:default}
-form{display:grid;gap:8px}
-form input,form textarea{font:inherit;font-size:14px;background:var(--field);border:1px solid var(--line);padding:9px 10px;color:var(--ink);border-radius:0}
-form textarea{min-height:48px;resize:vertical}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.try{font-size:13px;color:var(--acc);line-height:1.4}
-.try b{font-weight:500}
-.fmsg{font-size:13px;color:var(--ink2);min-height:1em}
-.live .mk,.live .note,.live .try{display:none}
-.live .pg{height:100vh;height:100dvh}
+.mk .share{font:inherit;font-size:14px}
 @media (min-width:761px) and (max-width:1100px){.mk .price{display:none}}
-@media (hover:hover){.ar:hover{filter:brightness(1.08)}.ask:hover:not(:disabled){background:var(--ink);color:var(--bg)}.mk .share:hover{border-color:var(--bg)}}
+@media (max-width:760px){.mk{gap:10px;padding:8px 16px;min-height:0}.mk .left .mono{font-size:10px}.mk .price,.mk .share{display:none}.mk .go{margin-left:auto;padding:7px 12px;font-size:13px}}
 /* "Go live" block (Eva 11.12, „Hinnad maja lehel – Go live“): this house on the maker's own site + every plan */
-.gl{position:relative;z-index:5;background:#1B1D1C;color:#EEECE6;margin:48px 0 0;padding:64px 32px 48px;font-family:'Inter Tight',sans-serif;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 48px;align-items:center;scroll-margin-top:52px}
-.live .gl{scroll-margin-top:0}
+.gl{position:relative;z-index:5;background:#1B1D1C;color:#EEECE6;margin:0;padding:64px 32px 48px;font-family:'Inter Tight',sans-serif;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 48px;align-items:center;scroll-margin-top:var(--mkh,52px)}
 .gl .k{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#E59A6E;display:flex;align-items:center;gap:10px}
 .gl .k:before{content:'';width:7px;height:7px;border-radius:50%;background:#E59A6E}
 .gl h2{margin:16px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:76px;line-height:.9;letter-spacing:-.035em;text-wrap:balance}
 .gl h2 em{color:#E59A6E}
+.gl ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.gl li{display:flex;gap:12px;align-items:baseline;font-size:15.5px;color:#EEECE6}
+.gl li:before{content:'';flex:none;width:14px;height:1px;background:#E59A6E;transform:translateY(-4px)}
+.gl li span{color:#8E9192;margin-left:4px}
 .gl p{font-size:17px;line-height:1.5;color:#C9C5BA;margin:18px 0 0;max-width:30em}
 .gl .plans{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;border-top:1px solid rgba(238,236,230,.18)}
 .gl .pl{padding:30px 26px;border-left:1px solid rgba(238,236,230,.12);display:flex;flex-direction:column;gap:4px;position:relative}
@@ -118,47 +81,27 @@ form textarea{min-height:48px;resize:vertical}
 .br .h1{position:absolute;left:22px;top:16px;font:600 22px 'Inter Tight',sans-serif;color:#1B1D1C}
 .br .h1 small{display:block;font-weight:400;font-size:12.5px;color:#6A6E70;margin-top:2px}
 @media (max-width:1100px){.gl{grid-template-columns:1fr}.gl .plans{grid-template-columns:repeat(2,minmax(0,1fr))}.gl .pl:nth-child(3){border-left:0;padding-left:0}.gl h2{font-size:60px}.br{transform:none;margin-right:0}}
-@media (max-width:760px){.gl{margin-top:32px;padding:44px 16px 36px;gap:28px}.gl h2{font-size:46px}.gl .plans{grid-template-columns:1fr}.gl .pl,.gl .pl:nth-child(3){border-left:0;padding:24px 0;border-top:1px solid rgba(238,236,230,.12)}.gl .pl:first-child{border-top:0}.gl .pl .v,.gl .pl .lt{font-size:60px}.br .bnav span:not(.blogo){display:none}.br .h1{font-size:17px}.br .chips span:nth-child(n+3){display:none}.br .hero{aspect-ratio:1/1}.br .hero img{object-position:50% 55%}.gl{scroll-margin-top:42px}}
-/* QR for a computer: AR opens on the phone */
-.qr{position:fixed;inset:0;z-index:50;background:rgba(27,29,28,.6);display:flex;align-items:center;justify-content:center;padding:16px}
-.qr .box{position:relative;background:var(--bg);border:1px solid var(--ink);padding:36px 40px 30px;display:grid;justify-items:center;gap:18px}
-.qr h2{margin:0;font:400 44px/1 'Instrument Serif',serif;letter-spacing:-.02em}
-.qr h2 em{color:var(--acc)}
-.qr .code{width:280px;background:#fff;padding:12px}
-.qr .code svg{display:block;width:100%;height:auto}
-.qr .x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;background:none;font-size:22px;line-height:1;cursor:pointer}
+@media (max-width:760px){.gl{padding:44px 16px 36px;gap:28px}.gl h2{font-size:46px}.gl .plans{grid-template-columns:1fr}.gl .pl,.gl .pl:nth-child(3){border-left:0;padding:24px 0;border-top:1px solid rgba(238,236,230,.12)}.gl .pl:first-child{border-top:0}.gl .pl .v,.gl .pl .lt{font-size:60px}.br .bnav span:not(.blogo){display:none}.br .h1{font-size:17px}.br .chips span:nth-child(n+3){display:none}.br .hero{aspect-ratio:1/1}.br .hero img{object-position:50% 55%}}
 /* status pages (in the works, almost ready, ended …) */
-.st-bar{border-bottom:1px solid var(--ink)}
+.st-bar{border-bottom:1px solid #1B1D1C}
 .st-bar div{max-width:1440px;margin:0 auto;height:56px;padding:0 clamp(16px,2.4vw,32px);display:flex;align-items:center}
 .st-logo{text-decoration:none;font:30px/1 'Instrument Serif',serif;letter-spacing:-.015em;display:flex;align-items:flex-start;gap:5px}
 .st-logo em{color:var(--acc)}
-.st-logo span{font:9px 'IBM Plex Mono',monospace;letter-spacing:.04em;border:1px solid var(--ink);padding:2px 3px;margin-top:3px}
+.st-logo span{font:9px 'IBM Plex Mono',monospace;letter-spacing:.04em;border:1px solid #1B1D1C;padding:2px 3px;margin-top:3px}
 .st-main{max-width:720px;margin:0 auto;padding:clamp(28px,6vw,72px) clamp(16px,2.4vw,32px) 80px}
-.st-main h1{font-size:clamp(40px,7vw,64px);line-height:1;letter-spacing:-.02em;margin:0 0 clamp(20px,3vw,32px)}
+.st-main h1{margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(40px,7vw,64px);line-height:1;letter-spacing:-.02em;margin:0 0 clamp(20px,3vw,32px)}
 .st-main h1 em{color:var(--acc)}
-.st-main p{font-size:18px;color:var(--ink2);margin:0 0 14px}
+.st-main p{font-size:18px;color:#44484A;margin:0 0 14px}
 .st-main ul{margin:0 0 22px;padding-left:20px;font-size:17px}
 .st-main li{margin:4px 0}
-.st-go{display:inline-block;font-size:15px;font-weight:500;background:var(--ink);color:var(--bg);border:0;padding:13px 18px;cursor:pointer;text-decoration:none}
+.st-go{display:inline-block;font-size:15px;font-weight:500;background:#1B1D1C;color:#EEECE6;border:0;padding:13px 18px;cursor:pointer;text-decoration:none}
 .st-go.acc{background:var(--acc);color:#fff}
 .st-go input{display:none}
-.st-msg{font-size:14px;color:var(--ink2);margin-top:12px;min-height:1.4em}
-/* phone */
-@media (max-width:760px){
-  .mk{gap:10px;padding:8px 16px;min-height:0}
-  .mk .left .mono{font-size:10px}
-  .mk .price,.mk .share{display:none}
-  .mk .go{margin-left:auto;padding:7px 12px;font-size:13px}
-  .pg,.live .pg{flex-direction:column;height:auto;padding:0 0 24px;gap:0}
-  .stage{height:44vh;min-height:300px;flex:none}
-  .side{flex:none;padding:16px 16px 0;overflow:visible}
-  h1{font-size:56px}
-  .hint{left:12px;right:auto;top:10px}
-}
+.st-msg{font-size:14px;color:#44484A;margin-top:12px;min-height:1.4em}
 </style>
 <script src="/a/ev.js"></script>
 </head>
-<body>
+<body class="st-body">
 <div id="app"></div>
 <script>
 const $ = (s, el = document) => el.querySelector(s);
@@ -172,16 +115,6 @@ const PRICE = () => `<b>Put this house on your website.</b> €149 a month, up t
 const goLive = () => `/go/?h=${id}`;   // plan → Stripe Checkout
 const NEED = { elevations: 'Add elevations', scale: 'Add a drawing with a scale', vector_pdf: 'Add the original PDF', file_type: 'Add a PDF or IFC file', drawings: 'Add drawings' };
 const CUBE = '<svg viewBox="0 0 24 24" width="WH" height="WH" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3z"/><path d="M4 7.3l8 4.5 8-4.5M12 11.8v9.4"/></svg>';
-const T = { boards_v:'be95b7388c5e58c7cd4f09610c027129.png', boards_v_n:'95cac16a3c7a2425770b0cf291fc2213.png', boards_h:'fb4bf990e70d5d85bf578a4a884a1231.png', boards_h_n:'72f6b16a113fa2ce9c4fc1bab11b7360.png',
-  soffit:'5627d76d2a7c2a17618d436374e36eaa.png', soffit_n:'1707e97f6623d44f3a79ab3f000290a0.png', plaster:'85d4be5ca9d13f8b257fc8311caca698.png', plaster_n:'24f7fdb4bde96d3c89d0c3b5f7bf8228.png',
-  logs:'6ff1a3277de25a356550b991c4d4922e.png', logs_n:'1410c00e0c36cb0232c1b463efa999a6.png', seam:'af99e5e950e97534be6d3386860fba6e.png', seam_n:'799d8e60ed3ea5cb58ef2ce27054ac12.png',
-  metaltile:'b8feb29ac689f4b792802ec18284cc86.png', metaltile_n:'9d01b4762aad3c64e5d995ad435ea19c.png', deck:'f53c245a69a85aab6adb9355ef1682a6.png', deck_n:'cc4938275074664e2b3c52207146f113.png', curtain:'e8c46116f6a59f86d8945df58c655198.png' };
-for (const k in T) T[k] = '/a/' + T[k];
-const F = { wood:['Natural wood','#CC9A5E'], storm:['Storm blue','#2C3243'], ochre:['Red ochre','#7A2E22'], forest:['Forest green','#3D4A3E'], slate:['Slate','#5E6B78'], snow:['Snow white','#F2F0EA'] };
-const M = { boards_v:'Vertical boards', boards_h:'Horizontal boards', plaster:'Plaster', logs:'Log' };
-const R = { black:['Black','#1C1D1F'], graphite:['Graphite','#2E3136'], silver:['Silver','#A7AAAD'], red:['Red','#8E3B2A'], green:['Green','#2F3D33'] };
-const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const TOUCH = matchMedia('(pointer: coarse)').matches;
 const ev = (s) => { try { window.tahEv && tahEv('h-' + s, id); } catch (e) {} };
 
 let timer = 0;
@@ -232,120 +165,70 @@ async function addFiles(files, msg) {
 
 // the maker's brand from their website (pipeline result "brand"): colours, font, logo, icon
 function applyBrand(b) {
-  if (!b) return '';
-  const r = document.documentElement.style, c = b.colors || {}, hex = (v) => /^#[0-9a-f]{3,8}$/i.test(v || '');
-  if (hex(c.ink)) { r.setProperty('--ink', c.ink); r.setProperty('--ink2', c.ink); }
-  if (hex(c.surface)) r.setProperty('--bg', c.surface);
-  if (hex(c.accent)) r.setProperty('--acc', c.accent);
-  if (b.font && /^[\w \-]{2,40}$/.test(b.font.family || '')) {
-    if (b.font.google) {
-      const l = document.createElement('link'); l.rel = 'stylesheet';
-      l.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(b.font.family)}:wght@400;500;600&display=swap`;
-      document.head.appendChild(l);
-    }
-    r.setProperty('--body', `'${b.font.family}', 'Inter Tight', system-ui, sans-serif`);
-    r.setProperty('--head', `'${b.font.family}', 'Inter Tight', system-ui, sans-serif`);
+  if (!b) return null;
+  const r = document.documentElement.style, c = b.colors || {}, ok = (v) => /^#[0-9a-f]{3,8}$/i.test(v || '');
+  if (ok(c.ink)) r.setProperty('--ink', c.ink);
+  if (ok(c.accent)) { r.setProperty('--accent', c.accent); r.setProperty('--acc', c.accent); }
+  if (b.font && b.font.google && /^[\w \-]{2,40}$/.test(b.font.family || '')) {
+    const l = document.createElement('link'); l.rel = 'stylesheet';
+    l.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(b.font.family)}:wght@400;500;600&display=swap`;
+    document.head.appendChild(l);
+    const st = document.createElement('style');
+    st.textContent = `body, h1, .chip, .secondary { font-family:'${b.font.family}', 'Inter Tight', system-ui, sans-serif !important; }`;
+    document.head.appendChild(st);
   }
-  if (b.icon && /^https:\/\//.test(b.icon)) { $('#ico').href = b.icon; $('#ico2').remove(); }
+  if (b.icon && /^https:\/\//.test(b.icon)) { $('#ico').href = b.icon; $('#ico2') && $('#ico2').remove(); }
   const src = b.logo && /^https:\/\//.test(b.logo) ? b.logo : b.logo_svg ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(b.logo_svg) : '';
-  return src ? `<div class="logo"><img src="${esc(src)}" alt="${esc(b.name || '')}"></div>` : '';
+  if (!src) return null;
+  const a = document.createElement('span'); a.className = 'brand-logo';
+  const img = new Image(); img.src = src; img.alt = b.name || ''; a.appendChild(img);
+  return a;
 }
 
-const s = { facade: 'wood', mat: 'boards_v', roof: 'black' };
-const cfg = () => ({ facade: F[s.facade][1], facadeMat: s.mat, roof: R[s.roof][1], roofMat: 'seam' });
-let view = null, D = null, LIST = [], CUR = 0;
-
-function boot(d, list) {
-  D = d; LIST = list;
-  const want = decodeURIComponent(location.hash.slice(1));
-  CUR = Math.max(0, list.findIndex(x => x.slug === want));
-  const h0 = list[CUR];
-  const live = d.status === 'live';
-  document.body.className = live ? 'live' : '';
+let D = null;
+// the full configurator (engine) for this one house; in the preview: the bar, the note, where inquiries go, and the plans at the end
+async function boot(d, list) {
+  D = d; window.__H = { ...d, list: MK ? list : null };
+  document.body.classList.remove('st-body');
+  const live = d.status === 'live', days = d.trial ? d.trial.days : 7;
+  $('#app').remove();
+  const V = '20261211d';
+  const E = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? '/engine/' : 'https://homeview.secondsun.ee/engine/';
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = E + 'configurator.css?v=' + V; document.head.prepend(l);
   const logo = applyBrand(d.brand);
-  const days = d.trial ? d.trial.days : 7;
-  $('#app').innerHTML = `
-  ${live ? '' : `<div class="mk">
-    <span class="left"><span class="dot"></span><span class="mono">Preview · ${days} day${days === 1 ? '' : 's'} left</span></span>
-    <span class="price">${PRICE(d.house)}</span>
-    <button class="share" type="button" id="share">Share link</button>
-    <a class="go" href="#golive">Go live</a>
-  </div>`}
-  <main class="pg">
-    <section class="stage" id="stage">
-      <canvas id="cv" aria-label="3D model of the house" role="img"></canvas>
-      <span class="hint mono">${TOUCH ? 'Drag to turn · pinch to zoom' : 'Drag to turn · scroll to zoom'}</span>
-      ${list.length > 1 ? `<button class="nav prev" type="button" id="prev" aria-label="Previous house">←</button><button class="nav next" type="button" id="next" aria-label="Next house">→</button><span class="count mono" id="count"></span>` : ''}
-      <a class="made" href="https://tryahouse.com/?ref=${encodeURIComponent(MK || id)}" target="_blank" rel="noopener">${CUBE.replace(/WH/g, 14)}Made with Try a House</a>
-    </section>
-    <aside class="side">
-      <div>${logo}<h1 id="hname"></h1><div class="meta mono" id="hmeta"></div></div>
-      ${live ? '' : `<div class="note"><p>These options are examples. You choose every cladding, colour and roof your buyers can pick, add your own, and hide what you don’t sell.</p></div>`}
-      <div class="grp"><div class="lab"><span class="mono">Facade</span><span class="val" id="fv"></span></div><div class="sws" id="fac"></div></div>
-      <div class="grp"><div class="lab"><span class="mono">Cladding</span></div><div class="seg" id="mat"></div></div>
-      <div class="grp"><div class="lab"><span class="mono">Roof</span><span class="val" id="rv"></span></div><div class="sws" id="roof"></div></div>
-      <div class="cta">
-        <button class="ar" type="button" id="ar">${CUBE.replace(/WH/g, 17)}View on my plot</button>
-        <form id="q" novalidate>
-          <span class="mono" style="margin-top:6px">Ask about this house</span>
-          ${live || !d.email ? '' : `<div class="try">Try it — inquiries from this page go to <b>${esc(d.email)}</b></div>`}
-          <input name="name" placeholder="Your name" autocomplete="name" maxlength="200" required>
-          <input name="contact" placeholder="Email or phone" autocomplete="email" maxlength="200" required>
-          <textarea name="info" placeholder="Your plot, your timing, your questions" maxlength="4000"></textarea>
-          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="ask" type="submit">Send with my choices</button>
-          <div class="fmsg" id="fmsg" role="status"></div>
-        </form>
-      </div>
-    </aside>
-  </main>
-  ${live ? '' : goLiveBlock(d, days)}`;
-  ui();
-  $('#fac').onclick = (e) => { const k = e.target.dataset.k; if (k) { s.facade = k; ui(); view && view.applyConfig(cfg()); } };
-  $('#roof').onclick = (e) => { const k = e.target.dataset.k; if (k) { s.roof = k; ui(); view && view.applyConfig(cfg()); } };
-  $('#mat').onclick = (e) => { const k = e.target.dataset.k; if (k) { s.mat = k; ui(); view && view.applyConfig(cfg()); } };
-  if ($('#share')) $('#share').onclick = share;
-  if ($('#golive')) {
-    $('#golive').addEventListener('click', golive);
-    document.querySelector('.mk .go').onclick = (e) => { e.preventDefault(); snap(); $('#golive').scrollIntoView({ behavior: 'smooth' }); };
-    new IntersectionObserver((es) => { if (es.some(x => x.isIntersecting)) snap(); }, { rootMargin: '200px' }).observe($('#golive'));
-  }
-  if ($('#prev')) { $('#prev').onclick = () => go(CUR - 1); $('#next').onclick = () => go(CUR + 1); }
-  addEventListener('hashchange', () => { const i = LIST.findIndex(x => x.slug === decodeURIComponent(location.hash.slice(1))); if (i >= 0 && i !== CUR) go(i); });
-  name();
-  $('#ar').onclick = startAR;
-  $('#q').onsubmit = send;
-  setupAR();
-  ev('open');
-  const js = document.createElement('script'); js.src = '/a/tah-render-3.js?v=3g';
-  js.onload = () => {
-    view = TAHouse.create($('#cv'), { mode: 'hero', textures: T, zoomable: true, horizonY: 0.47, onFrame: () => { $('#stage').classList.add('on'); snap(); } });
-    view.applyConfig(cfg());
-    put();
-  };
-  document.head.appendChild(js);
+  await import(E + 'configurator.js?v=' + V);
+  const hdr = document.querySelector('header');
+  if (logo) hdr.prepend(logo);
+  else { const a = document.createElement('a'); a.className = 'tah-logo'; a.href = '/'; a.innerHTML = 'Try <em>a</em> House<span>1:1</span>'; hdr.prepend(a); }
+  if (live) return;
+  // the preview bar, fixed on top
+  const bar = document.createElement('div'); bar.className = 'mk';
+  bar.innerHTML = `<span class="left"><span class="dot"></span><span class="mono">Preview · ${days} day${days === 1 ? '' : 's'} left</span></span>
+    <span class="price">${PRICE()}</span><button class="share" type="button" id="share">Share link</button><a class="go" href="#golive">Go live</a>`;
+  document.body.prepend(bar); document.body.classList.add('pv');
+  const setMk = () => document.documentElement.style.setProperty('--mkh', bar.offsetHeight + 'px');
+  new ResizeObserver(setMk).observe(bar); setMk();
+  $('#share').onclick = share;
+  // every option is the maker's to choose
+  const note = document.createElement('div'); note.className = 'note-ex';
+  note.innerHTML = `These materials and colours are examples. You choose every option your buyers see, add your own, and switch off what you don’t sell.<label>Add drawings<input type="file" accept=".pdf,.ifc,application/pdf" multiple id="add2"></label> <span id="msg2"></span>`;
+  const panel = document.querySelector('.panel'); if (panel) panel.prepend(note);
+  $('#add2').onchange = (e) => addFiles(e.target.files, $('#msg2'));
+  // the plans, at the very end of the page
+  const wrap = document.createElement('div'); wrap.innerHTML = goLiveBlock(d, days);
+  const gl = wrap.firstElementChild, foot = document.querySelector('.made-with-foot');
+  (foot || document.querySelector('.quote') || document.body.lastElementChild).after(gl);
+  gl.addEventListener('click', golive);
+  bar.querySelector('.go').onclick = (e) => { e.preventDefault(); snap(); gl.scrollIntoView({ behavior: 'smooth' }); };
+  new IntersectionObserver((es) => { if (es.some(x => x.isIntersecting)) snap(); }, { rootMargin: '300px' }).observe(gl);
 }
-// the house on show: name, area, link, and the model
-function name() {
-  const h = LIST[CUR];
-  id = h.id; LINK = MK ? `https://tryahouse.com/m/${MK}/${h.slug ? '#' + h.slug : ''}` : `https://tryahouse.com/h/${h.id}`;
-  $('#hname').textContent = h.house;
-  $('#hmeta').textContent = h.area ? `${Math.round(h.area)} m²` : '';
-  if ($('#count')) $('#count').textContent = `${CUR + 1} / ${LIST.length}`;
-  if (MK) document.title = `${h.house} · ${(D.brand && D.brand.name) || D.maker}`;
+async function share() {
+  const b = $('#share'), u = `https://tryahouse.com/h/${id}`;
+  try { await navigator.clipboard.writeText(u); b.textContent = 'Link copied ✓'; }
+  catch (e) { prompt('Share this link:', u); }
+  setTimeout(() => { b.textContent = 'Share link'; }, 2000);
 }
-function put() {
-  const h = LIST[CUR];
-  $('#stage').classList.remove('on');
-  view.setHouse({ src: h.model, az: -30, frame: '#1C1D1F', fascia: '#2A2D31', door: '#1C1D1F', deck: '#C79F76', name: h.house }).catch(() => {});
-}
-function go(i) {
-  CUR = (i + LIST.length) % LIST.length;
-  if (MK) history.replaceState(null, '', '#' + LIST[CUR].slug);
-  name(); if (view) put();
-  const f = $('#q'); if (f) { $('.ask').disabled = false; $('.ask').textContent = 'Send with my choices'; $('#fmsg').textContent = ''; }
-  ev('open');
-}
+
 // the maker's own site in a browser window, this house in it with their choices, and every plan
 function goLiveBlock(d, days) {
   const b = d.brand || {}, host = (u) => { try { return new URL(/^https?:/.test(u) ? u : 'https://' + u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
@@ -359,7 +242,8 @@ function goLiveBlock(d, days) {
   return `<section class="gl" id="golive">
     <div><span class="k">${days} day${days === 1 ? '' : 's'} left in your preview</span>
       <h2>This is ${h} on <em>your website.</em></h2>
-      <p>Your buyers choose every colour, stand the house on their own plot, and send you an inquiry with everything they chose. Pick a plan and it goes live today.</p></div>
+      <p>Your buyers choose every colour, stand the house on their own plot, and send you an inquiry with everything they chose. Pick a plan and it goes live today.</p>
+      <ul><li>Easy to install: one line on your website, pasted once.</li><li>Add or change houses any time. Your website updates by itself.</li><li>Or we install it for you <span>· €99 one-off</span></li></ul></div>
     <div class="br" aria-hidden="true"><div class="tb"><i></i><i></i><i></i><div class="url">${esc(dom)}<b>/houses/${esc(slug)}</b></div></div>
       <div class="site"><div class="bnav"><span class="blogo">${brandMark}</span><span>Houses</span><span>About</span><span>Contact</span></div>
         <div class="hero"><img id="glimg" alt=""><div class="h1">${h}<small>${d.area ? Math.round(d.area) + ' m²' : ''}</small></div>
@@ -376,10 +260,11 @@ function goLiveBlock(d, days) {
 // the picture in the browser window: the 3D view as it is now, with the maker's own choices
 let snapT = 0;
 function snap() {
-  if (!$('#glimg')) return;
-  $('#glchips').innerHTML = [F[s.facade][0], M[s.mat], R[s.roof][0] + ' roof'].map(t => `<span>${esc(t)}</span>`).join('');
+  const hv = window.hvEngine; if (!$('#glimg') || !hv) return;
+  const nm = (k) => { const o = hv.find(k, hv.state[k]); return hv.state.custom[k] ? hv.state.custom[k] : o ? o.name : ''; };
+  $('#glchips').innerHTML = [nm('facadeColor'), nm('facadeMat'), nm('roofColor') + ' roof'].filter(t => t.trim()).map(t => `<span>${esc(t)}</span>`).join('');
   clearTimeout(snapT);
-  snapT = setTimeout(() => { try { if (view) $('#glimg').src = view.snapshot(); } catch (e) {} }, 150);
+  snapT = setTimeout(() => { try { if (hv.view) $('#glimg').src = hv.view.snapshot(); } catch (e) {} }, 150);
 }
 async function golive(e) {
   const b = e.target.closest('button[data-n]'); if (!b) return;
@@ -392,84 +277,6 @@ async function golive(e) {
     $('#gmsg').textContent = x.message || 'Could not open payment. Please try again.';
   } catch (err) { $('#gmsg').textContent = 'Could not open payment. Please check your connection.'; }
   all.forEach(x => x.disabled = false);
-}
-function ui() {
-  $('#fac').innerHTML = Object.keys(F).map(k => `<button class="sw" type="button" aria-label="${F[k][0]}" aria-pressed="${k === s.facade}" data-k="${k}" style="background:${F[k][1]}"></button>`).join('');
-  $('#roof').innerHTML = Object.keys(R).map(k => `<button class="sw" type="button" aria-label="${R[k][0]}" aria-pressed="${k === s.roof}" data-k="${k}" style="background:${R[k][1]}"></button>`).join('');
-  $('#mat').innerHTML = Object.keys(M).map(k => `<button type="button" aria-pressed="${k === s.mat}" data-k="${k}">${M[k]}</button>`).join('');
-  $('#fv').textContent = F[s.facade][0]; $('#rv').textContent = R[s.roof][0];
-  if ($('#glimg') && $('#glimg').getAttribute('src')) setTimeout(snap, 600);
-}
-async function share() {
-  const b = $('#share');
-  try { await navigator.clipboard.writeText(LINK); b.textContent = 'Link copied ✓'; }
-  catch (e) { prompt('Share this link:', LINK); }
-  setTimeout(() => { b.textContent = 'Share link'; }, 2000);
-}
-
-// AR: iPhone/iPad = Quick Look, Android = our WebXR view, a computer = a QR code for the phone
-let webar = null;
-function setupAR() {
-  if (!TOUCH || IS_IOS) return;
-  $('#ar').hidden = true;   // shown once WebXR AR is known to work on this phone
-  if (!navigator.xr) return;
-  import('https://avatarapps.github.io/homeview/engine/webar.js').then(async m => { if (await m.webARSupported()) { webar = m; $('#ar').hidden = false; } }).catch(() => {});
-}
-async function startAR() {
-  ev('ar');
-  if (!TOUCH) return showQR();
-  if (!view) return;
-  if (IS_IOS && LIST[CUR].usdz) { location.href = clipLink(LIST[CUR]); return; }   // the Try a House App Clip (iOS 1.1.0+)
-  if (IS_IOS) {
-    const u = await view.exportUSDZ(10);
-    const a = document.createElement('a'); a.rel = 'ar';
-    a.href = URL.createObjectURL(new Blob([u], { type: 'model/vnd.usdz+zip' })) + '#allowsContentScaling=0';
-    a.appendChild(document.createElement('img')); a.click();
-    return;
-  }
-  if (webar) webar.startWebAR({ lang: 'en', title: LIST[CUR].house, distance: 10, getModel: () => view.exportGLB() }).catch(() => {});
-}
-// Apple's App Clip link: the card opens over the page; the clip gets the model and the chosen colours
-function clipLink(h) {
-  const p = new URLSearchParams({ n: h.house, m: h.usdz, t: 'https://homeview.secondsun.ee/engine/tex/', d: '10',
-    wall: F[s.facade][1].slice(1), wallTex: s.mat, roof: R[s.roof][1].slice(1), roofTex: 'seam', roofR: '0.6', roofM: '0.12',
-    deck: 'C79F76', deckTex: 'deck', frame: '1C1D1F', fascia: '2A2D31', door: '1C1D1F' });
-  return 'https://appclip.apple.com/id?p=ee.secondsun.homeview.Clip&' + p.toString().replace(/\+/g, '%20');   // the app reads + literally
-}
-let qrLib = null;
-async function showQR() {
-  if (!qrLib) qrLib = new Promise((res, rej) => { const j = document.createElement('script'); j.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js'; j.onload = res; j.onerror = rej; document.head.appendChild(j); });
-  try { await qrLib; } catch (e) { return; }
-  const q = qrcode(0, 'M'); q.addData(LINK); q.make();
-  const n = q.getModuleCount(); let p = '';
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) p += `M${x} ${y}h1v1h-1z`;
-  const o = document.createElement('div'); o.className = 'qr';
-  o.innerHTML = `<div class="box" role="dialog" aria-label="View on my plot"><button class="x" type="button" aria-label="Close">×</button>
-    <h2>Scan with your <em>phone</em></h2><div class="code"><svg viewBox="-2 -2 ${n + 4} ${n + 4}" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${n + 4}" height="${n + 4}" fill="#fff"/><path d="${p}" fill="#1B1D1C"/></svg></div>
-    <span class="mono" style="color:var(--ink2)">${esc(LIST[CUR].house)} on your own plot</span></div>`;
-  const close = () => { o.remove(); removeEventListener('keydown', key); };
-  const key = (e) => { if (e.key === 'Escape') close(); };
-  o.onclick = (e) => { if (e.target === o || e.target.classList.contains('x')) close(); };
-  addEventListener('keydown', key);
-  document.body.appendChild(o);
-}
-
-async function send(e) {
-  e.preventDefault();
-  const f = new FormData(e.target), msg = $('#fmsg'), btn = $('.ask');
-  const contact = String(f.get('contact') || '').trim();
-  if (!String(f.get('name') || '').trim()) { msg.textContent = 'Please add your name.'; $('[name=name]').focus(); return; }
-  if (!/^\S+@\S+\.\S+$/.test(contact) && !/^[+()\d][\d\s()+.\-]{5,}$/.test(contact)) { msg.textContent = 'Please add your e-mail or phone.'; $('[name=contact]').focus(); return; }
-  const meta = { house: LIST[CUR].house, name: f.get('name'), contact, info: f.get('info'), website: f.get('website'), link: LINK,
-    summary: [['Facade', F[s.facade][0]], ['Cladding', M[s.mat]], ['Roof', R[s.roof][0]]] };
-  const body = new FormData(); body.append('meta', JSON.stringify(meta));
-  btn.disabled = true; btn.textContent = 'Sending…'; msg.textContent = '';
-  try {
-    const r = await fetch(API('inquiry'), { method: 'POST', body }), out = await r.json().catch(() => ({}));
-    if (r.ok && out.ok) { e.target.reset(); btn.textContent = 'Sent ✓'; msg.textContent = 'Thank you. We’ll get back to you soon.'; ev('inquiry'); return; }
-    msg.textContent = out.message || 'Could not send. Please try again.';
-  } catch (err) { msg.textContent = 'Could not send. Please check your connection.'; }
-  btn.disabled = false; btn.textContent = 'Send with my choices';
 }
 load();
 </script>

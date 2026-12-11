@@ -148,6 +148,8 @@ const col = (name, hex) => mat(name)?.pbrMetallicRoughness.setBaseColorFactor(he
 // The house sits in a canvas below the header; the poster (house.poster, the house's default look)
 // stays until the first real 3D frame, textures included.
 let view = null, tahLoading = Promise.resolve();
+// for the page around the configurator (tryahouse.com/h/: the picture of this house with the current choices)
+window.hvEngine = { get view() { return view; }, state, find, get house() { return house; } };
 if (TAH) {
   const T = {}, tx = n => new URL(`tex/${n}.png`, ENGINE).href;
   for (const n of ['boards_v','boards_h','plaster','logs','seam','metaltile','shingle','tile','claytile','woodshingle','deck']) { T[n] = tx(n); T[n + '_n'] = tx(n + '_n'); }
@@ -417,7 +419,7 @@ fileInput.addEventListener('change', () => {
   [...fileInput.files].forEach(f => { const i = document.createElement('img'); i.src = URL.createObjectURL(f); t.appendChild(i); });
 });
 const STARTED = Date.now();
-const API = C.inquiryApi || 'https://www.secondsun.ee/api/homeview-paring';
+const API = () => typeof C.inquiryApi === 'function' ? C.inquiryApi(house) : (C.inquiryApi || 'https://www.secondsun.ee/api/homeview-paring');   // a function: per house (tryahouse.com/m/)
 document.getElementById('qform').addEventListener('submit', async e => {
   e.preventDefault();
   const form = e.target, f = new FormData(form), msg = document.getElementById('qmsg');
@@ -434,7 +436,7 @@ document.getElementById('qform').addEventListener('submit', async e => {
   [...fileInput.files].slice(0, 5).forEach(file => body.append('files', file, file.name));
   btn.disabled = true; btn.textContent = T.sending; msg.textContent = '';
   try {
-    const res = await fetch(API, { method: 'POST', body });
+    const res = await fetch(API(), { method: 'POST', body });
     const out = await res.json().catch(() => ({}));
     if (res.ok && out.ok) {
       form.reset(); document.getElementById('thumbs').innerHTML = '';
@@ -478,7 +480,7 @@ function clipLink() {
   const roof = find('roofMat', state.roofMat), fm = find('facadeMat', state.facadeMat);
   const p = new URLSearchParams({
     n: `${houseTitle(sz)}`,
-    m: new URL(`app/${glbName()}.usdz`, FILES).href,
+    m: house.usdz || new URL(`app/${glbName()}.usdz`, FILES).href,   // house.usdz: the Try a House pipeline's own model
     t: new URL('tex/', ENGINE).href,
     d: String(arDist),
     wall: hexOf(colourOf('facadeColor')), wallTex: fm.tex,
@@ -527,8 +529,8 @@ async function quickLook() {
 }
 async function startAR() {
   logEv('ar');
-  if (IS_IOS && TAH && house.glb) { quickLook().catch(() => {}); return; }   // no App Clip model for a single pipeline house
-  if (IS_IOS && (APP_CLIP_READY || new URLSearchParams(location.search).has('clip'))) {
+  if (IS_IOS && TAH && house.glb && !house.usdz) { quickLook().catch(() => {}); return; }   // no App Clip model for a single pipeline house
+  if (IS_IOS && (APP_CLIP_READY || house.usdz || new URLSearchParams(location.search).has('clip'))) {
     location.href = clipLink(); return;
   }
   if (webar) { startWebAR(); return; }

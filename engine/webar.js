@@ -62,10 +62,10 @@ function buildUI() {
   const root = document.createElement('div'); root.id = 'hv-xr';
   root.innerHTML = `
     <div class="bar"><span class="t"></span><button class="h" type="button"></button><span class="d"></span>
-      <button class="x" type="button" aria-label="Sulge">✕</button></div>
+      <button class="x" type="button" aria-label="${L.close}">✕</button></div>
     <div class="hint"></div>
-    <button class="place" type="button">⌂ Aseta maja</button>
-    <div class="ctl"><div class="tip">Lohista sõrmega · keera kahe sõrmega</div>
+    <button class="place" type="button">${L.place}</button>
+    <div class="ctl"><div class="tip">${L.tip}</div>
       <div class="row">
         <div class="col"><button class="b mv" data-a="ccw">${svg(I.ccw)}</button><button class="b mv" data-a="cw">${svg(I.cw)}</button></div>
         <div class="pad">
@@ -74,7 +74,7 @@ function buildUI() {
           <span></span><button class="b mv" data-a="down">${svg(I.down)}</button><span></span>
         </div>
         <div class="col"><button class="b mv" data-a="raise">${svg(I.raise)}</button><button class="b mv" data-a="lower">${svg(I.lower)}</button></div>
-        <button class="b lock" data-a="lock">${svg(I.lockOpen)}<span>Lukusta</span></button>
+        <button class="b lock" data-a="lock">${svg(I.lockOpen)}<span>${L.lock}</span></button>
       </div></div>`;
   document.body.appendChild(root);
   const q = s => root.querySelector(s);
@@ -82,7 +82,15 @@ function buildUI() {
   return ui;
 }
 
-const fmt = m => m.toFixed(1).replace('.', ',') + ' m';
+// texts: Estonian for the Homeview client sites, English for tryahouse.com (startWebAR({ lang: 'en' }))
+const TX = {
+  et: { close: 'Sulge', place: '⌂ Aseta maja', tip: 'Lohista sõrmega · keera kahe sõrmega', lock: 'Lukusta', locked: 'Lukus', loading: 'Laen maja…',
+    failed: 'Maja laadimine ebaõnnestus. Kontrolli internetiühendust ja proovi uuesti.', comma: true },
+  en: { close: 'Close', place: '⌂ Place the house', tip: 'Drag with one finger · turn with two', lock: 'Lock', locked: 'Locked', loading: 'Loading the house…',
+    failed: 'The house could not load. Check your connection and try again.', comma: false },
+};
+let L = TX.et;
+const fmt = m => (L.comma ? m.toFixed(1).replace('.', ',') : m.toFixed(1)) + ' m';
 const buzz = () => { try { navigator.vibrate && navigator.vibrate(8); } catch (e) {} };
 
 // Soft dark patch under the house, built from rings of fading opacity.
@@ -117,6 +125,7 @@ export async function webARSupported() {
  * @param {{title:string, distance:number, getModel:()=>Promise<ArrayBuffer|Blob>, onEnd?:()=>void}} opts
  */
 export async function startWebAR(opts) {
+  if (!ui) L = TX[opts.lang] || TX.et;
   const u = buildUI();
   const session = await navigator.xr.requestSession('immersive-ar', {
     optionalFeatures: ['hit-test', 'dom-overlay', 'local-floor'],
@@ -125,7 +134,7 @@ export async function startWebAR(opts) {
   u.root.classList.add('on');
   u.title.textContent = opts.title || '';
   u.dist.textContent = '';
-  u.hint.textContent = 'Laen maja…'; u.hint.classList.add('on');
+  u.hint.textContent = L.loading; u.hint.classList.add('on');
 
   // --- renderer & scene
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
@@ -179,7 +188,7 @@ export async function startWebAR(opts) {
       loaded = true;
       u.hint.classList.remove('on');
     } catch (e) {
-      u.hint.textContent = 'Maja laadimine ebaõnnestus. Kontrolli internetiühendust ja proovi uuesti.';
+      u.hint.textContent = L.failed;
     }
   })();
 
@@ -263,7 +272,7 @@ export async function startWebAR(opts) {
     const a = b.dataset.a;
     if (a === 'lock') {
       locked = !locked; u.root.classList.toggle('locked', locked); b.classList.toggle('locked', locked);
-      b.innerHTML = svg(locked ? I.lockShut : I.lockOpen) + `<span>${locked ? 'Lukus' : 'Lukusta'}</span>`;
+      b.innerHTML = svg(locked ? I.lockShut : I.lockOpen) + `<span>${locked ? L.locked : L.lock}</span>`;
       buzz(); return;
     }
     if (locked) return;
@@ -354,7 +363,7 @@ export async function startWebAR(opts) {
     pmrem.dispose(); renderer.dispose(); renderer.domElement.remove();
     u.root.classList.remove('on', 'locked'); u.ctl.classList.remove('on'); u.place.classList.remove('on');
     u.height.classList.remove('on'); u.hint.classList.remove('on');
-    u.lock.classList.remove('locked'); u.lock.innerHTML = svg(I.lockOpen) + '<span>Lukusta</span>';
+    u.lock.classList.remove('locked'); u.lock.innerHTML = svg(I.lockOpen) + `<span>${L.lock}</span>`;
     opts.onEnd && opts.onEnd();
   });
   return session;

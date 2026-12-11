@@ -505,6 +505,7 @@ async function startWebAR() {
   const sz = find('size', state.size);
   try {
     await webar.startWebAR({
+      lang: C.lang || (document.documentElement.lang || 'et').slice(0, 2),
       title: `${houseTitle(sz)}`,
       distance: arDist,
       getModel: async () => {

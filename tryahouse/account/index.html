@@ -7,111 +7,682 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Your account – Try a House</title>
-<!-- tryahouse.com/account/: the maker's account. No password: a link by e-mail (#t=…), then a 30-day session in this browser. -->
+<title>Your houses – Try a House</title>
+<!-- tryahouse.com/account/: the maker's dashboard (Eva 11.12). No password: a link by e-mail (#t=…), then a 30-day session in
+     this browser. ?as=<company>: Eva sees the same dashboard with her admin login (Cloudflare Access), without the maker's e-mail. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/legal.css">
 <style>
-  h1 em { color:var(--accent); }
-  form { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
-  input[type=email] { flex:1 1 260px; font:16px 'Inter Tight', sans-serif; padding:12px; border:1px solid var(--line); background:#F6F4EF; color:var(--ink); border-radius:0; }
-  .btn { font:500 15px 'Inter Tight', sans-serif; background:var(--ink); color:var(--paper); border:0; padding:13px 18px; cursor:pointer; text-decoration:none; display:inline-block; }
-  .btn.acc { background:var(--accent); color:#fff; }
-  .btn.ghost { background:transparent; color:var(--ink); border:1px solid var(--ink); }
-  .msg { font-size:14px; color:#44484A; min-height:1.4em; margin-top:10px; }
-  .plan { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; padding:16px 0; border-top:1px solid var(--ink); border-bottom:1px solid var(--line); margin-bottom:8px; }
-  .plan b { font-weight:500; }
-  ul.h { list-style:none; padding:0; margin:0 0 28px; }
-  ul.h li { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:12px 0; border-bottom:1px solid var(--line); }
-  ul.h a { font:400 26px/1.1 'Instrument Serif', serif; text-decoration:none; }
-  .tag { font:500 11px 'IBM Plex Mono', monospace; letter-spacing:.06em; text-transform:uppercase; color:#55595A; white-space:nowrap; }
-  .tag.live { color:var(--accent); }
-  .site { margin-top:40px; padding-top:18px; border-top:1px solid var(--ink); display:grid; gap:12px; }
-  .site .k { margin:0; }
-  .site h2 { font:400 34px/1.05 'Instrument Serif', serif; letter-spacing:-.01em; margin:0; text-transform:none; }
-  .site textarea, .site input { width:100%; font:12px/1.5 'IBM Plex Mono', monospace; padding:10px; border:1px solid var(--line); background:#F6F4EF; color:var(--ink); border-radius:0; }
-  .site textarea { height:96px; resize:none; }
-  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
-  .row input { flex:1 1 240px; width:auto; font:15px 'Inter Tight', sans-serif; }
-  .sm { font:500 14px 'Inter Tight', sans-serif; padding:10px 14px; }
-  .links a { font-size:14px; }
-  .guides { font-size:14px; color:#44484A; margin:0; padding-left:0; list-style:none; display:grid; gap:4px; }
-  .out { background:none; border:0; padding:0; font:13px 'Inter Tight', sans-serif; color:#55595A; text-decoration:underline; cursor:pointer; margin-top:24px; }
+  [hidden] { display:none !important; }
+  body.in > header, body.in > footer, body.in > main.solo { display:none; }
+  .solo h1 em { color:var(--accent); }
+  .solo form { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .solo input[type=email] { flex:1 1 260px; font:16px 'Inter Tight', sans-serif; padding:12px; border:1px solid var(--line); background:#F6F4EF; color:var(--ink); border-radius:0; }
+  .solo .btn { font:500 15px 'Inter Tight', sans-serif; background:var(--ink); color:var(--paper); border:0; padding:13px 18px; cursor:pointer; }
+  .solo .msg { font-size:14px; color:#44484A; min-height:1.4em; margin-top:10px; }
+
+  /* the dashboard (design: "Toolaud ja admin kujundus") */
+  .app { display:none; grid-template-columns:232px minmax(0,1fr); min-height:100vh; font-family:'Inter Tight', sans-serif; -webkit-font-smoothing:antialiased; }
+  body.in .app { display:grid; }
+  .app a { color:inherit; text-decoration:none; }
+  .app button { font:inherit; cursor:pointer; }
+  .mono { font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.07em; text-transform:uppercase; }
+  .side { background:#1B1D1C; color:#EEECE6; padding:22px 18px; display:flex; flex-direction:column; gap:22px; position:sticky; top:0; height:100vh; overflow:auto; }
+  .side .logo { font-family:'Instrument Serif', serif; font-size:26px; letter-spacing:-.02em; display:block; }
+  .side .logo em { color:#E59A6E; }
+  .side .as { font:10px 'IBM Plex Mono', monospace; letter-spacing:.1em; color:#8E9192; display:block; margin-top:4px; }
+  .co { display:flex; align-items:center; gap:10px; padding:12px; border:1px solid rgba(238,236,230,.14); min-width:0; }
+  .co i { width:28px; height:28px; background:#3D4A3E center/contain no-repeat; display:block; flex:none; }
+  .co i.lg { background-color:#F6F4EF; }
+  .co div { min-width:0; }
+  .co b { font-weight:500; font-size:14px; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .co small { font-size:12px; color:#8E9192; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .nav { display:grid; gap:2px; }
+  .nav a { display:flex; justify-content:space-between; padding:10px 12px; font-size:14.5px; color:#C9C5BA; }
+  .nav a:hover { color:#fff; }
+  .nav a.on { background:rgba(238,236,230,.08); color:#fff; box-shadow:inset 2px 0 0 #E59A6E; }
+  .nav a span { font-family:'IBM Plex Mono', monospace; font-size:11px; color:#E59A6E; }
+  .plan { margin-top:auto; border-top:1px solid rgba(238,236,230,.14); padding-top:16px; }
+  .plan .mono { color:#8E9192; }
+  .plan b { display:block; font-family:'Instrument Serif', serif; font-weight:400; font-size:30px; margin:6px 0 10px; }
+  .meter { height:6px; background:rgba(238,236,230,.12); }
+  .meter i { display:block; height:100%; background:#E59A6E; }
+  .plan p { font-size:12.5px; color:#C9C5BA; margin:8px 0 0; }
+  .plan a.go { display:inline-block; margin-top:10px; font-size:13px; color:#fff; background:#A5532E; padding:8px 12px; }
+  .main { padding:28px 36px 40px; min-width:0; }
+  .top { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+  .top .acts { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .app h1 { margin:6px 0 0; font-family:'Instrument Serif', serif; font-weight:400; font-size:58px; letter-spacing:-.03em; line-height:.95; }
+  .app h1 em { color:#A5532E; }
+  .btn { display:inline-flex; align-items:center; gap:8px; background:#1B1D1C; color:#EEECE6 !important; padding:12px 18px; font-size:15px; font-weight:500; border:0; cursor:pointer; }
+  .btn.ac { background:#A5532E; color:#fff !important; }
+  .btn.gh { background:transparent; color:#1B1D1C !important; border:1px solid #1B1D1C; }
+  .btn:disabled { opacity:.45; cursor:default; }
+  .stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid #1B1D1C; border-bottom:1px solid #C9C5BA; margin-top:26px; }
+  .st { padding:18px 20px; border-left:1px solid #C9C5BA; }
+  .st:first-child { border-left:0; padding-left:0; }
+  .st b { display:block; font-family:'Instrument Serif', serif; font-weight:400; font-size:46px; line-height:1; margin-top:10px; }
+  .st small { font-size:13px; color:#6A6E70; }
+  .st small em { font-style:normal; color:#2F7A4B; }
+  .st small em.dn { color:#A5532E; }
+  .grid2 { display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:28px; margin-top:28px; }
+  .sec { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px; }
+  .sec h2, .app h2 { margin:0; font-family:'Instrument Serif', serif; font-weight:400; font-size:30px; text-transform:none; letter-spacing:0; }
+  .sec a { font-size:13px; text-decoration:underline !important; }
+  .houses { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  .houses.g3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .h { background:#F6F4EF; border:1px solid #E3E0D7; min-width:0; }
+  .h .img { height:170px; background:#E3E0D7 center/cover no-repeat; position:relative; display:block; }
+  .chip { position:absolute; left:12px; top:12px; font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; padding:5px 8px; background:#fff; }
+  .chip.live { background:#2F7A4B; color:#fff; } .chip.fix { background:#FBEDE5; color:#A5532E; } .chip.read { background:#1B1D1C; color:#EEECE6; }
+  .h .b { padding:14px 16px 16px; }
+  .h .t { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .h .t b { font-family:'Instrument Serif', serif; font-weight:400; font-size:26px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .h .t small { font-size:12.5px; color:#6A6E70; white-space:nowrap; }
+  .h .m { display:flex; gap:16px; flex-wrap:wrap; font-size:13px; color:#44484A; margin:6px 0 12px; }
+  .h .a { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .h .a a, .h .a button { font-size:13px; padding:7px 10px; border:1px solid #C9C5BA; background:#fff; color:#1B1D1C; }
+  .h .a a.p { background:#1B1D1C; color:#fff; border-color:#1B1D1C; }
+  .h .a a.o, .lr .ac a.o { background:#A5532E; color:#fff; border-color:#A5532E; }
+  .h .a button.tog, .lr button.tog { border:0; background:none; padding:0; }
+  .tog { margin-left:auto; display:flex; align-items:center; gap:8px; font-size:12.5px; color:#44484A; background:none; border:0; padding:0; }
+  .sw { width:34px; height:20px; border-radius:10px; background:#2F7A4B; position:relative; display:block; flex:none; }
+  .sw:after { content:''; position:absolute; right:2px; top:2px; width:16px; height:16px; border-radius:50%; background:#fff; }
+  .sw.off { background:#C9C5BA; } .sw.off:after { right:auto; left:2px; }
+  button.tog:disabled { opacity:.4; cursor:default; }
+  .card { background:#F6F4EF; border:1px solid #E3E0D7; padding:18px; margin-bottom:16px; }
+  .card h3 { margin:0 0 4px; font-family:'Instrument Serif', serif; font-weight:400; font-size:24px; }
+  .card p { font-size:13.5px; color:#44484A; margin:8px 0 0; }
+  .ok { display:flex; align-items:center; gap:8px; font-size:13.5px; color:#2F7A4B; margin:6px 0 12px; }
+  .ok:before { content:''; width:8px; height:8px; border-radius:50%; background:#2F7A4B; }
+  pre { margin:0; background:#1B1D1C; color:#EEECE6; padding:12px; font:12px/1.5 'IBM Plex Mono', monospace; white-space:pre-wrap; word-break:break-all; }
+  .row { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; align-items:center; }
+  .row a, .row button { font-size:13px; padding:8px 11px; border:1px solid #C9C5BA; background:#fff; color:#1B1D1C; }
+  .row a.p, .row button.p { background:#1B1D1C; color:#fff; border-color:#1B1D1C; }
+  .row input { font:14px 'Inter Tight', sans-serif; padding:8px 10px; border:1px solid #C9C5BA; background:#fff; flex:1 1 220px; min-width:0; }
+  .iq { padding:12px 0; border-top:1px solid #E3E0D7; display:grid; grid-template-columns:1fr auto; gap:4px; }
+  .iq b { font-weight:500; font-size:14.5px; }
+  .iq time { font-size:12px; color:#6A6E70; }
+  .iq p { grid-column:1/-1; margin:0; font-size:13px; color:#44484A; }
+  .iq .c { grid-column:1/-1; display:flex; gap:6px; flex-wrap:wrap; }
+  .iq .c span { font-size:11.5px; padding:3px 7px; background:#fff; border:1px solid #E3E0D7; }
+  .iq .c span.ph { background:#FBEDE5; border-color:#F6DCCD; color:#A5532E; }
+  .iq.new b:before { content:''; display:inline-block; width:7px; height:7px; border-radius:50%; background:#A5532E; margin:0 7px 2px 0; }
+  .empty { font-size:14px; color:#6A6E70; padding:12px 0; border-top:1px solid #E3E0D7; margin:0; }
+  /* all houses */
+  .bar2 { display:flex; gap:10px; align-items:center; margin-top:24px; flex-wrap:wrap; }
+  .bar2 input { font:14.5px 'Inter Tight', sans-serif; padding:10px 14px; border:1px solid #C9C5BA; background:#fff; width:280px; max-width:100%; }
+  .fl { display:flex; gap:6px; flex-wrap:wrap; }
+  .fl button { font-size:13.5px; padding:8px 12px; border:1px solid #C9C5BA; background:#fff; }
+  .fl button.on { background:#1B1D1C; color:#fff; border-color:#1B1D1C; }
+  .fl button span { color:#8E9192; margin-left:4px; } .fl button.on span { color:#C9C5BA; }
+  .sel { font:13.5px 'Inter Tight', sans-serif; padding:8px 12px; border:1px solid #C9C5BA; background:#fff; }
+  .vw { margin-left:auto; display:flex; border:1px solid #C9C5BA; }
+  .vw button { font-size:13px; padding:8px 12px; background:#fff; border:0; }
+  .vw button.on { background:#1B1D1C; color:#fff; }
+  .lst { margin-top:14px; background:#fff; border:1px solid #E3E0D7; }
+  .lr { display:grid; grid-template-columns:96px minmax(0,1.4fr) 130px 90px 70px 90px 230px 90px; align-items:center; gap:14px; padding:10px 14px; border-bottom:1px solid #F0EEE8; font-size:14px; }
+  .lr.hd { font:10.5px 'IBM Plex Mono', monospace; letter-spacing:.06em; text-transform:uppercase; color:#6A6E70; padding:10px 14px; }
+  .lr .th { width:96px; height:56px; background:#E3E0D7 center/cover; display:block; }
+  .lr b { font-weight:500; } .lr small { display:block; color:#6A6E70; font-size:12px; }
+  .lr .n { text-align:right; font-variant-numeric:tabular-nums; }
+  .lr .ac { display:flex; gap:6px; }
+  .lr .ac a, .lr .ac button { font-size:12.5px; padding:6px 9px; border:1px solid #C9C5BA; background:#fff; color:#1B1D1C; }
+  .chip2 { font:10.5px 'IBM Plex Mono', monospace; letter-spacing:.05em; text-transform:uppercase; padding:4px 7px; display:inline-block; white-space:nowrap; }
+  .chip2.live { background:#E5F0E8; color:#2F7A4B; } .chip2.fix { background:#FBEDE5; color:#A5532E; } .chip2.offc { background:#EEECE6; color:#6A6E70; }
+  /* options */
+  .ed { display:grid; grid-template-columns:minmax(0,1fr) 440px; gap:28px; margin-top:22px; }
+  .pv { background:#E3E0D7 center/cover no-repeat; height:560px; position:sticky; top:20px; border:1px solid #E3E0D7; }
+  .pv select { position:absolute; left:12px; top:12px; font:13px 'Inter Tight', sans-serif; padding:6px 8px; border:1px solid #C9C5BA; background:#fff; }
+  .grp { border-top:1px solid #C9C5BA; padding:16px 0; }
+  .grp .hd { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  .grp .hd b { font-weight:500; font-size:15px; }
+  .grp .cnt { font:11px 'IBM Plex Mono', monospace; color:#8E9192; margin-left:4px; }
+  .grp.hid .opts, .grp.hid .any, .grp.hid .hex { opacity:.35; pointer-events:none; }
+  .opts { display:flex; flex-wrap:wrap; gap:8px; }
+  .op { display:flex; align-items:center; gap:8px; padding:6px 10px 6px 6px; border:1px solid #C9C5BA; background:#fff; font-size:13px; color:#1B1D1C; }
+  .op.nb { padding-left:10px; }
+  .op i { width:22px; height:22px; display:block; border:1px solid rgba(0,0,0,.15); }
+  .op.off { opacity:.38; background:transparent; text-decoration:line-through; }
+  .op.add { border-style:dashed; color:#A5532E; padding:6px 10px; }
+  .op .x { margin-left:2px; color:#8E9192; font-size:14px; line-height:1; padding:0 2px; }
+  .hex { display:flex; gap:8px; margin-top:10px; align-items:center; font-size:13px; color:#44484A; flex-wrap:wrap; }
+  .hex input[type=color] { width:30px; height:30px; padding:0; border:1px solid #C9C5BA; background:none; }
+  .hex input[type=text] { font:13px 'IBM Plex Mono', monospace; width:96px; padding:7px 8px; border:1px solid #C9C5BA; background:#fff; }
+  .hex input.n { font:13px 'Inter Tight', sans-serif; width:150px; }
+  .hex button { font-size:13px; padding:8px 12px; background:#1B1D1C; color:#fff; border:0; }
+  .note { font-size:13px; color:#44484A; margin:0 0 6px; }
+  .hint2 { font-size:12.5px; color:#6A6E70; margin:-4px 0 10px; }
+  .any { display:flex; align-items:center; gap:10px; margin-top:10px; padding:8px 10px; background:#fff; border:1px solid #E3E0D7; font-size:13px; color:#1B1D1C; }
+  .any .ex { font:11.5px 'IBM Plex Mono', monospace; color:#6A6E70; padding:3px 6px; border:1px solid #E3E0D7; }
+  .any.off { color:#8E9192; }
+  .ask { display:grid; gap:10px; margin-top:12px; }
+  .ask label.k2 { font-size:14px; font-weight:500; }
+  .ask textarea { font:14px/1.45 'Inter Tight', sans-serif; padding:10px; border:1px solid #C9C5BA; background:#fff; min-height:84px; resize:vertical; }
+  .ask input[type=url] { font:14px 'Inter Tight', sans-serif; padding:9px 10px; border:1px solid #C9C5BA; background:#fff; }
+  .ask .sc { display:flex; gap:14px; font-size:13.5px; flex-wrap:wrap; }
+  .reqs { margin-top:12px; font-size:13px; color:#44484A; display:grid; gap:6px; }
+  .reqs div { padding:8px 10px; background:#fff; border:1px solid #E3E0D7; }
+  .reqs small { display:block; color:#A5532E; margin-top:2px; } .reqs small.dn { color:#2F7A4B; }
+  /* team */
+  .pp { max-width:860px; margin-top:26px; }
+  .pp table { width:100%; border-collapse:collapse; font-size:14.5px; background:#fff; border:1px solid #E3E0D7; }
+  .pp th { text-align:left; font:10.5px 'IBM Plex Mono', monospace; letter-spacing:.06em; text-transform:uppercase; color:#6A6E70; font-weight:400; padding:10px 14px; border-bottom:1px solid #E3E0D7; }
+  .pp td { padding:13px 14px; border-bottom:1px solid #F0EEE8; }
+  .pp td small { display:block; font-size:12px; color:#6A6E70; }
+  .pp .rm { font-size:13px; text-decoration:underline; color:#44484A; background:none; border:0; padding:0; }
+  .tag { font:10.5px 'IBM Plex Mono', monospace; letter-spacing:.05em; text-transform:uppercase; padding:3px 7px; background:#EEECE6; white-space:nowrap; }
+  .tag.au { background:#E5F0E8; color:#2F7A4B; } .tag.pe { background:#FBEDE5; color:#A5532E; }
+  .inv { display:flex; gap:10px; margin-top:18px; align-items:center; flex-wrap:wrap; }
+  .inv input { font:15px 'Inter Tight', sans-serif; padding:12px 14px; border:1px solid #1B1D1C; background:#fff; width:360px; max-width:100%; }
+  .hint { font-size:13.5px; color:#44484A; margin:12px 0 0; max-width:640px; }
+  .out { background:none; border:0; padding:0; font:13px 'Inter Tight', sans-serif; color:#55595A; text-decoration:underline; cursor:pointer; margin-top:28px; display:inline-block; }
+  .msg { font-size:13.5px; color:#44484A; min-height:1.3em; margin-top:10px; }
+  .wide { max-width:860px; margin-top:26px; display:grid; gap:16px; }
+  .guides { font-size:13.5px; color:#44484A; margin:10px 0 0; padding:0; list-style:none; display:grid; gap:4px; }
+  .sws { display:flex; gap:14px; flex-wrap:wrap; margin-top:12px; }
+  .sws label { display:flex; align-items:center; gap:8px; font-size:13.5px; }
+  .sws input[type=color] { width:34px; height:34px; padding:0; border:1px solid #C9C5BA; background:none; }
+  .sws input[type=text] { font:13px 'IBM Plex Mono', monospace; width:92px; padding:7px 8px; border:1px solid #C9C5BA; background:#fff; }
+  .brandlogo { height:46px; max-width:240px; object-fit:contain; object-position:left; display:block; margin:10px 0 4px; }
+  .plans3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:16px; }
+  .plans3 a { border:1px solid #C9C5BA; background:#fff; padding:16px; display:block; }
+  .plans3 b { font-family:'Instrument Serif', serif; font-weight:400; font-size:28px; display:block; }
+  .plans3 span { font-size:13.5px; color:#44484A; }
+  .plans3 a.cur { border-color:#1B1D1C; box-shadow:inset 0 0 0 1px #1B1D1C; }
+  .photos { display:flex; gap:8px; flex-wrap:wrap; grid-column:1/-1; }
+  .photos img { height:120px; border:1px solid #E3E0D7; }
+  .iq .ct { grid-column:1/-1; font-size:13px; } .iq .ct a { text-decoration:underline !important; margin-right:12px; }
+  .iq button.ph { font-size:11.5px; padding:3px 7px; background:#FBEDE5; border:1px solid #F6DCCD; color:#A5532E; }
+  @media (max-width:1180px) { .grid2 { grid-template-columns:1fr; } .ed { grid-template-columns:1fr; } .pv { position:relative; height:300px; top:0; }
+    .lr { grid-template-columns:72px minmax(0,1fr) 110px 70px 60px 70px; } .lr .th { width:72px; height:44px; } .lr > :nth-child(7), .lr > :nth-child(8) { grid-column:2/-1; } .lr.hd > :nth-child(7), .lr.hd > :nth-child(8) { display:none; } .lr .tog { margin-left:0; } }
+  @media (max-width:860px) {
+    .app { grid-template-columns:1fr; }
+    .side { position:static; height:auto; padding:14px 16px; gap:12px; }
+    .side .co, .plan { display:none; }
+    .nav { display:flex; overflow-x:auto; gap:4px; }
+    .nav a { white-space:nowrap; gap:6px; padding:8px 10px; }
+    .main { padding:20px 16px 36px; }
+    .app h1 { font-size:42px; }
+    .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .st:nth-child(3) { border-left:0; padding-left:0; } .st:nth-child(n+3) { border-top:1px solid #C9C5BA; }
+    .st b { font-size:38px; }
+    .houses, .houses.g3, .plans3 { grid-template-columns:1fr; }
+    .lr { grid-template-columns:64px minmax(0,1fr) auto; } .lr .th { width:64px; height:40px; }
+    .lr > :nth-child(4), .lr > :nth-child(5), .lr > :nth-child(6) { display:none; } .lr.hd { display:none; }
+    .pp table, .pp tbody, .pp tr, .pp td { display:block; } .pp tr:first-child { display:none; } .pp td { border:0; padding:6px 14px; } .pp tr { border-bottom:1px solid #F0EEE8; padding:8px 0; }
+  }
 </style>
 </head>
 <body>
 <header><div class="bar"><a class="logo" href="/">Try <em>a</em> House<span>1:1</span></a></div></header>
-<main id="m"></main>
+<main class="solo" id="solo"></main>
 <footer><div class="bar">
   <span>Second Sun OÜ · reg. 12818929 · Kõrkja tee 3, 74009 Viimsi, Estonia</span>
   <span class="links"><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refunds/">Refunds</a><a href="mailto:hello@tryahouse.com">Contact</a></span>
 </div></footer>
-<script>
-const $ = (s) => document.querySelector(s);
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <section class="main" id="m"></section>
+</div>
+<script type="module">
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const store = (v) => { try { if (v === null) localStorage.removeItem('tah-s'); else if (v) localStorage.setItem('tah-s', v); return localStorage.getItem('tah-s') || ''; } catch (e) { return v || ''; } };
+const pref = (k, v) => { try { if (v !== undefined) localStorage.setItem('tah-' + k, v); return localStorage.getItem('tah-' + k); } catch (e) { return null; } };
+const AS = new URLSearchParams(location.search).get('as');   // Eva, from her admin
+const nf = (n) => Number(n || 0).toLocaleString('en-US');
+let S = '', R = null;
+
+// one helper for every call: the maker's session, or Eva's admin login for ?as=
+async function api(path, opts = {}) {
+  const url = AS ? `/api/tah/admin/as/${encodeURIComponent(AS)}/${path}` : `/api/tah/dash/${path}`;
+  const headers = { ...(opts.json ? { 'content-type': 'application/json' } : {}), ...(AS ? {} : { authorization: 'Bearer ' + S }) };
+  const r = await fetch(url, { method: opts.method || (opts.json || opts.body ? 'POST' : 'GET'), headers, body: opts.json ? JSON.stringify(opts.json) : opts.body, credentials: 'same-origin', cache: 'no-store' });
+  if (opts.raw) return r;
+  const x = await r.json().catch(() => ({ ok: false, message: 'Could not reach Try a House. Please try again.' }));
+  if (r.status === 401 && !AS) { store(null); signIn('Your sign-in has expired. We’ll email you a new link.'); throw new Error('signin'); }
+  return x;
+}
 const post = (p, body, s) => fetch('/api/tah/' + p, { method: 'POST', headers: { 'content-type': 'application/json', ...(s ? { authorization: 'Bearer ' + s } : {}) }, body: JSON.stringify(body || {}) }).then(r => r.json()).catch(() => ({}));
 
 function signIn(note) {
-  $('#m').innerHTML = `<h1>Your <em>account</em></h1><p>${note || 'We’ll email you a link to sign in. No password.'}</p>
-    <form id="f"><input type="email" name="email" placeholder="you@company.com" autocomplete="email" required><button class="btn" type="submit">Email me a link</button></form><p class="msg" id="msg" role="status"></p>`;
+  document.body.classList.remove('in');
+  $('#solo').innerHTML = `<h1>Your <em>houses</em></h1><p>${note || 'We’ll email you a link to sign in. No password.'}</p>
+    <form id="f"><input type="email" name="email" placeholder="you@company.com" autocomplete="email" required><button class="btn" type="submit">Email me a link</button></form><p class="msg" id="smsg" role="status"></p>`;
   $('#f').onsubmit = async (e) => {
     e.preventDefault(); const email = e.target.email.value.trim();
-    $('#msg').textContent = 'Sending…';
+    $('#smsg').textContent = 'Sending…';
     const r = await post('login', { email });
-    $('#msg').textContent = r.ok ? `If ${email} has a house with us, a link is on its way. Check your inbox.` : (r.message || 'Could not send. Please try again.');
+    $('#smsg').textContent = r.ok ? `If ${email} can sign in to Try a House, a link is on its way. Check your inbox.` : (r.message || 'Could not send. Please try again.');
   };
 }
+
+// ---- small things --------------------------------------------------------------------------------------------------
+const ago = (ms) => {
+  const m = (Date.now() - ms) / 6e4;
+  if (m < 60) return Math.max(1, Math.round(m)) + ' min ago';
+  if (m < 60 * 24) return Math.round(m / 60) + ' h ago';
+  const d = Math.floor(m / 1440); return d === 1 ? 'yesterday' : d + ' days ago';
+};
+const dayWord = (ms) => { const d = Math.floor((new Date().setHours(24, 0, 0, 0) - ms) / 864e5); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'; };
+const delta = (a, b) => { if (!b) return ''; const p = Math.round(100 * (a - b) / b); return p ? `<em class="${p < 0 ? 'dn' : ''}">${p > 0 ? '+' : ''}${p}%</em> vs last month` : 'same as last month'; };
+const thumb = (h) => h.thumb ? `/api/tah/thumb/${h.id}.jpg?v=${h.tv || 1}` : '';
+const houseLink = (h) => { const l = R.site.links.find(x => x.id === h.id); return l ? l.url : `${location.origin}/h/${h.id}`; };
+async function copy(t, b) {
+  try { await navigator.clipboard.writeText(t); const o = b.textContent; b.textContent = 'Copied ✓'; setTimeout(() => { b.textContent = o; }, 1600); }
+  catch (e) { prompt('Copy:', t); }
+}
+const fixLabel = (h) => /elevation|facade|fassaad|vaade/i.test(h.fix.join(' ')) ? 'Add elevations' : 'Add drawings';
+const live = () => R.houses.filter(h => h.state === 'live');
+const chipOf = (h) => ({ live: 'live', fix: 'fix', preview: 'read', off: '', ended: '', work: '', extra: 'fix' })[h.state] || '';
+const optLabel = (k, v) => /roof colou?r/i.test(k) ? v + ' roof' : /front door/i.test(k) ? v + ' door' : /garage/i.test(k) ? v + ' garage door' : v;
+
+// ---- the frame: sidebar ---------------------------------------------------------------------------------------------------
+const NAV = [['', 'Houses'], ['inquiries', 'Inquiries'], ['website', 'On your website'], ['brand', 'Brand'], ['billing', 'Plan & billing'], ['team', 'Team & account']];
+function side() {
+  const p = R.plan, L = live().length, c = R.company;
+  const logo = c.brand && c.brand.logo && /^https:\/\//.test(c.brand.logo) ? c.brand.logo : c.brand && c.brand.logo_svg ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(c.brand.logo_svg) : '';
+  const route = (location.hash.slice(1).split('/')[0]) || '';
+  const cur = route === 'houses' || route === 'options' ? '' : route;
+  const counts = { '': p ? `${L}/${p.houses}` : String(R.houses.length), inquiries: R.stats.fresh ? `${R.stats.fresh} new` : '' };
+  const preview = R.houses.filter(h => h.state === 'preview');
+  const days = preview.length ? Math.max(...preview.map(h => h.days || 0)) : null;
+  $('#side').innerHTML = `<div><a class="logo" href="/">Try <em>a</em> House</a>${AS ? '<span class="as">EVA · ADMIN VIEW</span>' : ''}</div>
+    <div class="co"><i class="${logo ? 'lg' : ''}" style="${logo ? `background-image:url('${esc(logo)}')` : c.brand && c.brand.colors && c.brand.colors.accent ? `background-color:${esc(c.brand.colors.accent)}` : ''}"></i><div><b>${esc(c.name)}</b><small>${esc(c.domain || R.email)}</small></div></div>
+    <nav class="nav">${NAV.map(([k, l]) => `<a href="#${k}" class="${k === cur ? 'on' : ''}">${l}${counts[k] ? `<span>${esc(counts[k])}</span>` : ''}</a>`).join('')}</nav>
+    <div class="plan"><span class="mono">Your plan</span>${p
+      ? `<b>${p.houses} houses</b><div class="meter"><i style="width:${Math.min(100, 100 * L / p.houses)}%"></i></div><p>${L} live · ${p.houses > L ? `room for ${p.houses - L} more` : 'full'} · ${esc(p.price)}${p.status === 'past_due' ? ' · payment due' : ''}</p>`
+      : `<b>Preview</b><p>${days != null ? `${days} ${days === 1 ? 'day' : 'days'} left · ` : ''}every plan has every feature</p><a class="go" href="/go/${R.houses[0] ? '?h=' + R.houses[0].id : ''}">Go live</a>`}</div>`;
+}
+
+// ---- house card / row --------------------------------------------------------------------------------------------------------
+function card(h) {
+  const act = h.state === 'fix' ? `<a class="o" href="/h/${h.id}">${fixLabel(h)}</a>`
+    : ['live', 'preview', 'off'].includes(h.state) ? `<a class="p" href="#options/${h.id}">Edit options</a><button type="button" data-copy="${esc(houseLink(h))}">Copy link</button>`
+    : h.state === 'ended' ? `<a class="o" href="/go/?h=${h.id}">Go live</a>` : '';
+  const meta = h.state === 'fix' ? `<span>${esc(h.fix[0] || 'Add the missing drawings. We take it from there.')}</span>`
+    : h.state === 'work' || h.state === 'extra' ? `<span>${h.state === 'extra' && !R.plan ? 'Your free preview is one house. Go live to add more.' : 'We’re building it. You’ll get an email.'}</span>`
+    : `<span>${nf(h.visitors)} ${h.visitors === 1 ? 'visitor' : 'visitors'}</span><span>${nf(h.ar)} in AR</span><span>${nf(h.inquiries)} ${h.inquiries === 1 ? 'inquiry' : 'inquiries'}</span>`;
+  return `<div class="h"><a class="img" href="${h.state === 'fix' || h.state === 'work' ? '/h/' + h.id : '#options/' + h.id}" style="${thumb(h) ? `background-image:url(${thumb(h)})` : ''}" data-thumb="${h.id}"><span class="chip ${chipOf(h)}">${esc(h.state === 'preview' && h.days != null ? `Preview · ${h.days} ${h.days === 1 ? 'day' : 'days'}` : h.label)}</span></a>
+    <div class="b"><div class="t"><b>${esc(h.house)}</b><small>${h.area ? h.area + ' m²' : ''}</small></div><div class="m">${meta}</div>
+    <div class="a">${act}${togHtml(h)}</div></div></div>`;
+}
+const togHtml = (h) => `<button type="button" class="tog" data-live="${h.id}" ${['live', 'off', 'preview', 'ended'].includes(h.state) ? '' : 'disabled'} aria-pressed="${h.state === 'live'}">Live <i class="sw ${h.state === 'live' ? '' : 'off'}"></i></button>`;
+function rowHtml(h) {
+  const ok = ['live', 'preview', 'off'].includes(h.state);
+  const act = h.state === 'fix' ? `<a class="o" href="/h/${h.id}">${fixLabel(h)}</a>` : ok ? `<a href="#options/${h.id}">Edit options</a><button type="button" data-copy="${esc(houseLink(h))}">Copy link</button>` : h.state === 'ended' ? `<a class="o" href="/go/?h=${h.id}">Go live</a>` : '';
+  const cls = h.state === 'live' ? 'live' : h.state === 'fix' ? 'fix' : 'offc';
+  const n = (v) => ok || h.state === 'ended' ? nf(v) : '–';
+  return `<div class="lr"><a class="th" href="${ok ? '#options/' + h.id : '/h/' + h.id}" style="${thumb(h) ? `background-image:url(${thumb(h)})` : ''}" data-thumb="${h.id}"></a><span><b>${esc(h.house)}</b><small>${h.area ? h.area + ' m²' : ''}</small></span>
+    <span><span class="chip2 ${cls}">${esc(h.label)}</span></span><span class="n">${n(h.visitors)}</span><span class="n">${n(h.ar)}</span><span class="n">${n(h.inquiries)}</span><span class="ac">${act}</span>${togHtml(h)}</div>`;
+}
+function wire(el) {
+  $$('[data-copy]', el).forEach(b => b.onclick = (e) => { e.preventDefault(); copy(b.dataset.copy, b); });
+  $$('[data-live]', el).forEach(b => b.onclick = async () => {
+    const h = R.houses.find(x => x.id === b.dataset.live), on = h.state !== 'live';
+    if (on && !R.plan) { location.href = `/go/?h=${h.id}`; return; }
+    b.disabled = true;
+    const x = await api('live', { json: { id: h.id, on } });
+    if (x.go) { location.href = x.go; return; }
+    if (!x.ok) { b.disabled = false; alertMsg(x.message || 'Could not change this house.'); return; }
+    h.state = on ? 'live' : 'off'; h.label = on ? 'Live' : 'Not on website';
+    side(); render();
+  });
+}
+function alertMsg(t) { const m = $('#amsg'); if (m) { m.textContent = t; m.scrollIntoView({ block: 'nearest' }); } else alert(t); }
+
+// ---- pages ---------------------------------------------------------------------------------------------------------------------
+function inqHtml(q, full) {
+  const chips = (q.rows || []).filter(r => r[1] && !/^(—|-)$/.test(r[1])).slice(0, full ? 20 : 4).map(r => `<span>${esc(optLabel(r[0], r[1]))}</span>`).join('');
+  const ph = q.photos ? (full ? `<button type="button" class="ph" data-ph="${q.id}" data-n="${q.photos}">${q.photos} plot ${q.photos === 1 ? 'photo' : 'photos'}</button>` : `<span class="ph">${q.photos} plot ${q.photos === 1 ? 'photo' : 'photos'}</span>`) : '';
+  const who = [q.name || q.email || q.phone || 'A buyer', q.house].filter(Boolean).join(' · ');
+  const extra = full ? [q.plot && 'Plot: ' + q.plot, q.stage && 'Stage: ' + q.stage, q.timing && 'When: ' + q.timing].filter(Boolean).join(' · ') : '';
+  return `<div class="iq ${q.seen ? '' : 'new'}"><b>${esc(who)}</b><time title="${new Date(q.ts).toLocaleString('en-GB')}">${ago(q.ts)}</time>
+    ${full ? `<div class="ct">${q.email ? `<a href="mailto:${esc(q.email)}?subject=${encodeURIComponent('Your inquiry: ' + q.house)}">${esc(q.email)}</a>` : ''}${q.phone ? `<a href="tel:${esc(q.phone.replace(/\s/g, ''))}">${esc(q.phone)}</a>` : ''}</div>` : ''}
+    <div class="c">${chips}${ph}</div>${extra ? `<p>${esc(extra)}</p>` : ''}${q.info ? `<p>${esc(full ? q.info : q.info.slice(0, 140))}</p>` : ''}<div class="photos" id="ph-${q.id}"></div></div>`;
+}
+function siteCard() {
+  if (!R.plan) {
+    const first = R.houses.find(h => ['preview', 'ended', 'off'].includes(h.state)) || R.houses[0];
+    return `<div class="card"><h3>On your website</h3><p>One line on your website, pasted once. New houses and every change appear there by themselves.</p><div class="row"><a class="p" href="/go/${first ? '?h=' + first.id : ''}">Go live</a></div></div>`;
+  }
+  const s = R.site.seen;
+  return `<div class="card"><h3>On your website</h3>${s ? `<div class="ok">Installed on ${esc(s.host)} · seen ${dayWord(s.ts)}</div>` : '<div style="height:8px"></div>'}
+    <pre>${esc(R.site.snippet)}</pre>
+    <div class="row"><button class="p" type="button" data-copy="${esc(R.site.snippet)}">Copy code</button><a href="#website/mail">Email setup instructions</a><a href="mailto:hello@tryahouse.com?subject=${encodeURIComponent('Please install Try a House on our website')}&body=${encodeURIComponent('Our website: ' + (R.company.domain || '') + '\nPage where the houses should go: \nAccess (we will send it separately): ')}">We install it · €99</a></div>
+    <p>Pasted once. New houses and every change appear on your site by themselves.</p></div>`;
+}
+const hello = () => { const h = new Date().getHours(); return h < 5 ? 'Good evening' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; };
+function pageHome() {
+  const st = R.stats, L = live().length, all = R.houses;
+  const shown = all.length > 6 ? [...all].sort((a, b) => b.visitors - a.visitors || b.ts - a.ts).slice(0, 4) : all;
+  return `<div class="top"><div><span class="mono">${hello()}</span><h1>${L ? 'Your houses, <em>live.</em>' : 'Your <em>houses.</em>'}</h1></div>
+    <div class="acts">${R.plan && L ? `<button class="btn gh" type="button" data-copy="${esc(R.site.page)}">Copy link to all houses</button>` : ''}<a class="btn ac" href="/start/">+ Add a house</a></div></div>
+    <div class="stats">
+      <div class="st"><span class="mono">Visitors · 30 days</span><b>${nf(st.visitors)}</b><small>${delta(st.visitors, st.prev.visitors) || 'people who opened a house'}</small></div>
+      <div class="st"><span class="mono">Houses designed</span><b>${nf(st.designed)}</b><small>buyers who changed an option</small></div>
+      <div class="st"><span class="mono">Seen on their plot</span><b>${nf(st.ar)}</b><small>opened in AR on a phone</small></div>
+      <div class="st"><span class="mono">Inquiries</span><b>${nf(st.inquiries)}</b><small>${st.week ? `<em>${st.week} new</em> this week` : 'sent to you by email'}</small></div>
+    </div>
+    <div class="grid2"><section><div class="sec"><h2>Houses</h2>${all.length > 6 ? `<a href="#houses">All ${all.length} houses</a>` : ''}</div>
+      <div class="houses">${shown.map(card).join('') || `<p class="empty">No houses yet. <a href="/start/" style="text-decoration:underline">Upload drawings</a></p>`}</div><p class="msg" id="amsg"></p></section>
+    <aside>${siteCard()}
+      <div class="card"><div class="sec" style="margin:0"><h3>Latest inquiries</h3>${R.inquiries.length ? `<a href="#inquiries">All ${R.inquiries.length}</a>` : ''}</div>
+      <div>${R.inquiries.slice(0, 3).map(q => inqHtml(q)).join('') || '<p class="empty">Buyers’ inquiries appear here and in your inbox.</p>'}</div></div>
+    </aside></div>`;
+}
+let F = { q: '', f: 'all', sort: pref('sort') || 'visitors' };
+function pageHouses() {
+  const all = R.houses, L = live().length;
+  const grp = (h) => h.state === 'live' ? 'live' : h.state === 'fix' ? 'fix' : 'off';
+  const cnt = (f) => f === 'all' ? all.length : all.filter(h => grp(h) === f).length;
+  const view = pref('view') || (all.length > 6 ? 'list' : 'grid');
+  return `<div class="top"><div><span class="mono">Houses</span><h1>${all.length} ${all.length === 1 ? 'house' : 'houses'}, <em>${L} live.</em></h1></div><div class="acts"><a class="btn ac" href="/start/">+ Add a house</a></div></div>
+    <div class="bar2"><input id="q" placeholder="Find a house" value="${esc(F.q)}" aria-label="Find a house">
+      <div class="fl">${[['all', 'All'], ['live', 'Live'], ['fix', 'Almost ready'], ['off', 'Not on website']].map(([k, l]) => `<button type="button" data-f="${k}" class="${F.f === k ? 'on' : ''}">${l}<span>${cnt(k)}</span></button>`).join('')}</div>
+      <select class="sel" id="sort" aria-label="Sort">${[['visitors', 'Most visitors'], ['inquiries', 'Most inquiries'], ['new', 'Newest'], ['name', 'Name']].map(([k, l]) => `<option value="${k}" ${F.sort === k ? 'selected' : ''}>Sort: ${l}</option>`).join('')}</select>
+      <div class="vw"><button type="button" data-v="list" class="${view === 'list' ? 'on' : ''}">List</button><button type="button" data-v="grid" class="${view === 'grid' ? 'on' : ''}">Grid</button></div></div>
+    <p class="msg" id="amsg"></p><div id="hl"></div>`;
+}
+function fillHouses() {
+  const grp = (h) => h.state === 'live' ? 'live' : h.state === 'fix' ? 'fix' : 'off';
+  const q = F.q.trim().toLowerCase();
+  let list = R.houses.filter(h => (F.f === 'all' || grp(h) === F.f) && (!q || h.house.toLowerCase().includes(q)));
+  const by = { visitors: (a, b) => b.visitors - a.visitors, inquiries: (a, b) => b.inquiries - a.inquiries, new: (a, b) => b.ts - a.ts, name: (a, b) => a.house.localeCompare(b.house) }[F.sort];
+  list = [...list].sort((a, b) => by(a, b) || b.ts - a.ts);
+  const view = pref('view') || (R.houses.length > 6 ? 'list' : 'grid');
+  $('#hl').innerHTML = view === 'list'
+    ? `<div class="lst"><div class="lr hd"><span></span><span>House</span><span>Status</span><span class="n">Visitors</span><span class="n">AR</span><span class="n">Inquiries</span><span></span><span></span></div>${list.map(rowHtml).join('') || '<p class="empty" style="padding:14px">No houses.</p>'}</div>`
+    : `<div class="houses g3" style="margin-top:14px">${list.map(card).join('') || '<p class="empty">No houses.</p>'}</div>`;
+  wire($('#hl')); thumbs();
+}
+
+// options: what buyers can choose, for all the company's houses (Eva 11.12)
+let LIB = null, D = null, dirty = false;
+const OGROUPS = [['facadeMat', 'Facade material'], ['facadeColor', 'Facade colour', 1], ['roofMat', 'Roofing'], ['roofColor', 'Roof colour', 1], ['frame', 'Window frames', 1],
+  ['muntins', 'Window bars'], ['fascia', 'Trim & fascia'], ['door', 'Front door', 1], ['garage', 'Garage door', 1], ['deck', 'Decking', 1]];
+async function pageOptions(id) {
+  if (!LIB) LIB = (await import('/demo/client.js')).default.options;
+  if (!D || !dirty) D = JSON.parse(JSON.stringify({ off: {}, hide: [], noCustom: [], own: {}, ...(R.opts || {}) }));
+  const ok = R.houses.filter(h => ['live', 'preview', 'off'].includes(h.state));
+  const h = R.houses.find(x => x.id === id) || ok[0] || R.houses[0];
+  const name = (o) => o.name.replace(/^Fascia: /, '');
+  return `<div class="top"><div><span class="mono"><a href="#houses">Houses</a>${h ? ' / ' + esc(h.house) : ''}</span><h1>What buyers <em>can choose.</em></h1></div>
+    <div class="acts"><button class="btn gh" type="button" id="pvb" ${h && ok.includes(h) ? '' : 'disabled'}>Preview as a buyer</button><button class="btn ac" type="button" id="pub" ${dirty ? '' : 'disabled'}>${dirty ? 'Publish changes' : 'Published'}</button></div></div>
+    <div class="ed"><div class="pv" style="${h && thumb(h) ? `background-image:url(${thumb(h)})` : ''}" data-thumb="${h ? h.id : ''}">${ok.length > 1 ? `<select id="hs" aria-label="House">${ok.map(x => `<option value="${x.id}" ${h && x.id === h.id ? 'selected' : ''}>${esc(x.house)}</option>`).join('')}</select>` : ''}</div>
+    <div><p class="note">Tap an option to switch it off. Add your own colours with a code. Buyers can also type any colour code — switch that off where you can’t make any colour. Changes go live on your website when you publish.</p>
+    <p class="msg" id="amsg" style="margin:0"></p>
+    ${OGROUPS.map(([g, label, custom]) => {
+      const lib = LIB[g] || [], own = (D.own[g] || []).map(c => ({ id: 'own-' + c.hex.slice(1).toLowerCase(), name: c.name, hex: c.hex, own: 1 }));
+      const list = [...lib, ...own], off = new Set(D.off[g] || []), hid = D.hide.includes(g), any = !D.noCustom.includes(g);
+      return `<div class="grp ${hid ? 'hid' : ''}" data-g="${g}"><div class="hd"><b>${label} <span class="cnt">${list.length}</span></b><button type="button" class="tog" data-show="${g}">Show <i class="sw ${hid ? 'off' : ''}"></i></button></div>
+        ${g === 'garage' ? '<p class="hint2">Shown only on houses with a garage.</p>' : ''}
+        <div class="opts">${list.map(o => `<button type="button" class="op ${'hex' in o && o.hex ? '' : 'nb'} ${off.has(o.id) ? 'off' : ''}" data-o="${esc(o.id)}" aria-pressed="${!off.has(o.id)}">${'hex' in o && o.hex ? `<i style="background:${esc(o.hex)}"></i>` : ''}${esc(name(o))}${o.own ? `<span class="x" data-del="${esc(o.hex)}" title="Remove">×</span>` : ''}</button>`).join('')}${custom ? '<button type="button" class="op add" data-add>+ Add colour</button>' : ''}</div>
+        ${custom ? `<div class="hex" hidden><input type="color" value="#6B5B4B" aria-label="Colour"><input type="text" value="#6B5B4B" maxlength="7" aria-label="Colour code"><input type="text" class="n" placeholder="Name" maxlength="40" aria-label="Colour name"><button type="button" data-addok>Add</button></div>
+        <div class="any ${any ? '' : 'off'}"><span>Buyers can type any colour code</span><span class="ex">#6B5B4B</span><button type="button" class="tog" data-any="${g}">${any ? 'On' : 'Off'} <i class="sw ${any ? '' : 'off'}"></i></button></div>` : ''}</div>`;
+    }).join('')}
+    <div class="grp"><div class="hd"><b>Something we don’t offer yet?</b></div>
+      <p class="note"><b>New colours and materials — free</b>, and they appear in all your houses.<br><b>Extras built for one house</b> (a sauna, a carport, solar panels) — <b>€99 per house</b>.</p>
+      <button class="btn gh" type="button" id="askb" style="padding:9px 14px;font-size:13.5px">Ask for a new option</button>
+      <form class="ask" id="ask" hidden><label class="k2" for="askt">What should buyers be able to choose?</label>
+        <textarea id="askt" name="text" maxlength="2000"></textarea>
+        <input type="url" name="link" placeholder="Link (optional)" aria-label="Link">
+        <input type="file" name="image" accept="image/*" aria-label="Picture">
+        <div class="sc"><label><input type="radio" name="scope" value="all" checked> All your houses</label>${h ? `<label><input type="radio" name="scope" value="house"> ${esc(h.house)} only</label>` : ''}</div>
+        <input type="hidden" name="house" value="${h ? h.id : ''}">
+        <div><button class="btn" type="submit" style="padding:10px 16px;font-size:14px">Send</button></div></form>
+      ${R.requests.length ? `<div class="reqs">${R.requests.map(r => `<div>${esc(r.text || '(picture or link)')}${r.scope === 'house' && r.house ? ` · ${esc(r.house)}` : ''}<small class="${r.status === 'done' ? 'dn' : ''}">${r.status === 'done' ? 'Done' : 'Requested — we’ll reply within 2 working days'}</small></div>`).join('')}</div>` : ''}
+    </div></div></div>`;
+}
+function wireOptions(id) {
+  const m = $('#m'), mark = () => { dirty = true; const b = $('#pub'); b.disabled = false; b.textContent = 'Publish changes'; };
+  $$('[data-o]', m).forEach(b => b.onclick = (e) => {
+    const g = b.closest('[data-g]').dataset.g, o = b.dataset.o;
+    if (e.target.dataset.del) { D.own[g] = (D.own[g] || []).filter(c => c.hex !== e.target.dataset.del); D.off[g] = (D.off[g] || []).filter(x => x !== o); mark(); return go(); }
+    const s = new Set(D.off[g] || []); s.has(o) ? s.delete(o) : s.add(o); D.off[g] = [...s];
+    b.classList.toggle('off', s.has(o)); b.setAttribute('aria-pressed', !s.has(o)); mark();
+  });
+  $$('[data-show]', m).forEach(b => b.onclick = () => {
+    const g = b.dataset.show, s = new Set(D.hide); s.has(g) ? s.delete(g) : s.add(g); D.hide = [...s];
+    b.closest('.grp').classList.toggle('hid', s.has(g)); $('.sw', b).classList.toggle('off', s.has(g)); mark();
+  });
+  $$('[data-any]', m).forEach(b => b.onclick = () => {
+    const g = b.dataset.any, s = new Set(D.noCustom); s.has(g) ? s.delete(g) : s.add(g); D.noCustom = [...s];
+    const on = !s.has(g); b.innerHTML = `${on ? 'On' : 'Off'} <i class="sw ${on ? '' : 'off'}"></i>`; b.closest('.any').classList.toggle('off', !on); mark();
+  });
+  $$('[data-add]', m).forEach(b => b.onclick = () => { const x = $('.hex', b.closest('.grp')); x.hidden = !x.hidden; if (!x.hidden) $('.n', x).focus(); });
+  $$('.hex', m).forEach(x => {
+    const [c, t, n] = $$('input', x);
+    c.oninput = () => { t.value = c.value.toUpperCase(); };
+    t.oninput = () => { let v = t.value.trim(); if (!v.startsWith('#')) v = '#' + v; if (/^#[0-9a-f]{6}$/i.test(v)) c.value = v; };
+    $('[data-addok]', x).onclick = () => {
+      let v = t.value.trim(); if (!v.startsWith('#')) v = '#' + v;
+      if (!/^#[0-9a-f]{6}$/i.test(v)) { t.focus(); return; }
+      const g = x.closest('[data-g]').dataset.g, own = D.own[g] || [];
+      if (own.length >= 20) { alertMsg('Up to 20 of your own colours per group.'); return; }
+      if (!own.some(o => o.hex.toUpperCase() === v.toUpperCase())) own.push({ hex: v.toUpperCase(), name: n.value.trim() || v.toUpperCase() });
+      D.own[g] = own; mark(); go();
+    };
+  });
+  $('#pub').onclick = async () => {
+    const b = $('#pub'); b.disabled = true; b.textContent = 'Publishing…';
+    const x = await api('opts', { json: { opts: { ...D, brand: (R.opts || {}).brand } } });
+    if (!x.ok) { b.disabled = false; b.textContent = 'Publish changes'; alertMsg(x.message || 'Could not publish.'); return; }
+    R.opts = x.opts; dirty = false; b.textContent = 'Published ✓';
+  };
+  if ($('#pvb')) $('#pvb').onclick = () => {
+    try { localStorage.setItem('tah-draft-opts', JSON.stringify(D)); } catch (e) {}
+    const h = $('#hs') ? $('#hs').value : id || (R.houses.find(x => ['live', 'preview', 'off'].includes(x.state)) || {}).id;
+    open(`/h/${h}?draft=1`, '_blank', 'noopener');
+  };
+  if ($('#hs')) $('#hs').onchange = (e) => { history.replaceState(null, '', '#options/' + e.target.value); go(); };
+  $('#askb').onclick = () => { $('#ask').hidden = !$('#ask').hidden; if (!$('#ask').hidden) $('#askt').focus(); };
+  $('#ask').onsubmit = async (e) => {
+    e.preventDefault(); const f = new FormData(e.target), b = $('button[type=submit]', e.target);
+    b.disabled = true; b.textContent = 'Sending…';
+    const x = await api('request', { body: f });
+    b.disabled = false; b.textContent = 'Send';
+    if (!x.ok) { alertMsg(x.message || 'Could not send.'); return; }
+    R.requests.unshift({ text: f.get('text'), scope: f.get('scope'), house: f.get('scope') === 'house' ? (R.houses.find(h => h.id === f.get('house')) || {}).house : '', status: 'new' });
+    go();
+  };
+}
+function pageInquiries() {
+  return `<div class="top"><div><span class="mono">Inquiries</span><h1>${R.inquiries.length ? `${R.inquiries.length} <em>${R.inquiries.length === 1 ? 'inquiry' : 'inquiries'}.</em>` : 'No inquiries <em>yet.</em>'}</h1></div></div>
+    <div class="wide"><div class="card">${R.inquiries.map(q => inqHtml(q, true)).join('') || '<p class="empty" style="border:0">When a buyer sends their house, it comes to your inbox and here.</p>'}</div></div>`;
+}
+function wireInquiries() {
+  $$('[data-ph]').forEach(b => b.onclick = async () => {
+    b.disabled = true; const box = $('#ph-' + b.dataset.ph);
+    for (let i = 0; i < Number(b.dataset.n); i++) {
+      const r = await api(`photo/${b.dataset.ph}/${i}`, { raw: true });
+      if (r.ok) { const u = URL.createObjectURL(await r.blob()); box.insertAdjacentHTML('beforeend', `<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="Plot photo"></a>`); }
+    }
+    b.remove();
+  });
+  if (R.stats.fresh && !AS) api('seen', { json: {} }).then(() => { R.stats.fresh = 0; R.inquiries.forEach(q => q.seen = q.seen || 1); side(); });
+}
+function pageWebsite() {
+  if (!R.plan) return `<div class="top"><div><span class="mono">On your website</span><h1>One line, <em>pasted once.</em></h1></div></div><div class="wide">${siteCard()}</div>`;
+  const s = R.site;
+  return `<div class="top"><div><span class="mono">On your website</span><h1>One line, <em>pasted once.</em></h1></div></div>
+    <div class="wide"><div class="card"><h3>The code</h3>${s.seen ? `<div class="ok">Installed on ${esc(s.seen.host)} · seen ${dayWord(s.seen.ts)}</div>` : '<div style="height:8px"></div>'}
+      <pre>${esc(s.snippet)}</pre>
+      <div class="row"><button class="p" type="button" data-copy="${esc(s.snippet)}">Copy code</button><button type="button" id="mailb">Email setup instructions</button><a href="mailto:hello@tryahouse.com?subject=${encodeURIComponent('Please install Try a House on our website')}">We install it · €99</a></div>
+      <form class="row" id="send" ${location.hash === '#website/mail' ? '' : 'hidden'}><input type="email" name="to" placeholder="Your web person’s email" required aria-label="Email"><button class="p" type="submit">Send</button></form>
+      <ul class="guides"><li><b>WordPress</b> · add a “Custom HTML” block, paste, Update.</li><li><b>Wix</b> · Add → Embed Code → Embed HTML, paste, make it full width, Publish.</li><li><b>Squarespace</b> · add a Code block, paste, Save.</li><li><b>Webflow</b> · add a Code Embed, paste, Publish.</li></ul>
+      <div class="row"><button type="button" data-copy="${esc(s.iframe)}">Copy iframe version</button></div></div>
+    <div class="card"><h3>Links</h3><div class="row"><input readonly value="${esc(s.page)}" aria-label="All houses"><button type="button" data-copy="${esc(s.page)}">Copy</button></div>
+      ${s.links.map(l => `<div class="row"><input readonly value="${esc(l.url)}" aria-label="${esc(l.house)}"><button type="button" data-copy="${esc(l.url)}">${esc(l.house)}</button></div>`).join('')}</div>
+    <div class="card"><h3>Your websites</h3><form class="row" id="doms"><input name="d" value="${esc(s.domains.join(', '))}" aria-label="Your websites"><button type="submit">Save</button></form></div>
+    <p class="msg" id="amsg"></p></div>`;
+}
+function wireWebsite() {
+  if ($('#mailb')) $('#mailb').onclick = () => { $('#send').hidden = false; $('#send').to.focus(); };
+  if ($('#send')) { if (!$('#send').hidden) $('#send').to.focus(); $('#send').onsubmit = async (e) => { e.preventDefault(); if (AS) return; $('#amsg').textContent = 'Sending…'; const x = await post('instructions', { to: e.target.to.value.trim() }, S); $('#amsg').textContent = x.ok ? 'Sent.' : (x.message || 'Could not send.'); }; }
+  if ($('#doms')) $('#doms').onsubmit = async (e) => { e.preventDefault(); if (AS) return; const x = await post('domains', { domains: e.target.d.value }, S); if (x.ok) { R.site.domains = x.domains; e.target.d.value = x.domains.join(', '); $('#amsg').textContent = 'Saved.'; } else $('#amsg').textContent = x.message || 'Could not save.'; };
+}
+function pageBrand() {
+  const b = R.company.brand || {}, c = b.colors || {}, o = (R.opts || {}).brand || {};
+  const use = o.use !== undefined ? o.use : b.use !== false && !!(b.logo || b.logo_svg || c.accent);
+  const acc = o.accent || c.accent || '#A5532E', ink = o.ink || c.ink || '#1B1D1C';
+  const logo = b.logo && /^https:\/\//.test(b.logo) ? b.logo : b.logo_svg ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(b.logo_svg) : '';
+  return `<div class="top"><div><span class="mono">Brand</span><h1>Your <em>look.</em></h1></div><div class="acts"><button class="btn ac" type="button" id="bpub" disabled>Published</button></div></div>
+    <div class="wide"><div class="card"><div class="sec" style="margin:0"><h3>${esc(b.name || R.company.name)}</h3><button type="button" class="tog" id="buse">Use on your pages <i class="sw ${use ? '' : 'off'}"></i></button></div>
+      ${logo ? `<img class="brandlogo" src="${esc(logo)}" alt="Logo">` : ''}
+      <div class="sws"><label><input type="color" id="bacc" value="${esc(acc)}" aria-label="Accent colour"><input type="text" id="bacct" value="${esc(acc)}" maxlength="7" aria-label="Accent colour code"> Buttons and links</label>
+      <label><input type="color" id="bink" value="${esc(ink)}" aria-label="Text colour"><input type="text" id="binkt" value="${esc(ink)}" maxlength="7" aria-label="Text colour code"> Text</label></div>
+      <div class="row" style="margin-top:16px"><span class="btn" id="bsample" style="background:${esc(acc)};padding:10px 16px;font-size:14px">Send inquiry</span></div>
+      <p>${b.website ? `Taken from ${esc(String(b.website).replace(/^https?:\/\//, ''))}. ` : ''}A new logo? <a href="mailto:hello@tryahouse.com?subject=${encodeURIComponent('New logo')}" style="text-decoration:underline">Send it to us</a>.</p></div>
+    <p class="msg" id="amsg"></p></div>`;
+}
+function wireBrand() {
+  const st = { use: $('#buse .sw').classList.contains('off') ? false : true };
+  const mark = () => { const b = $('#bpub'); b.disabled = false; b.textContent = 'Publish changes'; };
+  const pair = (c, t) => { c.oninput = () => { t.value = c.value.toUpperCase(); $('#bsample').style.background = $('#bacc').value; mark(); }; t.oninput = () => { let v = t.value.trim(); if (!v.startsWith('#')) v = '#' + v; if (/^#[0-9a-f]{6}$/i.test(v)) { c.value = v; $('#bsample').style.background = $('#bacc').value; mark(); } }; };
+  pair($('#bacc'), $('#bacct')); pair($('#bink'), $('#binkt'));
+  $('#buse').onclick = () => { st.use = !st.use; $('#buse .sw').classList.toggle('off', !st.use); mark(); };
+  $('#bpub').onclick = async () => {
+    const b = $('#bpub'); b.disabled = true; b.textContent = 'Publishing…';
+    const brand = { use: st.use, accent: $('#bacc').value.toUpperCase(), ink: $('#bink').value.toUpperCase() };
+    const x = await api('opts', { json: { opts: { ...(R.opts || {}), brand } } });
+    if (!x.ok) { b.disabled = false; b.textContent = 'Publish changes'; $('#amsg').textContent = x.message || 'Could not publish.'; return; }
+    R.opts = x.opts; b.textContent = 'Published ✓';
+  };
+}
+function pageBilling() {
+  const p = R.plan, first = R.houses[0];
+  const P = [[5, '€149', '€1,490'], [15, '€299', '€2,990'], [50, '€590', '€5,900']];
+  return `<div class="top"><div><span class="mono">Plan &amp; billing</span><h1>${p ? `${p.houses} houses, <em>${p.period === 'y' ? 'yearly' : 'monthly'}.</em>` : 'Your <em>plan.</em>'}</h1></div>
+    <div class="acts">${p ? '<button class="btn gh" type="button" id="bill">Invoices &amp; card</button>' : ''}</div></div>
+    <div class="wide"><div class="card">${p ? `<h3>${esc(p.price)}</h3><p>${live().length} of ${p.houses} houses live${p.ends ? ` · renews ${new Date(p.ends).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}${p.status === 'past_due' ? ' · <b>payment due</b>' : ''}. Prices excl. VAT.</p>`
+      : `<h3>Preview</h3><p>Every plan has every feature · no setup fee · cancel any time · prices excl. VAT</p>`}
+      <div class="plans3">${P.map(([n, m, y]) => `<a href="${p ? '#' : `/go/?n=${n}${first ? '&h=' + first.id : ''}`}" data-plan="${n}" class="${p && p.houses === n ? 'cur' : ''}"><b>${n} houses</b><span>${m} a month · ${y} a year</span></a>`).join('')}</div>
+      ${p ? '<p>To change your plan, open Invoices &amp; card.</p>' : ''}</div><p class="msg" id="amsg"></p></div>`;
+}
+function wireBilling() {
+  if ($('#bill')) $('#bill').onclick = async () => { if (AS) return; $('#amsg').textContent = 'Opening billing…'; const x = await post('portal', {}, S); if (x.url) location.href = x.url; else $('#amsg').textContent = x.message || 'Could not open billing.'; };
+  if (R.plan) $$('[data-plan]').forEach(a => a.onclick = (e) => { e.preventDefault(); $('#bill') && $('#bill').click(); });
+}
+function pageTeam() {
+  const dom = R.freeMail ? '' : R.co;
+  const how = (t) => t.email === R.co || t.first ? ['au', R.freeMail ? 'Company account' : 'Company email'] : t.how === 'domain' ? ['au', 'Company email'] : t.last ? ['', 'Invited'] : ['pe', 'Invite sent'];
+  const list = [...R.team];
+  if (R.firstUploader && !list.some(t => t.email === R.firstUploader)) list.unshift({ email: R.firstUploader, how: 'domain', first: true });
+  return `<div class="top"><div><span class="mono">Team &amp; account</span><h1>Who can <em>sign in.</em></h1></div></div>
+    <div class="pp"><table><tr><th>Person</th><th>How they joined</th><th>Last signed in</th><th></th></tr>
+    ${list.map(t => { const [c, l] = how(t); const me = t.email === R.email; return `<tr><td><b>${esc(t.email)}</b>${t.first ? '<small>Uploaded the first house</small>' : t.by ? `<small>Added by ${esc(t.by)}</small>` : ''}</td><td><span class="tag ${c}">${l}</span></td><td>${t.last ? esc(dayWord(t.last).replace(/^./, s => s.toUpperCase())) : '–'}</td><td>${me || t.first || t.email === R.co ? '' : `<button class="rm" type="button" data-rm="${esc(t.email)}">Remove</button>`}</td></tr>`; }).join('')}
+    </table>
+    <form class="inv" id="inv"><input type="email" name="email" placeholder="name@anything.com" required aria-label="Email"><button class="btn" type="submit">Add to your team</button></form>
+    <p class="hint">${dom ? `Anyone with a <b>@${esc(dom)}</b> address can sign in on their own. Add anyone else here — they get a sign-in link by email. No passwords.` : 'Add anyone here — they get a sign-in link by email. No passwords.'}</p>
+    <p class="msg" id="amsg"></p>
+    ${AS ? '' : `<button class="out" type="button" id="out">Sign out (${esc(R.email)})</button>`}</div>`;
+}
+function wireTeam() {
+  $('#inv').onsubmit = async (e) => {
+    e.preventDefault(); const email = e.target.email.value.trim(); $('#amsg').textContent = 'Sending…';
+    const x = await api('team', { json: { email } });
+    if (!x.ok) { $('#amsg').textContent = x.message || 'Could not add.'; return; }
+    R.team.push({ email: email.toLowerCase(), how: 'invite', by: AS ? 'Try a House' : R.email, ts: Date.now() }); go();
+    setTimeout(() => { if ($('#amsg')) $('#amsg').textContent = `Sent a sign-in link to ${email}.`; }, 0);
+  };
+  $$('[data-rm]').forEach(b => b.onclick = async () => {
+    const x = await api('team-remove', { json: { email: b.dataset.rm } });
+    if (!x.ok) { $('#amsg').textContent = x.message || 'Could not remove.'; return; }
+    R.team = R.team.filter(t => t.email !== b.dataset.rm); go();
+  });
+  if ($('#out')) $('#out').onclick = () => { store(null); signIn(); };
+}
+
+// ---- pictures of houses that have none: drawn here once with the 3D engine, then kept -------------------------------------------
+let thumbBusy = false;
+async function thumbs() {
+  if (thumbBusy) return;
+  const need = R.houses.filter(h => !h.thumb && !h.thumbFail && ['live', 'preview', 'off'].includes(h.state));
+  if (!need.length) return;
+  thumbBusy = true;
+  try {
+    const E = 'https://homeview.secondsun.ee/engine/';
+    if (!window.TAHouse) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = E + 'tah-render.js?v=3h'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    const T = {}, tx = (n) => E + 'tex/' + n + '.png';
+    for (const n of ['boards_v', 'boards_h', 'plaster', 'logs', 'seam', 'metaltile', 'shingle', 'tile', 'claytile', 'woodshingle', 'deck']) { T[n] = tx(n); T[n + '_n'] = tx(n + '_n'); }
+    T.soffit = tx('boards_h'); T.soffit_n = tx('boards_h_n'); T.curtain = tx('curtain');
+    const box = document.createElement('div'); box.style.cssText = 'position:fixed;left:-2000px;top:0;width:800px;height:470px;pointer-events:none';
+    const cv = document.createElement('canvas'); cv.style.cssText = 'width:100%;height:100%;display:block'; box.appendChild(cv); document.body.appendChild(box);
+    let framed = null;
+    const view = TAHouse.create(cv, { mode: 'hero', textures: T, onFrame: () => framed && framed() });
+    for (const h of need) {
+      try {
+        const first = new Promise(r => { framed = r; setTimeout(r, 15000); });
+        await view.setHouse({ src: `/api/tah/model/${h.id}.glb`, az: -25 });
+        view.applyConfig({ facade: '#CC9A5E', facadeMat: 'boards_v', roof: '#1C1D1F', roofMat: 'seam', roofRough: 0.6, roofMetal: 0.12, frame: '#1C1D1F', fascia: '#2A2D31', deck: '#C79F76', door: '#1C1D1F', garage: '#CC9A5E' });
+        await first; await new Promise(r => setTimeout(r, 2500));
+        const url = view.snapshot();
+        const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+        const c2 = document.createElement('canvas'); c2.width = 640; c2.height = 376;
+        const g = c2.getContext('2d'); g.fillStyle = '#E3E0D7'; g.fillRect(0, 0, 640, 376); g.drawImage(img, 0, 0, 640, 376);
+        const blob = await new Promise(r => c2.toBlob(r, 'image/jpeg', 0.82));
+        const x = blob && await api(`thumb/${h.id}`, { body: blob });
+        if (x && x.ok) { h.thumb = true; h.tv = Date.now(); $$(`[data-thumb="${h.id}"]`).forEach(el => { el.style.backgroundImage = `url(${thumb(h)})`; }); }
+        else h.thumbFail = true;
+      } catch (e) { h.thumbFail = true; }
+    }
+    view.dispose(); box.remove();
+  } catch (e) {} finally { thumbBusy = false; }
+}
+
+// ---- router ------------------------------------------------------------------------------------------------------------------------
+async function go() {
+  if (!R) return;
+  const [r, a] = location.hash.slice(1).split('/');
+  side();
+  const m = $('#m');
+  if (r === 'houses') { m.innerHTML = pageHouses(); fillHouses();
+    $('#q').oninput = (e) => { F.q = e.target.value; fillHouses(); };
+    $$('[data-f]').forEach(b => b.onclick = () => { F.f = b.dataset.f; $$('[data-f]').forEach(x => x.classList.toggle('on', x === b)); fillHouses(); });
+    $('#sort').onchange = (e) => { F.sort = e.target.value; pref('sort', F.sort); fillHouses(); };
+    $$('[data-v]').forEach(b => b.onclick = () => { pref('view', b.dataset.v); $$('[data-v]').forEach(x => x.classList.toggle('on', x === b)); fillHouses(); });
+    return; }
+  if (r === 'options') { m.innerHTML = await pageOptions(a); wireOptions(a); thumbs(); return; }
+  if (r === 'inquiries') { m.innerHTML = pageInquiries(); wireInquiries(); }
+  else if (r === 'website') { m.innerHTML = pageWebsite(); wireWebsite(); }
+  else if (r === 'brand') { m.innerHTML = pageBrand(); wireBrand(); }
+  else if (r === 'billing') { m.innerHTML = pageBilling(); wireBilling(); }
+  else if (r === 'team') { m.innerHTML = pageTeam(); wireTeam(); }
+  else { m.innerHTML = pageHome(); thumbs(); }
+  wire(m);
+}
+function render() { const y = scrollY; go().then(() => scrollTo(0, y)); }
+let lastHash = location.hash;
+addEventListener('hashchange', () => {
+  if (dirty && !location.hash.startsWith('#options')) {
+    if (!confirm('Leave without publishing your changes?')) { history.replaceState(null, '', lastHash || '#'); return; }
+    dirty = false;
+  }
+  lastHash = location.hash; go().then(() => scrollTo(0, 0));
+});
+addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
 async function show() {
-  const s = store();
-  if (!s) return signIn();
-  const r = await fetch('/api/tah/account', { headers: { authorization: 'Bearer ' + s } }).then(r => r.json()).catch(() => ({}));
-  if (!r.ok) { store(null); return signIn(r.error === 'signin' ? 'Your sign-in has expired. We’ll email you a new link.' : ''); }
-  const p = r.plan && ['active', 'trialing', 'past_due'].includes(r.plan.status) ? r.plan : null;
-  const live = r.houses.filter(h => h.live).length;
-  $('#m').innerHTML = `<h1>Your <em>houses</em></h1>
-    <div class="plan">${p ? `<span><b>${p.houses} houses</b> · ${p.period === 'y' ? 'yearly' : 'monthly'} · ${live} of ${p.houses} live${p.ends ? ` · renews ${new Date(p.ends).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}${p.status === 'past_due' ? ' · <b>payment due</b>' : ''}</span>
-      <button class="btn ghost" type="button" id="bill">Billing</button>`
-      : `<span>No plan yet. Your houses are previews.</span><a class="btn acc" href="/go/${r.houses[0] ? '?h=' + r.houses[0].id : ''}">Go live</a>`}</div>
-    <ul class="h">${r.houses.map(h => `<li><a href="/h/${h.id}">${esc(h.house)}</a><span class="tag ${h.live ? 'live' : ''}">${esc(h.state)}</span></li>`).join('') || '<li>No houses yet. <a href="/start/" style="font:inherit">Upload drawings</a></li>'}</ul>
-    <a class="btn" href="/start/">Add a house</a>
-    ${p && r.site ? `<section class="site">
-      <p class="k">On your website</p>
-      <h2>Paste once. Every new house and every change appears on its own.</h2>
-      <textarea readonly id="code" aria-label="Code for your website">${esc(r.site.snippet)}</textarea>
-      <div class="row"><button class="btn sm" type="button" id="copy">Copy code</button><button class="btn ghost sm" type="button" id="mail">Email setup instructions</button></div>
-      <form class="row" id="send" hidden><input type="email" name="to" placeholder="Send to: email" required><button class="btn sm" type="submit">Send</button></form>
-      <p class="k" style="margin-top:10px">Or link a button to</p>
-      <div class="row"><input readonly value="${esc(r.site.page)}" aria-label="Link"><button class="btn ghost sm" type="button" data-copy="${esc(r.site.page)}">Copy link</button></div>
-      ${r.site.links.length > 1 ? `<div class="links">${r.site.links.map(l => `<div class="row"><input readonly value="${esc(l.url)}" aria-label="${esc(l.house)}"><button class="btn ghost sm" type="button" data-copy="${esc(l.url)}">${esc(l.house)}</button></div>`).join('')}</div>` : ''}
-      <ul class="guides">
-        <li><b>WordPress</b> · add a “Custom HTML” block, paste, Update.</li>
-        <li><b>Wix</b> · Add → Embed Code → Embed HTML, paste, make it full width, Publish.</li>
-        <li><b>Squarespace</b> · add a Code block, paste, Save.</li>
-        <li><b>Webflow</b> · add a Code Embed, paste, Publish.</li>
-      </ul>
-      <p class="k" style="margin-top:10px">Your websites</p>
-      <form class="row" id="doms"><input name="d" value="${esc(r.site.domains.join(', '))}" aria-label="Your websites"><button class="btn ghost sm" type="submit">Save</button></form>
-    </section>` : ''}
-    <p class="msg" id="msg" role="status"></p>
-    <button class="out" type="button" id="out">Sign out (${esc(r.email)})</button>`;
-  if ($('#bill')) $('#bill').onclick = async () => { $('#msg').textContent = 'Opening billing…'; const x = await post('portal', {}, s); if (x.url) location.href = x.url; else $('#msg').textContent = x.message || 'Could not open billing.'; };
-  $('#out').onclick = () => { store(null); signIn(); };
-  const copy = async (t, b) => { try { await navigator.clipboard.writeText(t); const o = b.textContent; b.textContent = 'Copied ✓'; setTimeout(() => { b.textContent = o; }, 1800); } catch (e) { prompt('Copy:', t); } };
-  if ($('#copy')) $('#copy').onclick = (e) => copy($('#code').value, e.target);
-  document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy(b.dataset.copy, b));
-  if ($('#mail')) $('#mail').onclick = () => { $('#send').hidden = false; $('#send').to.focus(); };
-  if ($('#send')) $('#send').onsubmit = async (e) => { e.preventDefault(); $('#msg').textContent = 'Sending…'; const x = await post('instructions', { to: e.target.to.value.trim() }, s); $('#msg').textContent = x.ok ? 'Sent.' : (x.message || 'Could not send.'); };
-  if ($('#doms')) $('#doms').onsubmit = async (e) => { e.preventDefault(); const x = await post('domains', { domains: e.target.d.value }, s); if (x.ok) { e.target.d.value = x.domains.join(', '); $('#msg').textContent = 'Saved.'; } else $('#msg').textContent = x.message || 'Could not save.'; };
+  if (!AS) { S = store(); if (!S) return signIn(); }
+  const x = await api('home').catch(() => null);
+  if (!x) return;
+  if (!x.ok) { if (AS) { $('#solo').innerHTML = '<h1>Not found</h1><p>Open this maker from the admin again.</p>'; return; } store(null); return signIn(); }
+  R = x; document.body.classList.add('in');
+  document.title = `${R.company.name} – Try a House`;
+  go();
 }
 (async () => {
   const t = (location.hash.match(/^#t=(.+)$/) || [])[1];
   if (t) {
-    history.replaceState(null, '', location.pathname);
+    history.replaceState(null, '', location.pathname + location.search);
     const r = await post('session', { t });
     if (r.ok) store(r.s); else return signIn('This link has expired. We’ll email you a new one.');
   }
+  if (new URLSearchParams(location.search).get('paid')) history.replaceState(null, '', location.pathname + location.hash);
   show();
 })();
 </script>

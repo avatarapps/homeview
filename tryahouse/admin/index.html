@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#EEECE6">
-<title>Järjekord – Try a House</title>
+<title>Admin – Try a House</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -16,11 +16,53 @@
   * { box-sizing:border-box; }
   body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.45 'Inter Tight', system-ui, sans-serif; }
   a { color:var(--ink); }
-  header { border-bottom:1px solid var(--ink); }
-  .bar { max-width:1300px; margin:0 auto; height:56px; padding:0 24px; display:flex; align-items:center; justify-content:space-between; }
-  .logo { text-decoration:none; font:28px/1 'Instrument Serif', serif; }
-  .logo em { color:var(--accent); }
-  main { max-width:1300px; margin:0 auto; padding:24px; }
+  body { background:#F3F1EC; -webkit-font-smoothing:antialiased; }
+  .app { display:grid; grid-template-columns:220px minmax(0,1fr); min-height:100vh; }
+  .side { background:#1B1D1C; color:#EEECE6; padding:22px 18px; display:flex; flex-direction:column; gap:20px; position:sticky; top:0; height:100vh; overflow:auto; }
+  .side .logo { font-family:'Instrument Serif', serif; font-size:24px; color:#EEECE6; text-decoration:none; }
+  .side .logo em { color:#E59A6E; }
+  .side .logo small { display:block; font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:.1em; color:#8E9192; margin-top:4px; }
+  .nav { display:grid; gap:2px; }
+  .nav a { display:flex; justify-content:space-between; padding:9px 12px; font-size:14px; color:#C9C5BA; text-decoration:none; }
+  .nav a:hover { color:#fff; }
+  .nav a.on { background:rgba(238,236,230,.08); color:#fff; box-shadow:inset 2px 0 0 #E59A6E; }
+  .nav a span { font-family:'IBM Plex Mono', monospace; font-size:11px; color:#E59A6E; }
+  main { padding:26px 32px 36px; min-width:0; }
+  .top { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:6px; }
+  .top h1 { margin:4px 0 0; font-family:'Instrument Serif', serif; font-weight:400; font-size:50px; letter-spacing:-.03em; line-height:1; }
+  .mono { font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:#6A6E70; }
+  .kpi { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border-top:1px solid #1B1D1C; border-bottom:1px solid #C9C5BA; margin-top:22px; }
+  .kp { padding:16px 18px; border-left:1px solid #C9C5BA; }
+  .kp:first-child { border-left:0; padding-left:0; }
+  .kp b { display:block; font-family:'Instrument Serif', serif; font-weight:400; font-size:44px; line-height:1; margin-top:8px; }
+  .kp small { font-size:12.5px; color:#6A6E70; } .kp small em { font-style:normal; color:#2F7A4B; } .kp.hot b { color:#A5532E; }
+  .g { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:24px; margin-top:24px; }
+  .box { background:#fff; border:1px solid #E3E0D7; padding:16px 18px; margin-bottom:24px; }
+  .bh { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px; gap:12px; }
+  .bh h2 { margin:0; font-family:'Instrument Serif', serif; font-weight:400; font-size:26px; }
+  .bh a { font-size:13px; }
+  .box table { font-size:13.5px; }
+  .box th { font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:#6A6E70; font-weight:400; padding:6px 8px; border-bottom:1px solid #E3E0D7; }
+  .box td { padding:9px 8px; border-bottom:1px solid #F0EEE8; vertical-align:middle; }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  .t { font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; padding:3px 7px; display:inline-block; white-space:nowrap; }
+  .t.mk { background:#FBEDE5; color:#A5532E; } .t.us { background:#1B1D1C; color:#EEECE6; } .t.pd { background:#E5F0E8; color:#2F7A4B; } .t.tr { background:#EEECE6; color:#44484A; } .t.ex { background:#F3E1E1; color:#9B2C2C; }
+  a.sb, button.sb { font:12.5px 'Inter Tight', sans-serif; padding:6px 10px; border:1px solid #1B1D1C; display:inline-block; text-decoration:none; background:transparent; color:#1B1D1C; white-space:nowrap; }
+  .funnel { display:grid; gap:8px; }
+  .fr { display:grid; grid-template-columns:130px 1fr 60px; align-items:center; gap:10px; font-size:13.5px; }
+  .fr .bar { height:22px; background:#EEECE6; position:relative; }
+  .fr .bar i { position:absolute; inset:0 auto 0 0; background:#1B1D1C; }
+  .fr:last-child .bar i { background:#A5532E; }
+  .fr .v { text-align:right; font-variant-numeric:tabular-nums; }
+  .ref .fr .bar i { background:#E59A6E; }
+  tr.tot td { border-top:1px solid #1B1D1C; border-bottom:0; font-weight:500; }
+  .age { color:#A5532E; font-weight:500; }
+  .empty { color:#6A6E70; font-size:13.5px; margin:4px 0; }
+  .rq { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 16px; padding:12px 0; border-bottom:1px solid #F0EEE8; }
+  .rq img { max-height:140px; border:1px solid #E3E0D7; margin-top:6px; }
+  .rq.done { opacity:.5; }
+  @media (max-width:1100px) { .g { grid-template-columns:1fr; } .kpi { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  @media (max-width:760px) { .app { grid-template-columns:1fr; } .side { position:static; height:auto; } .nav { display:flex; overflow-x:auto; } .nav a { white-space:nowrap; gap:6px; } main { padding:18px 14px; } .kpi { grid-template-columns:repeat(2,minmax(0,1fr)); } .box { overflow-x:auto; } }
   .k { font:500 11px/1 'IBM Plex Mono', monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); }
   table { width:100%; border-collapse:collapse; }
   td, th { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
@@ -53,12 +95,15 @@
 </style>
 </head>
 <body>
-<header><div class="bar"><a class="logo" href="#">Try <em>a</em> House</a><span class="k" id="who"></span></div></header>
+<div class="app">
+<aside class="side"><a class="logo" href="#">Try <em>a</em> House<small>ADMIN · EVA</small></a><nav class="nav" id="nav"></nav></aside>
 <main>
   <form id="login" hidden><input id="tok" type="password" placeholder="Võti" autocomplete="current-password"><button>Ava</button></form>
-  <section id="list" hidden><div id="funnel"></div><div id="jobs"></div><div id="contacts" style="margin-top:40px"></div></section>
+  <section id="page" hidden></section>
+  <section id="list" hidden><div class="top"><div><span class="mono">Review queue</span><h1>All houses</h1></div></div><div id="jobs"></div></section>
   <section id="one" hidden></section>
 </main>
+</div>
 <script>
 const API = '/api/tah', $ = (id) => document.getElementById(id);
 const ST = { queued: 'järjekorras', working: 'töös', ready: 'valmis', review: 'vaata üle', failed: 'katkes', published: 'avaldatud', extra: 'lisamaja soov', replaced: 'asendatud' };
@@ -95,8 +140,7 @@ async function showFunnel() {
     ${f.fails.length ? `<div class="k" style="margin:18px 0 6px">Ebaõnnestunud katsed</div><ul class="r">${f.fails.map(x => `<li><span class="k">${when(x.ts)}${x.country ? ' · ' + esc(x.country) : ''}</span> ${esc(x.d)}</li>`).join('')}</ul>` : ''}`;
 }
 async function showList() {
-  showFunnel().catch(() => {});
-  showContacts().catch(() => {});
+  if (!OV) loadOV().then(() => nav('queue')).catch(() => {});
   const r = await (await call('jobs')).json();
   const rows = r.jobs.map(j => `<tr class="j" data-id="${j.id}"><td>${when(j.ts)}</td><td>${esc(j.maker)}</td><td>${esc(j.house)}</td>
     <td><span class="chip s-${j.status}">${ST[j.status] || j.status}</span></td><td>${esc((j.reasons || [])[0] || '')}</td><td class="k">${j.files.length} f · ${j.runs}×</td></tr>`).join('');
@@ -126,7 +170,7 @@ async function showOne(id) {
   if (!d.ok) { location.hash = ''; return; }
   const j = d.job;
   $('one').innerHTML = `
-    <a href="#" class="k">← Järjekord</a>
+    <a href="#queue" class="k">← Review queue</a>
     <h1 style="margin-top:14px">${esc(j.maker)} · ${esc(j.house)}</h1>
     <div><span class="chip s-${j.status}">${ST[j.status] || j.status}</span> <span class="k">${when(j.ts)} · ${j.runs}× ${j.gross ? '· ' + j.gross + ' m²' : ''}</span> <a href="mailto:${esc(j.email)}">${esc(j.email)}</a>${j.website ? ` · <a href="https://${esc(j.website)}" target="_blank" rel="noopener">${esc(j.website)}</a>` : ''}</div>
     <div class="k" style="margin-top:8px"><a href="/h/${j.id}" target="_blank" rel="noopener">Ostja vaade</a>${j.okey ? ` · <a href="/h/${j.id}?o=${esc(j.okey)}" target="_blank" rel="noopener">Tootja vaade</a>` : ''}${j.pub ? ` · prooviaeg ${new Date(j.pub + 7 * 864e5).toLocaleDateString('et-EE')}` : ''}${j.paid ? ' · makstud' : ''}</div>
@@ -179,14 +223,86 @@ async function showOne(id) {
   }
 }
 
+const PAGES = ['overview', 'queue', 'makers', 'trials', 'requests', 'contacts', 'traffic', 'payments'];
 async function route() {
-  $('login').hidden = !needLogin; $('list').hidden = true; $('one').hidden = true;
+  $('login').hidden = !needLogin; $('list').hidden = true; $('one').hidden = true; $('page').hidden = true;
   if (needLogin) return;
-  const id = location.hash.slice(1);
+  const id = location.hash.slice(1) || 'overview';
+  nav(PAGES.includes(id) ? id : 'queue');
   try {
-    if (/^[a-z0-9]{8,12}$/.test(id)) { $('one').hidden = false; await showOne(id); }
-    else { $('list').hidden = false; if (view) { view.dispose(); view = null; } await showList(); }
+    if (view && id !== 'one') { view.dispose(); view = null; }
+    if (id === 'overview') { $('page').hidden = false; await showOverview(); }
+    else if (id === 'queue') { $('list').hidden = false; await showList(); }
+    else if (id === 'makers' || id === 'trials' || id === 'payments') { $('page').hidden = false; await showMakers(id); }
+    else if (id === 'requests') { $('page').hidden = false; await showRequests(); }
+    else if (id === 'contacts') { $('page').hidden = false; $('page').innerHTML = '<div class="top"><div><span class="mono">Contacts &amp; emails</span><h1>Contacts</h1></div></div><div id="contacts" style="margin-top:16px"></div>'; await showContacts(); }
+    else if (id === 'traffic') { $('page').hidden = false; $('page').innerHTML = '<div class="top"><div><span class="mono">Traffic &amp; ?ref</span><h1>Traffic</h1></div></div><div id="funnel" style="margin-top:16px"></div>'; await showFunnel(); }
+    else if (/^[a-z0-9]{8,12}$/.test(id)) { $('one').hidden = false; await showOne(id); }
   } catch (e) { if (e.message !== 'auth') console.error(e); }
+}
+
+// ---- overview (design „Admin ülevaade", Eva 11.12) -------------------------------------------------------------------------
+let OV = null;
+const eur = (n) => '€' + Math.round(n).toLocaleString('en-US');
+const age = (ms) => { const m = (Date.now() - ms) / 6e4; return m < 60 ? Math.max(1, Math.round(m)) + ' min' : m < 1440 ? Math.round(m / 60) + ' h' : Math.round(m / 1440) + (Math.round(m / 1440) === 1 ? ' day' : ' days'); };
+const nf = (n) => Number(n || 0).toLocaleString('en-US');
+function nav(cur) {
+  const o = OV || { queue: [], makers: [], kpi: {}, requests: 0 };
+  const c = { queue: o.kpi.waiting || '', makers: o.makers.length || '', trials: o.kpi.trials || '', requests: o.requests || '' };
+  const L = [['overview', 'Overview'], ['queue', 'Review queue'], ['makers', 'Makers'], ['trials', 'Trials'], ['requests', 'Option requests'], ['contacts', 'Contacts &amp; emails'], ['traffic', 'Traffic &amp; ?ref'], ['payments', 'Payments']];
+  $('nav').innerHTML = L.map(([k, l]) => `<a href="#${k}" class="${k === cur ? 'on' : ''}">${l}${c[k] ? `<span>${c[k]}</span>` : ''}</a>`).join('');
+}
+const asLink = (co) => `/account/?as=${encodeURIComponent(co)}`;
+const STT = { paid: ['pd', 'Paying'], trial: ['tr', 'Trial'], ended: ['ex', 'Trial ended'], work: ['tr', 'In the works'] };
+function makerRows(list, total) {
+  return `<table><tr><th>Company</th><th>Status</th><th>Plan</th><th class="n">Live</th><th class="n">Visitors</th><th class="n">Designed</th><th class="n">AR</th><th class="n">Inquiries</th><th>Came from</th><th></th></tr>
+    ${list.map(m => { const [c, l] = STT[m.status] || ['tr', m.status]; return `<tr><td><b>${esc(m.name)}</b><br><small style="color:#6A6E70">${esc(m.domain || m.co)}</small></td>
+      <td><span class="t ${c}">${l}${m.status === 'trial' && m.days != null ? ` · ${m.days} ${m.days === 1 ? 'day' : 'days'}` : ''}</span></td><td>${m.plan ? m.plan + ' houses' : '–'}</td>
+      <td class="n">${m.live}</td><td class="n">${nf(m.visitors)}</td><td class="n">${nf(m.designed)}</td><td class="n">${nf(m.ar)}</td><td class="n">${nf(m.inquiries)}</td><td>${esc(m.from)}</td>
+      <td><a class="sb" href="${asLink(m.co)}" target="_blank" rel="noopener">Open their dashboard</a></td></tr>`; }).join('')}
+    ${total ? `<tr class="tot"><td><b>All ${total.length} makers</b></td><td></td><td></td><td class="n">${total.reduce((a, m) => a + m.live, 0)}</td><td class="n">${nf(total.reduce((a, m) => a + m.visitors, 0))}</td><td class="n">${nf(total.reduce((a, m) => a + m.designed, 0))}</td><td class="n">${nf(total.reduce((a, m) => a + m.ar, 0))}</td><td class="n">${nf(total.reduce((a, m) => a + m.inquiries, 0))}</td><td></td><td></td></tr>` : ''}</table>`;
+}
+async function loadOV() { OV = await (await call('overview')).json(); return OV; }
+async function showOverview() {
+  const o = await loadOV(); nav('overview');
+  const k = o.kpi, mix = Object.entries(k.mix || {}).map(([n, c]) => `${c} × ${n}`).join(' · ');
+  const top = Math.max(1, ...o.funnel.map(f => f[1])), mtop = Math.max(1, ...o.made.map(r => r.n));
+  $('page').innerHTML = `<div class="top"><div><span class="mono">${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</span><h1>Try a House today</h1></div></div>
+  <div class="kpi">
+    <div class="kp"><span class="mono">Monthly revenue</span><b>${eur(k.mrr)}</b><small>${k.mrrWeek ? `<em>+${eur(k.mrrWeek)}</em> this week` : 'excl. VAT'}</small></div>
+    <div class="kp"><span class="mono">Paying makers</span><b>${k.paying}</b><small>${mix || '–'}</small></div>
+    <div class="kp"><span class="mono">Trials running</span><b>${k.trials}</b><small>${k.endSoon ? `${k.endSoon} end in 2 days` : '–'}</small></div>
+    <div class="kp"><span class="mono">Trial → paid</span><b>${k.conv == null ? '–' : k.conv + '%'}</b><small>last 30 days</small></div>
+    <div class="kp ${k.waiting ? 'hot' : ''}"><span class="mono">Waiting for you</span><b>${k.waiting}</b><small>${k.oldest ? 'oldest ' + age(k.oldest) : 'nothing waiting'}</small></div>
+  </div>
+  <div class="g"><section>
+    <div class="box"><div class="bh"><h2>Review queue</h2><a href="#queue">Open all</a></div>
+      ${o.queue.length ? `<table><tr><th>House</th><th>Maker</th><th>Why</th><th>Who</th><th class="n">Waiting</th><th></th></tr>
+      ${o.queue.slice(0, 8).map(q => `<tr><td><b>${esc(q.house)}</b></td><td>${esc(q.maker)}</td><td>${esc(q.why)}</td><td><span class="t ${q.who === 'maker' ? 'mk' : 'us'}">${q.who === 'maker' ? 'Maker' : 'Ours'}</span></td><td class="n ${q.who === 'ours' && Date.now() - q.since > 36e5 ? 'age' : ''}">${age(q.since)}</td><td><a class="sb" href="#${q.id}">Check</a></td></tr>`).join('')}</table>` : '<p class="empty">Nothing waiting.</p>'}</div>
+    <div class="box"><div class="bh"><h2>Follow-ups today</h2><a href="#contacts">Contacts</a></div>
+      ${o.followOn ? '' : '<p class="empty">Follow-up emails are off (TAH_FOLLOWUP). These would go today:</p>'}
+      ${o.follow.length ? `<table><tr><th>Who</th><th>Email</th><th>Signal</th></tr>${o.follow.map(f => `<tr><td><a href="#${f.id}">${esc(f.who)}</a></td><td>${esc(f.mail)}</td><td style="${f.ar ? 'color:#A5532E' : ''}">${f.ar ? `Opened AR ${f.ar}×` : '–'}</td></tr>`).join('')}</table>` : '<p class="empty">None today.</p>'}</div>
+  </section><section>
+    <div class="box"><div class="bh"><h2>Funnel · 30 days</h2></div><div class="funnel">${o.funnel.map(([l, v]) => `<div class="fr"><span>${l}</span><span class="bar"><i style="width:${Math.max(v ? 1 : 0, 100 * v / top)}%"></i></span><span class="v">${nf(v)}</span></div>`).join('')}</div></div>
+    <div class="box ref"><div class="bh"><h2>“Made with” visitors</h2><a href="#traffic">?ref report</a></div>${o.made.length ? `<div class="funnel">${o.made.map(r => `<div class="fr"><span>${esc(r.name)}</span><span class="bar"><i style="width:${100 * r.n / mtop}%"></i></span><span class="v">${nf(r.n)}</span></div>`).join('')}</div>` : '<p class="empty">No visits from makers’ websites yet.</p>'}</div>
+  </section></div>
+  <div class="box"><div class="bh"><h2>Makers · last 30 days</h2>${o.makers.length > 8 ? `<a href="#makers">All ${o.makers.length}</a>` : ''}</div>${o.makers.length ? makerRows(o.makers.slice(0, 8), o.makers) : '<p class="empty">No makers yet.</p>'}</div>`;
+}
+async function showMakers(kind) {
+  const o = OV || await loadOV(); nav(kind);
+  const list = kind === 'trials' ? o.makers.filter(m => m.status === 'trial') : kind === 'payments' ? o.makers.filter(m => m.status === 'paid') : o.makers;
+  const title = { makers: 'Makers', trials: 'Trials', payments: 'Payments' }[kind];
+  $('page').innerHTML = `<div class="top"><div><span class="mono">${title} · last 30 days</span><h1>${kind === 'payments' ? eur(o.kpi.mrr) + ' a month' : list.length + ' ' + (kind === 'trials' ? 'in trial' : 'makers')}</h1></div>${kind === 'payments' ? '<a class="sb" href="https://dashboard.stripe.com/subscriptions" target="_blank" rel="noopener">Stripe</a>' : ''}</div>
+    <div class="box" style="margin-top:16px">${list.length ? makerRows(list, list.length > 1 ? list : null) : '<p class="empty">None.</p>'}</div>`;
+}
+async function showRequests() {
+  const r = await (await call('requests')).json(); nav('requests');
+  $('page').innerHTML = `<div class="top"><div><span class="mono">Option requests</span><h1>${r.requests.filter(x => x.status === 'new').length} waiting</h1></div></div>
+    <div class="box" style="margin-top:16px">${r.requests.map(q => `<div class="rq ${q.status === 'done' ? 'done' : ''}"><div><b>${esc(q.maker || q.co)}</b> <span class="mono">${when(q.ts)} · ${q.scope === 'house' && q.house ? esc(q.house) : 'all houses'} · ${esc(q.email)}</span>
+      <div style="margin-top:4px;white-space:pre-wrap">${esc(q.text)}</div>${q.link ? `<a href="${esc(q.link)}" target="_blank" rel="noopener noreferrer">${esc(q.link)}</a>` : ''}${q.img ? `<div data-img="${q.id}"></div>` : ''}</div>
+      <div><button class="sb" data-done="${q.id}" data-undo="${q.status === 'done' ? 1 : ''}">${q.status === 'done' ? 'Undo' : 'Done'}</button> <a class="sb" href="${asLink(q.co)}" target="_blank" rel="noopener">Dashboard</a></div></div>`).join('') || '<p class="empty">No requests yet.</p>'}</div>`;
+  for (const el of document.querySelectorAll('[data-img]')) { const u = await blobUrl('request-img/' + el.dataset.img); if (u) el.innerHTML = `<a href="${u}" target="_blank"><img src="${u}" alt=""></a>`; }
+  document.querySelectorAll('[data-done]').forEach(b => b.onclick = async () => { await call('request-done', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: b.dataset.done, undo: !!b.dataset.undo }) }); OV = null; showRequests(); });
 }
 addEventListener('hashchange', route);
 route();

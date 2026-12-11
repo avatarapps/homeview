@@ -10,6 +10,11 @@ const FILES = C.files ? new URL(C.files, PAGE) : PAGE;   // models, posters and 
 const T = { ...TEXTS, ...(C.texts || {}) };
 const OPTIONS = { ...structuredClone(LIBRARY), ...(C.options || {}) };
 const HIDDEN = new Set(C.hidden || []);
+// a maker's choices (tryahouse.com): C.off = { group: [ids] } options not shown, C.noCustom = [groups] without the colour-code field.
+// Lists keep every option (links store positions), so an option switched off is only left out of the page.
+const OFF = Object.fromEntries(Object.entries(C.off || {}).map(([k, v]) => [k, new Set(v)]));
+const NOCUSTOM = new Set(C.noCustom || []);
+const isOff = (k, id) => !!(OFF[k] && OFF[k].has(id));
 const EXTRAS = C.extras || [];
 const HOUSES = C.houses;
 const BUILD = C.build || '1';                            // bump in client.js on every model update (cache)
@@ -33,6 +38,8 @@ function logEv(ev, extra) {
   } catch {}
 }
 logEv('open');
+let didDesign = false;   // the first option a buyer changes ("houses designed")
+const designed = () => { if (!didDesign) { didDesign = true; logEv('design'); } };
 addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') logEv('leave'); });
 addEventListener('pagehide', () => logEv('leave'));
 
@@ -44,12 +51,12 @@ if (C.css) head('link', { rel:'stylesheet', href: new URL(C.css, PAGE).href }); 
 const qrLib = new Promise(r => { const s = head('script', { src:'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js' }); s.onload = r; s.onerror = r; });
 // 3D view: the Try a House renderer (client.js renderer:'tah') or model-viewer (every other client for now)
 const TAH = C.renderer === 'tah';
-if (TAH) await new Promise((res, rej) => { const s = head('script', { src: new URL('tah-render.js?v=3g', ENGINE).href }); s.onload = res; s.onerror = rej; });
+if (TAH) await new Promise((res, rej) => { const s = head('script', { src: new URL('tah-render.js?v=3h', ENGINE).href }); s.onload = res; s.onerror = rej; });
 else await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4/dist/model-viewer.min.js');
 
 const groupHtml = g => {
   const label = (C.labels || {})[g.key] || g.label;
-  const custom = g.custom ? `<label class="custom"><input type="color" data-custom="${g.key}"><input type="text" maxlength="7" data-custom-hex="${g.key}" placeholder="#2C3243"><span>${esc(T.customColour)}</span></label>` : '';
+  const custom = g.custom && !NOCUSTOM.has(g.key) ? `<label class="custom"><input type="color" data-custom="${g.key}"><input type="text" maxlength="7" data-custom-hex="${g.key}" placeholder="#2C3243"><span>${esc(T.customColour)}</span></label>` : '';
   return `<div class="group" id="grp-${g.key}"><div class="label">${esc(label)} <b id="lbl-${g.key}"></b></div><div class="row" data-bind="${g.key}"></div>${custom}</div>`;
 };
 // texts.choose (e.g. 'Choose…'): nothing chosen in advance, so the seller never gets an answer the buyer didn't give
@@ -152,7 +159,7 @@ let view = null, tahLoading = Promise.resolve();
 window.hvEngine = { get view() { return view; }, state, find, get house() { return house; } };
 if (TAH) {
   const T = {}, tx = n => new URL(`tex/${n}.png`, ENGINE).href;
-  for (const n of ['boards_v','boards_h','plaster','logs','seam','metaltile','shingle','tile','claytile','woodshingle','deck']) { T[n] = tx(n); T[n + '_n'] = tx(n + '_n'); }
+  for (const n of ['boards_v','boards_h','plaster','logs','seam','metaltile','shingle','tile','claytile','woodshingle','deck','brick','fibrecement','membrane']) { T[n] = tx(n); T[n + '_n'] = tx(n + '_n'); }
   T.soffit = tx('boards_h'); T.soffit_n = tx('boards_h_n'); T.curtain = tx('curtain');
   const canvas = mv.querySelector('canvas');
   view = window.TAHouse.create(canvas, { mode:'hero', textures:T, zoomable:true, onFrame: () => mv.classList.add('ready') });
@@ -164,7 +171,7 @@ function tahCreate(mood) {
   if (view) { try { view.dispose(); } catch (e) {} }
   old.replaceWith(canvas);
   const T = {}, tx = n => new URL(`tex/${n}.png`, ENGINE).href;
-  for (const n of ['boards_v','boards_h','plaster','logs','seam','metaltile','shingle','tile','claytile','woodshingle','deck']) { T[n] = tx(n); T[n + '_n'] = tx(n + '_n'); }
+  for (const n of ['boards_v','boards_h','plaster','logs','seam','metaltile','shingle','tile','claytile','woodshingle','deck','brick','fibrecement','membrane']) { T[n] = tx(n); T[n + '_n'] = tx(n + '_n'); }
   T.soffit = tx('boards_h'); T.soffit_n = tx('boards_h_n'); T.curtain = tx('curtain');
   view = window.TAHouse.create(canvas, { mode:'hero', mood, textures:T, zoomable:true, onFrame: () => mv.classList.add('ready') });
   canvas.style.touchAction = 'pan-y';
@@ -194,6 +201,7 @@ function tahApply() {
     roof: colourOf('roofColor'), roofMat: rm.tex, roofRough: rm.rough, roofMetal: rm.metal,
     frame: colourOf('frame'), fascia: find('fascia', state.fascia).hex ?? colourOf('facadeColor'), deck: colourOf('deck'),
     door: state.custom.door ?? find('door', state.door).hex ?? colourOf('facadeColor'), garage: colourOf('garage'),
+    muntins: state.muntins === 'jah',   // pipeline houses: bars are their own 'muntin' material
   });
 }
 
@@ -248,6 +256,7 @@ function buildRow(row) {
   const k = row.dataset.bind, compact = row.hasAttribute('data-compact');
   row.innerHTML = '';
   for (const o of OPTIONS[k]) {
+    if (isOff(k, o.id)) continue;
     const b = document.createElement('button');
     b.dataset.id = o.id; b.title = o.name; b.setAttribute('aria-label', o.name);
     if (SWATCH_GROUPS.includes(k)) { b.className = 'sw'; b.style.background = o.hex; }
@@ -257,7 +266,7 @@ function buildRow(row) {
       b.innerHTML = dot + esc(compact ? o.name.split(' ').slice(-1)[0] : o.name);
     }
     b.addEventListener('click', e => {
-      e.stopPropagation(); state[k] = o.id; delete state.custom[k]; if (k !== 'size') touched.add(k);
+      e.stopPropagation(); state[k] = o.id; delete state.custom[k]; if (k !== 'size') { touched.add(k); designed(); }
       (k === 'muntins' || k === 'size') ? setModel() : apply();
     });
     row.appendChild(b);

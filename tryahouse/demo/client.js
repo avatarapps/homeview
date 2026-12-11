@@ -38,6 +38,8 @@ export default {
       { id:'boards_h', name:'Horizontal boards', tex:'boards_h' },
       { id:'plaster',  name:'Plaster', tex:'plaster' },
       { id:'palk',     name:'Log', tex:'logs' },
+      { id:'tellis',   name:'Brick', tex:'brick' },
+      { id:'kiudtsement', name:'Fibre-cement panels', tex:'fibrecement' },
     ],
     facadeColor: [
       { id:'tormisinine', name:'Storm blue', hex:'#2C3243' },
@@ -61,6 +63,7 @@ export default {
       { id:'betoon', name:'Concrete tile', tex:'tile', rough:0.85, metal:0 },
       { id:'savi', name:'Clay tile', tex:'claytile', rough:0.75, metal:0 },
       { id:'laast', name:'Wood shingle', tex:'woodshingle', rough:0.9, metal:0 },
+      { id:'membraan', name:'Flat-roof membrane', tex:'membrane', rough:0.8, metal:0 },
     ],
     roofColor: [
       { id:'tumesinine', name:'Navy', hex:'#2B313C' },

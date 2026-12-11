@@ -8,6 +8,8 @@ export const LIBRARY = {
     { id:'boards_h', name:'Laudis, horisontaalne', tex:'boards_h' },
     { id:'plaster',  name:'Krohv', tex:'plaster' },
     { id:'palk',     name:'Palk', tex:'logs' },
+    { id:'tellis',   name:'Tellis', tex:'brick' },
+    { id:'kiudtsement', name:'Kiudtsementplaat', tex:'fibrecement' },
   ],
   facadeColor: [
     { id:'tormisinine', name:'Tormisinine', hex:'#2C3243' },
@@ -31,6 +33,7 @@ export const LIBRARY = {
     { id:'betoon', name:'Betoonkivi', tex:'tile', rough:0.85, metal:0 },
     { id:'savi', name:'Savikivi', tex:'claytile', rough:0.75, metal:0 },
     { id:'laast', name:'Puitlaast', tex:'woodshingle', rough:0.9, metal:0 },
+    { id:'membraan', name:'Lamekatuse kate', tex:'membrane', rough:0.8, metal:0 },
   ],
   roofColor: [
     { id:'tumesinine', name:'Tumesinine', hex:'#2B313C' },

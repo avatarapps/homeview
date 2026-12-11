@@ -168,7 +168,7 @@ $('f').onsubmit = (e) => {
   xhr.upload.onprogress = (ev) => { if (ev.lengthComputable) $('prog').firstChild.style.width = (100 * ev.loaded / ev.total) + '%'; };
   xhr.onload = () => {
     let r = {}; try { r = JSON.parse(xhr.responseText); } catch {}
-    if (r.ok && r.id) { tahEv('ok'); try { localStorage.setItem('tah-last', r.id); if (r.o) localStorage.setItem('tah-o-' + r.id, r.o); } catch {} location.href = '/h/' + r.id; }
+    if (r.ok && r.id) { tahEv('ok', r.id); try { localStorage.setItem('tah-last', r.id); if (r.o) localStorage.setItem('tah-o-' + r.id, r.o); } catch {} location.href = '/h/' + r.id; }
     else { err.textContent = r.message || 'Upload failed. Please try again.'; tahEv('fail', (r.message || 'HTTP ' + xhr.status)); $('go').disabled = false; $('prog').hidden = true; }
   };
   xhr.onerror = () => { tahEv('fail', 'network'); err.textContent = 'Upload failed. Please try again.'; $('go').disabled = false; $('prog').hidden = true; };

@@ -462,6 +462,8 @@ class HouseView {
         case 'soffit': set('soffit', 0.8, 0, null, 0.8); break;
         case 'deck': set('deck', 0.82, 0, k.deck || s.deck || '#C79F76', 1.3); if (!m.userData.w) { weather(m, 0.09, 0); m.userData.w = 1; } break;
         case 'frame': m.color = new THREE.Color(k.frame || s.frame || '#1C1D1F'); m.roughness = 0.38; m.metalness = 0.3; m.envMapIntensity = 1.6; break;
+        // window bars (Try a House pipeline, own material 'muntin'): the frame colour, shown only when chosen
+        case 'muntin': m.color = new THREE.Color(k.frame || s.frame || '#1C1D1F'); m.roughness = 0.38; m.metalness = 0.3; m.envMapIntensity = 1.6; o.visible = !!k.muntins; m.needsUpdate = true; break;
         case 'fascia': m.color = new THREE.Color(k.fascia || s.fascia || '#2A2D31'); m.roughness = 0.38; m.metalness = 0.45; m.envMapIntensity = 1.8; break;
         case 'door': m.color = new THREE.Color(k.door || s.door || '#1C1D1F'); m.roughness = 0.5; break;
         case 'plinth': if (T.plaster) m.map = loadTex(T.plaster, true, an); m.color = new THREE.Color('#8C8A84'); m.roughness = 0.95; m.metalness = 0; if (!m.userData.w) { weather(m, 0.12, 0.25); m.userData.w = 1; } break;

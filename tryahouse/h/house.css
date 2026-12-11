@@ -26,3 +26,6 @@ header { flex-wrap:wrap; }
 .primary { border-radius:0; background:var(--ink); color:var(--bg); font:500 15px/1 'Inter Tight', sans-serif; padding:14px 18px; justify-self:start; }
 @media (hover: hover) { .primary:hover { background:var(--accent); } .quote .file-btn:hover { background:#F6DCCD; } }
 @media (max-width:700px) { .owner-bar { margin:-10px -12px 8px -16px; } }
+/* the owner bar makes the header taller: the house keeps its full height under it */
+model-viewer.tah { height:calc(58vh + var(--hh, 62px)); }
+@media (min-width: 900px) { model-viewer.tah { height:calc(66vh + var(--hh, 62px)); } }

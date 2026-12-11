@@ -83,8 +83,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
       <sc-for list="{{ houses }}" as="h" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{ h.on }}" onClick="{{ h.pick }}" style="{{ h.style }}">{{ h.name }}<span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; margin-left: 6px; opacity: 0.7">{{ h.area }}</span></button></sc-for>
     </div>
     <div style="margin-left: auto; display: flex; align-items: center; gap: 10px; pointer-events: auto">
-      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #44484A; opacity: {{ hintO }}; transition: opacity 0.6s; white-space: nowrap">Drag to turn · scroll to zoom</span>
-      <button type="button" onClick="{{ reset }}" aria-label="Reset view" style="font: inherit; width: 36px; height: 36px; border: 1px solid #C9C5BA; background: #EEECE6; color: #1B1D1C; cursor: pointer; font-size: 16px; line-height: 1">↺</button>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #44484A; opacity: 1; white-space: nowrap">Drag to turn · scroll to zoom</span>
     </div>
     </div>
     <div style="position: absolute; left: 0; right: 0; bottom: 0; background: rgba(238,236,230,0.94); border-top: 1px solid #C9C5BA; padding: 11px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; backdrop-filter: blur(6px)">
@@ -116,7 +115,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
   </div>
   <div style="position: relative; margin: 0 -16px; background: #E3E0D7">
     <dc-import name="Viewer3" house="{{ house }}" facade="{{ facadeHex }}" facade-mat="{{ facadeMat }}" roof="{{ roofHex }}" roof-mat="{{ roofMat }}" bg="#E3E0D7" height="clamp(300px, 52vh, 440px)" reset-key="{{ resetKey }}" on-snap="{{ onHeroSnap }}" on-touch="{{ onTouch }}" hint-size="100%,380px"></dc-import>
-    <span style="position: absolute; left: 12px; top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #44484A; opacity: {{ hintO }}; transition: opacity 0.6s">Drag to turn · pinch to zoom</span>
+    <span style="position: absolute; left: 12px; top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #44484A; opacity: 1">Drag to turn · pinch to zoom</span>
     <a href="{{ arLink }}" target="_blank" rel="noopener" class="g2-b" style="position: absolute; right: 12px; bottom: 12px; background: #A5532E; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 500; padding: 12px 14px">View on my plot · AR</a>
   </div>
   <div style="display: flex; flex-direction: column; gap: 12px; padding: 14px 0 4px; border-bottom: 1px solid #C9C5BA">

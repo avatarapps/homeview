@@ -118,7 +118,7 @@ export default {
     tagline: 'try it on your plot',
     arButton: 'See it on your plot',
     lock: 'True size · 1:1',
-    qrTitle: 'See this house on your own plot',
+    qrTitle: 'Try this house on your plot',
     qrSub: 'Scan with your phone. The house opens with your choices, at true size.',
     arDist: 'Front of the house from you in AR',
     extras: 'Extras',
@@ -139,5 +139,14 @@ export default {
     none: 'none',
     mood: 'Light',
     moods: ['Day', 'Evening'],
+    // the inquiry form (only name and e-mail are required; nothing is chosen in advance)
+    choose: 'Choose…',
+    fName: 'Name', fEmail: 'E-mail', fPhone: 'Phone (optional)', fPlot: 'Plot location', fPlotPh: 'address or plot number',
+    fStage: 'Completion level', fWhen: 'When do you want to build?', fPhotos: 'Photos of the plot', fAddPhotos: '+ Add photos',
+    fInfo: 'Anything else', fInfoPh: 'e.g. a sauna, a wider terrace …',
+    stages: ['Kit house', 'Weathertight shell', 'Turnkey', 'Not sure yet'],
+    timings: ['Within 6 months', 'In 6–12 months', 'In 1–2 years', 'Just exploring'],
+    sent: 'Thank you. We’ll get back to you soon.', sending: 'Sending…', sentBtn: 'Sent ✓',
+    sendFail: 'Could not send. Please try again.', sendFailNet: 'Could not send. Please check your connection.',
   },
 };

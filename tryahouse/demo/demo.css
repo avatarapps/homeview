@@ -36,7 +36,7 @@ model-viewer.tah.dusk .lock { background:rgba(27,35,56,.6); border-color:rgba(23
 }
 @media (min-width: 1240px) and (hover: hover) {
   .qr-card { border-radius:0; box-shadow:none; border:1px solid var(--ink); background:var(--bg); right:clamp(16px,2.4vw,32px); }
-  .qr-title { font:400 24px/1.1 'Instrument Serif', serif; letter-spacing:-0.01em; }
+  .qr-title { font:400 23px/1.1 'Instrument Serif', serif; letter-spacing:-0.015em; white-space:nowrap; }
   #qr { border-radius:0; }
   .qr-sub { font:500 10.5px/1.6 'IBM Plex Mono', monospace; letter-spacing:.04em; color:var(--muted); }
 }

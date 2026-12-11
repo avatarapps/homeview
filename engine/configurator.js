@@ -52,7 +52,8 @@ const groupHtml = g => {
   const custom = g.custom ? `<label class="custom"><input type="color" data-custom="${g.key}"><input type="text" maxlength="7" data-custom-hex="${g.key}" placeholder="#2C3243"><span>${esc(T.customColour)}</span></label>` : '';
   return `<div class="group" id="grp-${g.key}"><div class="label">${esc(label)} <b id="lbl-${g.key}"></b></div><div class="row" data-bind="${g.key}"></div>${custom}</div>`;
 };
-const opts = list => list.map(o => `<option>${esc(o)}</option>`).join('');
+// texts.choose (e.g. 'Choose…'): nothing chosen in advance, so the seller never gets an answer the buyer didn't give
+const opts = list => (T.choose ? `<option value="" selected>${esc(T.choose)}</option>` : '') + list.map(o => `<option>${esc(o)}</option>`).join('');
 document.body.insertAdjacentHTML('afterbegin', `
 <header>
   <h1><span class="hn"></span><span class="tail"> – ${esc(T.tagline)}</span></h1>

@@ -23,7 +23,7 @@ a{color:var(--ink)}
 .mono{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
 button{font:inherit;color:inherit}
 /* preview bar */
-.mk{display:flex;align-items:center;gap:20px;padding:10px clamp(16px,2.4vw,32px);background:var(--ink);color:var(--bg);min-height:52px}
+.mk{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:20px;padding:10px clamp(16px,2.4vw,32px);background:var(--ink);color:var(--bg);min-height:52px}
 .mk .left{display:flex;align-items:center;gap:10px;white-space:nowrap}
 .mk .dot{width:7px;height:7px;border-radius:50%;background:#E59A6E}
 .mk .price{margin-left:auto;font-size:14px;color:#C9C5BA;white-space:nowrap}
@@ -72,6 +72,53 @@ form textarea{min-height:48px;resize:vertical}
 .live .pg{height:100vh;height:100dvh}
 @media (min-width:761px) and (max-width:1100px){.mk .price{display:none}}
 @media (hover:hover){.ar:hover{filter:brightness(1.08)}.ask:hover:not(:disabled){background:var(--ink);color:var(--bg)}.mk .share:hover{border-color:var(--bg)}}
+/* "Go live" block (Eva 11.12, „Hinnad maja lehel – Go live“): this house on the maker's own site + every plan */
+.gl{position:relative;z-index:5;background:#1B1D1C;color:#EEECE6;margin:48px 0 0;padding:64px 32px 48px;font-family:'Inter Tight',sans-serif;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 48px;align-items:center;scroll-margin-top:52px}
+.live .gl{scroll-margin-top:0}
+.gl .k{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#E59A6E;display:flex;align-items:center;gap:10px}
+.gl .k:before{content:'';width:7px;height:7px;border-radius:50%;background:#E59A6E}
+.gl h2{margin:16px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:76px;line-height:.9;letter-spacing:-.035em;text-wrap:balance}
+.gl h2 em{color:#E59A6E}
+.gl p{font-size:17px;line-height:1.5;color:#C9C5BA;margin:18px 0 0;max-width:30em}
+.gl .plans{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;border-top:1px solid rgba(238,236,230,.18)}
+.gl .pl{padding:30px 26px;border-left:1px solid rgba(238,236,230,.12);display:flex;flex-direction:column;gap:4px;position:relative}
+.gl .pl:first-child{border-left:0;padding-left:0}
+.gl .pl .n{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#C9C5BA}
+.gl .pl .v{font-family:'Instrument Serif',serif;font-size:72px;line-height:1;letter-spacing:-.03em;margin-top:14px}
+.gl .pl .v small{font-family:'Inter Tight',sans-serif;font-size:15px;letter-spacing:0;color:#8E9192;margin-left:6px}
+.gl .pl .y{font-size:13.5px;color:#8E9192;margin-top:6px}
+.gl .pl .y button{all:unset;color:#C9C5BA;font-weight:500;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(201,197,186,.35);text-underline-offset:3px}
+.gl .pl .w{font-size:15px;color:#C9C5BA;line-height:1.45;margin-top:14px;min-height:44px}
+.gl .pl .c{margin-top:18px;align-self:flex-start;font:500 15px 'Inter Tight',sans-serif;color:#EEECE6;text-decoration:none;border:1px solid rgba(238,236,230,.4);background:transparent;padding:12px 18px;cursor:pointer}
+.gl .pl .c:disabled{opacity:.6;cursor:default}
+.gl .pl.rec .c{background:#A5532E;border-color:#A5532E;color:#fff}
+.gl .pl.rec .v{color:#fff}
+.gl .pl.rec:before{content:'';position:absolute;left:0;right:26px;top:-1px;height:3px;background:#E59A6E}
+.gl .pl.rec .n{color:#E59A6E}
+.gl .pl .lt{font-family:'Instrument Serif',serif;font-style:italic;font-size:72px;line-height:1;letter-spacing:-.02em;margin-top:14px;color:#E59A6E}
+.gl .foot{grid-column:1/-1;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:22px;border-top:1px solid rgba(238,236,230,.12);font-size:14px;color:#8E9192}
+.gl .foot .f{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.04em;color:#C9C5BA}
+.gl .foot b{color:#EEECE6;font-weight:500}
+.gl .gmsg{grid-column:1/-1;margin:-24px 0 0;font-size:14px;color:#E59A6E;min-height:1em}
+.br{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 40px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06);transform:perspective(2200px) rotateY(-5deg) rotateX(1.5deg);transform-origin:left center;margin-right:28px}
+.br .tb{height:40px;background:#E8E6E1;display:flex;align-items:center;gap:8px;padding:0 14px}
+.br .tb i{width:11px;height:11px;border-radius:50%;background:#CFCBC3;display:block}
+.br .url{margin-left:14px;flex:1;max-width:420px;height:24px;border-radius:6px;background:#fff;display:flex;align-items:center;padding:0 10px;font:12.5px 'Inter Tight',sans-serif;color:#44484A;white-space:nowrap;overflow:hidden}
+.br .url b{color:#1B1D1C;font-weight:500}
+.br .site{background:#F7F5F0}
+.br .bnav{display:flex;align-items:center;gap:22px;padding:14px 22px;border-bottom:1px solid #E3E0D7;font:13px 'Inter Tight',sans-serif;color:#44484A}
+.br .blogo{font-weight:600;font-size:16px;letter-spacing:.02em;color:#1B1D1C;margin-right:auto;display:flex;align-items:center;gap:8px}
+.br .blogo span{width:22px;height:22px;border-radius:5px;background:#3D4A3E;display:inline-block}
+.br .blogo img{display:block;max-height:24px;max-width:160px}
+.br .hero{position:relative;background:#E3E0D7;aspect-ratio:16/9}
+.br .hero img{display:block;width:100%;height:100%;object-fit:cover}
+.br .chips{position:absolute;left:16px;bottom:14px;display:flex;gap:6px;flex-wrap:wrap}
+.br .chips span{background:rgba(255,255,255,.92);font:12px 'Inter Tight',sans-serif;padding:6px 10px;border-radius:99px;color:#1B1D1C}
+.br .arp{position:absolute;right:16px;bottom:14px;background:#3D4A3E;color:#fff;font:600 12.5px 'Inter Tight',sans-serif;padding:9px 14px;border-radius:99px}
+.br .h1{position:absolute;left:22px;top:16px;font:600 22px 'Inter Tight',sans-serif;color:#1B1D1C}
+.br .h1 small{display:block;font-weight:400;font-size:12.5px;color:#6A6E70;margin-top:2px}
+@media (max-width:1100px){.gl{grid-template-columns:1fr}.gl .plans{grid-template-columns:repeat(2,minmax(0,1fr))}.gl .pl:nth-child(3){border-left:0;padding-left:0}.gl h2{font-size:60px}.br{transform:none;margin-right:0}}
+@media (max-width:760px){.gl{margin-top:32px;padding:44px 16px 36px;gap:28px}.gl h2{font-size:46px}.gl .plans{grid-template-columns:1fr}.gl .pl,.gl .pl:nth-child(3){border-left:0;padding:24px 0;border-top:1px solid rgba(238,236,230,.12)}.gl .pl:first-child{border-top:0}.gl .pl .v,.gl .pl .lt{font-size:60px}.br .bnav span:not(.blogo){display:none}.br .h1{font-size:17px}.br .chips span:nth-child(n+3){display:none}.br .hero{aspect-ratio:1/1}.br .hero img{object-position:50% 55%}.gl{scroll-margin-top:42px}}
 /* QR for a computer: AR opens on the phone */
 .qr{position:fixed;inset:0;z-index:50;background:rgba(27,29,28,.6);display:flex;align-items:center;justify-content:center;padding:16px}
 .qr .box{position:relative;background:var(--bg);border:1px solid var(--ink);padding:36px 40px 30px;display:grid;justify-items:center;gap:18px}
@@ -222,7 +269,7 @@ function boot(d, list) {
     <span class="left"><span class="dot"></span><span class="mono">Preview · ${days} day${days === 1 ? '' : 's'} left</span></span>
     <span class="price">${PRICE(d.house)}</span>
     <button class="share" type="button" id="share">Share link</button>
-    <a class="go" href="${goLive(d.house)}">Go live</a>
+    <a class="go" href="#golive">Go live</a>
   </div>`}
   <main class="pg">
     <section class="stage" id="stage">
@@ -251,12 +298,18 @@ function boot(d, list) {
         </form>
       </div>
     </aside>
-  </main>`;
+  </main>
+  ${live ? '' : goLiveBlock(d, days)}`;
   ui();
   $('#fac').onclick = (e) => { const k = e.target.dataset.k; if (k) { s.facade = k; ui(); view && view.applyConfig(cfg()); } };
   $('#roof').onclick = (e) => { const k = e.target.dataset.k; if (k) { s.roof = k; ui(); view && view.applyConfig(cfg()); } };
   $('#mat').onclick = (e) => { const k = e.target.dataset.k; if (k) { s.mat = k; ui(); view && view.applyConfig(cfg()); } };
   if ($('#share')) $('#share').onclick = share;
+  if ($('#golive')) {
+    $('#golive').addEventListener('click', golive);
+    document.querySelector('.mk .go').onclick = (e) => { e.preventDefault(); snap(); $('#golive').scrollIntoView({ behavior: 'smooth' }); };
+    new IntersectionObserver((es) => { if (es.some(x => x.isIntersecting)) snap(); }, { rootMargin: '200px' }).observe($('#golive'));
+  }
   if ($('#prev')) { $('#prev').onclick = () => go(CUR - 1); $('#next').onclick = () => go(CUR + 1); }
   addEventListener('hashchange', () => { const i = LIST.findIndex(x => x.slug === decodeURIComponent(location.hash.slice(1))); if (i >= 0 && i !== CUR) go(i); });
   name();
@@ -266,7 +319,7 @@ function boot(d, list) {
   ev('open');
   const js = document.createElement('script'); js.src = '/a/tah-render-3.js?v=3g';
   js.onload = () => {
-    view = TAHouse.create($('#cv'), { mode: 'hero', textures: T, zoomable: true, horizonY: 0.47, onFrame: () => $('#stage').classList.add('on') });
+    view = TAHouse.create($('#cv'), { mode: 'hero', textures: T, zoomable: true, horizonY: 0.47, onFrame: () => { $('#stage').classList.add('on'); snap(); } });
     view.applyConfig(cfg());
     put();
   };
@@ -293,11 +346,59 @@ function go(i) {
   const f = $('#q'); if (f) { $('.ask').disabled = false; $('.ask').textContent = 'Send with my choices'; $('#fmsg').textContent = ''; }
   ev('open');
 }
+// the maker's own site in a browser window, this house in it with their choices, and every plan
+function goLiveBlock(d, days) {
+  const b = d.brand || {}, host = (u) => { try { return new URL(/^https?:/.test(u) ? u : 'https://' + u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+  const dom = host(b.website || d.site || '') || 'yourcompany.com';
+  const name = b.name || (d.site ? d.maker : '') || 'Your Company';
+  const logo = b.logo && /^https:\/\//.test(b.logo) ? b.logo : b.logo_svg ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(b.logo_svg) : '';
+  const brandMark = logo ? `<img src="${esc(logo)}" alt="${esc(name)}">` : `<span${b.colors && /^#[0-9a-f]{3,8}$/i.test(b.colors.accent || '') ? ` style="background:${b.colors.accent}"` : ''}></span>${esc(name)}`;
+  const h = esc(d.house), slug = (d.house || 'house').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const P = [[5, 149, 1490, 'Your signature houses, live on your site.'], [15, 299, 2990, 'Your whole range, every house configurable.'], [50, 590, 5900, 'A large catalogue, all in AR.']];
+  const n = (x) => x.toLocaleString('en-US');
+  return `<section class="gl" id="golive">
+    <div><span class="k">${days} day${days === 1 ? '' : 's'} left in your preview</span>
+      <h2>This is ${h} on <em>your website.</em></h2>
+      <p>Your buyers choose every colour, stand the house on their own plot, and send you an inquiry with everything they chose. Pick a plan and it goes live today.</p></div>
+    <div class="br" aria-hidden="true"><div class="tb"><i></i><i></i><i></i><div class="url">${esc(dom)}<b>/houses/${esc(slug)}</b></div></div>
+      <div class="site"><div class="bnav"><span class="blogo">${brandMark}</span><span>Houses</span><span>About</span><span>Contact</span></div>
+        <div class="hero"><img id="glimg" alt=""><div class="h1">${h}<small>${d.area ? Math.round(d.area) + ' m²' : ''}</small></div>
+          <div class="chips" id="glchips"></div><div class="arp">View on my plot</div></div></div></div>
+    <div class="plans">${P.map(([k, m, y, w], i) => `<div class="pl${i === 0 ? ' rec' : ''}"><span class="n">${k} houses${i === 0 ? ` · ${h} + 4 more` : ''}</span>
+        <div class="v">€${m}<small>a month</small></div><div class="y">or <button type="button" data-n="${k}" data-per="y">€${n(y)} a year</button>, 2 months free</div>
+        <div class="w">${w}</div><button class="c" type="button" data-n="${k}" data-per="m">Go live with ${k}</button></div>`).join('')}
+      <div class="pl"><span class="n">Custom</span><div class="lt">Let’s talk</div><div class="y">&nbsp;</div><div class="w">More houses, several brands, your own option types or integrations.</div>
+        <a class="c" href="mailto:hello@tryahouse.com?subject=${encodeURIComponent('Try a House – ' + (d.maker || 'custom plan'))}">Talk to us</a></div></div>
+    <p class="gmsg" id="gmsg" role="status"></p>
+    <div class="foot"><span class="f">Every plan has every feature · no setup fee · cancel any time · prices excl. VAT</span><span>After ${days} day${days === 1 ? '' : 's'} this page rests until you go live. <b>${h} stays saved.</b></span></div>
+  </section>`;
+}
+// the picture in the browser window: the 3D view as it is now, with the maker's own choices
+let snapT = 0;
+function snap() {
+  if (!$('#glimg')) return;
+  $('#glchips').innerHTML = [F[s.facade][0], M[s.mat], R[s.roof][0] + ' roof'].map(t => `<span>${esc(t)}</span>`).join('');
+  clearTimeout(snapT);
+  snapT = setTimeout(() => { try { if (view) $('#glimg').src = view.snapshot(); } catch (e) {} }, 150);
+}
+async function golive(e) {
+  const b = e.target.closest('button[data-n]'); if (!b) return;
+  const all = document.querySelectorAll('#golive button[data-n]'); all.forEach(x => x.disabled = true);
+  $('#gmsg').textContent = 'Opening secure payment…';
+  try {
+    const r = await fetch('/api/tah/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, houses: Number(b.dataset.n), period: b.dataset.per }) });
+    const x = await r.json().catch(() => ({}));
+    if (x.ok && x.url) { location.href = x.url; return; }
+    $('#gmsg').textContent = x.message || 'Could not open payment. Please try again.';
+  } catch (err) { $('#gmsg').textContent = 'Could not open payment. Please check your connection.'; }
+  all.forEach(x => x.disabled = false);
+}
 function ui() {
   $('#fac').innerHTML = Object.keys(F).map(k => `<button class="sw" type="button" aria-label="${F[k][0]}" aria-pressed="${k === s.facade}" data-k="${k}" style="background:${F[k][1]}"></button>`).join('');
   $('#roof').innerHTML = Object.keys(R).map(k => `<button class="sw" type="button" aria-label="${R[k][0]}" aria-pressed="${k === s.roof}" data-k="${k}" style="background:${R[k][1]}"></button>`).join('');
   $('#mat').innerHTML = Object.keys(M).map(k => `<button type="button" aria-pressed="${k === s.mat}" data-k="${k}">${M[k]}</button>`).join('');
   $('#fv').textContent = F[s.facade][0]; $('#rv').textContent = R[s.roof][0];
+  if ($('#glimg') && $('#glimg').getAttribute('src')) setTimeout(snap, 600);
 }
 async function share() {
   const b = $('#share');

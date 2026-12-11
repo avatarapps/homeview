@@ -154,7 +154,7 @@ async function load() {
   if (d.status === 'moved' && d.id) { location.replace('/h/' + d.id); return; }
   if (!d.ok) return page(`<h1>Not <em>found</em></h1><p>This link doesn’t lead to a house.</p>`);
   document.title = `${d.house} · ${(d.brand && d.brand.name) || d.maker || 'Try a House'}`;
-  if (d.status === 'ready' || d.status === 'live') return boot(d, [{ id: d.id, house: d.house, area: d.area, model: d.model }]);
+  if (d.status === 'ready' || d.status === 'live') return boot(d, [{ id: d.id, house: d.house, area: d.area, model: d.model, usdz: d.usdz }]);
   if (d.status === 'ended') return page(`<h1>This preview has <em>ended</em></h1><p>${PRICE(d.house)}</p><a class="st-go acc" href="${goLive(d.house)}">Go live</a>`);
   if (d.status === 'extra') return page(`<h1>Your free house is <em>${esc(d.free ? d.free.house : '')}</em></h1><p>Want more houses? We’ll be in touch.</p>` +
     (d.free ? `<a class="st-go" href="/h/${esc(d.free.id)}">See ${esc(d.free.house)}</a>` : ''));
@@ -318,6 +318,7 @@ async function startAR() {
   ev('ar');
   if (!TOUCH) return showQR();
   if (!view) return;
+  if (IS_IOS && LIST[CUR].usdz) { location.href = clipLink(LIST[CUR]); return; }   // the Try a House App Clip (iOS 1.1.0+)
   if (IS_IOS) {
     const u = await view.exportUSDZ(10);
     const a = document.createElement('a'); a.rel = 'ar';
@@ -326,6 +327,13 @@ async function startAR() {
     return;
   }
   if (webar) webar.startWebAR({ lang: 'en', title: LIST[CUR].house, distance: 10, getModel: () => view.exportGLB() }).catch(() => {});
+}
+// Apple's App Clip link: the card opens over the page; the clip gets the model and the chosen colours
+function clipLink(h) {
+  const p = new URLSearchParams({ n: h.house, m: h.usdz, t: 'https://homeview.secondsun.ee/engine/tex/', d: '10',
+    wall: F[s.facade][1].slice(1), wallTex: s.mat, roof: R[s.roof][1].slice(1), roofTex: 'seam', roofR: '0.6', roofM: '0.12',
+    deck: 'C79F76', deckTex: 'deck', frame: '1C1D1F', fascia: '2A2D31', door: '1C1D1F' });
+  return 'https://appclip.apple.com/id?p=ee.secondsun.homeview.Clip&' + p.toString().replace(/\+/g, '%20');   // the app reads + literally
 }
 let qrLib = null;
 async function showQR() {

@@ -22,7 +22,7 @@
   td, th { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
   tr.j { cursor:pointer; } tr.j:hover { background:#F6F5F1; }
   .chip { display:inline-block; font:500 11px/1 'IBM Plex Mono', monospace; padding:4px 6px; border:1px solid currentColor; white-space:nowrap; }
-  .s-review, .s-failed { color:#B3261E; } .s-ready { color:#2E6B3A; } .s-published { color:var(--paper); background:var(--ink); border-color:var(--ink); } .s-working, .s-queued { color:var(--mute); }
+  .s-review, .s-failed { color:#B3261E; } .s-ready { color:#2E6B3A; } .s-published { color:var(--paper); background:var(--ink); border-color:var(--ink); } .s-working, .s-queued, .s-replaced { color:var(--mute); } .s-extra { color:var(--accent); }
   h1 { font:400 40px/1.05 'Instrument Serif', serif; margin:0 0 6px; }
   .grid { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:28px; margin-top:20px; }
   @media (max-width:900px) { .grid { grid-template-columns:1fr; } }
@@ -57,7 +57,7 @@
 </main>
 <script>
 const API = '/api/tah', $ = (id) => document.getElementById(id);
-const ST = { queued: 'järjekorras', working: 'töös', ready: 'valmis', review: 'vaata üle', failed: 'katkes', published: 'avaldatud' };
+const ST = { queued: 'järjekorras', working: 'töös', ready: 'valmis', review: 'vaata üle', failed: 'katkes', published: 'avaldatud', extra: 'lisamaja soov', replaced: 'asendatud' };
 const T = {
   boards_v: '/a/be95b7388c5e58c7cd4f09610c027129.png', boards_v_n: '/a/95cac16a3c7a2425770b0cf291fc2213.png',
   soffit: '/a/5627d76d2a7c2a17618d436374e36eaa.png', soffit_n: '/a/1707e97f6623d44f3a79ab3f000290a0.png',

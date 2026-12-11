@@ -11,6 +11,7 @@
 <style>
   :root { --ink:#1B1D1C; --paper:#EEECE6; --accent:#A5532E; --line:#C9C5BA; --mute:#6A6E70; }
   * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
   body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 'Inter Tight', system-ui, sans-serif; }
   a { color:var(--ink); }
   header { border-bottom:1px solid var(--ink); }
@@ -111,6 +112,11 @@
     <h1 id="wt">Your house is <em>in the works</em></h1>
     <p>Ready in minutes, at most a few hours. We email you when it is.</p>
   </section>
+  <section id="extra" class="done" hidden>
+    <h1 id="xt">Your free house is <em></em></h1>
+    <p>Want more houses? We’ll be in touch.</p>
+    <a id="xl" class="go" style="display: inline-block; text-decoration: none" href="#"></a>
+  </section>
   <section id="ready" class="done" hidden>
     <h1 id="rt"></h1>
     <div class="viewer"><canvas id="cv"></canvas></div>
@@ -124,7 +130,7 @@ const API = '/api/tah';
 const MAX_FILE = 24 * 1024 * 1024, MAX_TOTAL = 60 * 1024 * 1024;
 let files = [];
 
-function show(id) { for (const s of ['up', 'wait', 'ready']) $(s).hidden = s !== id; $('main').classList.toggle('up', id === 'up'); }
+function show(id) { for (const s of ['up', 'wait', 'extra', 'ready']) $(s).hidden = s !== id; $('main').classList.toggle('up', id === 'up'); }
 function render() {
   $('list').innerHTML = '';
   files.forEach((f, i) => {
@@ -206,6 +212,12 @@ async function route() {
   if (!/^[a-z0-9]{12}$/.test(id)) { if (!started) { started = true; tahEv('start'); } return show('up'); }
   let r = {}; try { r = await (await fetch(`${API}/job/${id}`, { cache: 'no-store' })).json(); } catch {}
   if (!r.ok) return show('up');
+  if (r.status === 'moved' && r.id) { location.replace('#' + r.id); return; }   // an older version of this house
+  if (r.status === 'extra') {   // one free house per company: this is the second one
+    $('xt').querySelector('em').textContent = r.free ? r.free.house : '';
+    $('xl').hidden = !r.free; if (r.free) { $('xl').href = '#' + r.free.id; $('xl').textContent = 'See ' + r.free.house; }
+    return show('extra');
+  }
   if (r.status !== 'ready') {
     $('wt').innerHTML = ''; $('wt').append(r.house + ' is '); const em = document.createElement('em'); em.textContent = 'in the works'; $('wt').append(em);
     show('wait'); timer = setTimeout(route, 20000); return;

@@ -16,6 +16,7 @@ export default {
   css: '/h/house.css',
   hidden: ['size', 'muntins', 'garage'],
   extras: [],
+  onEvent: ev => { if (!H.owner && ['open', 'ar', 'inquiry'].includes(ev) && window.tahEv) tahEv('h-' + ev, H.id); },   // the maker's own visits don't count
   inquiryApi: `/api/tah/inquiry/${H.id}`,
   inquiryNote: OWNER && H.email ? `Try it — inquiries from this page go to ${H.email}` : '',
   houses: [{

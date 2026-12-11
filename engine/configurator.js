@@ -24,6 +24,7 @@ const VISIT = ss('hv-visit') || ss('hv-visit', Math.random().toString(36).slice(
 const LINK_K = (new URLSearchParams(location.search).get('k') || '').slice(0, 12);
 const VISIT_K = LINK_K ? ss('hv-k', LINK_K) : (ss('hv-k') || '');
 function logEv(ev, extra) {
+  if (C.onEvent) { try { C.onEvent(ev, extra || {}); } catch {} return; }   // the page logs its own events (tryahouse.com/h/)
   try {
     let hn = ''; try { hn = house ? house.name : ''; } catch {}
     const body = JSON.stringify({ ev, visit: VISIT, site: C.id, k: VISIT_K, house: hn,

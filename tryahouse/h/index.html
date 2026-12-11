@@ -116,7 +116,7 @@ function applyBrand(b) {
 async function boot(d) {
   window.__H = d;
   document.body.className = ''; $('#st').remove(); $('#st-bar').remove();
-  const V = '20261211a';
+  const V = '20261211b';
   const E = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? '/engine/' : 'https://homeview.secondsun.ee/engine/';
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = E + 'configurator.css?v=' + V; document.head.prepend(l);
   const logo = applyBrand(d.brand);

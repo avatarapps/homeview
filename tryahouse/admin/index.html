@@ -56,7 +56,7 @@
 <header><div class="bar"><a class="logo" href="#">Try <em>a</em> House</a><span class="k" id="who"></span></div></header>
 <main>
   <form id="login" hidden><input id="tok" type="password" placeholder="Võti" autocomplete="current-password"><button>Ava</button></form>
-  <section id="list" hidden><div id="funnel"></div><div id="jobs"></div></section>
+  <section id="list" hidden><div id="funnel"></div><div id="jobs"></div><div id="contacts" style="margin-top:40px"></div></section>
   <section id="one" hidden></section>
 </main>
 <script>
@@ -96,11 +96,28 @@ async function showFunnel() {
 }
 async function showList() {
   showFunnel().catch(() => {});
+  showContacts().catch(() => {});
   const r = await (await call('jobs')).json();
   const rows = r.jobs.map(j => `<tr class="j" data-id="${j.id}"><td>${when(j.ts)}</td><td>${esc(j.maker)}</td><td>${esc(j.house)}</td>
     <td><span class="chip s-${j.status}">${ST[j.status] || j.status}</span></td><td>${esc((j.reasons || [])[0] || '')}</td><td class="k">${j.files.length} f · ${j.runs}×</td></tr>`).join('');
   $('jobs').innerHTML = `<table><thead><tr><th class="k">Aeg</th><th class="k">Tootja</th><th class="k">Maja</th><th class="k">Olek</th><th class="k">Põhjus</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
   $('jobs').querySelectorAll('tr.j').forEach(tr => tr.onclick = () => { location.hash = tr.dataset.id; });
+}
+
+// contacts: every maker who uploaded, their status and signals; CSV for Eva
+async function showContacts() {
+  const r = await (await call('contacts')).json();
+  const ST2 = { trial: 'proov', paid: 'makstud', ended: 'lõppenud' };
+  const rows = r.contacts.map(c => `<tr><td>${esc(c.email)}</td><td>${esc(c.company)}</td><td>${esc(c.website || '')}</td><td class="k">${esc(c.source)}</td>
+    <td>${ST2[c.status] || c.status}${c.unsubscribed_at ? ' · loobus' : ''}${c.replied_at ? ' · vastas' : ''}</td>
+    <td class="k">${c.mail_opened} / ${c.ar_opened} / ${c.inquiries}</td><td class="k">${c.mails}</td>
+    <td><button class="ghost" data-rep="${esc(c.email)}" data-undo="${c.replied_at ? 1 : ''}">${c.replied_at ? 'Ei vastanud' : 'Vastas'}</button></td></tr>`).join('');
+  $('contacts').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="k">Kontaktid (${r.contacts.length})</span><a href="#" id="csv" class="k">CSV</a></div>
+    <table><thead><tr><th class="k">E-post</th><th class="k">Ettevõte</th><th class="k">Koduleht</th><th class="k">Allikas</th><th class="k">Olek</th><th class="k">Kiri / AR / päring</th><th class="k">Järelkirju</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+  $('csv').onclick = async (e) => { e.preventDefault(); const b = await (await call('contacts?csv=1')).blob(); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'tryahouse-contacts.csv'; a.click(); };
+  $('contacts').querySelectorAll('[data-rep]').forEach(b => b.onclick = async () => {
+    await call('replied', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: b.dataset.rep, undo: !!b.dataset.undo }) }); showContacts();
+  });
 }
 
 let view = null;

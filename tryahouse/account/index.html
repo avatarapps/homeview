@@ -162,6 +162,12 @@
   .ask textarea { font:14px/1.45 'Inter Tight', sans-serif; padding:10px; border:1px solid #C9C5BA; background:#fff; min-height:84px; resize:vertical; }
   .ask input[type=url] { font:14px 'Inter Tight', sans-serif; padding:9px 10px; border:1px solid #C9C5BA; background:#fff; }
   .ask .sc { display:flex; gap:14px; font-size:13.5px; flex-wrap:wrap; }
+  .cp { display:flex; align-items:center; gap:10px; margin-top:18px; font-size:14px; flex-wrap:wrap; }
+  .cp select { min-width:220px; }
+  .file { display:inline-flex; align-items:center; justify-self:start; position:relative; gap:8px; padding:8px 12px; border:1px dashed #C9C5BA; background:#fff; font-size:13.5px; color:#A5532E; cursor:pointer; max-width:100%; }
+  .file input { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
+  .file span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .file.has { border-style:solid; color:#1B1D1C; }
   .reqs { margin-top:12px; font-size:13px; color:#44484A; display:grid; gap:6px; }
   .reqs div { padding:8px 10px; background:#fff; border:1px solid #E3E0D7; }
   .reqs small { display:block; color:#A5532E; margin-top:2px; } .reqs small.dn { color:#2F7A4B; }
@@ -404,15 +410,19 @@ function fillHouses() {
 let LIB = null, D = null, dirty = false;
 const OGROUPS = [['facadeMat', 'Facade material'], ['facadeColor', 'Facade colour', 1], ['roofMat', 'Roofing'], ['roofColor', 'Roof colour', 1], ['frame', 'Window frames', 1],
   ['muntins', 'Window bars'], ['fascia', 'Trim & fascia'], ['door', 'Front door', 1], ['garage', 'Garage door', 1], ['deck', 'Decking', 1]];
+const draftOf = (h) => JSON.parse(JSON.stringify({ id: h && h.id, off: {}, hide: [], noCustom: [], ...((h && h.choices) || {}), own: (R.opts || {}).own || {} }));
 async function pageOptions(id) {
   if (!LIB) LIB = (await import('/demo/client.js')).default.options;
-  if (!D || !dirty) D = JSON.parse(JSON.stringify({ off: {}, hide: [], noCustom: [], own: {}, ...(R.opts || {}) }));
   const ok = R.houses.filter(h => ['live', 'preview', 'off'].includes(h.state));
   const h = R.houses.find(x => x.id === id) || ok[0] || R.houses[0];
+  // each house has its own choices; own colours are one palette for all houses
+  if (!D || !dirty || D.id !== (h && h.id)) D = draftOf(h);
+  const others = R.houses.filter(x => h && x.id !== h.id && x.choices);
   const name = (o) => o.name.replace(/^Fascia: /, '');
   return `<div class="top"><div><span class="mono"><a href="#houses">Houses</a>${h ? ' / ' + esc(h.house) : ''}</span><h1>What buyers <em>can choose.</em></h1></div>
     <div class="acts"><button class="btn gh" type="button" id="pvb" ${h && ok.includes(h) ? '' : 'disabled'}>Preview as a buyer</button><button class="btn ac" type="button" id="pub" ${dirty ? '' : 'disabled'}>${dirty ? 'Publish changes' : 'Published'}</button></div></div>
-    <div class="ed"><div class="pv" style="${h && thumb(h) ? `background-image:url(${thumb(h)})` : ''}" data-thumb="${h ? h.id : ''}">${ok.length > 1 ? `<select id="hs" aria-label="House">${ok.map(x => `<option value="${x.id}" ${h && x.id === h.id ? 'selected' : ''}>${esc(x.house)}</option>`).join('')}</select>` : ''}</div>
+    ${others.length ? `<div class="cp"><label for="cpy">Copy settings from</label><select id="cpy" class="sel"><option value="">Choose a house…</option>${others.map(x => `<option value="${x.id}">${esc(x.house)}</option>`).join('')}</select></div>` : ''}
+    <div class="ed"><div class="pv" style="${h && thumb(h) ? `background-image:url(${thumb(h)})` : ''}" data-thumb="${h ? h.id : ''}"></div>
     <div><p class="note">Tap an option to switch it off. Add your own colours with a code. Buyers can also type any colour code — switch that off where you can’t make any colour. Changes go live on your website when you publish.</p>
     <p class="msg" id="amsg" style="margin:0"></p>
     ${OGROUPS.map(([g, label, custom]) => {
@@ -425,12 +435,10 @@ async function pageOptions(id) {
         <div class="any ${any ? '' : 'off'}"><span>Buyers can type any colour code</span><span class="ex">#6B5B4B</span><button type="button" class="tog" data-any="${g}">${any ? 'On' : 'Off'} <i class="sw ${any ? '' : 'off'}"></i></button></div>` : ''}</div>`;
     }).join('')}
     <div class="grp"><div class="hd"><b>Something we don’t offer yet?</b></div>
-      <p class="note"><b>New colours and materials — free</b>, and they appear in all your houses.<br><b>Extras built for one house</b> (a sauna, a carport, solar panels) — <b>€99 per house</b>.</p>
-      <button class="btn gh" type="button" id="askb" style="padding:9px 14px;font-size:13.5px">Ask for a new option</button>
-      <form class="ask" id="ask" hidden><label class="k2" for="askt">What should buyers be able to choose?</label>
-        <textarea id="askt" name="text" maxlength="2000"></textarea>
+      <form class="ask" id="ask">
+        <textarea id="askt" name="text" maxlength="2000" placeholder="What should buyers be able to choose?" aria-label="What should buyers be able to choose?"></textarea>
         <input type="url" name="link" placeholder="Link (optional)" aria-label="Link">
-        <input type="file" name="image" accept="image/*" aria-label="Picture">
+        <label class="file"><input type="file" name="image" accept="image/*"><span>+ Add a picture</span></label>
         <div class="sc"><label><input type="radio" name="scope" value="all" checked> All your houses</label>${h ? `<label><input type="radio" name="scope" value="house"> ${esc(h.house)} only</label>` : ''}</div>
         <input type="hidden" name="house" value="${h ? h.id : ''}">
         <div><button class="btn" type="submit" style="padding:10px 16px;font-size:14px">Send</button></div></form>
@@ -469,17 +477,23 @@ function wireOptions(id) {
   });
   $('#pub').onclick = async () => {
     const b = $('#pub'); b.disabled = true; b.textContent = 'Publishing…';
-    const x = await api('opts', { json: { opts: { ...D, brand: (R.opts || {}).brand } } });
+    const x = await api('opts', { json: { id: D.id, opts: D } });
     if (!x.ok) { b.disabled = false; b.textContent = 'Publish changes'; alertMsg(x.message || 'Could not publish.'); return; }
-    R.opts = x.opts; dirty = false; b.textContent = 'Published ✓';
+    R.opts = x.opts; const hh = R.houses.find(h => h.id === D.id); if (hh) hh.choices = x.choices;
+    dirty = false; b.textContent = 'Published ✓';
   };
   if ($('#pvb')) $('#pvb').onclick = () => {
     try { localStorage.setItem('tah-draft-opts', JSON.stringify(D)); } catch (e) {}
-    const h = $('#hs') ? $('#hs').value : id || (R.houses.find(x => ['live', 'preview', 'off'].includes(x.state)) || {}).id;
-    open(`/h/${h}?draft=1`, '_blank', 'noopener');
+    open(`/h/${D.id}?draft=1`, '_blank', 'noopener');
   };
-  if ($('#hs')) $('#hs').onchange = (e) => { history.replaceState(null, '', '#options/' + e.target.value); go(); };
-  $('#askb').onclick = () => { $('#ask').hidden = !$('#ask').hidden; if (!$('#ask').hidden) $('#askt').focus(); };
+  if ($('#cpy')) $('#cpy').onchange = (e) => {
+    const src = R.houses.find(h => h.id === e.target.value); if (!src) return;
+    const c = JSON.parse(JSON.stringify(src.choices || {}));
+    D.off = c.off || {}; D.hide = c.hide || []; D.noCustom = c.noCustom || [];
+    dirty = true; go().then(() => { const b = $('#pub'); if (b) { b.disabled = false; b.textContent = 'Publish changes'; } });
+  };
+  const fi = $('.file input');
+  fi.onchange = () => { const f = fi.files[0]; $('.file span').textContent = f ? f.name : '+ Add a picture'; $('.file').classList.toggle('has', !!f); };
   $('#ask').onsubmit = async (e) => {
     e.preventDefault(); const f = new FormData(e.target), b = $('button[type=submit]', e.target);
     b.disabled = true; b.textContent = 'Sending…';
@@ -548,7 +562,7 @@ function wireBrand() {
   $('#bpub').onclick = async () => {
     const b = $('#bpub'); b.disabled = true; b.textContent = 'Publishing…';
     const brand = { use: st.use, accent: $('#bacc').value.toUpperCase(), ink: $('#bink').value.toUpperCase() };
-    const x = await api('opts', { json: { opts: { ...(R.opts || {}), brand } } });
+    const x = await api('opts', { json: { brand } });
     if (!x.ok) { b.disabled = false; b.textContent = 'Publish changes'; $('#amsg').textContent = x.message || 'Could not publish.'; return; }
     R.opts = x.opts; b.textContent = 'Published ✓';
   };
@@ -658,7 +672,7 @@ async function go() {
 function render() { const y = scrollY; go().then(() => scrollTo(0, y)); }
 let lastHash = location.hash;
 addEventListener('hashchange', () => {
-  if (dirty && !location.hash.startsWith('#options')) {
+  if (dirty && location.hash !== lastHash && !(D && location.hash === '#options/' + D.id)) {
     if (!confirm('Leave without publishing your changes?')) { history.replaceState(null, '', lastHash || '#'); return; }
     dirty = false;
   }

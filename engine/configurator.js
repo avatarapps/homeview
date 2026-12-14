@@ -10,11 +10,23 @@ const FILES = C.files ? new URL(C.files, PAGE) : PAGE;   // models, posters and 
 const T = { ...TEXTS, ...(C.texts || {}) };
 const OPTIONS = { ...structuredClone(LIBRARY), ...(C.options || {}) };
 const HIDDEN = new Set(C.hidden || []);
-// a maker's choices (tryahouse.com): C.off = { group: [ids] } options not shown, C.noCustom = [groups] without the colour-code field.
-// Lists keep every option (links store positions), so an option switched off is only left out of the page.
-const OFF = Object.fromEntries(Object.entries(C.off || {}).map(([k, v]) => [k, new Set(v)]));
-const NOCUSTOM = new Set(C.noCustom || []);
+// a maker's choices (tryahouse.com), per house: house.choices = { off: {group: [ids]}, hide: [groups], noCustom: [groups] }
+// (or C.off / C.noCustom for the whole page). Lists keep every option (links store positions): an option switched off is only left out.
+let OFF = {}, NOCUSTOM = new Set(), HID = new Set();
 const isOff = (k, id) => !!(OFF[k] && OFF[k].has(id));
+function useChoices(h) {
+  const c = (h && h.choices) || { off: C.off || {}, noCustom: C.noCustom || [], hide: [] };
+  OFF = Object.fromEntries(Object.entries(c.off || {}).map(([k, v]) => [k, new Set(v)]));
+  NOCUSTOM = new Set(c.noCustom || []);
+  HID = new Set(c.hide || []);
+  for (const k of Object.keys(OPTIONS)) if (k !== 'size' && OPTIONS[k].every(o => isOff(k, o.id))) HID.add(k);
+  document.querySelectorAll('.panel [data-bind]').forEach(r => {
+    const k = r.dataset.bind; if (k === 'size') return;
+    buildRow(r);
+    const g = document.getElementById('grp-' + k); if (g) g.hidden = HID.has(k);
+    const cu = g && g.querySelector('.custom'); if (cu) cu.hidden = NOCUSTOM.has(k);
+  });
+}
 const EXTRAS = C.extras || [];
 const HOUSES = C.houses;
 const BUILD = C.build || '1';                            // bump in client.js on every model update (cache)
@@ -56,7 +68,7 @@ else await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4/dist/mode
 
 const groupHtml = g => {
   const label = (C.labels || {})[g.key] || g.label;
-  const custom = g.custom && !NOCUSTOM.has(g.key) ? `<label class="custom"><input type="color" data-custom="${g.key}"><input type="text" maxlength="7" data-custom-hex="${g.key}" placeholder="#2C3243"><span>${esc(T.customColour)}</span></label>` : '';
+  const custom = g.custom ? `<label class="custom"><input type="color" data-custom="${g.key}"><input type="text" maxlength="7" data-custom-hex="${g.key}" placeholder="#2C3243"><span>${esc(T.customColour)}</span></label>` : '';
   return `<div class="group" id="grp-${g.key}"><div class="label">${esc(label)} <b id="lbl-${g.key}"></b></div><div class="row" data-bind="${g.key}"></div>${custom}</div>`;
 };
 // texts.choose (e.g. 'Choose…'): nothing chosen in advance, so the seller never gets an answer the buyer didn't give
@@ -339,7 +351,7 @@ function persist() {
   updateQR();
 }
 function useHouse(h) {
-  house = h; OPTIONS.size = h.sizes; logEv('house');
+  house = h; OPTIONS.size = h.sizes; logEv('house'); useChoices(h);
   const row = document.querySelector('.panel [data-bind="size"]'); if (row) buildRow(row);
 }
 const fresh = h => Object.assign(state, h.defaults, { custom:{} }, Object.fromEntries(EXTRAS.map(x => [x.id, false])));
@@ -380,11 +392,12 @@ function summaryRows() {
   const sz = find('size', state.size);
   const rows = [[T.houseRow, `${houseTitle(sz)}` + (sz.brutto ? ` – ${T.areaA} ${sz.brutto} m²` : '') + (sz.netto ? `, ${T.areaB} ${sz.netto} m²` : '') + (hasGarage() ? T.withGarage : '')]];
   for (const k of SUMMARY) {
+    if (HID.has(k)) continue;
     const o = find(k, state[k]);
     const v = state.custom[k] ? `${T.ownTone} ${state.custom[k]}` : (o.name + (o.hex ? ` (${o.hex})` : ''));
     rows.push([labelOf(k), v]);
   }
-  if (hasGarage() && !HIDDEN.has('garage')) {
+  if (hasGarage() && !HIDDEN.has('garage') && !HID.has('garage')) {
     const o = find('garage', state.garage);
     rows.push([labelOf('garage'), state.custom.garage ? `${T.ownTone} ${state.custom.garage}` : o.name + (o.hex ? ` (${o.hex})` : '')]);
   }

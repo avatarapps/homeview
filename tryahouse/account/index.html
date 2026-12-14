@@ -304,14 +304,13 @@ function side() {
   const route = (location.hash.slice(1).split('/')[0]) || '';
   const cur = route === 'houses' || route === 'options' ? '' : route;
   const counts = { '': p ? `${L}/${p.houses}` : String(R.houses.length), inquiries: R.stats.fresh ? `${R.stats.fresh} new` : '' };
-  const preview = R.houses.filter(h => h.state === 'preview');
-  const days = preview.length ? Math.max(...preview.map(h => h.days || 0)) : null;
+  const trialDays = p && p.status === 'trialing' && p.ends ? Math.max(0, Math.ceil((p.ends - Date.now()) / 864e5)) : null;
   $('#side').innerHTML = `<div><a class="logo" href="/">Try <em>a</em> House</a>${AS ? '<span class="as">EVA · ADMIN VIEW</span>' : ''}</div>
     <div class="co"><i class="${logo ? 'lg' : ''}" style="${logo ? `background-image:url('${esc(logo)}')` : c.brand && c.brand.colors && c.brand.colors.accent ? `background-color:${esc(c.brand.colors.accent)}` : ''}"></i><div><b>${esc(c.name)}</b><small>${esc(c.domain || R.email)}</small></div></div>
     <nav class="nav">${NAV.map(([k, l]) => `<a href="#${k}" class="${k === cur ? 'on' : ''}">${l}${counts[k] ? `<span>${esc(counts[k])}</span>` : ''}</a>`).join('')}</nav>
     <div class="plan"><span class="mono">Your plan</span>${p
-      ? `<b>${p.houses} houses</b><div class="meter"><i style="width:${Math.min(100, 100 * L / p.houses)}%"></i></div><p>${L} live · ${p.houses > L ? `room for ${p.houses - L} more` : 'full'} · ${esc(p.price)}${p.status === 'past_due' ? ' · payment due' : ''}</p>`
-      : `<b>Preview</b><p>${days != null ? `${days} ${days === 1 ? 'day' : 'days'} left · ` : ''}every plan has every feature</p><a class="go" href="/go/${R.houses[0] ? '?h=' + R.houses[0].id : ''}">Go live</a>`}</div>`;
+      ? `<b>${p.houses} houses</b><div class="meter"><i style="width:${Math.min(100, 100 * L / p.houses)}%"></i></div><p>${L} live · ${p.houses > L ? `room for ${p.houses - L} more` : 'full'} · ${trialDays != null ? `free for ${trialDays} more ${trialDays === 1 ? 'day' : 'days'}, then ${esc(p.price)}` : esc(p.price)}${p.status === 'past_due' ? ' · payment due' : ''}</p>`
+      : `<b>Not started</b><p>7 days free on your website, then your plan starts</p><a class="go" href="/go/${R.houses[0] ? '?h=' + R.houses[0].id : ''}">Start 7 days free</a>`}</div>`;
 }
 
 // ---- house card / row --------------------------------------------------------------------------------------------------------
@@ -320,7 +319,7 @@ function card(h) {
     : ['live', 'preview', 'off'].includes(h.state) ? `<a class="p" href="#options/${h.id}">Edit options</a><button type="button" data-copy="${esc(houseLink(h))}">Copy link</button>`
     : h.state === 'ended' ? `<a class="o" href="/go/?h=${h.id}">Go live</a>` : '';
   const meta = h.state === 'fix' ? `<span>${esc(h.fix[0] || 'Add the missing drawings. We take it from there.')}</span>`
-    : h.state === 'work' || h.state === 'extra' ? `<span>${h.state === 'extra' && !R.plan ? 'Your free preview is one house. Go live to add more.' : 'We’re building it. You’ll get an email.'}</span>`
+    : h.state === 'work' || h.state === 'extra' ? `<span>${h.state === 'extra' && !R.plan ? 'Your free house is one house. Start a plan to add more.' : 'We’re building it. You’ll get an email.'}</span>`
     : `<span>${nf(h.visitors)} ${h.visitors === 1 ? 'visitor' : 'visitors'}</span><span>${nf(h.ar)} in AR</span><span>${nf(h.inquiries)} ${h.inquiries === 1 ? 'inquiry' : 'inquiries'}</span>`;
   return `<div class="h"><a class="img" href="${h.state === 'fix' || h.state === 'work' ? '/h/' + h.id : '#options/' + h.id}" style="${thumb(h) ? `background-image:url(${thumb(h)})` : ''}" data-thumb="${h.id}"><span class="chip ${chipOf(h)}">${esc(h.state === 'preview' && h.days != null ? `Preview · ${h.days} ${h.days === 1 ? 'day' : 'days'}` : h.label)}</span></a>
     <div class="b"><div class="t"><b>${esc(h.house)}</b><small>${h.area ? h.area + ' m²' : ''}</small></div><div class="m">${meta}</div>
@@ -363,7 +362,7 @@ function inqHtml(q, full) {
 function siteCard() {
   if (!R.plan) {
     const first = R.houses.find(h => ['preview', 'ended', 'off'].includes(h.state)) || R.houses[0];
-    return `<div class="card"><h3>On your website</h3><p>One line on your website, pasted once. New houses and every change appear there by themselves.</p><div class="row"><a class="p" href="/go/${first ? '?h=' + first.id : ''}">Go live</a></div></div>`;
+    return `<div class="card"><h3>On your website</h3><p>One line on your website, pasted once. New houses and every change appear there by themselves.</p><div class="row"><a class="p" href="/go/${first ? '?h=' + first.id : ''}">Start 7 days free</a></div></div>`;
   }
   const s = R.site.seen;
   return `<div class="card"><h3>On your website</h3>${s ? `<div class="ok">Installed on ${esc(s.host)} · seen ${dayWord(s.ts)}</div>` : '<div style="height:8px"></div>'}
@@ -596,7 +595,7 @@ function pageBilling() {
   return `<div class="top"><div><span class="mono">Plan &amp; billing</span><h1>${p ? `${p.houses} houses, <em>${p.period === 'y' ? 'yearly' : 'monthly'}.</em>` : 'Your <em>plan.</em>'}</h1></div>
     <div class="acts">${p ? '<button class="btn gh" type="button" id="bill">Invoices &amp; card</button>' : ''}</div></div>
     <div class="wide"><div class="card">${p ? `<h3>${esc(p.price)}</h3><p>${live().length} of ${p.houses} houses live${p.ends ? ` · renews ${new Date(p.ends).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}${p.status === 'past_due' ? ' · <b>payment due</b>' : ''}. Prices excl. VAT.</p>`
-      : `<h3>Preview</h3><p>Every plan has every feature · no setup fee · cancel any time · prices excl. VAT</p>`}
+      : `<h3>Not started</h3><p>Your first plan starts with 7 days free · every plan has every feature · no setup fee · prices excl. VAT</p>`}
       <div class="plans3">${P.map(([n, m, y]) => `<a href="${p ? '#' : `/go/?n=${n}${first ? '&h=' + first.id : ''}`}" data-plan="${n}" class="${p && p.houses === n ? 'cur' : ''}"><b>${n} houses</b><span>${m} a month · ${y} a year</span></a>`).join('')}</div>
       ${p ? '<p>To change your plan, open Invoices &amp; card.</p>' : ''}</div><p class="msg" id="amsg"></p></div>`;
 }

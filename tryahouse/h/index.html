@@ -111,7 +111,7 @@ const MK = (location.pathname.match(/^\/m\/([a-z0-9]{6,12})/) || [])[1] || '';
 let id = MK ? '' : location.pathname.split('/')[2] || '';
 const API = (p) => `/api/tah/${p}/${id}`;
 let LINK = `https://tryahouse.com/h/${id}`;
-const PRICE = () => `<b>Put this house on your website.</b> €149 a month, up to 5 houses.`;
+const PRICE = () => `<b>Put this house on your website.</b> 7 days free, then €149 a month for up to 5 houses.`;
 const goLive = () => `/go/?h=${id}`;   // plan → Stripe Checkout
 const NEED = { elevations: 'Add elevations', scale: 'Add a drawing with a scale', vector_pdf: 'Add the original PDF', file_type: 'Add a PDF or IFC file', drawings: 'Add drawings' };
 const CUBE = '<svg viewBox="0 0 24 24" width="WH" height="WH" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3z"/><path d="M4 7.3l8 4.5 8-4.5M12 11.8v9.4"/></svg>';
@@ -135,7 +135,7 @@ async function load() {
   if (!d.ok) return page(`<h1>Not <em>found</em></h1><p>This link doesn’t lead to a house.</p>`);
   document.title = `${d.house} · ${(d.brand && d.brand.name) || d.maker || 'Try a House'}`;
   if (d.status === 'ready' || d.status === 'live') return boot(d, [{ id: d.id, house: d.house, area: d.area, model: d.model, usdz: d.usdz }]);
-  if (d.status === 'ended') return page(`<h1>This preview has <em>ended</em></h1><p>${PRICE(d.house)}</p><a class="st-go acc" href="${goLive(d.house)}">Go live</a>`);
+  if (d.status === 'ended') return page(`<h1>${esc(d.house)} is <em>resting</em></h1><p><b>Put it back on your website.</b> From €149 a month for up to 5 houses.</p><a class="st-go acc" href="${goLive(d.house)}">Choose a plan</a>`);
   if (d.status === 'extra') return page(`<h1>Your free house is <em>${esc(d.free ? d.free.house : '')}</em></h1><p>Want more houses? We’ll be in touch.</p>` +
     (d.free ? `<a class="st-go" href="/h/${esc(d.free.id)}">See ${esc(d.free.house)}</a>` : ''));
   if (d.status === 'fix' && d.fix && d.fix.length) {
@@ -190,9 +190,9 @@ let D = null;
 async function boot(d, list) {
   D = d; window.__H = { ...d, list: MK ? list : null };
   document.body.classList.remove('st-body');
-  const live = d.status === 'live', days = d.trial ? d.trial.days : 7;
+  const live = d.status === 'live';
   $('#app').remove();
-  const V = '20261214b';
+  const V = '20261214c';
   const E = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? '/engine/' : 'https://homeview.secondsun.ee/engine/';
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = E + 'configurator.css?v=' + V; document.head.prepend(l);
   const logo = applyBrand(d.brand);
@@ -201,21 +201,23 @@ async function boot(d, list) {
   if (logo) hdr.prepend(logo);
   else { const a = document.createElement('a'); a.className = 'tah-logo'; a.href = '/'; a.innerHTML = 'Try <em>a</em> House<span>1:1</span>'; hdr.prepend(a); }
   if (live) return;
-  // the preview bar, fixed on top
+  // the bar on top. No plan yet: the 7 free days start with a plan and a card (Eva 14.12). On a plan: this house is switched off.
   const bar = document.createElement('div'); bar.className = 'mk';
-  bar.innerHTML = `<span class="left"><span class="dot"></span><span class="mono">Preview · ${days} day${days === 1 ? '' : 's'} left</span></span>
-    <span class="price">${PRICE()}</span><button class="share" type="button" id="share">Share link</button><a class="go" href="#golive">Go live</a>`;
+  bar.innerHTML = d.start === false
+    ? `<span class="left"><span class="dot"></span><span class="mono">Not on your website</span></span><span class="price"><b>${esc(d.house)} is switched off.</b> Turn it on in your dashboard.</span><a class="go" href="/account/#houses">Open dashboard</a>`
+    : `<span class="left"><span class="dot"></span><span class="mono">Your house is ready</span></span>
+    <span class="price">${PRICE()}</span><a class="go" href="#golive">Start 7 days free</a>`;
   document.body.prepend(bar); document.body.classList.add('pv');
   const setMk = () => document.documentElement.style.setProperty('--mkh', bar.offsetHeight + 'px');
   new ResizeObserver(setMk).observe(bar); setMk();
-  $('#share').onclick = share;
   // every option is the maker's to choose
   const note = document.createElement('div'); note.className = 'note-ex';
   note.innerHTML = `These materials and colours are examples. You choose every option your buyers see, add your own, and switch off what you don’t sell.<label>Add drawings<input type="file" accept=".pdf,.ifc,application/pdf" multiple id="add2"></label> <span id="msg2"></span>`;
   const panel = document.querySelector('.panel'); if (panel) panel.prepend(note);
   $('#add2').onchange = (e) => addFiles(e.target.files, $('#msg2'));
+  if (d.start === false) return;
   // the plans, at the very end of the page
-  const wrap = document.createElement('div'); wrap.innerHTML = goLiveBlock(d, days);
+  const wrap = document.createElement('div'); wrap.innerHTML = goLiveBlock(d);
   const gl = wrap.firstElementChild, foot = document.querySelector('.made-with-foot');
   (foot || document.querySelector('.quote') || document.body.lastElementChild).after(gl);
   gl.addEventListener('click', golive);
@@ -230,7 +232,7 @@ async function share() {
 }
 
 // the maker's own site in a browser window, this house in it with their choices, and every plan
-function goLiveBlock(d, days) {
+function goLiveBlock(d) {
   const b = d.brand || {}, host = (u) => { try { return new URL(/^https?:/.test(u) ? u : 'https://' + u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
   const dom = host(b.website || d.site || '') || 'yourcompany.com';
   const name = b.name || (d.site ? d.maker : '') || 'Your Company';
@@ -240,9 +242,9 @@ function goLiveBlock(d, days) {
   const P = [[5, 149, 1490, 'Your signature houses, live on your site.'], [15, 299, 2990, 'Your whole range, every house configurable.'], [50, 590, 5900, 'A large catalogue, all in AR.']];
   const n = (x) => x.toLocaleString('en-US');
   return `<section class="gl" id="golive">
-    <div><span class="k">${days} day${days === 1 ? '' : 's'} left in your preview</span>
+    <div><span class="k">7 days free · €0 today</span>
       <h2>This is ${h} on <em>your website.</em></h2>
-      <p>Your buyers choose every colour, stand the house on their own plot, and send you an inquiry with everything they chose. Pick a plan and it goes live today.</p>
+      <p>Your buyers choose every colour, stand the house on their own plot, and send you an inquiry with everything they chose. Pick a plan and add your card: it goes live today, and the first 7 days are free.</p>
       <ul><li>Easy to install: one line on your website, pasted once.</li><li>Add or change houses any time. Your website updates by itself.</li><li>Or we install it for you <span>· €99 one-off</span></li></ul></div>
     <div class="br" aria-hidden="true"><div class="tb"><i></i><i></i><i></i><div class="url">${esc(dom)}<b>/houses/${esc(slug)}</b></div></div>
       <div class="site"><div class="bnav"><span class="blogo">${brandMark}</span><span>Houses</span><span>About</span><span>Contact</span></div>
@@ -250,11 +252,11 @@ function goLiveBlock(d, days) {
           <div class="chips" id="glchips"></div><div class="arp">View on my plot</div></div></div></div>
     <div class="plans">${P.map(([k, m, y, w], i) => `<div class="pl${i === 0 ? ' rec' : ''}"><span class="n">${k} houses${i === 0 ? ` · ${h} + 4 more` : ''}</span>
         <div class="v">€${m}<small>a month</small></div><div class="y">or <button type="button" data-n="${k}" data-per="y">€${n(y)} a year</button>, 2 months free</div>
-        <div class="w">${w}</div><button class="c" type="button" data-n="${k}" data-per="m">Go live with ${k}</button></div>`).join('')}
+        <div class="w">${w}</div><button class="c" type="button" data-n="${k}" data-per="m">Start free with ${k}</button></div>`).join('')}
       <div class="pl"><span class="n">Custom</span><div class="lt">Let’s talk</div><div class="y">&nbsp;</div><div class="w">More houses, several brands, your own option types or integrations.</div>
         <a class="c" href="mailto:hello@tryahouse.com?subject=${encodeURIComponent('Try a House – ' + (d.maker || 'custom plan'))}">Talk to us</a></div></div>
     <p class="gmsg" id="gmsg" role="status"></p>
-    <div class="foot"><span class="f">Every plan has every feature · no setup fee · cancel any time · prices excl. VAT</span><span>After ${days} day${days === 1 ? '' : 's'} this page rests until you go live. <b>${h} stays saved.</b></span></div>
+    <div class="foot"><span class="f">Every plan has every feature · no setup fee · prices excl. VAT</span><span>Your plan starts after 7 days. Cancel before and you pay nothing. <b>${h} stays saved.</b></span></div>
   </section>`;
 }
 // the picture in the browser window: the 3D view as it is now, with the maker's own choices

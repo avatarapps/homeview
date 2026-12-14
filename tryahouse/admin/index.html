@@ -253,7 +253,7 @@ function nav(cur) {
   $('nav').innerHTML = L.map(([k, l]) => `<a href="#${k}" class="${k === cur ? 'on' : ''}">${l}${c[k] ? `<span>${c[k]}</span>` : ''}</a>`).join('');
 }
 const asLink = (co) => `/account/?as=${encodeURIComponent(co)}`;
-const STT = { paid: ['pd', 'Paying'], trial: ['tr', 'Trial'], ended: ['ex', 'Trial ended'], work: ['tr', 'In the works'] };
+const STT = { paid: ['pd', 'Paying'], trial: ['tr', 'Trial'], card: ['mk', 'Waiting for card'], ended: ['ex', 'Plan ended'], work: ['tr', 'In the works'] };
 function makerRows(list, total) {
   return `<table><tr><th>Company</th><th>Status</th><th>Plan</th><th class="n">Live</th><th class="n">Visitors</th><th class="n">Designed</th><th class="n">AR</th><th class="n">Inquiries</th><th>Came from</th><th></th></tr>
     ${list.map(m => { const [c, l] = STT[m.status] || ['tr', m.status]; return `<tr><td><b>${esc(m.name)}</b><br><small style="color:#6A6E70">${esc(m.domain || m.co)}</small></td>
@@ -271,7 +271,7 @@ async function showOverview() {
   <div class="kpi">
     <div class="kp"><span class="mono">Monthly revenue</span><b>${eur(k.mrr)}</b><small>${k.mrrWeek ? `<em>+${eur(k.mrrWeek)}</em> this week` : 'excl. VAT'}</small></div>
     <div class="kp"><span class="mono">Paying makers</span><b>${k.paying}</b><small>${mix || '–'}</small></div>
-    <div class="kp"><span class="mono">Trials running</span><b>${k.trials}</b><small>${k.endSoon ? `${k.endSoon} end in 2 days` : '–'}</small></div>
+    <div class="kp"><span class="mono">Trials running</span><b>${k.trials}</b><small>${[k.endSoon ? `${k.endSoon} end in 2 days` : '', k.waitingCard ? `${k.waitingCard} waiting for a card` : ''].filter(Boolean).join(' · ') || 'with a card'}</small></div>
     <div class="kp"><span class="mono">Trial → paid</span><b>${k.conv == null ? '–' : k.conv + '%'}</b><small>last 30 days</small></div>
     <div class="kp ${k.waiting ? 'hot' : ''}"><span class="mono">Waiting for you</span><b>${k.waiting}</b><small>${k.oldest ? 'oldest ' + age(k.oldest) : 'nothing waiting'}</small></div>
   </div>

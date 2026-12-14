@@ -28,7 +28,7 @@ export default {
   files: '/h/',
   build: 'h',
   dayNight: true,
-  quote: true,
+  quote: LIVE,   // inquiries start with the 7 free days (card first)
   madeWith: true,
   css: '/h/house.css',
   options,

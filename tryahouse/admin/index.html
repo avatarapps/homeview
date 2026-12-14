@@ -298,7 +298,7 @@ async function showMakers(kind) {
 async function showRequests() {
   const r = await (await call('requests')).json(); nav('requests');
   $('page').innerHTML = `<div class="top"><div><span class="mono">Option requests</span><h1>${r.requests.filter(x => x.status === 'new').length} waiting</h1></div></div>
-    <div class="box" style="margin-top:16px">${r.requests.map(q => `<div class="rq ${q.status === 'done' ? 'done' : ''}"><div><b>${esc(q.maker || q.co)}</b> <span class="mono">${when(q.ts)} · ${q.scope === 'house' && q.house ? esc(q.house) : 'all houses'} · ${esc(q.email)}</span>
+    <div class="box" style="margin-top:16px">${r.requests.map(q => `<div class="rq ${q.status === 'done' ? 'done' : ''}"><div><b>${esc(q.maker || q.co)}</b> <span class="mono">${when(q.ts)} · ${q.house ? esc(q.house) : '–'} · ${esc(q.email)}</span>
       <div style="margin-top:4px;white-space:pre-wrap">${esc(q.text)}</div>${q.link ? `<a href="${esc(q.link)}" target="_blank" rel="noopener noreferrer">${esc(q.link)}</a>` : ''}${q.img ? `<div data-img="${q.id}"></div>` : ''}</div>
       <div><button class="sb" data-done="${q.id}" data-undo="${q.status === 'done' ? 1 : ''}">${q.status === 'done' ? 'Undo' : 'Done'}</button> <a class="sb" href="${asLink(q.co)}" target="_blank" rel="noopener">Dashboard</a></div></div>`).join('') || '<p class="empty">No requests yet.</p>'}</div>`;
   for (const el of document.querySelectorAll('[data-img]')) { const u = await blobUrl('request-img/' + el.dataset.img); if (u) el.innerHTML = `<a href="${u}" target="_blank"><img src="${u}" alt=""></a>`; }

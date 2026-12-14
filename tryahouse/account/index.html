@@ -439,7 +439,6 @@ async function pageOptions(id) {
         <textarea id="askt" name="text" maxlength="2000" placeholder="What should buyers be able to choose?" aria-label="What should buyers be able to choose?"></textarea>
         <input type="url" name="link" placeholder="Link (optional)" aria-label="Link">
         <label class="file"><input type="file" name="image" accept="image/*"><span>+ Add a picture</span></label>
-        <div class="sc"><label><input type="radio" name="scope" value="all" checked> All your houses</label>${h ? `<label><input type="radio" name="scope" value="house"> ${esc(h.house)} only</label>` : ''}</div>
         <input type="hidden" name="house" value="${h ? h.id : ''}">
         <div><button class="btn" type="submit" style="padding:10px 16px;font-size:14px">Send</button></div></form>
       ${R.requests.length ? `<div class="reqs">${R.requests.map(r => `<div>${esc(r.text || '(picture or link)')}${r.scope === 'house' && r.house ? ` · ${esc(r.house)}` : ''}<small class="${r.status === 'done' ? 'dn' : ''}">${r.status === 'done' ? 'Done' : 'Requested — we’ll reply within 2 working days'}</small></div>`).join('')}</div>` : ''}
@@ -500,7 +499,7 @@ function wireOptions(id) {
     const x = await api('request', { body: f });
     b.disabled = false; b.textContent = 'Send';
     if (!x.ok) { alertMsg(x.message || 'Could not send.'); return; }
-    R.requests.unshift({ text: f.get('text'), scope: f.get('scope'), house: f.get('scope') === 'house' ? (R.houses.find(h => h.id === f.get('house')) || {}).house : '', status: 'new' });
+    R.requests.unshift({ text: f.get('text'), scope: 'house', house: (R.houses.find(h => h.id === f.get('house')) || {}).house || '', status: 'new' });
     go();
   };
 }

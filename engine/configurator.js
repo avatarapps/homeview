@@ -551,7 +551,8 @@ async function quickLook() {
 }
 async function startAR() {
   logEv('ar');
-  if (IS_IOS && TAH && house.glb && !house.usdz) { quickLook().catch(() => {}); return; }   // no App Clip model for a single pipeline house
+  // Try a House pages: Apple's Quick Look until the App Clip 1.1.0 opens without closing (14.12: it closed right away twice); ?clip=1 tests the clip
+  if (IS_IOS && TAH && !new URLSearchParams(location.search).has('clip')) { quickLook().catch(() => {}); return; }
   if (IS_IOS && (APP_CLIP_READY || house.usdz || new URLSearchParams(location.search).has('clip'))) {
     location.href = clipLink(); return;
   }

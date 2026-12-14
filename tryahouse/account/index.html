@@ -164,10 +164,20 @@
   .ask .sc { display:flex; gap:14px; font-size:13.5px; flex-wrap:wrap; }
   .cp { display:flex; align-items:center; gap:10px; margin-top:18px; font-size:14px; flex-wrap:wrap; }
   .cp select { min-width:220px; }
-  .file { display:inline-flex; align-items:center; justify-self:start; position:relative; gap:8px; padding:8px 12px; border:1px dashed #C9C5BA; background:#fff; font-size:13.5px; color:#A5532E; cursor:pointer; max-width:100%; }
-  .file input { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
-  .file span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .file.has { border-style:solid; color:#1B1D1C; }
+  .ask .box2 { border:1px solid #C9C5BA; background:#fff; transition:border-color .15s; }
+  .ask .box2:focus-within, .ask .box2.drag { border-color:#1B1D1C; }
+  .ask .box2 textarea { border:0; width:100%; display:block; outline:none; background:transparent; resize:none; }
+  .ask .box2 input[type=url] { border:0; border-top:1px solid #F0EEE8; width:100%; display:block; outline:none; background:transparent; padding:10px; font-size:13.5px; }
+  .ask .bar3 { display:flex; align-items:center; gap:10px; padding:8px 10px; border-top:1px solid #F0EEE8; }
+  .att { width:34px; height:34px; display:inline-grid; place-items:center; border-radius:50%; color:#44484A; cursor:pointer; flex:none; position:relative; }
+  .att:hover { background:#F3F1EC; color:#1B1D1C; }
+  .att input { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
+  .att svg { width:19px; height:19px; }
+  .pic { display:flex; align-items:center; gap:8px; min-width:0; font-size:13px; color:#44484A; }
+  .pic img { width:34px; height:34px; object-fit:cover; display:block; }
+  .pic span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .pic button { background:none; border:0; padding:0 4px; font-size:16px; line-height:1; color:#8E9192; }
+  .ask .send { margin-left:auto; padding:9px 16px; font-size:14px; }
   .reqs { margin-top:12px; font-size:13px; color:#44484A; display:grid; gap:6px; }
   .reqs div { padding:8px 10px; background:#fff; border:1px solid #E3E0D7; }
   .reqs small { display:block; color:#A5532E; margin-top:2px; } .reqs small.dn { color:#2F7A4B; }
@@ -436,11 +446,11 @@ async function pageOptions(id) {
     }).join('')}
     <div class="grp"><div class="hd"><b>Something we don’t offer yet?</b></div>
       <form class="ask" id="ask">
-        <textarea id="askt" name="text" maxlength="2000" placeholder="What should buyers be able to choose?" aria-label="What should buyers be able to choose?"></textarea>
-        <input type="url" name="link" placeholder="Link (optional)" aria-label="Link">
-        <label class="file"><input type="file" name="image" accept="image/*"><span>+ Add a picture</span></label>
-        <input type="hidden" name="house" value="${h ? h.id : ''}">
-        <div><button class="btn" type="submit" style="padding:10px 16px;font-size:14px">Send</button></div></form>
+        <div class="box2"><textarea id="askt" name="text" maxlength="2000" placeholder="What should buyers be able to choose?" aria-label="What should buyers be able to choose?"></textarea>
+          <input type="url" name="link" placeholder="Link (optional)" aria-label="Link">
+          <div class="bar3"><label class="att" title="Add a picture" aria-label="Add a picture"><input type="file" name="image" accept="image/*"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/></svg></label>
+          <span class="pic" id="pic"></span><button class="btn send" type="submit">Send</button></div></div>
+        <input type="hidden" name="house" value="${h ? h.id : ''}"></form>
       ${R.requests.length ? `<div class="reqs">${R.requests.map(r => `<div>${esc(r.text || '(picture or link)')}${r.scope === 'house' && r.house ? ` · ${esc(r.house)}` : ''}<small class="${r.status === 'done' ? 'dn' : ''}">${r.status === 'done' ? 'Done' : 'Requested — we’ll reply within 2 working days'}</small></div>`).join('')}</div>` : ''}
     </div></div></div>`;
 }
@@ -491,13 +501,27 @@ function wireOptions(id) {
     D.off = c.off || {}; D.hide = c.hide || []; D.noCustom = c.noCustom || [];
     dirty = true; go().then(() => { const b = $('#pub'); if (b) { b.disabled = false; b.textContent = 'Publish changes'; } });
   };
-  const fi = $('.file input');
-  fi.onchange = () => { const f = fi.files[0]; $('.file span').textContent = f ? f.name : '+ Add a picture'; $('.file').classList.toggle('has', !!f); };
+  // a picture: the paperclip, drag it onto the box, or paste it
+  const fi = $('.att input'), box = $('.box2');
+  const showPic = () => {
+    const f = fi.files[0], pic = $('#pic');
+    if (!f) { pic.innerHTML = ''; return; }
+    pic.innerHTML = `<img alt=""><span>${esc(f.name)}</span><button type="button" aria-label="Remove picture">×</button>`;
+    $('img', pic).src = URL.createObjectURL(f);
+    $('button', pic).onclick = () => { fi.value = ''; showPic(); };
+  };
+  const take = (file) => { if (!file || !/^image\//.test(file.type)) return; const dt = new DataTransfer(); dt.items.add(file); fi.files = dt.files; showPic(); };
+  fi.onchange = showPic;
+  box.ondragover = (e) => { e.preventDefault(); box.classList.add('drag'); };
+  box.ondragleave = () => box.classList.remove('drag');
+  box.ondrop = (e) => { e.preventDefault(); box.classList.remove('drag'); take(e.dataTransfer.files[0]); };
+  $('#askt').onpaste = (e) => { const f = [...(e.clipboardData.files || [])][0]; if (f) { e.preventDefault(); take(f); } };
   $('#ask').onsubmit = async (e) => {
     e.preventDefault(); const f = new FormData(e.target), b = $('button[type=submit]', e.target);
     b.disabled = true; b.textContent = 'Sending…';
     const x = await api('request', { body: f });
     b.disabled = false; b.textContent = 'Send';
+    if (x.ok) { fi.value = ''; }
     if (!x.ok) { alertMsg(x.message || 'Could not send.'); return; }
     R.requests.unshift({ text: f.get('text'), scope: 'house', house: (R.houses.find(h => h.id === f.get('house')) || {}).house || '', status: 'new' });
     go();

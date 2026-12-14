@@ -596,7 +596,7 @@ function pageBilling() {
   return `<div class="top"><div><span class="mono">Plan &amp; billing</span><h1>${p ? `${p.houses} houses, <em>${p.period === 'y' ? 'yearly' : 'monthly'}.</em>` : 'Your <em>plan.</em>'}</h1></div>
     <div class="acts">${p ? '<button class="btn gh" type="button" id="bill">Invoices &amp; card</button>' : ''}</div></div>
     <div class="wide"><div class="card">${p ? `<h3>${esc(p.price)}</h3><p>${live().length} of ${p.houses} houses live${p.ends ? ` · renews ${new Date(p.ends).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}${p.status === 'past_due' ? ' · <b>payment due</b>' : ''}. Prices excl. VAT.</p>`
-      : `<h3>Preview</h3><p>Every plan has every feature · no setup fee · cancel any time · prices excl. VAT</p>`}
+      : `<h3>Preview</h3><p>Every plan has every feature · no setup fee · cancel any time · 14-day money-back · prices excl. VAT</p>`}
       <div class="plans3">${P.map(([n, m, y]) => `<a href="${p ? '#' : `/go/?n=${n}${first ? '&h=' + first.id : ''}`}" data-plan="${n}" class="${p && p.houses === n ? 'cur' : ''}"><b>${n} houses</b><span>${m} a month · ${y} a year</span></a>`).join('')}</div>
       ${p ? '<p>To change your plan, open Invoices &amp; card.</p>' : ''}</div><p class="msg" id="amsg"></p></div>`;
 }

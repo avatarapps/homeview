@@ -47,3 +47,28 @@ model-viewer.tah.dusk .lock { background:rgba(27,35,56,.6); border-color:rgba(23
   .hdr-ar { border-radius:0; background:var(--accent); font:500 14px/1 'Inter Tight', sans-serif; box-shadow:none; animation:none; padding:10px 12px; }
   .house-nav { font-size:22px; }
 }
+
+/* The house never leaves the screen while buyers go through the options (review 14.12).
+   Wide screens: the house on the left, the options in their own column on the right.
+   Phones and narrow windows: the house sticks to the top, the options scroll below it (never over it). */
+@media (min-width: 1000px) {
+  model-viewer { position:fixed; top:var(--mkh, 0px); left:0; right:auto; bottom:0; width:calc(100% - 460px); height:auto; min-height:0; }
+  .spacer { display:none; }
+  header, .ar-alt, .panel, .quote, .made-with-foot { margin-left:calc(100% - 460px); background:var(--bg); }
+  header { position:sticky; top:var(--mkh, 0px); z-index:4; }
+  .panel > * { max-width:none; }
+  .panel { padding-top:12px; }
+  .qr-card { display:grid; grid-template-columns:96px minmax(0,1fr); grid-template-rows:auto 1fr; gap:4px 16px; position:static; width:auto; margin:6px 0 18px; text-align:left; padding:14px; align-items:start; }
+  .qr-card .qr-title { grid-column:2; grid-row:1; margin:0; font-size:15px; }
+  .qr-card #qr { grid-column:1; grid-row:1 / 3; width:96px; height:96px; padding:6px; margin:0; }
+  .qr-card .qr-sub { grid-column:2; grid-row:2; margin:0; }
+  body.scrolled .house-nav { opacity:.78; pointer-events:auto; }
+  .quote form { max-width:none; }
+  h1 .tail { display:none; }
+  .panel .row { flex-wrap:wrap; overflow:visible; }
+}
+@media (max-width: 999px) {
+  model-viewer { position:sticky; top:var(--mkh, 0px); height:44vh; min-height:260px; z-index:3; }
+  .spacer { display:none; }
+  .ar-alt, .panel, .quote { background:var(--bg); }
+}

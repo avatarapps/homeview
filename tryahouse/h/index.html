@@ -192,7 +192,7 @@ async function boot(d, list) {
   document.body.classList.remove('st-body');
   const live = d.status === 'live', days = d.trial ? d.trial.days : 7;
   $('#app').remove();
-  const V = '20261214a';
+  const V = '20261214b';
   const E = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? '/engine/' : 'https://homeview.secondsun.ee/engine/';
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = E + 'configurator.css?v=' + V; document.head.prepend(l);
   const logo = applyBrand(d.brand);
@@ -254,7 +254,7 @@ function goLiveBlock(d, days) {
       <div class="pl"><span class="n">Custom</span><div class="lt">Let’s talk</div><div class="y">&nbsp;</div><div class="w">More houses, several brands, your own option types or integrations.</div>
         <a class="c" href="mailto:hello@tryahouse.com?subject=${encodeURIComponent('Try a House – ' + (d.maker || 'custom plan'))}">Talk to us</a></div></div>
     <p class="gmsg" id="gmsg" role="status"></p>
-    <div class="foot"><span class="f">Every plan has every feature · no setup fee · cancel any time · prices excl. VAT</span><span>After ${days} day${days === 1 ? '' : 's'} this page rests until you go live. <b>${h} stays saved.</b></span></div>
+    <div class="foot"><span class="f">Every plan has every feature · no setup fee · cancel any time · 14-day money-back · prices excl. VAT</span><span>After ${days} day${days === 1 ? '' : 's'} this page rests until you go live. <b>${h} stays saved.</b></span></div>
   </section>`;
 }
 // the picture in the browser window: the 3D view as it is now, with the maker's own choices

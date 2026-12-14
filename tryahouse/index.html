@@ -49,13 +49,13 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
         <a href="#g2-drawings" class="g2-l">How it works</a>
         <a href="#g2-price" class="g2-l">Pricing</a>
         <a href="#g2-faq" class="g2-l">FAQ</a>
-        <a href="#" class="g2-l">Log in</a>
+        <a href="/account/" class="g2-l">Log in</a>
         <button type="button" class="g2-b" onClick="{{ openTrial }}" style="font: inherit; font-size: 14px; font-weight: 500; background: #1B1D1C; color: #EEECE6; border: 0; padding: 10px 14px; cursor: pointer">Try one house free</button>
       </nav>
     </sc-if>
     <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
       <div style="display: flex; align-items: center; gap: 14px; font-size: 14px">
-        <a href="#" class="g2-l">Log in</a>
+        <a href="/account/" class="g2-l">Log in</a>
         <button type="button" class="g2-b" onClick="{{ openTrial }}" style="font: inherit; font-size: 14px; font-weight: 500; background: #1B1D1C; color: #EEECE6; border: 0; padding: 10px 12px; cursor: pointer">Try free</button>
       </div>
     </sc-if>
@@ -113,7 +113,8 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
 <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
 <section id="g2-demo" style="padding: 18px 16px 8px">
   <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.08em">I. — THE HOUSE</span>
-  <h1 style="margin: 8px 0 14px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 48px; line-height: 0.9; letter-spacing: -0.03em">Buyers <em style="color: #A5532E">fall in love</em> before the first call.</h1>
+  <h1 style="margin: 8px 0 10px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 48px; line-height: 0.9; letter-spacing: -0.03em">Buyers <em style="color: #A5532E">fall in love</em> before the first call.</h1>
+  <p style="margin: 0 0 14px; font-size: 16px; line-height: 1.45; color: #44484A">For house makers: your houses on your website, in every finish you sell. Then on the buyer’s own plot, at true scale.</p>
   <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding-bottom: 8px">
     <sc-for list="{{ houses }}" as="h" hint-placeholder-count="4"><button type="button" onClick="{{ h.pick }}" style="{{ h.mStyle }}">{{ h.name }}<span style="display: block; font-family: 'IBM Plex Mono', monospace; font-size: 10px; opacity: 0.7">{{ h.area }}</span></button></sc-for>
   </div>
@@ -137,8 +138,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     </div>
   </div>
   <p style="margin: 10px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.6; color: #44484A">Your options, not ours: add what you sell, hide what you don’t. <a href="{{ demoLink }}" class="g2-l" style="font-family: 'Inter Tight', sans-serif; font-size: 14px; color: #1B1D1C; white-space: nowrap">All options →</a></p>
-  <p style="margin: 14px 0 12px; font-size: 16px; line-height: 1.5; color: #44484A">Your houses on your website, in every finish you sell. Then on the buyer’s own plot, at true scale.</p>
-  <button type="button" class="g2-b" onClick="{{ openTrial }}" style="font: inherit; font-size: 15px; font-weight: 500; background: #1B1D1C; color: #EEECE6; border: 0; padding: 13px 18px; cursor: pointer">Try one house free</button>
+  <button type="button" class="g2-b" onClick="{{ openTrial }}" style="margin-top: 14px; font: inherit; font-size: 15px; font-weight: 500; background: #1B1D1C; color: #EEECE6; border: 0; padding: 13px 18px; cursor: pointer">Try one house free</button>
 </section>
 </sc-if>
 
@@ -180,7 +180,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em">III. — FROM DRAWINGS</span>
     <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(38px, 4vw, 60px); line-height: 0.98">From drawings <em>to real scale.</em></h2>
     <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #44484A">Upload the plans you already send to customers. The same house becomes a model, then a configurator, a house on a real plot and an inquiry.</p>
-    <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; color: #55595A">PLANS · ELEVATIONS · SECTION<br>IFC OR PDF</p>
+    <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; color: #55595A">PLANS · ELEVATIONS · SECTION<br>IFC OR PDF<br>SHOWN WITH SUME 162 M²</p>
   </div>
   <div style="flex: 2.6 1 560px; min-width: 0">
     <dc-import name="Morph2" ink="#1B1D1C" muted="#6A6E70" accent="#A5532E" mono="'IBM Plex Mono', monospace" hint-size="100%,720px"></dc-import>
@@ -341,14 +341,14 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
         <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #FBEDE5">Upload your drawings. See your house in 3D and on your own plot today.</p>
         <div style="display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 6px">
           <button type="button" onClick="{{ openTrial }}" style="font: inherit; font-size: 15px; font-weight: 600; background: #FFFFFF; color: #1B1D1C; border: 0; padding: 14px 18px; cursor: pointer">Upload drawings</button>
-          <span style="font-size: 13px; color: #FBEDE5">Google, Apple or work email</span>
+          <span style="font-size: 13px; color: #FBEDE5">7 days free · no card</span>
         </div>
       </div>
       <dl style="flex: 1 1 240px; min-width: 0; margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 9px 16px; align-content: start; font-size: 14px; line-height: 1.4; border-top: 1px solid rgba(255,255,255,0.35); padding-top: 14px">
         <dt style="color: #F6DCCD">Cost</dt><dd style="margin: 0">One house free. No card, no call.</dd>
         <dt style="color: #F6DCCD">You</dt><dd style="margin: 0">Upload drawings, pick materials and colours.</dd>
         <dt style="color: #F6DCCD">You get</dt><dd style="margin: 0">Your house in 3D and in AR.</dd>
-        <dt style="color: #F6DCCD">Meanwhile</dt><dd style="margin: 0">Your dashboard, with a sample house to try.</dd>
+        <dt style="color: #F6DCCD">7 days</dt><dd style="margin: 0">A private link to your house. Share it with a real buyer.</dd>
         <dt style="color: #F6DCCD">Publish</dt><dd style="margin: 0">On your site, with a plan.</dd>
       </dl>
     </div>
@@ -363,7 +363,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     <div style="flex: 1 1 200px; padding: 18px 20px; border-left: 1px solid #C9C5BA"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #1B1D1C">50 HOUSES</span><span style="display: block; font-family: 'Instrument Serif', serif; font-size: clamp(36px, 3.4vw, 52px); line-height: 1; margin: 8px 0 6px">€590</span><span style="display: block; font-size: 13px; line-height: 1.45; color: #55595A">per month</span></div>
     <div style="flex: 1 1 200px; padding: 18px 0 18px 20px; border-left: 1px solid #C9C5BA"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #1B1D1C">CUSTOM</span><span style="display: block; font-family: 'Instrument Serif', serif; font-size: clamp(36px, 3.4vw, 52px); line-height: 1; margin: 8px 0 6px"><a href="mailto:hello@tryahouse.com" class="g2-l" style="color: #1B1D1C"><em>Let’s talk</em></a></span><span style="display: block; font-size: 13px; line-height: 1.45; color: #55595A">More houses, several brands, your own option types, integrations, or we set it all up for you.</span></div>
   </div>
-  <p style="margin: 12px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; letter-spacing: 0.02em; color: #44484A">Every plan has every feature. No setup fee · houses made from your drawings · all your colours and materials · AR · unlimited updates · 2 months free when paid yearly · cancel any time · prices excl. VAT</p>
+  <p style="margin: 12px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; letter-spacing: 0.02em; color: #44484A">Every plan has every feature. No setup fee · houses made from your drawings · all your colours and materials · AR · unlimited updates · 2 months free when paid yearly · cancel any time · first payment refunded within 14 days · prices excl. VAT</p>
 </section>
 
 <section id="g2-faq" style="max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 2.4vw, 32px) clamp(32px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 20px clamp(28px, 4vw, 64px)">
@@ -432,7 +432,7 @@ class Component extends DCLogic {
     const POST = { sume: './a/3ea191dd0062a3ec7dcfcbaef47c302e.jpg', kuma: './a/fb3029a81f11423ab7a67fb8d82ffc7b.jpg', sade: './a/ef31ba6778d4cdda18e20feb8db63160.jpg', hobe: './a/12e8828ab2ffcef9634bd1d717f2f9d3.jpg' };
     const hi = H.findIndex(h => h[0] === s.house), h = H[hi];
     const state = hi + '0' + M[s.mat][1] + F[s.facade][2] + (s.roofMat === 'metaltile' ? '2' : '1') + R[s.roof][2] + h[6];
-    const link = 'https://homeview.secondsun.ee/#h' + state;
+    const link = 'https://tryahouse.com/demo/#h' + state;
     const roofMatName = s.roofMat === 'metaltile' ? 'metal tile' : 'standing seam';
     const sw = (on, hex, size) => 'width: ' + size + 'px; height: ' + size + 'px; padding: 0; cursor: pointer; background: ' + hex + '; border: 1px solid rgba(27,29,28,0.28); outline: ' + (on ? '1.5px solid #1B1D1C' : '1.5px solid transparent') + '; outline-offset: ' + (on ? 3 : 0) + 'px';
     const P = [
@@ -448,7 +448,9 @@ class Component extends DCLogic {
       ['Can buyers only pick what I sell?', 'Yes. You choose the claddings, colours and roofs for each house.'],
       ['How does it reach my website?', 'One line of code. It runs under your brand, in your languages, and sends inquiries to your sales email.'],
       ['What counts as a house?', 'A house that is live on your website. Update it as often as you like, and swap one house for another at any time.'],
-      ['What happens after the free house?', 'Pick a plan to put your houses on your website: €149 a month for up to 5 houses. No setup fee.'],
+      ['How long is the free trial?', 'Your first house is free for 7 days, on a private link you can share with buyers. No card needed. Afterwards the link rests until you pick a plan, and your house stays saved.'],
+      ['What happens after the free house?', 'Pick a plan to put your houses on your website: €149 a month for up to 5 houses. No setup fee, and your first payment is refunded in full if you write to us within 14 days.'],
+      ['Who sees my drawings?', 'Only you and our team. We use them to build your house and nothing else, and you keep full ownership.'],
     ];
     const heroImg = s.heroSnap || POST[s.house];
     return {

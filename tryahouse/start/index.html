@@ -65,6 +65,8 @@
   .go { font:inherit; font-size:15px; font-weight:500; background:var(--ink); color:var(--paper); border:0; padding:13px 18px; cursor:pointer; transition:background-color .2s; }
   .go:hover { background:var(--accent); }
   .go:disabled { opacity:.5; cursor:default; }
+  .safe { margin:2px 0 0; font-size:13px; line-height:1.45; color:#44484A; display:flex; gap:8px; align-items:flex-start; }
+  .safe:before { content:''; flex:none; width:12px; height:14px; margin-top:2px; background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14' fill='none' stroke='%2344484A' stroke-width='1.3'%3E%3Crect x='1' y='6' width='10' height='7'/%3E%3Cpath d='M3.5 6V4a2.5 2.5 0 0 1 5 0v2'/%3E%3C/svg%3E"); }
   .when { font:500 10.5px/1.5 'IBM Plex Mono', monospace; letter-spacing:.05em; color:var(--mute); }
   .err { color:#B3261E; font-size:14px; min-height:0; }
   .err:empty { display:none; }
@@ -91,7 +93,7 @@
       <span class="tag t1">DRAWING</span><span class="tag t2">ON THE PLOT</span>
     </figure>
     <div class="up-form">
-      <p class="lead">Upload one house for free. We’ll email you a private link to explore it in 3D and AR.</p>
+      <p class="lead">Upload one house for free. We’ll email you a private link to explore it in 3D and AR for 7 days. No card needed.</p>
       <form id="f" novalidate>
         <div class="row">
           <label><span class="k">Company</span><input type="text" name="maker" autocomplete="organization" required maxlength="120"></label>
@@ -110,6 +112,7 @@
         </div>
         <div class="err" id="err" role="alert"></div>
         <div class="act"><button class="go" id="go" type="submit">Upload drawings</button><span class="when">READY IN MINUTES, AT MOST A FEW HOURS</span></div>
+        <p class="safe">Your drawings stay private. Only you and our team see them, and you keep full ownership.</p>
         <div class="bar2" id="prog" hidden><i></i></div>
       </form>
     </div>

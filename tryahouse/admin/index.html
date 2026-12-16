@@ -327,6 +327,12 @@ async function showProspects() {
         <select name="lang">${['et', 'en', 'fi', 'sv', 'no', 'de'].map(l => `<option>${l}</option>`).join('')}</select>
         <button class="sb" type="button" id="hvload">Näita maju</button></form>
       <div id="hvlist"></div></div>
+    <div class="box" style="margin-top:16px"><div class="bh"><h2>Koduleht → prospekt</h2></div>
+      <form id="wsf" class="hvf"><input name="site" placeholder="https://tootja.se/" style="min-width:260px"><input name="maker" placeholder="Tootja nimi">
+        <input name="email" type="email" placeholder="E-post (vaikimisi info@domeen)">
+        <select name="lang">${['sv', 'fi', 'no', 'de', 'et', 'en'].map(l => `<option>${l}</option>`).join('')}</select>
+        <button class="sb" type="submit">Skänni</button> <input name="scan" placeholder="või skanni id" style="width:110px"></form>
+      <div id="wslist"></div></div>
     <div class="box" style="margin-top:16px">${P.length ? `<table><tr><th>Maker</th><th>House</th><th>Lang</th><th>Made</th><th>Sent</th><th class="n">Opened</th><th class="n">AR</th><th>Claimed</th><th>Plan</th><th class="n">Days left</th><th></th></tr>
       ${P.map(p => { const pl = PLAN[p.plan]; return `<tr${p.ar && !p.claimed ? ' style="background:#FBF1EA"' : ''}><td><b>${esc(p.maker)}</b><br><small style="color:#6A6E70">${esc(p.website || p.email)}</small></td>
         <td>${esc(p.house)}${p.status !== 'published' && p.status !== 'gone' ? ` <span class="t tr">${esc(ST[p.status] || p.status)}</span>` : ''}${p.status === 'gone' ? ' <span class="t ex">kustutatud</span>' : ''}</td>
@@ -337,7 +343,35 @@ async function showProspects() {
         <td>${pl ? `<span class="t ${pl[0]}">${pl[1]}</span>` : '–'}</td><td class="n">${p.daysLeft == null ? '' : p.daysLeft}</td>
         <td>${p.status !== 'gone' ? `<a class="sb" href="/h/${p.id}?x=1" target="_blank" rel="noopener">Open</a>` : ''} <a class="sb" href="#${p.id}">Job</a></td></tr>`; }).join('')}</table>`
       : '<p class="empty">No prospects yet. The drawings chat makes them (POST /api/tah/prospect).</p>'}</div>`;
-  wireHv();
+  wireHv(); wireSite();
+}
+// a maker's website: scan it (1,5–5 min, no AI), then make prospects of the houses found; nothing is mailed
+function wireSite() {
+  const f = $('wsf'); if (!f) return;
+  let timer = null;
+  const show = async (id) => {
+    clearTimeout(timer);
+    const x = await (await call('site-scan/' + id)).json().catch(() => ({}));
+    if (!x.ok) { $('wslist').innerHTML = '<p class="empty">Skanni ei leitud.</p>'; return; }
+    f.scan.value = id;
+    if (x.status === 'working') { $('wslist').innerHTML = `<p class="empty">Skannin ${esc(x.site)} … (skann ${esc(id)})</p>`; timer = setTimeout(() => show(id), 8000); return; }
+    $('wslist').innerHTML = `<p>${esc(x.site)} · skann <b>${esc(id)}</b> · ${x.status === 'done' ? x.houses.length + ' maja' : 'ebaõnnestus'}</p>` + (x.houses.length ? `<table><tr><th>Maja</th><th class="n">m²</th><th>Allikas</th><th>Leht</th><th></th></tr>${x.houses.map(h => `<tr><td>${h.image ? `<img src="${esc(h.image)}" alt="" style="width:56px;height:38px;object-fit:cover;vertical-align:middle;margin-right:8px">` : ''}<b>${esc(h.name)}</b><br><small style="color:#6A6E70">${esc(h.key)}</small></td>
+      <td class="n">${h.area || '–'}</td><td>${esc(h.source)}${h.source === 'plan' ? ' <small>(läheb ülevaatusse)</small>' : ''}</td><td>${h.url ? `<a href="${esc(h.url)}" target="_blank" rel="noopener">ava</a>` : ''}</td>
+      <td>${h.job ? `<a class="sb" href="#${h.job}">Töö ${esc(h.job)}</a>` : h.buildable ? `<button class="sb" type="button" data-wk="${esc(h.key)}">Tee prospekt</button>` : ''}</td></tr>`).join('')}</table>` : '');
+    document.querySelectorAll('[data-wk]').forEach(b => b.onclick = async () => {
+      b.disabled = true; b.textContent = 'Teen…';
+      const r = await (await call('site-prospect', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ scan: id, key: b.dataset.wk, maker: f.maker.value, email: f.email.value, lang: f.lang.value }) })).json().catch(() => ({}));
+      if (!r.id) { b.textContent = r.message || 'Ei õnnestunud'; return; }
+      b.outerHTML = `<a class="sb" href="#${r.id}">Töö ${esc(r.id)}</a>${r.err ? ' <small>' + esc(r.err) + '</small>' : ''}`;
+    });
+  };
+  f.onsubmit = async (e) => {
+    e.preventDefault();
+    if (f.scan.value.trim() && !f.site.value.trim()) return show(f.scan.value.trim());
+    const r = await (await call('site-scan', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ site: f.site.value, maker: f.maker.value, lang: f.lang.value }) })).json().catch(() => ({}));
+    if (!r.ok) { $('wslist').innerHTML = `<p class="empty">${esc(r.message || 'Ei õnnestunud.')}</p>`; return; }
+    show(r.id);
+  };
 }
 // the Estonian makers' Homeview demos (folder, name, e-mail, website); e-mail and website can be changed before importing
 const HV_DEMOS = [['i0k9g95har', 'Soome Maja', '', 'soomemaja.ee'], ['v22afzyw8l', 'Finnlog', '', 'finnlog.ee'], ['05rtgwxie2', 'Timbeco', '', 'timbeco.ee'], ['gj7eiq9bns', 'Palmatin', '', 'palmatin.ee'], ['5mb2z862vf', 'Kodumo', '', 'kodumo.ee']];

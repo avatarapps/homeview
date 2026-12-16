@@ -1,0 +1,18 @@
+Tietosuoja – Try a House
+Päivitetty 11. joulukuuta 2026
+Tietosuoja
+Tämä sivu on käännös käytön helpottamiseksi. Sitova on <a>englanninkielinen versio</a>.
+Try a Housea ylläpitää Second Sun OÜ (rekisterikoodi 12818929, Kõrkja tee 3, 74009 Viimsi, Viro). Jos sinulla on kysyttävää tiedoistasi, kirjoita osoitteeseen hello@tryahouse.com.
+Talotoimittajat
+Kun lataat piirustuksia, säilytämme yrityksesi nimen, sähköpostiosoitteesi, kotisivusi ja lataamasi tiedostot. Käytämme niitä talojesi tekemiseen, niitä koskevien viestien lähettämiseen ja tilauksen yhteydessä laskutukseen. Voimme lähettää sinulle muutaman lyhyen viestin esikatselustasi; jokaisessa niistä on linkki tilauksen perumiseen.
+Tarjouspyynnön lähettäneet ostajat
+Kun lähetät tarjouspyynnön talon sivulta, nimesi, yhteystietosi, viestisi ja valitsemasi vaihtoehdot lähetetään talotoimittajalle sähköpostilla. Talotoimittaja on näiden tietojen rekisterinpitäjä; me käsittelemme niitä sen puolesta vain tarjouspyynnön toimittamiseksi <a>tietojenkäsittelysopimuksemme</a> mukaisesti. Säilytämme kopiota enintään 30 päivää varmistaaksemme, että viesti on toimitettu. Jos haluat nähdä, korjata tai poistaa tarjouspyyntösi, ota yhteyttä talotoimittajaan tai kirjoita meille.
+Kävijät
+Emme käytä mainosevästeitä. Laskemme sivukäyntejä ja vaiheita, kuten talon avaamisen AR:ssä, satunnaisella tunnisteella, joka on voimassa yhden selainvälilehden ajan, ja käytämme Cloudflare Web Analyticsia, joka ei käytä evästeitä.
+Ketkä käsittelevät tietoja puolestamme
+Cloudflare (palvelimet, tallennus ja sähköposti), Stripe (maksut), GitHub (piirustusten käsittely) ja Anthropic (piirustukset lukeva tekoäly; se ei opi niistä). Ne toimivat ohjeidemme mukaan.
+Kuinka kauan säilytämme tietoja
+Tiedostoja ja talojen tietoja säilytetään niin kauan kuin esikatselusi tai pakettisi on voimassa, ja ne poistetaan 30 päivän kuluessa sen päättymisestä. Laskutustiedot säilytetään kirjanpitolain vaatiman ajan.
+Oikeutesi
+Voit pyytää nähdä, korjata tai poistaa tietosi tai vastustaa niiden käyttöä kirjoittamalla osoitteeseen hello@tryahouse.com. Voit myös tehdä valituksen Viron tietosuojavirastolle (aki.ee).
+<a>Ehdot</a><a>Tietosuoja</a><a>Palautukset</a><a>Yhteystiedot</a>

@@ -59,6 +59,7 @@ def js_scan(code, base):
             c = code[j]
             sc = skip_comment(j) if c == '/' else None
             if sc is not None: j = sc; continue
+            if c == '/' and regex_at(j): j = rstr(j); continue
             if c in '\'"': j = qstr(j); continue
             if c == '`': j = tpl(j); continue
             if c == '{': depth += 1
@@ -67,6 +68,22 @@ def js_scan(code, base):
                 if depth == 0: return j + 1
             j += 1
         return n
+    def regex_at(j):   # a '/' that starts a regex literal (not a division): decided by what comes before it
+        k = j - 1
+        while k >= 0 and code[k] in ' \t\n': k -= 1
+        if k < 0 or code[k] in '(,=:[!&|?{};+-*%<>~^': return True
+        m = re.search(r'(return|typeof|case|in|of)$', code[max(0, k - 6):k + 1])
+        return bool(m)
+    def rstr(j):   # skip a regex literal
+        k, cls = j + 1, False
+        while k < n and code[k] != '\n':
+            c = code[k]
+            if c == '\\': k += 2; continue
+            if c == '[': cls = True
+            elif c == ']': cls = False
+            elif c == '/' and not cls: return k + 1
+            k += 1
+        return k
     def qstr(j):
         q = code[j]; k = j + 1
         while k < n and code[k] != q:
@@ -78,6 +95,7 @@ def js_scan(code, base):
         c = code[i]
         sc = skip_comment(i) if c == '/' else None
         if sc is not None: i = sc; continue
+        if c == '/' and regex_at(i): i = rstr(i); continue
         if c in '\'"': i = qstr(i); continue
         if c == '`': i = tpl(i); continue
         i += 1
@@ -178,7 +196,8 @@ def units_of(src):
                             if p[0] != 'expr': out += attr_units(src, p[0], p[1])
                     else:
                         inner = src[s + 1:e - 1]
-                        if is_text(inner):
+                        marked = src[max(0, s - 2):s] == '_('   # _('…') in a page = always a text, even one word
+                        if marked or is_text(inner):
                             out.append(Unit('str', inner, norm_ws(inner.encode().decode('unicode_escape') if '\\u' in inner else inner), s + 1, e - 1, quote=x))
         pos = m.end()
     if pos < len(src): out += runs_in(src, [(pos, len(src))]) + attr_units(src, pos, len(src))

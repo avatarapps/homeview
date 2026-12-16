@@ -1,0 +1,234 @@
+Husene dine – Try a House
+<a>Vilkår</a><a>Personvern</a><a>Refusjon</a><a>Kontakt</a>
+{price} per år
+{price} i måneden
+Publisert
+Ikke på nettsiden
+Pakken er avsluttet
+Klart
+Nesten klart
+Under arbeid
+Trenger en pakke
+Fikk ikke kontakt med Try a House. Prøv igjen.
+Innloggingen din er utløpt. Vi sender deg en ny lenke.
+Vi sender deg en innloggingslenke på e-post. Ikke noe passord.
+Husene <em>dine</em>
+Send meg en lenke
+navn@firma.no
+Sender…
+Hvis ⟦0⟧ kan logge inn på Try a House, er en lenke på vei. Sjekk innboksen.
+Kunne ikke sende. Prøv igjen.
+for {n} min siden
+for {n} t siden
+i går
+for {n} dager siden
+i dag
+<em>⟦0⟧⟦1⟧ %</em> mot forrige måned
+samme som forrige måned
+Kopiert ✓
+Kopier:
+Legg til fasadetegninger
+Legg til tegninger
+{v} tak
+{v} dør
+{v} garasjeport
+Hus
+Forespørsler
+På nettsiden din
+Merkevare
+Pakke og betaling
+Team og konto
+⟦0⟧ nye
+{n} hus
+{n} hus
+{n} publisert
+plass til {n} til
+fullt
+gratis {n} dag til, deretter {price}
+gratis {n} dager til, deretter {price}
+betaling forfalt
+<b>Ikke startet</b>
+7 dager gratis på nettsiden din, deretter starter pakken
+<a>Start 7 dager gratis</a>
+Pakken din
+<a>Rediger valg</a>
+Kopier lenke
+<a>Publiser</a>
+Legg til tegningene som mangler. Vi tar det derfra.
+Det gratis huset er ett hus. Start en pakke for å legge til flere.
+Vi lager det. Du får en e-post.
+{n} besøkende
+{n} besøkende
+{n} i AR
+{n} forespørsel
+{n} forespørsler
+Forhåndsvisning · {n} dag
+Forhåndsvisning · {n} dager
+Publisert <i></i>
+Kunne ikke endre dette huset.
+{n} tomtebilde
+{n} tomtebilder
+En kjøper
+Tomt:
+Leveransenivå:
+Når:
+Din forespørsel:
+Én linje på nettsiden din, limt inn én gang. Nye hus og alle endringer dukker opp der av seg selv.
+Installert på ⟦0⟧ · sett ⟦1⟧
+Vennligst installer Try a House på nettsiden vår
+Nettsiden vår:
+\nSiden der husene skal ligge: \nTilgang (sendes separat):
+Kopier koden
+<a>Send installasjonsveiledning på e-post</a><a>Vi installerer · 99 €</a>
+Limt inn én gang. Nye hus og alle endringer dukker opp på nettsiden din av seg selv.
+God kveld
+God morgen
+God ettermiddag
+Husene dine, <em>publisert.</em>
+Husene <em>dine.</em>
+Kopier lenke til alle hus
+personer åpnet et hus
+<em>⟦0⟧ nye</em> denne uken
+sendt til deg på e-post
+<a>Alle ⟦0⟧ hus</a>
+Ingen hus ennå. <a>Last opp tegninger</a>
+<a>Alle ⟦0⟧</a>
+<p class="empty">Kjøpernes forespørsler havner her og i innboksen din.</p>
+⟦0⟧<a>+ Legg til et hus</a>
+Besøkende · 30 dager
+Hus som er satt sammen
+<b>⟦0⟧</b><small>kjøpere som endret et valg</small>
+Sett på egen tomt
+<b>⟦0⟧</b><small>åpnet i AR på mobilen</small>
+Siste forespørsler
+{n} publisert.
+Alle
+Flest besøkende
+Flest forespørsler
+Nyeste
+Navn
+Sortering: ⟦0⟧
+<a>+ Legg til et hus</a>
+Liste
+Rutenett
+Sorter
+Hus
+Status
+Besøkende
+AR
+Fasademateriale
+Fasadefarge
+Taktekking
+Takfarge
+Vinduskarmer
+Sprosser
+Vindskier og lister
+Ytterdør
+Garasjeport
+Terrassebord
+Publiser endringene
+Publisert
+Kopier innstillinger fra
+Velg et hus…
+<p class="hint2">Vises bare på hus med garasje.</p>
+<button type="button" class="op add" data-add>+ Legg til farge</button>
+På
+Av
+Legg til
+Kjøperen kan skrive inn hvilken som helst fargekode
+Farge
+Fargekode
+Fargenavn
+Vis <i></i>
+(bilde eller lenke)
+Ferdig
+Ønsket — vi svarer innen 2 arbeidsdager
+<a>Hus</a>⟦0⟧
+Hva kjøperen <em>kan velge.</em>
+Forhåndsvis som kjøper
+Trykk på et valg for å skru det av. Legg til egne farger med en kode. Kjøperen kan også skrive inn hvilken som helst fargekode — skru det av der du ikke kan lage alle farger. Endringene vises på nettsiden når du publiserer.
+<b>Noe vi ikke tilbyr ennå?</b>
+Send
+Hva skal kjøperen kunne velge?
+Lenke (valgfritt)
+Lenke
+Legg til et bilde
+Opptil 20 egne farger per gruppe.
+Publiserer…
+Kunne ikke publisere.
+Publisert ✓
+Fjern bildet
+Kunne ikke sende.
+{n} <em>forespørsel.</em>
+{n} <em>forespørsler.</em>
+Ingen forespørsler <em>ennå.</em>
+<p class="empty" style="border:0">Når en kjøper sender huset sitt, kommer det til innboksen din og hit.</p>
+Én linje, <em>limt inn én gang.</em>
+Koden
+Send installasjonsveiledning på e-post
+<a>Vi installerer · 99 €</a>
+<b>WordPress</b> · legg til blokken «Egendefinert HTML», lim inn, Oppdater.
+<b>Wix</b> · Add → Embed Code → Embed HTML, lim inn, gjør den fullbredde, Publish.
+<b>Squarespace</b> · legg til en Code-blokk, lim inn, Save.
+<b>Webflow</b> · legg til Code Embed, lim inn, Publish.
+Kopier iframe-versjonen
+Lenker
+Kopier
+Nettsidene dine
+Lagre
+E-posten til den som drifter nettsiden
+E-post
+Sendt.
+Lagret.
+Kunne ikke lagre.
+Hentet fra ⟦0⟧.
+Ny logo
+Ditt <em>uttrykk.</em>
+Bruk på sidene dine <i></i>
+Knapper og lenker
+Tekst
+Send forespørsel
+⟦0⟧Ny logo? <a>Send den til oss</a>.
+{n} hus, <em>årlig.</em>
+{n} hus, <em>månedlig.</em>
+Pakken <em>din.</em>
+· fornyes ⟦0⟧
+· <b>betaling forfalt</b>
+⟦0⟧ av ⟦1⟧ hus publisert⟦2⟧⟦3⟧. Priser eks. mva.
+Ikke startet
+Den første pakken starter med 7 gratis dager · alle pakker har alle funksjoner · ingen etableringsgebyr · priser eks. mva.
+⟦0⟧ i måneden · ⟦1⟧ per år
+Pakke og betaling
+Åpner betaling…
+Kunne ikke åpne betalingen.
+Firmakonto
+Firma-e-post
+Invitert
+Invitasjon sendt
+<small>Lastet opp det første huset</small>
+<small>Lagt til av ⟦0⟧</small>
+Fjern
+Alle med en <b>@⟦0⟧</b>-adresse kan logge inn selv. Legg til andre her — de får en innloggingslenke på e-post. Ingen passord.
+Legg til hvem som helst her — de får en innloggingslenke på e-post. Ingen passord.
+Logg ut (⟦0⟧)
+Team og konto
+Hvem kan <em>logge inn.</em>
+Person
+Hvordan de ble med
+Sist innlogget
+Legg til i teamet
+Språk
+Ditt språk
+<small>Denne oversikten og e-postene du får.</small>
+Kjøperne dine
+<small>Husene dine snakker disse språkene. Kjøperen får sitt eget hvis det er med, ellers det første.</small>
+navn@hvasomhelst.no
+Førstespråk
+Kunne ikke legge til.
+Vi har sendt en innloggingslenke til ⟦0⟧.
+Kunne ikke fjerne.
+Velg minst ett språk.
+Forlate siden uten å publisere endringene?
+<h1>Ikke funnet</h1><p>Åpne denne husleverandøren fra admin igjen.</p>
+⟦0⟧ – Try a House
+Lenken er utløpt. Vi sender deg en ny.

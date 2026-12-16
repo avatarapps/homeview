@@ -1,0 +1,18 @@
+Personvern – Try a House
+Oppdatert 11. desember 2026
+Personvern
+Denne siden er oversatt for enkelhets skyld. Den <a>engelske versjonen</a> er bindende.
+Second Sun OÜ (registreringsnummer 12818929, Kõrkja tee 3, 74009 Viimsi, Estland) driver Try a House. Skriv til hello@tryahouse.com hvis du har spørsmål om opplysningene dine.
+Husleverandører
+Når du laster opp tegninger, lagrer vi firmanavnet, e-postadressen, nettsiden og filene du laster opp. Vi bruker dem til å lage husene dine, sende deg meldinger om dem og, hvis du tegner en pakke, til fakturering. Vi kan sende deg noen korte e-poster om forhåndsvisningen; hver av dem har en lenke for å melde deg av.
+Kjøpere som sender en forespørsel
+Når du sender en forespørsel fra en husside, sendes navnet ditt, kontaktopplysningene dine, meldingen og valgene du har gjort, til husleverandøren på e-post. Husleverandøren er behandlingsansvarlig for disse opplysningene; vi behandler dem på deres vegne, kun for å levere forespørselen, i henhold til vår <a>databehandleravtale</a>. Vi oppbevarer en kopi i høyst 30 dager for å sikre at meldingen er levert. Kontakt husleverandøren eller skriv til oss for å se, rette eller slette forespørselen din.
+Besøkende
+Vi bruker ikke reklame-informasjonskapsler. Vi teller sidebesøk og steg som å åpne et hus i AR med en tilfeldig identifikator som varer i én nettleserfane, og vi bruker Cloudflare Web Analytics, som ikke bruker informasjonskapsler.
+Hvem som behandler opplysninger for oss
+Cloudflare (drift, lagring og e-post), Stripe (betalinger), GitHub (behandling av tegningene) og Anthropic (KI-en som leser tegningene; den trenes ikke på dem). De handler etter våre instrukser.
+Hvor lenge vi oppbevarer opplysningene
+Filer og husdata oppbevares så lenge forhåndsvisningen eller pakken din er aktiv, og slettes innen 30 dager etter at den er avsluttet. Faktureringsgrunnlag oppbevares så lenge regnskapsloven krever.
+Dine rettigheter
+Du kan be om å få se, rette eller slette opplysningene dine, eller protestere mot hvordan vi bruker dem, ved å skrive til hello@tryahouse.com. Du kan også klage til det estiske datatilsynet (aki.ee).
+<a>Vilkår</a><a>Personvern</a><a>Refusjon</a><a>Kontakt</a>

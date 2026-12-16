@@ -1,0 +1,234 @@
+Talosi – Try a House
+<a>Ehdot</a><a>Tietosuoja</a><a>Palautukset</a><a>Yhteystiedot</a>
+{price} vuodessa
+{price} kuukaudessa
+Kotisivuilla
+Ei kotisivuilla
+Paketti päättynyt
+Valmis
+Melkein valmis
+Työn alla
+Tarvitsee paketin
+Try a Houseen ei saatu yhteyttä. Yritä uudelleen.
+Kirjautumisesi on vanhentunut. Lähetämme sinulle uuden linkin.
+Lähetämme sinulle kirjautumislinkin sähköpostilla. Ei salasanaa.
+Sinun <em>talosi</em>
+Lähetä minulle linkki
+nimi@yritys.fi
+Lähetetään…
+Jos ⟦0⟧ voi kirjautua Try a Houseen, linkki on matkalla. Tarkista sähköpostisi.
+Lähetys epäonnistui. Yritä uudelleen.
+{n} min sitten
+{n} h sitten
+eilen
+{n} päivää sitten
+tänään
+<em>⟦0⟧⟦1⟧%</em> edelliseen kuukauteen
+sama kuin edellisessä kuussa
+Kopioitu ✓
+Kopioi:
+Lisää julkisivut
+Lisää piirustukset
+Katto: {v}
+Ovi: {v}
+Autotallin ovi: {v}
+Talot
+Tarjouspyynnöt
+Kotisivuillasi
+Brändi
+Paketti ja laskutus
+Tiimi ja tili
+⟦0⟧ uutta
+{n} talo
+{n} taloa
+{n} kotisivuilla
+tilaa vielä {n} talolle
+täynnä
+ilmainen vielä {n} päivän, sitten {price}
+ilmainen vielä {n} päivää, sitten {price}
+maksu erääntynyt
+<b>Ei aloitettu</b>
+7 päivää ilmaiseksi kotisivuillasi, sitten pakettisi alkaa
+<a>Aloita 7 päivää ilmaiseksi</a>
+Pakettisi
+<a>Muokkaa vaihtoehtoja</a>
+Kopioi linkki
+<a>Julkaise</a>
+Lisää puuttuvat piirustukset. Me hoidamme loput.
+Ilmainen talo on yksi talo. Aloita paketti lisätäksesi taloja.
+Teemme sitä. Saat sähköpostin.
+{n} kävijä
+{n} kävijää
+{n} AR:ssä
+{n} tarjouspyyntö
+{n} tarjouspyyntöä
+Esikatselu · {n} päivä
+Esikatselu · {n} päivää
+Kotisivuilla <i></i>
+Tätä taloa ei voitu muuttaa.
+{n} tonttikuva
+{n} tonttikuvaa
+Ostaja
+Tontti:
+Valmiusaste:
+Aikataulu:
+Tarjouspyyntösi:
+Yksi rivi kotisivuillesi, liität sen kerran. Uudet talot ja kaikki muutokset näkyvät siellä itsestään.
+Asennettu: ⟦0⟧ · nähty ⟦1⟧
+Asentakaa Try a House kotisivuillemme
+Kotisivumme:
+\nSivu, jolle talot tulevat: \nTunnukset (lähetämme erikseen):
+Kopioi koodi
+<a>Lähetä asennusohjeet sähköpostilla</a><a>Asennamme sen · 99 €</a>
+Liitetty kerran. Uudet talot ja kaikki muutokset näkyvät kotisivuillasi itsestään.
+Hyvää iltaa
+Hyvää huomenta
+Hyvää päivää
+Talosi, <em>verkossa.</em>
+Sinun <em>talosi.</em>
+Kopioi linkki kaikkiin taloihin
+henkilöä avasi talon
+<em>⟦0⟧ uutta</em> tällä viikolla
+lähetetty sinulle sähköpostilla
+<a>Kaikki ⟦0⟧ taloa</a>
+Ei vielä taloja. <a>Lataa piirustukset</a>
+<a>Kaikki ⟦0⟧</a>
+<p class="empty">Ostajien tarjouspyynnöt näkyvät täällä ja sähköpostissasi.</p>
+⟦0⟧<a>+ Lisää talo</a>
+Kävijät · 30 päivää
+Suunnitellut talot
+<b>⟦0⟧</b><small>ostajaa muutti jotain valintaa</small>
+Nähty omalla tontilla
+<b>⟦0⟧</b><small>avattu AR:ssä puhelimella</small>
+Uusimmat tarjouspyynnöt
+{n} kotisivuilla.
+Kaikki
+Eniten kävijöitä
+Eniten tarjouspyyntöjä
+Uusimmat
+Nimi
+Järjestys: ⟦0⟧
+<a>+ Lisää talo</a>
+Luettelo
+Ruudukko
+Järjestä
+Talo
+Tila
+Kävijät
+AR
+Julkisivumateriaali
+Julkisivun väri
+Kattomateriaali
+Katon väri
+Ikkunanpuitteet
+Ikkunoiden ruudutus
+Otsalaudat ja listat
+Ulko-ovi
+Autotallin ovi
+Terassilauta
+Julkaise muutokset
+Julkaistu
+Kopioi asetukset talosta
+Valitse talo…
+<p class="hint2">Näkyy vain taloissa, joissa on autotalli.</p>
+<button type="button" class="op add" data-add>+ Lisää väri</button>
+Päällä
+Pois
+Lisää
+Ostaja voi syöttää minkä tahansa värikoodin
+Väri
+Värikoodi
+Värin nimi
+Näytä <i></i>
+(kuva tai linkki)
+Valmis
+Pyydetty — vastaamme 2 arkipäivän kuluessa
+<a>Talot</a>⟦0⟧
+Mitä ostaja <em>voi valita.</em>
+Esikatsele ostajana
+Napauta vaihtoehtoa poistaaksesi sen käytöstä. Lisää omat värisi koodilla. Ostaja voi myös syöttää minkä tahansa värikoodin — poista se käytöstä siellä, missä et voi tehdä mitä tahansa väriä. Muutokset näkyvät kotisivuillasi, kun julkaiset.
+<b>Jotain, mitä emme vielä tarjoa?</b>
+Lähetä
+Mitä ostajan pitäisi voida valita?
+Linkki (vapaaehtoinen)
+Linkki
+Lisää kuva
+Enintään 20 omaa väriä ryhmää kohden.
+Julkaistaan…
+Julkaisu epäonnistui.
+Julkaistu ✓
+Poista kuva
+Lähetys epäonnistui.
+{n} <em>tarjouspyyntö.</em>
+{n} <em>tarjouspyyntöä.</em>
+Ei tarjouspyyntöjä <em>vielä.</em>
+<p class="empty" style="border:0">Kun ostaja lähettää talonsa, se tulee sähköpostiisi ja tänne.</p>
+Yksi rivi, <em>liität kerran.</em>
+Koodi
+Lähetä asennusohjeet sähköpostilla
+<a>Asennamme sen · 99 €</a>
+<b>WordPress</b> · lisää ”Mukautettu HTML” -lohko, liitä, Päivitä.
+<b>Wix</b> · Add → Embed Code → Embed HTML, liitä, tee täysleveäksi, Publish.
+<b>Squarespace</b> · lisää Code-lohko, liitä, Save.
+<b>Webflow</b> · lisää Code Embed, liitä, Publish.
+Kopioi iframe-versio
+Linkit
+Kopioi
+Kotisivusi
+Tallenna
+Verkkosivuista vastaavan sähköposti
+Sähköposti
+Lähetetty.
+Tallennettu.
+Tallennus epäonnistui.
+Haettu sivulta ⟦0⟧.
+Uusi logo
+Brändisi <em>ilme.</em>
+Käytä sivuillasi <i></i>
+Painikkeet ja linkit
+Teksti
+Lähetä tarjouspyyntö
+⟦0⟧Uusi logo? <a>Lähetä se meille</a>.
+{n} taloa, <em>vuosittain.</em>
+{n} taloa, <em>kuukausittain.</em>
+Sinun <em>pakettisi.</em>
+· uusiutuu ⟦0⟧
+· <b>maksu erääntynyt</b>
+⟦0⟧ / ⟦1⟧ taloa kotisivuilla⟦2⟧⟦3⟧. Hinnat ilman arvonlisäveroa.
+Ei aloitettu
+Ensimmäinen paketti alkaa 7 ilmaisella päivällä · jokaisessa paketissa kaikki ominaisuudet · ei avausmaksua · hinnat ilman arvonlisäveroa
+⟦0⟧ kuukaudessa · ⟦1⟧ vuodessa
+Paketti ja laskutus
+Avataan laskutusta…
+Laskutuksen avaaminen epäonnistui.
+Yrityksen tili
+Yrityksen sähköposti
+Kutsuttu
+Kutsu lähetetty
+<small>Latasi ensimmäisen talon</small>
+<small>Lisännyt ⟦0⟧</small>
+Poista
+Kuka tahansa <b>@⟦0⟧</b>-osoitteella voi kirjautua itse. Lisää muut täällä — he saavat kirjautumislinkin sähköpostilla. Ei salasanoja.
+Lisää kuka tahansa täällä — hän saa kirjautumislinkin sähköpostilla. Ei salasanoja.
+Kirjaudu ulos (⟦0⟧)
+Tiimi ja tili
+Kuka voi <em>kirjautua.</em>
+Henkilö
+Miten liittyi
+Viimeksi kirjautunut
+Lisää tiimiin
+Kielet
+Oma kielesi
+<small>Tämä hallintapaneeli ja saamasi sähköpostit.</small>
+Ostajasi
+<small>Talosi puhuvat näitä kieliä. Ostaja saa oman kielensä, jos se on mukana, muuten ensimmäisen.</small>
+nimi@mikatahansa.fi
+Ensisijainen kieli
+Lisäys epäonnistui.
+Lähetimme kirjautumislinkin osoitteeseen ⟦0⟧.
+Poisto epäonnistui.
+Valitse vähintään yksi kieli.
+Poistutaanko julkaisematta muutoksia?
+<h1>Ei löytynyt</h1><p>Avaa tämä toimittaja uudelleen hallinnasta.</p>
+⟦0⟧ – Try a House
+Linkki on vanhentunut. Lähetämme sinulle uuden.

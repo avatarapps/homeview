@@ -1,0 +1,234 @@
+Ihre Häuser – Try a House
+<a>AGB</a><a>Datenschutz</a><a>Erstattungen</a><a>Kontakt</a>
+{price} im Jahr
+{price} im Monat
+Online
+Nicht auf der Website
+Paket beendet
+Fertig
+Fast fertig
+In Arbeit
+Braucht ein Paket
+Try a House ist nicht erreichbar. Bitte versuchen Sie es erneut.
+Ihre Anmeldung ist abgelaufen. Wir schicken Ihnen einen neuen Link.
+Wir schicken Ihnen einen Anmeldelink per E-Mail. Kein Passwort.
+Ihre <em>Häuser</em>
+Link per E-Mail senden
+name@firma.de
+Wird gesendet…
+Wenn ⟦0⟧ sich bei Try a House anmelden kann, ist ein Link unterwegs. Bitte sehen Sie in Ihrem Posteingang nach.
+Senden fehlgeschlagen. Bitte versuchen Sie es erneut.
+vor {n} Min.
+vor {n} Std.
+gestern
+vor {n} Tagen
+heute
+<em>⟦0⟧⟦1⟧ %</em> gegenüber Vormonat
+wie im Vormonat
+Kopiert ✓
+Kopieren:
+Ansichten hinzufügen
+Pläne hinzufügen
+Dach: {v}
+Tür: {v}
+Garagentor: {v}
+Häuser
+Anfragen
+Auf Ihrer Website
+Marke
+Paket und Abrechnung
+Team und Konto
+⟦0⟧ neu
+{n} Haus
+{n} Häuser
+{n} online
+Platz für {n} weitere
+voll
+noch {n} Tag kostenlos, dann {price}
+noch {n} Tage kostenlos, dann {price}
+Zahlung fällig
+<b>Nicht gestartet</b>
+7 Tage kostenlos auf Ihrer Website, danach beginnt Ihr Paket
+<a>7 Tage kostenlos starten</a>
+Ihr Paket
+<a>Optionen bearbeiten</a>
+Link kopieren
+<a>Online gehen</a>
+Ergänzen Sie die fehlenden Pläne. Den Rest übernehmen wir.
+Das kostenlose Haus ist ein Haus. Starten Sie ein Paket, um weitere hinzuzufügen.
+Wir erstellen es gerade. Sie bekommen eine E-Mail.
+{n} Besucher
+{n} Besucher
+{n} in AR
+{n} Anfrage
+{n} Anfragen
+Vorschau · {n} Tag
+Vorschau · {n} Tage
+Online <i></i>
+Dieses Haus konnte nicht geändert werden.
+{n} Grundstücksfoto
+{n} Grundstücksfotos
+Ein Käufer
+Grundstück:
+Ausbaustufe:
+Zeitpunkt:
+Ihre Anfrage:
+Eine Zeile auf Ihrer Website, einmal eingefügt. Neue Häuser und jede Änderung erscheinen dort von selbst.
+Eingebunden auf ⟦0⟧ · gesehen ⟦1⟧
+Bitte binden Sie Try a House auf unserer Website ein
+Unsere Website:
+\nSeite, auf der die Häuser erscheinen sollen: \nZugang (schicken wir separat):
+Code kopieren
+<a>Anleitung per E-Mail senden</a><a>Wir binden es ein · 99 €</a>
+Einmal eingefügt. Neue Häuser und jede Änderung erscheinen von selbst auf Ihrer Website.
+Guten Abend
+Guten Morgen
+Guten Tag
+Ihre Häuser, <em>online.</em>
+Ihre <em>Häuser.</em>
+Link zu allen Häusern kopieren
+Personen haben ein Haus geöffnet
+<em>⟦0⟧ neu</em> diese Woche
+an Sie per E-Mail geschickt
+<a>Alle ⟦0⟧ Häuser</a>
+Noch keine Häuser. <a>Pläne hochladen</a>
+<a>Alle ⟦0⟧</a>
+<p class="empty">Anfragen von Käufern erscheinen hier und in Ihrem Posteingang.</p>
+⟦0⟧<a>+ Haus hinzufügen</a>
+Besucher · 30 Tage
+Gestaltete Häuser
+<b>⟦0⟧</b><small>Käufer haben eine Option geändert</small>
+Auf dem eigenen Grundstück gesehen
+<b>⟦0⟧</b><small>auf dem Handy in AR geöffnet</small>
+Neueste Anfragen
+{n} online.
+Alle
+Meiste Besucher
+Meiste Anfragen
+Neueste
+Name
+Sortierung: ⟦0⟧
+<a>+ Haus hinzufügen</a>
+Liste
+Raster
+Sortieren
+Haus
+Status
+Besucher
+AR
+Fassadenmaterial
+Fassadenfarbe
+Dacheindeckung
+Dachfarbe
+Fensterrahmen
+Sprossen
+Ortgang und Blenden
+Haustür
+Garagentor
+Terrassendielen
+Änderungen veröffentlichen
+Veröffentlicht
+Einstellungen übernehmen von
+Haus wählen…
+<p class="hint2">Nur bei Häusern mit Garage sichtbar.</p>
+<button type="button" class="op add" data-add>+ Farbe hinzufügen</button>
+An
+Aus
+Hinzufügen
+Käufer können jeden Farbcode eingeben
+Farbe
+Farbcode
+Farbname
+Anzeigen <i></i>
+(Bild oder Link)
+Erledigt
+Angefragt — wir antworten innerhalb von 2 Werktagen
+<a>Häuser</a>⟦0⟧
+Was Käufer <em>wählen können.</em>
+Als Käufer ansehen
+Tippen Sie auf eine Option, um sie auszublenden. Eigene Farben fügen Sie per Code hinzu. Käufer können auch selbst einen beliebigen Farbcode eingeben — schalten Sie das dort aus, wo Sie nicht jede Farbe anbieten. Änderungen erscheinen auf Ihrer Website, sobald Sie veröffentlichen.
+<b>Etwas, das wir noch nicht anbieten?</b>
+Senden
+Was sollen Käufer wählen können?
+Link (optional)
+Link
+Bild hinzufügen
+Bis zu 20 eigene Farben pro Gruppe.
+Wird veröffentlicht…
+Veröffentlichen fehlgeschlagen.
+Veröffentlicht ✓
+Bild entfernen
+Senden fehlgeschlagen.
+{n} <em>Anfrage.</em>
+{n} <em>Anfragen.</em>
+Noch keine <em>Anfragen.</em>
+<p class="empty" style="border:0">Wenn ein Käufer sein Haus schickt, landet es in Ihrem Posteingang und hier.</p>
+Eine Zeile, <em>einmal eingefügt.</em>
+Der Code
+Anleitung per E-Mail senden
+<a>Wir binden es ein · 99 €</a>
+<b>WordPress</b> · Block „Individuelles HTML“ hinzufügen, einfügen, Aktualisieren.
+<b>Wix</b> · Add → Embed Code → Embed HTML, einfügen, auf volle Breite ziehen, Publish.
+<b>Squarespace</b> · Code-Block hinzufügen, einfügen, Save.
+<b>Webflow</b> · Code Embed hinzufügen, einfügen, Publish.
+iframe-Version kopieren
+Links
+Kopieren
+Ihre Websites
+Speichern
+E-Mail Ihres Webbetreuers
+E-Mail
+Gesendet.
+Gespeichert.
+Speichern fehlgeschlagen.
+Übernommen von ⟦0⟧.
+Neues Logo
+Ihr <em>Auftritt.</em>
+Auf Ihren Seiten verwenden <i></i>
+Buttons und Links
+Text
+Anfrage senden
+⟦0⟧Neues Logo? <a>Schicken Sie es uns</a>.
+{n} Häuser, <em>jährlich.</em>
+{n} Häuser, <em>monatlich.</em>
+Ihr <em>Paket.</em>
+· verlängert sich am ⟦0⟧
+· <b>Zahlung fällig</b>
+⟦0⟧ von ⟦1⟧ Häusern online⟦2⟧⟦3⟧. Preise zzgl. MwSt.
+Nicht gestartet
+Ihr erstes Paket beginnt mit 7 kostenlosen Tagen · jedes Paket mit allen Funktionen · keine Einrichtungsgebühr · Preise zzgl. MwSt.
+⟦0⟧ im Monat · ⟦1⟧ im Jahr
+Paket und Abrechnung
+Abrechnung wird geöffnet…
+Abrechnung konnte nicht geöffnet werden.
+Firmenkonto
+Firmen-E-Mail
+Eingeladen
+Einladung gesendet
+<small>Hat das erste Haus hochgeladen</small>
+<small>Hinzugefügt von ⟦0⟧</small>
+Entfernen
+Alle mit einer <b>@⟦0⟧</b>-Adresse können sich selbst anmelden. Fügen Sie hier alle anderen hinzu — sie erhalten einen Anmeldelink per E-Mail. Keine Passwörter.
+Fügen Sie hier beliebige Personen hinzu — sie erhalten einen Anmeldelink per E-Mail. Keine Passwörter.
+Abmelden (⟦0⟧)
+Team und Konto
+Wer sich <em>anmelden kann.</em>
+Person
+Wie hinzugekommen
+Zuletzt angemeldet
+Zum Team hinzufügen
+Sprachen
+Ihre Sprache
+<small>Dieses Dashboard und die E-Mails, die Sie erhalten.</small>
+Ihre Käufer
+<small>Ihre Häuser sprechen diese Sprachen. Käufer erhalten ihre eigene, wenn sie dabei ist, sonst die erste.</small>
+name@beliebig.de
+Erste Sprache
+Hinzufügen fehlgeschlagen.
+Wir haben einen Anmeldelink an ⟦0⟧ geschickt.
+Entfernen fehlgeschlagen.
+Wählen Sie mindestens eine Sprache.
+Seite verlassen, ohne die Änderungen zu veröffentlichen?
+<h1>Nicht gefunden</h1><p>Öffnen Sie diesen Anbieter erneut aus dem Admin-Bereich.</p>
+⟦0⟧ – Try a House
+Dieser Link ist abgelaufen. Wir schicken Ihnen einen neuen.

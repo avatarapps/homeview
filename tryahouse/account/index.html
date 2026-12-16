@@ -193,6 +193,11 @@
   .inv { display:flex; gap:10px; margin-top:18px; align-items:center; flex-wrap:wrap; }
   .inv input { font:15px 'Inter Tight', sans-serif; padding:12px 14px; border:1px solid #1B1D1C; background:#fff; width:360px; max-width:100%; }
   .hint { font-size:13.5px; color:#44484A; margin:12px 0 0; max-width:640px; }
+  .langs { margin-top:28px; } .langs h3 { margin:0; }
+  .langs .lrow { display:grid; gap:6px; margin-top:16px; } .langs .lrow > span { font:500 11px 'IBM Plex Mono', monospace; letter-spacing:.06em; text-transform:uppercase; color:#55595A; }
+  .langs select { font:inherit; font-size:14px; padding:8px 10px; border:1px solid #C9C5BA; background:#fff; max-width:240px; border-radius:0; }
+  .langs small { color:#6A6E70; font-size:13px; } .lchips { display:flex; flex-wrap:wrap; gap:8px; }
+  .lc { display:flex; gap:6px; align-items:center; border:1px solid #C9C5BA; padding:6px 10px; font-size:14px; cursor:pointer; background:#fff; }
   .out { background:none; border:0; padding:0; font:13px 'Inter Tight', sans-serif; color:#55595A; text-decoration:underline; cursor:pointer; margin-top:28px; display:inline-block; }
   .msg { font-size:13.5px; color:#44484A; min-height:1.3em; margin-top:10px; }
   .wide { max-width:860px; margin-top:26px; display:grid; gap:16px; }
@@ -230,6 +235,7 @@
     .pp table, .pp tbody, .pp tr, .pp td { display:block; } .pp tr:first-child { display:none; } .pp td { border:0; padding:6px 14px; } .pp tr { border-bottom:1px solid #F0EEE8; padding:8px 0; }
   }
 </style>
+<link rel="alternate" hreflang="en" href="https://tryahouse.com/account/"><link rel="alternate" hreflang="et" href="https://tryahouse.com/et/account/"><link rel="alternate" hreflang="fi" href="https://tryahouse.com/fi/account/"><link rel="alternate" hreflang="sv" href="https://tryahouse.com/sv/account/"><link rel="alternate" hreflang="nb" href="https://tryahouse.com/no/account/"><link rel="alternate" hreflang="de" href="https://tryahouse.com/de/account/"><link rel="alternate" hreflang="x-default" href="https://tryahouse.com/account/">
 </head>
 <body>
 <header><div class="bar"><a class="logo" href="/">Try <em>a</em> House<span>1:1</span></a></div></header>
@@ -242,6 +248,7 @@
   <aside class="side" id="side"></aside>
   <section class="main" id="m"></section>
 </div>
+<script>window.TAH_PAGE_LANG = 'en';</script>
 <script type="module">
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -249,7 +256,18 @@ const esc = (t) => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<':
 const store = (v) => { try { if (v === null) localStorage.removeItem('tah-s'); else if (v) localStorage.setItem('tah-s', v); return localStorage.getItem('tah-s') || ''; } catch (e) { return v || ''; } };
 const pref = (k, v) => { try { if (v !== undefined) localStorage.setItem('tah-' + k, v); return localStorage.getItem('tah-' + k); } catch (e) { return null; } };
 const AS = new URLSearchParams(location.search).get('as');   // Eva, from her admin
-const nf = (n) => Number(n || 0).toLocaleString('en-US');
+// languages (Eva 16.12): this page is copied per language by tools/i18n.py; _() marks a text it must translate even when it is one word
+const _ = (t) => t;
+const LANG = window.TAH_PAGE_LANG || 'en', LOC = { en: 'en-GB', et: 'et-EE', fi: 'fi-FI', sv: 'sv-SE', no: 'nb-NO', de: 'de-DE' }[LANG] || 'en-GB';
+const LANGS = ['en', 'et', 'fi', 'sv', 'no', 'de'], LNAME = { en: 'English', et: 'Eesti', fi: 'Suomi', sv: 'Svenska', no: 'Norsk', de: 'Deutsch' };
+const nf = (n) => Number(n || 0).toLocaleString(LOC);
+const pl = (n, one, many) => (n === 1 ? one : many).replace('{n}', nf(n));
+const eur = (n) => new Intl.NumberFormat(LOC, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
+const PRICES = { 5: [149, 1490], 15: [299, 2990], 50: [590, 5900] };
+const priceOf = (p) => { const x = PRICES[p.houses]; return x ? (p.period === 'y' ? _('{price} a year') : _('{price} a month')).replace('{price}', eur(x[p.period === 'y' ? 1 : 0])) : ''; };
+const LBL = { live: _('Live'), off: _('Not on website'), ended: _('Plan ended'), preview: _('Ready'), fix: _('Almost ready'), work: _('In the works') };
+const labelOf = (h) => h.state === 'extra' ? (R.plan ? _('In the works') : _('Needs a plan')) : LBL[h.state] || h.label;
+const here = (path) => (LANG === 'en' ? '' : '/' + LANG) + path;   // a page of this site in this language
 let S = '', R = null;
 
 // one helper for every call: the maker's session, or Eva's admin login for ?as=
@@ -279,11 +297,11 @@ function signIn(note) {
 // ---- small things --------------------------------------------------------------------------------------------------
 const ago = (ms) => {
   const m = (Date.now() - ms) / 6e4;
-  if (m < 60) return Math.max(1, Math.round(m)) + ' min ago';
-  if (m < 60 * 24) return Math.round(m / 60) + ' h ago';
-  const d = Math.floor(m / 1440); return d === 1 ? 'yesterday' : d + ' days ago';
+  if (m < 60) return _('{n} min ago').replace('{n}', Math.max(1, Math.round(m)));
+  if (m < 60 * 24) return _('{n} h ago').replace('{n}', Math.round(m / 60));
+  const d = Math.floor(m / 1440); return d === 1 ? _('yesterday') : _('{n} days ago').replace('{n}', d);
 };
-const dayWord = (ms) => { const d = Math.floor((new Date().setHours(24, 0, 0, 0) - ms) / 864e5); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'; };
+const dayWord = (ms) => { const d = Math.floor((new Date().setHours(24, 0, 0, 0) - ms) / 864e5); return d <= 0 ? _('today') : d === 1 ? _('yesterday') : _('{n} days ago').replace('{n}', d); };
 const delta = (a, b) => { if (!b) return ''; const p = Math.round(100 * (a - b) / b); return p ? `<em class="${p < 0 ? 'dn' : ''}">${p > 0 ? '+' : ''}${p}%</em> vs last month` : 'same as last month'; };
 const thumb = (h) => h.thumb ? `/api/tah/thumb/${h.id}.jpg?v=${h.tv || 1}` : '';
 const houseLink = (h) => { const l = R.site.links.find(x => x.id === h.id); return l ? l.url : `${location.origin}/h/${h.id}`; };
@@ -294,7 +312,7 @@ async function copy(t, b) {
 const fixLabel = (h) => /elevation|facade|fassaad|vaade/i.test(h.fix.join(' ')) ? 'Add elevations' : 'Add drawings';
 const live = () => R.houses.filter(h => h.state === 'live');
 const chipOf = (h) => ({ live: 'live', fix: 'fix', preview: 'read', off: '', ended: '', work: '', extra: 'fix' })[h.state] || '';
-const optLabel = (k, v) => /roof colou?r/i.test(k) ? v + ' roof' : /front door/i.test(k) ? v + ' door' : /garage/i.test(k) ? v + ' garage door' : v;
+const optLabel = (k, v) => (/roof colou?r/i.test(k) ? _('{v} roof') : /front door/i.test(k) ? _('{v} door') : /garage/i.test(k) ? _('{v} garage door') : '{v}').replace('{v}', v);
 
 // ---- the frame: sidebar ---------------------------------------------------------------------------------------------------
 const NAV = [['', 'Houses'], ['inquiries', 'Inquiries'], ['website', 'On your website'], ['brand', 'Brand'], ['billing', 'Plan & billing'], ['team', 'Team & account']];
@@ -309,7 +327,7 @@ function side() {
     <div class="co"><i class="${logo ? 'lg' : ''}" style="${logo ? `background-image:url('${esc(logo)}')` : c.brand && c.brand.colors && c.brand.colors.accent ? `background-color:${esc(c.brand.colors.accent)}` : ''}"></i><div><b>${esc(c.name)}</b><small>${esc(c.domain || R.email)}</small></div></div>
     <nav class="nav">${NAV.map(([k, l]) => `<a href="#${k}" class="${k === cur ? 'on' : ''}">${l}${counts[k] ? `<span>${esc(counts[k])}</span>` : ''}</a>`).join('')}</nav>
     <div class="plan"><span class="mono">Your plan</span>${p
-      ? `<b>${p.houses} houses</b><div class="meter"><i style="width:${Math.min(100, 100 * L / p.houses)}%"></i></div><p>${L} live · ${p.houses > L ? `room for ${p.houses - L} more` : 'full'} · ${trialDays != null ? `free for ${trialDays} more ${trialDays === 1 ? 'day' : 'days'}, then ${esc(p.price)}` : esc(p.price)}${p.status === 'past_due' ? ' · payment due' : ''}</p>`
+      ? `<b>${pl(p.houses, _('{n} house'), _('{n} houses'))}</b><div class="meter"><i style="width:${Math.min(100, 100 * L / p.houses)}%"></i></div><p>${_('{n} live').replace('{n}', L)} · ${p.houses > L ? _('room for {n} more').replace('{n}', p.houses - L) : _('full')} · ${trialDays != null ? pl(trialDays, _('free for {n} more day, then {price}'), _('free for {n} more days, then {price}')).replace('{price}', esc(priceOf(p))) : esc(priceOf(p))}${p.status === 'past_due' ? ' · ' + _('payment due') : ''}</p>`
       : `<b>Not started</b><p>7 days free on your website, then your plan starts</p><a class="go" href="/go/${R.houses[0] ? '?h=' + R.houses[0].id : ''}">Start 7 days free</a>`}</div>`;
 }
 
@@ -320,8 +338,8 @@ function card(h) {
     : h.state === 'ended' ? `<a class="o" href="/go/?h=${h.id}">Go live</a>` : '';
   const meta = h.state === 'fix' ? `<span>${esc(h.fix[0] || 'Add the missing drawings. We take it from there.')}</span>`
     : h.state === 'work' || h.state === 'extra' ? `<span>${h.state === 'extra' && !R.plan ? 'Your free house is one house. Start a plan to add more.' : 'We’re building it. You’ll get an email.'}</span>`
-    : `<span>${nf(h.visitors)} ${h.visitors === 1 ? 'visitor' : 'visitors'}</span><span>${nf(h.ar)} in AR</span><span>${nf(h.inquiries)} ${h.inquiries === 1 ? 'inquiry' : 'inquiries'}</span>`;
-  return `<div class="h"><a class="img" href="${h.state === 'fix' || h.state === 'work' ? '/h/' + h.id : '#options/' + h.id}" style="${thumb(h) ? `background-image:url(${thumb(h)})` : ''}" data-thumb="${h.id}"><span class="chip ${chipOf(h)}">${esc(h.state === 'preview' && h.days != null ? `Preview · ${h.days} ${h.days === 1 ? 'day' : 'days'}` : h.label)}</span></a>
+    : `<span>${pl(h.visitors, _('{n} visitor'), _('{n} visitors'))}</span><span>${_('{n} in AR').replace('{n}', nf(h.ar))}</span><span>${pl(h.inquiries, _('{n} inquiry'), _('{n} inquiries'))}</span>`;
+  return `<div class="h"><a class="img" href="${h.state === 'fix' || h.state === 'work' ? '/h/' + h.id : '#options/' + h.id}" style="${thumb(h) ? `background-image:url(${thumb(h)})` : ''}" data-thumb="${h.id}"><span class="chip ${chipOf(h)}">${esc(h.state === 'preview' && h.days != null ? pl(h.days, _('Preview · {n} day'), _('Preview · {n} days')) : labelOf(h))}</span></a>
     <div class="b"><div class="t"><b>${esc(h.house)}</b><small>${h.area ? h.area + ' m²' : ''}</small></div><div class="m">${meta}</div>
     <div class="a">${act}${togHtml(h)}</div></div></div>`;
 }
@@ -332,7 +350,7 @@ function rowHtml(h) {
   const cls = h.state === 'live' ? 'live' : h.state === 'fix' ? 'fix' : 'offc';
   const n = (v) => ok || h.state === 'ended' ? nf(v) : '–';
   return `<div class="lr"><a class="th" href="${ok ? '#options/' + h.id : '/h/' + h.id}" style="${thumb(h) ? `background-image:url(${thumb(h)})` : ''}" data-thumb="${h.id}"></a><span><b>${esc(h.house)}</b><small>${h.area ? h.area + ' m²' : ''}</small></span>
-    <span><span class="chip2 ${cls}">${esc(h.label)}</span></span><span class="n">${n(h.visitors)}</span><span class="n">${n(h.ar)}</span><span class="n">${n(h.inquiries)}</span><span class="ac">${act}</span>${togHtml(h)}</div>`;
+    <span><span class="chip2 ${cls}">${esc(labelOf(h))}</span></span><span class="n">${n(h.visitors)}</span><span class="n">${n(h.ar)}</span><span class="n">${n(h.inquiries)}</span><span class="ac">${act}</span>${togHtml(h)}</div>`;
 }
 function wire(el) {
   $$('[data-copy]', el).forEach(b => b.onclick = (e) => { e.preventDefault(); copy(b.dataset.copy, b); });
@@ -352,10 +370,10 @@ function alertMsg(t) { const m = $('#amsg'); if (m) { m.textContent = t; m.scrol
 // ---- pages ---------------------------------------------------------------------------------------------------------------------
 function inqHtml(q, full) {
   const chips = (q.rows || []).filter(r => r[1] && !/^(—|-)$/.test(r[1])).slice(0, full ? 20 : 4).map(r => `<span>${esc(optLabel(r[0], r[1]))}</span>`).join('');
-  const ph = q.photos ? (full ? `<button type="button" class="ph" data-ph="${q.id}" data-n="${q.photos}">${q.photos} plot ${q.photos === 1 ? 'photo' : 'photos'}</button>` : `<span class="ph">${q.photos} plot ${q.photos === 1 ? 'photo' : 'photos'}</span>`) : '';
+  const ph = q.photos ? (full ? `<button type="button" class="ph" data-ph="${q.id}" data-n="${q.photos}">${pl(q.photos, _('{n} plot photo'), _('{n} plot photos'))}</button>` : `<span class="ph">${pl(q.photos, _('{n} plot photo'), _('{n} plot photos'))}</span>`) : '';
   const who = [q.name || q.email || q.phone || 'A buyer', q.house].filter(Boolean).join(' · ');
   const extra = full ? [q.plot && 'Plot: ' + q.plot, q.stage && 'Stage: ' + q.stage, q.timing && 'When: ' + q.timing].filter(Boolean).join(' · ') : '';
-  return `<div class="iq ${q.seen ? '' : 'new'}"><b>${esc(who)}</b><time title="${new Date(q.ts).toLocaleString('en-GB')}">${ago(q.ts)}</time>
+  return `<div class="iq ${q.seen ? '' : 'new'}"><b>${esc(who)}</b><time title="${new Date(q.ts).toLocaleString(LOC)}">${ago(q.ts)}</time>
     ${full ? `<div class="ct">${q.email ? `<a href="mailto:${esc(q.email)}?subject=${encodeURIComponent('Your inquiry: ' + q.house)}">${esc(q.email)}</a>` : ''}${q.phone ? `<a href="tel:${esc(q.phone.replace(/\s/g, ''))}">${esc(q.phone)}</a>` : ''}</div>` : ''}
     <div class="c">${chips}${ph}</div>${extra ? `<p>${esc(extra)}</p>` : ''}${q.info ? `<p>${esc(full ? q.info : q.info.slice(0, 140))}</p>` : ''}<div class="photos" id="ph-${q.id}"></div></div>`;
 }
@@ -395,7 +413,7 @@ function pageHouses() {
   const grp = (h) => h.state === 'live' ? 'live' : h.state === 'fix' ? 'fix' : 'off';
   const cnt = (f) => f === 'all' ? all.length : all.filter(h => grp(h) === f).length;
   const view = pref('view') || (all.length > 6 ? 'list' : 'grid');
-  return `<div class="top"><div><span class="mono">Houses</span><h1>${all.length} ${all.length === 1 ? 'house' : 'houses'}, <em>${L} live.</em></h1></div><div class="acts"><a class="btn ac" href="/start/">+ Add a house</a></div></div>
+  return `<div class="top"><div><span class="mono">Houses</span><h1>${pl(all.length, _('{n} house'), _('{n} houses'))}, <em>${_('{n} live.').replace('{n}', L)}</em></h1></div><div class="acts"><a class="btn ac" href="/start/">+ Add a house</a></div></div>
     <div class="bar2"><input id="q" placeholder="Find a house" value="${esc(F.q)}" aria-label="Find a house">
       <div class="fl">${[['all', 'All'], ['live', 'Live'], ['fix', 'Almost ready'], ['off', 'Not on website']].map(([k, l]) => `<button type="button" data-f="${k}" class="${F.f === k ? 'on' : ''}">${l}<span>${cnt(k)}</span></button>`).join('')}</div>
       <select class="sel" id="sort" aria-label="Sort">${[['visitors', 'Most visitors'], ['inquiries', 'Most inquiries'], ['new', 'Newest'], ['name', 'Name']].map(([k, l]) => `<option value="${k}" ${F.sort === k ? 'selected' : ''}>Sort: ${l}</option>`).join('')}</select>
@@ -421,7 +439,11 @@ const OGROUPS = [['facadeMat', 'Facade material'], ['facadeColor', 'Facade colou
   ['muntins', 'Window bars'], ['fascia', 'Trim & fascia'], ['door', 'Front door', 1], ['garage', 'Garage door', 1], ['deck', 'Decking', 1]];
 const draftOf = (h) => JSON.parse(JSON.stringify({ id: h && h.id, off: {}, hide: [], noCustom: [], ...((h && h.choices) || {}), own: (R.opts || {}).own || {} }));
 async function pageOptions(id) {
-  if (!LIB) LIB = (await import('/demo/client.js')).default.options;
+  if (!LIB) {   // the option names in this page's language (the same names buyers see)
+    LIB = structuredClone((await import('/demo/client.js')).default.options);
+    const P = LANG !== 'en' && (await import('/h/i18n.js?v=1')).default[LANG];
+    if (P && P.options) for (const [g, names] of Object.entries(P.options)) for (const o of LIB[g] || []) if (names[o.id]) o.name = names[o.id];
+  }
   const ok = R.houses.filter(h => ['live', 'preview', 'off'].includes(h.state));
   const h = R.houses.find(x => x.id === id) || ok[0] || R.houses[0];
   // each house has its own choices; own colours are one palette for all houses
@@ -527,7 +549,7 @@ function wireOptions(id) {
   };
 }
 function pageInquiries() {
-  return `<div class="top"><div><span class="mono">Inquiries</span><h1>${R.inquiries.length ? `${R.inquiries.length} <em>${R.inquiries.length === 1 ? 'inquiry' : 'inquiries'}.</em>` : 'No inquiries <em>yet.</em>'}</h1></div></div>
+  return `<div class="top"><div><span class="mono">Inquiries</span><h1>${R.inquiries.length ? pl(R.inquiries.length, _('{n} <em>inquiry.</em>'), _('{n} <em>inquiries.</em>')) : 'No inquiries <em>yet.</em>'}</h1></div></div>
     <div class="wide"><div class="card">${R.inquiries.map(q => inqHtml(q, true)).join('') || '<p class="empty" style="border:0">When a buyer sends their house, it comes to your inbox and here.</p>'}</div></div>`;
 }
 function wireInquiries() {
@@ -591,10 +613,10 @@ function wireBrand() {
 }
 function pageBilling() {
   const p = R.plan, first = R.houses[0];
-  const P = [[5, '€149', '€1,490'], [15, '€299', '€2,990'], [50, '€590', '€5,900']];
-  return `<div class="top"><div><span class="mono">Plan &amp; billing</span><h1>${p ? `${p.houses} houses, <em>${p.period === 'y' ? 'yearly' : 'monthly'}.</em>` : 'Your <em>plan.</em>'}</h1></div>
+  const P = Object.entries(PRICES).map(([n, [m, y]]) => [Number(n), eur(m), eur(y)]);
+  return `<div class="top"><div><span class="mono">Plan &amp; billing</span><h1>${p ? (p.period === 'y' ? _('{n} houses, <em>yearly.</em>') : _('{n} houses, <em>monthly.</em>')).replace('{n}', p.houses) : 'Your <em>plan.</em>'}</h1></div>
     <div class="acts">${p ? '<button class="btn gh" type="button" id="bill">Invoices &amp; card</button>' : ''}</div></div>
-    <div class="wide"><div class="card">${p ? `<h3>${esc(p.price)}</h3><p>${live().length} of ${p.houses} houses live${p.ends ? ` · renews ${new Date(p.ends).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}${p.status === 'past_due' ? ' · <b>payment due</b>' : ''}. Prices excl. VAT.</p>`
+    <div class="wide"><div class="card">${p ? `<h3>${esc(priceOf(p))}</h3><p>${live().length} of ${p.houses} houses live${p.ends ? ` · renews ${new Date(p.ends).toLocaleDateString(LOC, { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}${p.status === 'past_due' ? ' · <b>payment due</b>' : ''}. Prices excl. VAT.</p>`
       : `<h3>Not started</h3><p>Your first plan starts with 7 days free · every plan has every feature · no setup fee · prices excl. VAT</p>`}
       <div class="plans3">${P.map(([n, m, y]) => `<a href="${p ? '#' : `/go/?n=${n}${first ? '&h=' + first.id : ''}`}" data-plan="${n}" class="${p && p.houses === n ? 'cur' : ''}"><b>${n} houses</b><span>${m} a month · ${y} a year</span></a>`).join('')}</div>
       ${p ? '<p>To change your plan, open Invoices &amp; card.</p>' : ''}</div><p class="msg" id="amsg"></p></div>`;
@@ -614,6 +636,11 @@ function pageTeam() {
     </table>
     <form class="inv" id="inv"><input type="email" name="email" placeholder="name@anything.com" required aria-label="Email"><button class="btn" type="submit">Add to your team</button></form>
     <p class="hint">${dom ? `Anyone with a <b>@${esc(dom)}</b> address can sign in on their own. Add anyone else here — they get a sign-in link by email. No passwords.` : 'Add anyone here — they get a sign-in link by email. No passwords.'}</p>
+    <div class="card langs"><h3>Languages</h3>
+      <label class="lrow"><span>Your language</span><select id="mylang" aria-label="Your language">${LANGS.map(l => `<option value="${l}" ${l === (R.mylang || LANG) ? 'selected' : ''}>${LNAME[l]}</option>`).join('')}</select><small>This dashboard and the e-mails you get.</small></label>
+      <div class="lrow"><span>Your buyers</span><div class="lchips" id="blangs">${LANGS.map(l => `<label class="lc"><input type="checkbox" value="${l}" ${(R.langs || []).includes(l) ? 'checked' : ''}> ${LNAME[l]}</label>`).join('')}</div>
+        <small>Your houses speak these languages. Buyers get their own if it is one of them, otherwise the first one.</small>
+        <select id="bdef" aria-label="First language">${(R.langs || []).map(l => `<option value="${l}">${LNAME[l]}</option>`).join('')}</select></div></div>
     <p class="msg" id="amsg"></p>
     ${AS ? '' : `<button class="out" type="button" id="out">Sign out (${esc(R.email)})</button>`}</div>`;
 }
@@ -631,6 +658,23 @@ function wireTeam() {
     R.team = R.team.filter(t => t.email !== b.dataset.rm); go();
   });
   if ($('#out')) $('#out').onclick = () => { store(null); signIn(); };
+  // your language: the dashboard opens in it (its own page per language) and mails come in it
+  $('#mylang').onchange = async (e) => {
+    const l = e.target.value; const x = await api('mylang', { json: { lang: l } });
+    if (!x.ok) { $('#amsg').textContent = 'Could not save.'; return; }
+    try { localStorage.setItem('tah-lang-dash', l); } catch (err) {}
+    location.href = (l === 'en' ? '' : '/' + l) + '/account/' + location.search + '#team';
+  };
+  // the buyers' languages: tick the ones you sell in; the first one is the default
+  const saveLangs = async () => {
+    const on = $$('#blangs input:checked').map(i => i.value), first = $('#bdef').value;
+    if (!on.length) { $('#amsg').textContent = 'Choose at least one language.'; return; }
+    const list = on.includes(first) ? [first, ...on.filter(l => l !== first)] : on;
+    const x = await api('langs', { json: { langs: list } });
+    if (!x.ok) { $('#amsg').textContent = 'Could not save.'; return; }
+    R.langs = x.langs; $('#bdef').innerHTML = R.langs.map(l => `<option value="${l}">${LNAME[l]}</option>`).join(''); $('#amsg').textContent = 'Saved.';
+  };
+  $$('#blangs input').forEach(i => i.onchange = saveLangs); $('#bdef').onchange = saveLangs;
 }
 
 // ---- pictures of houses that have none: drawn here once with the 3D engine, then kept -------------------------------------------
@@ -708,6 +752,8 @@ async function show() {
   if (!x) return;
   if (!x.ok) { if (AS) { $('#solo').innerHTML = '<h1>Not found</h1><p>Open this maker from the admin again.</p>'; return; } store(null); return signIn(); }
   R = x; document.body.classList.add('in');
+  const want = R.mylang || (() => { try { return localStorage.getItem('tah-lang-dash'); } catch (e) { return null; } })();
+  if (want && want !== LANG && LANGS.includes(want) && !AS) { location.replace((want === 'en' ? '' : '/' + want) + '/account/' + location.search + location.hash); return; }
   document.title = `${R.company.name} – Try a House`;
   go();
 }

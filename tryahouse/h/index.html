@@ -128,7 +128,7 @@ const API = (p) => `/api/tah/${p}/${id}`;
 const QS = new URLSearchParams(location.search);
 const PREVIEW = QS.has('x');   // Eva's own look (admin link): no events, no hot signals
 const SESSION = (v) => { try { if (v) localStorage.setItem('tah-s', v); return localStorage.getItem('tah-s') || ''; } catch (e) { return v || ''; } };
-const goLive = () => `/go/?h=${id}`;   // plan → Stripe Checkout
+const goLive = () => `/${I.lang === 'en' ? '' : I.lang + '/'}go/?h=${id}`;   // plan → Stripe Checkout (in the page's language)
 const ev = (s) => { try { if (!PREVIEW && window.tahEv) tahEv('h-' + s, id); } catch (e) {} };
 if (PREVIEW) try { localStorage.setItem('tah-me', '1'); } catch (e) {}
 // the language: buyers get the maker's languages (their browser's if it is one of them); the maker's own side the same
@@ -304,7 +304,7 @@ async function golive(e) {
   $('#gmsg').textContent = T('opening');
   try {
     const s = SESSION();
-    const r = await fetch('/api/tah/checkout', { method: 'POST', headers: { 'content-type': 'application/json', ...(s ? { authorization: 'Bearer ' + s } : {}) }, body: JSON.stringify({ id, houses: Number(b.dataset.n), period: b.dataset.per }) });
+    const r = await fetch('/api/tah/checkout', { method: 'POST', headers: { 'content-type': 'application/json', ...(s ? { authorization: 'Bearer ' + s } : {}) }, body: JSON.stringify({ id, houses: Number(b.dataset.n), period: b.dataset.per, lang: I.lang }) });
     const x = await r.json().catch(() => ({}));
     if (x.ok && x.url) { location.href = x.url; return; }
     $('#gmsg').textContent = T('payFail');

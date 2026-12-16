@@ -1,0 +1,234 @@
+Dina hus – Try a House
+<a>Villkor</a><a>Integritet</a><a>Återbetalning</a><a>Kontakt</a>
+{price} per år
+{price} i månaden
+Live
+Inte på webbplatsen
+Paketet har upphört
+Klart
+Nästan klart
+På gång
+Behöver ett paket
+Kunde inte nå Try a House. Försök igen.
+Din inloggning har gått ut. Vi mejlar dig en ny länk.
+Vi mejlar dig en länk för att logga in. Inget lösenord.
+Dina <em>hus</em>
+Mejla mig en länk
+namn@foretag.se
+Skickar…
+Om ⟦0⟧ kan logga in på Try a House är en länk på väg. Kolla din inkorg.
+Kunde inte skicka. Försök igen.
+för {n} min sedan
+för {n} h sedan
+i går
+för {n} dagar sedan
+i dag
+<em>⟦0⟧⟦1⟧ %</em> jämfört med förra månaden
+samma som förra månaden
+Kopierad ✓
+Kopiera:
+Lägg till fasadritningar
+Lägg till ritningar
+{v} tak
+{v} dörr
+{v} garageport
+Hus
+Förfrågningar
+På din webbplats
+Varumärke
+Paket och betalning
+Team och konto
+⟦0⟧ nya
+{n} hus
+{n} hus
+{n} live
+plats för {n} till
+fullt
+gratis {n} dag till, sedan {price}
+gratis {n} dagar till, sedan {price}
+betalning förfallen
+<b>Inte startat</b>
+7 dagar gratis på din webbplats, sedan börjar ditt paket
+<a>Börja 7 dagar gratis</a>
+Ditt paket
+<a>Redigera val</a>
+Kopiera länk
+<a>Publicera</a>
+Lägg till ritningarna som saknas. Vi tar det därifrån.
+Det kostnadsfria huset är ett hus. Starta ett paket för att lägga till fler.
+Vi bygger det. Du får ett mejl.
+{n} besökare
+{n} besökare
+{n} i AR
+{n} förfrågan
+{n} förfrågningar
+Förhandsvisning · {n} dag
+Förhandsvisning · {n} dagar
+Live <i></i>
+Det gick inte att ändra huset.
+{n} tomtbild
+{n} tomtbilder
+En köpare
+Tomt:
+Utförande:
+När:
+Din förfrågan:
+En rad på din webbplats, inklistrad en gång. Nya hus och varje ändring dyker upp där av sig själva.
+Installerat på ⟦0⟧ · sett ⟦1⟧
+Installera gärna Try a House på vår webbplats
+Vår webbplats:
+\nSidan där husen ska ligga: \nInloggning (skickas separat):
+Kopiera koden
+<a>Mejla installationsinstruktioner</a><a>Vi installerar · 99 €</a>
+Inklistrad en gång. Nya hus och varje ändring dyker upp på din webbplats av sig själva.
+God kväll
+God morgon
+God eftermiddag
+Dina hus, <em>live.</em>
+Dina <em>hus.</em>
+Kopiera länk till alla hus
+personer som öppnade ett hus
+<em>⟦0⟧ nya</em> den här veckan
+skickade till dig via mejl
+<a>Alla ⟦0⟧ hus</a>
+Inga hus än. <a>Ladda upp ritningar</a>
+<a>Alla ⟦0⟧</a>
+<p class="empty">Köparnas förfrågningar hamnar här och i din inkorg.</p>
+⟦0⟧<a>+ Lägg till ett hus</a>
+Besökare · 30 dagar
+Hus som formgetts
+<b>⟦0⟧</b><small>köpare som ändrade ett val</small>
+Sett på egen tomt
+<b>⟦0⟧</b><small>öppnade i AR i mobilen</small>
+Senaste förfrågningarna
+{n} live.
+Alla
+Flest besökare
+Flest förfrågningar
+Nyast
+Namn
+Sortering: ⟦0⟧
+<a>+ Lägg till ett hus</a>
+Lista
+Rutnät
+Sortera
+Hus
+Status
+Besökare
+AR
+Fasadmaterial
+Fasadfärg
+Taktäckning
+Takfärg
+Fönsterkarmar
+Spröjs
+Vindskivor och lister
+Ytterdörr
+Garageport
+Trall
+Publicera ändringarna
+Publicerat
+Kopiera inställningar från
+Välj ett hus…
+<p class="hint2">Visas bara på hus med garage.</p>
+<button type="button" class="op add" data-add>+ Lägg till färg</button>
+På
+Av
+Lägg till
+Köparen kan ange valfri färgkod
+Färg
+Färgkod
+Färgnamn
+Visa <i></i>
+(bild eller länk)
+Klart
+Önskat — vi svarar inom 2 arbetsdagar
+<a>Hus</a>⟦0⟧
+Vad köparen <em>kan välja.</em>
+Förhandsvisa som köpare
+Tryck på ett val för att stänga av det. Lägg till egna färger med en kod. Köparen kan också ange valfri färgkod — stäng av det där du inte kan göra alla färger. Ändringarna syns på din webbplats när du publicerar.
+<b>Något vi inte erbjuder än?</b>
+Skicka
+Vad ska köparen kunna välja?
+Länk (valfritt)
+Länk
+Lägg till en bild
+Upp till 20 egna färger per grupp.
+Publicerar…
+Kunde inte publicera.
+Publicerat ✓
+Ta bort bilden
+Kunde inte skicka.
+{n} <em>förfrågan.</em>
+{n} <em>förfrågningar.</em>
+Inga förfrågningar <em>än.</em>
+<p class="empty" style="border:0">När en köpare skickar sitt hus kommer det till din inkorg och hit.</p>
+En rad, <em>inklistrad en gång.</em>
+Koden
+Mejla installationsinstruktioner
+<a>Vi installerar · 99 €</a>
+<b>WordPress</b> · lägg till blocket ”Anpassad HTML”, klistra in, Uppdatera.
+<b>Wix</b> · Add → Embed Code → Embed HTML, klistra in, gör den fullbredd, Publish.
+<b>Squarespace</b> · lägg till ett Code-block, klistra in, Save.
+<b>Webflow</b> · lägg till Code Embed, klistra in, Publish.
+Kopiera iframe-versionen
+Länkar
+Kopiera
+Dina webbplatser
+Spara
+Din webbansvariges mejl
+E-post
+Skickat.
+Sparat.
+Kunde inte spara.
+Hämtat från ⟦0⟧.
+Ny logotyp
+Ditt <em>utseende.</em>
+Använd på dina sidor <i></i>
+Knappar och länkar
+Text
+Skicka förfrågan
+⟦0⟧Ny logotyp? <a>Skicka den till oss</a>.
+{n} hus, <em>årsvis.</em>
+{n} hus, <em>månadsvis.</em>
+Ditt <em>paket.</em>
+· förnyas ⟦0⟧
+· <b>betalning förfallen</b>
+⟦0⟧ av ⟦1⟧ hus live⟦2⟧⟦3⟧. Priser exkl. moms.
+Inte startat
+Ditt första paket börjar med 7 gratisdagar · alla paket har alla funktioner · ingen startavgift · priser exkl. moms
+⟦0⟧ i månaden · ⟦1⟧ per år
+Paket och betalning
+Öppnar betalning…
+Kunde inte öppna betalningen.
+Företagskonto
+Företagsmejl
+Inbjuden
+Inbjudan skickad
+<small>Laddade upp det första huset</small>
+<small>Tillagd av ⟦0⟧</small>
+Ta bort
+Alla med en <b>@⟦0⟧</b>-adress kan logga in själva. Lägg till andra här — de får en inloggningslänk via mejl. Inga lösenord.
+Lägg till vem som helst här — de får en inloggningslänk via mejl. Inga lösenord.
+Logga ut (⟦0⟧)
+Team och konto
+Vem kan <em>logga in.</em>
+Person
+Hur de gick med
+Senast inloggad
+Lägg till i teamet
+Språk
+Ditt språk
+<small>Den här översikten och mejlen du får.</small>
+Dina köpare
+<small>Dina hus talar de här språken. Köparen får sitt eget om det finns med, annars det första.</small>
+namn@vadsomhelst.se
+Förstaspråk
+Kunde inte lägga till.
+Vi har skickat en inloggningslänk till ⟦0⟧.
+Kunde inte ta bort.
+Välj minst ett språk.
+Lämna sidan utan att publicera ändringarna?
+<h1>Hittades inte</h1><p>Öppna den här husleverantören från admin igen.</p>
+⟦0⟧ – Try a House
+Länken har gått ut. Vi mejlar dig en ny.

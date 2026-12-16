@@ -1,0 +1,18 @@
+Integritet – Try a House
+Uppdaterad 11 december 2026
+Integritet
+Den här sidan är en översättning för enkelhetens skull. Den <a>engelska versionen</a> är bindande.
+Second Sun OÜ (registreringsnummer 12818929, Kõrkja tee 3, 74009 Viimsi, Estland) driver Try a House. Skriv till hello@tryahouse.com om du har frågor om dina uppgifter.
+Husleverantörer
+När du laddar upp ritningar sparar vi ditt företagsnamn, din e-postadress, din webbplats och filerna du laddar upp. Vi använder dem för att göra dina hus, skicka meddelanden om dem och, om du tecknar ett paket, för fakturering. Vi kan skicka dig några korta mejl om din förhandsvisning; varje mejl har en länk för att avregistrera dig.
+Köpare som skickar en förfrågan
+När du skickar en förfrågan från en hussida skickas ditt namn, dina kontaktuppgifter, ditt meddelande och de val du gjort till husleverantören via mejl. Husleverantören är personuppgiftsansvarig för uppgifterna; vi behandlar dem för deras räkning, enbart för att leverera förfrågan, enligt vårt <a>personuppgiftsbiträdesavtal</a>. Vi sparar en kopia i högst 30 dagar för att säkerställa att meddelandet har levererats. Kontakta husleverantören eller skriv till oss om du vill se, rätta eller radera din förfrågan.
+Besökare
+Vi använder inga reklamcookies. Vi räknar sidbesök och steg som att öppna ett hus i AR med en slumpmässig identifierare som gäller under en webbläsarflik, och vi använder Cloudflare Web Analytics, som inte använder cookies.
+Vilka som behandlar uppgifter åt oss
+Cloudflare (drift, lagring och e-post), Stripe (betalningar), GitHub (bearbetning av ritningarna) och Anthropic (den AI som läser ritningarna; den tränas inte på dem). De agerar enligt våra instruktioner.
+Hur länge vi sparar uppgifterna
+Filer och husdata sparas så länge din förhandsvisning eller ditt paket är aktivt och raderas inom 30 dagar efter att det upphört. Faktureringsunderlag sparas så länge bokföringslagen kräver.
+Dina rättigheter
+Du kan begära att få se, rätta eller radera dina uppgifter eller invända mot hur vi använder dem genom att skriva till hello@tryahouse.com. Du kan också klaga hos den estniska dataskyddsmyndigheten (aki.ee).
+<a>Villkor</a><a>Integritet</a><a>Återbetalning</a><a>Kontakt</a>

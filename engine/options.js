@@ -107,6 +107,8 @@ export const GROUPS = [
 export const TEXTS = {
   tagline: 'proovi oma krundil',
   arButton: 'Vaata oma krundil',
+  arNo: 'See telefon AR-vaadet ei toeta. Maja saad vaadata 3D-s.',
+  view3d: 'Vaata 3D-s',
   lock: 'Mõõdud lukus · 1:1',
   qrTitle: 'Vaata seda maja oma krundil',
   qrSub: 'Skaneeri telefoniga – maja avaneb sinu valikutega päris suuruses.',

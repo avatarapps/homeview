@@ -216,7 +216,7 @@ async function boot(d, list) {
   document.body.classList.remove('st-body');
   const live = d.status === 'live';
   $('#app').remove();
-  const V = '20261216a';
+  const V = '20261216b';
   const E = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? '/engine/' : 'https://homeview.secondsun.ee/engine/';
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = E + 'configurator.css?v=' + V; document.head.prepend(l);
   const logo = applyBrand(d.brand);

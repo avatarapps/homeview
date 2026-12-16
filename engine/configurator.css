@@ -123,3 +123,13 @@
   .made-with-foot { position:relative; z-index:1; background:rgba(246,245,242,.55); padding:18px 16px 22px; text-align:right; }
   .made-with { display:inline-block; font-size:12px; color:var(--muted); text-decoration:none; letter-spacing:.02em; }
   .made-with:hover { color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
+
+/* ?ar=1 (QR code from a computer): one screen with the house name and the AR button */
+.auto-ar { position:fixed; inset:0; z-index:2147482000; display:grid; place-items:center; padding:24px; background:rgba(246,245,242,.94);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); text-align:center; color:var(--ink); }
+.auto-ar > div { display:grid; gap:14px; width:min(340px,100%); }
+.auto-ar b { font-size:22px; line-height:1.25; }
+.auto-ar p { margin:0; font-size:16px; line-height:1.45; }
+.auto-ar button { font:inherit; font-size:17px; font-weight:600; border-radius:26px; padding:15px 20px; border:1px solid currentColor; background:none; color:inherit; cursor:pointer; }
+.auto-ar button.go { background:var(--ink); border-color:var(--ink); color:#fff; }
+.auto-ar button.no:not(.go) { border:0; padding:8px; font-weight:500; font-size:15px; }

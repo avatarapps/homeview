@@ -18,7 +18,7 @@
 <script>window.TAH_PAGE_LANG = 'no';
 // the visitor's language choice (tryahouse.com/ sends them to /<their language>/ next time; Eva 16.12)
 document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[hreflang]'); if (a) document.cookie = 'tah-lang=' + a.getAttribute('data-l') + ';path=/;max-age=31536000;samesite=lax'; });
-try { if (window.TAH_PAGE_LANG !== 'en') document.cookie = 'tah-lang=' + window.TAH_PAGE_LANG + ';path=/;max-age=31536000;samesite=lax'; } catch (e) {}</script>
+</script>
 <style>.g2-lang{position:relative}.g2-lang summary{list-style:none;cursor:pointer;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;border:1px solid #1B1D1C;padding:4px 6px}.g2-lang summary::-webkit-details-marker{display:none}
 .g2-lang div{position:absolute;right:0;top:calc(100% + 6px);background:#EEECE6;border:1px solid #1B1D1C;display:grid;min-width:120px;z-index:20}.g2-lang div a{padding:8px 12px;text-decoration:none;color:#1B1D1C;font-size:14px}.g2-lang div a:hover{background:#E3E0D7}
 .g2-langs a{color:#44484A;text-decoration:none;font-family:'IBM Plex Mono',monospace;font-size:12px}.g2-langs a:hover{color:#1B1D1C}</style>
@@ -297,7 +297,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
                         <span style="color: #6A6E70">Leveransenivå</span><span>Tett hus</span>
                         <span style="color: #6A6E70">Tidspunkt</span><span>Bygger våren 2027</span>
                         <span style="color: #6A6E70">Kjøper</span><span>Emma Virtanen<br>emma.virtanen@example.com<br>+358 40 555 0100</span>
-                        <span style="color: #6A6E70">Lagret</span><a href="{{ arLink }}" target="_blank" rel="noopener" class="g2-l" style="color: #A5532E; word-break: break-all">tryahouse.com/c/{{ code }}</a>
+                        <span style="color: #6A6E70">Lagret</span><a href="{{ saveLink }}" target="_blank" rel="noopener" class="g2-l" style="color: #A5532E; word-break: break-all">tryahouse.com/c/{{ code }}</a>
                       </div>
                     </div>
                   </div>
@@ -329,7 +329,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
             <span style="color: #6A6E70">Tomt</span><span>Espoo, Finland · 1 640 m² · {{ photoNote }}</span>
             <span style="color: #6A6E70">Leveransenivå</span><span>Tett hus, våren 2027</span>
             <span style="color: #6A6E70">Kjøper</span><span>Emma Virtanen · emma.virtanen@example.com</span>
-            <span style="color: #6A6E70">Lagret</span><a href="{{ arLink }}" target="_blank" rel="noopener" style="color: #A5532E; word-break: break-all">tryahouse.com/c/{{ code }}</a>
+            <span style="color: #6A6E70">Lagret</span><a href="{{ saveLink }}" target="_blank" rel="noopener" style="color: #A5532E; word-break: break-all">tryahouse.com/c/{{ code }}</a>
           </div>
         </div>
       </sc-if>
@@ -447,6 +447,7 @@ class Component extends DCLogic {
     const hi = H.findIndex(h => h[0] === s.house), h = H[hi];
     const state = hi + '0' + M[s.mat][1] + F[s.facade][2] + (s.roofMat === 'metaltile' ? '2' : '1') + R[s.roof][2] + h[6];
     const link = 'https://tryahouse.com/demo/' + LQ + '#h' + state;
+    const arl = 'https://tryahouse.com/demo/' + (LQ ? LQ + '&' : '?') + 'ar=1#h' + state;   // QR code and AR buttons: the phone opens straight into AR
     const roofMatName = s.roofMat === 'metaltile' ? 'takstensprofil' : 'falset tak';
     const sw = (on, hex, size) => 'width: ' + size + 'px; height: ' + size + 'px; padding: 0; cursor: pointer; background: ' + hex + '; border: 1px solid rgba(27,29,28,0.28); outline: ' + (on ? '1.5px solid #1B1D1C' : '1.5px solid transparent') + '; outline-offset: ' + (on ? 3 : 0) + 'px';
     const P = [
@@ -473,7 +474,7 @@ class Component extends DCLogic {
       facadeHex: F[s.facade][1], facadeName: F[s.facade][0], facadeLower: lc(F[s.facade][0]),
       facadeMat: s.mat, matLower: lc(M[s.mat][0]), roofHex: R[s.roof][1], roofName: R[s.roof][0], roofMat: s.roofMat, roofMatName,
       specLine: h[1] + ' ' + h[2] + ' · ' + F[s.facade][0] + ' · ' + lc(M[s.mat][0]) + ' · ' + lc(R[s.roof][0]) + ' ' + roofMatName,
-      arLink: link, demoLink: '/demo/' + LQ + '#h' + state, code: state.toUpperCase().slice(0, 9),
+      arLink: arl, saveLink: link, demoLink: '/demo/' + LQ + '#h' + state, code: state.toUpperCase().slice(0, 9),
       resetKey: s.resetKey, reset: () => this.setState({ resetKey: s.resetKey + 1 }),
       hintO: s.touched ? 0 : 1, onTouch: () => { if (!this.state.touched) this.setState({ touched: true }); },
       onHeroSnap: (u) => this.setState({ heroSnap: u }),
@@ -486,7 +487,7 @@ class Component extends DCLogic {
       phoneW: mob ? 70 : 58,
       qrOpen: !!s.qrOpen, closeQr: () => this.setState({ qrOpen: false }), keepQr: (e) => { e && e.stopPropagation && e.stopPropagation(); },
       // phones and tablets open the house in AR right away; a computer shows the QR code for the phone
-      openAr: () => { if (window.matchMedia && matchMedia('(pointer: coarse)').matches) location.href = link; else this.setState({ qrOpen: true }); },
+      openAr: () => { if (window.matchMedia && matchMedia('(pointer: coarse)').matches) location.href = arl; else this.setState({ qrOpen: true }); },
       trial: s.trial, openTrial: () => { window.tahEv && tahEv('cta'); location.href = '/no/start/'; }, closeTrial: () => this.setState({ trial: false }),
       houses: H.map(x => ({ name: x[1], area: x[2], on: x[0] === s.house,
         pick: () => this.setState({ house: x[0], facade: x[3], mat: x[4], roof: x[5], roofMat: 'seam', heroSnap: null, arSnap: null }),

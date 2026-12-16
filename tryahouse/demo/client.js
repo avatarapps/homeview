@@ -120,6 +120,8 @@ const C = {
   texts: {
     tagline: 'try it on your plot',
     arButton: 'See it on your plot',
+    arNo: "This phone can't show AR. You can still look at the house in 3D.",
+    view3d: 'View in 3D',
     lock: 'True size · 1:1',
     qrTitle: 'Try this house on your plot',
     qrSub: 'Scan with your phone. The house opens with your choices, at true size.',
@@ -158,7 +160,7 @@ const C = {
 // /demo/?lang=et …: the demo in the language of the homepage it was opened from (h/i18n.js; Eva 16.12)
 if (/^\/demo\//.test(location.pathname)) {
   let L = ''; try { L = String(new URL(location.href).searchParams.get('lang') || '').toLowerCase(); } catch (e) {}
-  const P = L && L !== 'en' ? ((await import('/h/i18n.js?v=1')).default[L] || null) : null;
+  const P = L && L !== 'en' ? ((await import('/h/i18n.js?v=2')).default[L] || null) : null;
   if (P) {
     document.documentElement.lang = L === 'no' ? 'nb' : L;
     Object.assign(C.labels, P.labels || {}); Object.assign(C.texts, P.texts || {});

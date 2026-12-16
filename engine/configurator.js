@@ -315,7 +315,7 @@ mv.addEventListener('load', () => {
 async function updateQR() {
   await qrLib;
   const box = document.getElementById('qr'); if (!box || typeof qrcode === 'undefined') return;
-  const q = qrcode(0, 'M'); q.addData(configLink()); q.make();
+  const q = qrcode(0, 'M'); q.addData(configLink().replace('#', '?ar=1#')); q.make();   // the phone opens straight into AR
   box.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
 }
 const ORDER = ['size','facadeMat','facadeColor','roofMat','roofColor','frame','muntins','door','fascia','deck'];
@@ -519,11 +519,9 @@ function clipLink() {
 
 // --- Android: our own WebXR AR view (same controls as the iPhone app); Scene Viewer stays as fallback ---
 let webar = null;   // the loaded module once WebXR AR is known to work on this device
-if (!IS_IOS && navigator.xr) {
-  import('./webar.js').then(async m => {
-    if (await m.webARSupported()) { webar = m; document.body.classList.add('can-ar'); hdrAr.style.display = ''; }
-  }).catch(() => {});
-}
+const webarCheck = (!IS_IOS && navigator.xr) ? import('./webar.js').then(async m => {
+  if (await m.webARSupported()) { webar = m; document.body.classList.add('can-ar'); hdrAr.style.display = ''; }
+}).catch(() => {}) : Promise.resolve();
 let webarOn = false;
 async function startWebAR() {
   if (webarOn) return; webarOn = true;
@@ -568,6 +566,29 @@ slotBtn.addEventListener('click', e => { e.stopPropagation(); e.preventDefault()
 mv.addEventListener('load', e => { const ok = !!e.target.canActivateAR || !!webar; if (!ok) hdrAr.style.display = 'none'; document.body.classList.toggle('can-ar', ok); });
 // Try a House view: AR is the App Clip on iPhone and our WebXR view on Android (shown once it is known to work)
 if (TAH) { document.body.classList.toggle('can-ar', IS_IOS); if (!IS_IOS && !webar) hdrAr.style.display = 'none'; }
+// A QR code or AR button opened on another device (?ar=1): straight into AR (Eva 16.12). iPhone opens the App Clip
+// at once; Android needs one tap (WebXR starts only from a tap), and a phone without AR is told so and gets the 3D view.
+const AUTO_AR = (() => {
+  const q = new URLSearchParams(location.search); if (!q.has('ar')) return false;
+  q.delete('ar'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+  return matchMedia('(pointer: coarse)').matches;
+})();
+async function autoAR() {
+  try { await applying; await tahLoading; } catch (e) {}
+  if (IS_IOS && (APP_CLIP_READY || house.usdz) && !(TAH && house.glb && !house.usdz)) { logEv('ar'); location.href = clipLink(); return; }
+  await Promise.race([webarCheck, new Promise(r => setTimeout(r, 10000))]);
+  const ok = IS_IOS || !!webar || (!TAH && mv.canActivateAR);
+  const el = document.createElement('div'); el.className = 'auto-ar';
+  el.innerHTML = `<div><b>${esc(houseTitle(find('size', state.size)))}</b>` + (ok
+    ? `<button type="button" class="go">${esc(T.arButton)}</button><button type="button" class="no">${esc(T.view3d || 'View in 3D')}</button>`
+    : `<p>${esc(T.arNo || "This phone can't show AR. You can still look at the house in 3D.")}</p><button type="button" class="go no">${esc(T.view3d || 'View in 3D')}</button>`) + '</div>';
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    el.remove(); if (!b.classList.contains('no')) startAR();
+  });
+  document.body.appendChild(el);
+}
+if (AUTO_AR) autoAR();
 const setHH = () => document.documentElement.style.setProperty('--hh', document.querySelector('header').offsetHeight + 'px');
 new ResizeObserver(setHH).observe(document.querySelector('header')); setHH();
 addEventListener('scroll', () => document.body.classList.toggle('scrolled', scrollY > 40), { passive:true });

@@ -109,6 +109,8 @@ export default {
    "hobe": "Hõbe"
   },
   "texts": {
+   "arNo": "See telefon AR-vaadet ei toeta. Maja saad vaadata 3D-s.",
+   "view3d": "Vaata 3D-s",
    "tagline": "proovi oma krundil",
    "arButton": "Vaata oma krundil",
    "lock": "Mõõdud lukus · 1:1",
@@ -275,6 +277,8 @@ export default {
    "hobe": "Kuu"
   },
   "texts": {
+   "arNo": "Tämä puhelin ei tue AR-näkymää. Voit katsoa taloa 3D:nä.",
+   "view3d": "Katso 3D:nä",
    "tagline": "kokeile omalla tontillasi",
    "arButton": "Katso omalla tontilla",
    "lock": "Oikea koko · 1:1",
@@ -441,6 +445,8 @@ export default {
    "hobe": "Måne"
   },
   "texts": {
+   "arNo": "Den här telefonen stöder inte AR. Du kan fortfarande se huset i 3D.",
+   "view3d": "Visa i 3D",
    "tagline": "prova på din tomt",
    "arButton": "Se på din tomt",
    "lock": "Verklig storlek · 1:1",
@@ -607,6 +613,8 @@ export default {
    "hobe": "Måne"
   },
   "texts": {
+   "arNo": "Denne telefonen støtter ikke AR. Du kan fortsatt se huset i 3D.",
+   "view3d": "Vis i 3D",
    "tagline": "prøv på din tomt",
    "arButton": "Se huset på din tomt",
    "lock": "Full størrelse · 1:1",
@@ -773,6 +781,8 @@ export default {
    "hobe": "Mond"
   },
   "texts": {
+   "arNo": "Dieses Smartphone unterstützt kein AR. Sie können das Haus aber in 3D ansehen.",
+   "view3d": "In 3D ansehen",
    "tagline": "auf Ihrem Grundstück testen",
    "arButton": "Auf meinem Grundstück ansehen",
    "lock": "Originalgröße · 1:1",

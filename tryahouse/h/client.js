@@ -2,7 +2,7 @@
 // index.html has already fetched the house (window.__H); texts and option names come from the Try a House demo.
 // ?draft=1: the dashboard's "Preview as a buyer" (unpublished choices from this browser).
 import demo from '/demo/client.js';
-import packs from '/h/i18n.js?v=1';   // the buyer's texts in the maker's languages (English = demo/client.js)
+import packs from '/h/i18n.js?v=2';   // the buyer's texts in the maker's languages (English = demo/client.js)
 const H = window.__H;
 const L = H.lang || 'en', P = (L !== 'en' && packs[L]) || {};
 const LIVE = H.status === 'live';

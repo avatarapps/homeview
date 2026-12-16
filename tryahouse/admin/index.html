@@ -26,6 +26,7 @@
   .nav a { display:flex; justify-content:space-between; padding:9px 12px; font-size:14px; color:#C9C5BA; text-decoration:none; }
   .nav a:hover { color:#fff; }
   .nav a.on { background:rgba(238,236,230,.08); color:#fff; box-shadow:inset 2px 0 0 #E59A6E; }
+.hvf { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; } .hvf input, .hvf select { font:inherit; font-size:14px; padding:7px 9px; border:1px solid #C9C5BA; background:#fff; }
   .nav a span { font-family:'IBM Plex Mono', monospace; font-size:11px; color:#E59A6E; }
   main { padding:26px 32px 36px; min-width:0; }
   .top { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:6px; }
@@ -320,6 +321,12 @@ async function showProspects() {
       <div class="kp"><span class="mono">Claimed</span><b>${n(p => p.claimed)}</b><small>moved to their account</small></div>
       <div class="kp"><span class="mono">Plan</span><b>${n(p => p.plan === 'trialing' || p.plan === 'active')}</b><small>trial or paying</small></div>
     </div>
+    <div class="box" style="margin-top:16px"><div class="bh"><h2>Homeview demo → prospect</h2></div>
+      <form id="hvf" class="hvf"><select name="folder">${HV_DEMOS.map(([f, n, e, w]) => `<option value="${f}" data-e="${esc(e)}" data-w="${esc(w)}">${esc(n)}</option>`).join('')}</select>
+        <input name="maker" placeholder="Tootja nimi"><input name="email" type="email" placeholder="Tootja e-post"><input name="website" placeholder="koduleht.ee">
+        <select name="lang">${['et', 'en', 'fi', 'sv', 'no', 'de'].map(l => `<option>${l}</option>`).join('')}</select>
+        <button class="sb" type="button" id="hvload">Näita maju</button></form>
+      <div id="hvlist"></div></div>
     <div class="box" style="margin-top:16px">${P.length ? `<table><tr><th>Maker</th><th>House</th><th>Lang</th><th>Made</th><th>Sent</th><th class="n">Opened</th><th class="n">AR</th><th>Claimed</th><th>Plan</th><th class="n">Days left</th><th></th></tr>
       ${P.map(p => { const pl = PLAN[p.plan]; return `<tr${p.ar && !p.claimed ? ' style="background:#FBF1EA"' : ''}><td><b>${esc(p.maker)}</b><br><small style="color:#6A6E70">${esc(p.website || p.email)}</small></td>
         <td>${esc(p.house)}${p.status !== 'published' && p.status !== 'gone' ? ` <span class="t tr">${esc(ST[p.status] || p.status)}</span>` : ''}${p.status === 'gone' ? ' <span class="t ex">kustutatud</span>' : ''}</td>
@@ -330,6 +337,34 @@ async function showProspects() {
         <td>${pl ? `<span class="t ${pl[0]}">${pl[1]}</span>` : '–'}</td><td class="n">${p.daysLeft == null ? '' : p.daysLeft}</td>
         <td>${p.status !== 'gone' ? `<a class="sb" href="/h/${p.id}?x=1" target="_blank" rel="noopener">Open</a>` : ''} <a class="sb" href="#${p.id}">Job</a></td></tr>`; }).join('')}</table>`
       : '<p class="empty">No prospects yet. The drawings chat makes them (POST /api/tah/prospect).</p>'}</div>`;
+  wireHv();
+}
+// the Estonian makers' Homeview demos (folder, name, e-mail, website); e-mail and website can be changed before importing
+const HV_DEMOS = [['i0k9g95har', 'Soome Maja', '', 'soomemaja.ee'], ['v22afzyw8l', 'Finnlog', '', 'finnlog.ee'], ['05rtgwxie2', 'Timbeco', '', 'timbeco.ee'], ['gj7eiq9bns', 'Palmatin', '', 'palmatin.ee'], ['5mb2z862vf', 'Kodumo', '', 'kodumo.ee']];
+function wireHv() {
+  const f = $('hvf'); if (!f) return;
+  const fill = () => { const o = f.folder.selectedOptions[0]; f.maker.value = o.textContent; f.website.value = o.dataset.w; if (o.dataset.e) f.email.value = o.dataset.e; };
+  f.folder.onchange = fill; fill();
+  $('hvload').onclick = async () => {
+    $('hvlist').innerHTML = '<p class="empty">Laen…</p>';
+    const r = await call('hv-client/' + f.folder.value); if (!r.ok) { $('hvlist').innerHTML = '<p class="empty">Demo ei avane.</p>'; return; }
+    const url = URL.createObjectURL(new Blob([await r.text()], { type: 'text/javascript' }));
+    const C = (await import(url)).default;
+    const rows = C.houses.map(h => { const size = (h.defaults && h.defaults.size) || h.sizes[0].id, z = h.sizes.find(x => x.id === size) || h.sizes[0];
+      const file = `${h.id}${size}_c0_p0_m${h.defaults && h.defaults.muntins === 'jah' ? 1 : 0}`;
+      return { name: h.name, file, area: z.brutto }; });
+    $('hvlist').innerHTML = `<table><tr><th></th><th>Maja</th><th>Fail</th><th class="n">m²</th></tr>${rows.map((x, i) => `<tr><td><input type="checkbox" checked data-i="${i}"></td><td>${esc(x.name)}</td><td><small>${esc(x.file)}</small></td><td class="n">${esc(x.area)}</td></tr>`).join('')}</table>
+      <p><button class="sb" type="button" id="hvgo">Tee prospektimajad</button> <span id="hvmsg"></span></p>`;
+    $('hvgo').onclick = async () => {
+      const pick = [...document.querySelectorAll('#hvlist input[data-i]:checked')].map(i => rows[+i.dataset.i]);
+      if (!f.email.value.trim()) { $('hvmsg').textContent = 'Lisa tootja e-post.'; return; }
+      $('hvgo').disabled = true; $('hvmsg').textContent = 'Teen…';
+      const x = await (await call('import-hv', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ folder: f.folder.value, maker: f.maker.value, email: f.email.value, website: f.website.value, lang: f.lang.value, houses: pick }) })).json();
+      if (!x.ok) { $('hvmsg').textContent = x.message || 'Ei õnnestunud.'; $('hvgo').disabled = false; return; }
+      $('hvmsg').innerHTML = x.houses.map(h => h.id ? `<a href="/h/${h.id}?x=1" target="_blank">${esc(h.name)}</a>${h.usdz ? '' : ' (App Clipi mudelit pole)'}` : `${esc(h.name)}: ${esc(h.error)}`).join(' · ');
+      setTimeout(showProspects, 2500);
+    };
+  };
 }
 addEventListener('hashchange', route);
 route();

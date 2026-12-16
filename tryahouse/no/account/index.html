@@ -284,7 +284,7 @@ const post = (p, body, s) => fetch('/api/tah/' + p, { method: 'POST', headers: {
 
 function signIn(note) {
   document.body.classList.remove('in');
-  $('#solo').innerHTML = `<h1>Husene <em>dine</em></h1><p>${note || 'Vi sender deg en innloggingslenke på e-post. Ikke noe passord.'}</p>
+  $('#solo').innerHTML = `<h1>Husene <em>dine</em></h1><p>${note || 'Vi sender deg en innloggingslenke på e-post. Ingen passord.'}</p>
     <form id="f"><input type="email" name="email" placeholder="navn@firma.no" autocomplete="email" required><button class="btn" type="submit">Send meg en lenke</button></form><p class="msg" id="smsg" role="status"></p>`;
   $('#f').onsubmit = async (e) => {
     e.preventDefault(); const email = e.target.email.value.trim();
@@ -312,7 +312,7 @@ async function copy(t, b) {
 const fixLabel = (h) => /elevation|facade|fassaad|vaade/i.test(h.fix.join(' ')) ? 'Legg til fasadetegninger' : 'Legg til tegninger';
 const live = () => R.houses.filter(h => h.state === 'live');
 const chipOf = (h) => ({ live: 'live', fix: 'fix', preview: 'read', off: '', ended: '', work: '', extra: 'fix' })[h.state] || '';
-const optLabel = (k, v) => (/roof colou?r/i.test(k) ? _('{v} tak') : /front door/i.test(k) ? _('{v} dør') : /garage/i.test(k) ? _('{v} garasjeport') : '{v}').replace('{v}', v);
+const optLabel = (k, v) => (/roof colou?r/i.test(k) ? _('Tak: {v}') : /front door/i.test(k) ? _('{v} dør') : /garage/i.test(k) ? _('{v} garasjeport') : '{v}').replace('{v}', v);
 
 // ---- the frame: sidebar ---------------------------------------------------------------------------------------------------
 const NAV = [['', 'Hus'], ['inquiries', 'Forespørsler'], ['website', 'På nettsiden din'], ['brand', 'Merkevare'], ['billing', 'Pakke og betaling'], ['team', 'Team og konto']];
@@ -327,7 +327,7 @@ function side() {
     <div class="co"><i class="${logo ? 'lg' : ''}" style="${logo ? `background-image:url('${esc(logo)}')` : c.brand && c.brand.colors && c.brand.colors.accent ? `background-color:${esc(c.brand.colors.accent)}` : ''}"></i><div><b>${esc(c.name)}</b><small>${esc(c.domain || R.email)}</small></div></div>
     <nav class="nav">${NAV.map(([k, l]) => `<a href="#${k}" class="${k === cur ? 'on' : ''}">${l}${counts[k] ? `<span>${esc(counts[k])}</span>` : ''}</a>`).join('')}</nav>
     <div class="plan"><span class="mono">Pakken din</span>${p
-      ? `<b>${pl(p.houses, _('{n} hus'), _('{n} hus'))}</b><div class="meter"><i style="width:${Math.min(100, 100 * L / p.houses)}%"></i></div><p>${_('{n} publisert').replace('{n}', L)} · ${p.houses > L ? _('plass til {n} til').replace('{n}', p.houses - L) : _('fullt')} · ${trialDays != null ? pl(trialDays, _('gratis {n} dag til, deretter {price}'), _('gratis {n} dager til, deretter {price}')).replace('{price}', esc(priceOf(p))) : esc(priceOf(p))}${p.status === 'past_due' ? ' · ' + _('betaling forfalt') : ''}</p>`
+      ? `<b>${pl(p.houses, _('{n} hus'), _('{n} hus'))}</b><div class="meter"><i style="width:${Math.min(100, 100 * L / p.houses)}%"></i></div><p>${_('{n} publisert').replace('{n}', L)} · ${p.houses > L ? _('plass til {n} til').replace('{n}', p.houses - L) : _('fullt')} · ${trialDays != null ? pl(trialDays, _('{n} gratisdag igjen, deretter {price}'), _('{n} gratisdager igjen, deretter {price}')).replace('{price}', esc(priceOf(p))) : esc(priceOf(p))}${p.status === 'past_due' ? ' · ' + _('betaling forfalt') : ''}</p>`
       : `<b>Ikke startet</b><p>7 dager gratis på nettsiden din, deretter starter pakken</p><a class="go" href="/no/go/${R.houses[0] ? '?h=' + R.houses[0].id : ''}">Start 7 dager gratis</a>`}</div>`;
 }
 
@@ -337,7 +337,7 @@ function card(h) {
     : ['live', 'preview', 'off'].includes(h.state) ? `<a class="p" href="#options/${h.id}">Rediger valg</a><button type="button" data-copy="${esc(houseLink(h))}">Kopier lenke</button>`
     : h.state === 'ended' ? `<a class="o" href="/no/go/?h=${h.id}">Publiser</a>` : '';
   const meta = h.state === 'fix' ? `<span>${esc(h.fix[0] || 'Legg til tegningene som mangler. Vi tar det derfra.')}</span>`
-    : h.state === 'work' || h.state === 'extra' ? `<span>${h.state === 'extra' && !R.plan ? 'Det gratis huset er ett hus. Start en pakke for å legge til flere.' : 'Vi lager det. Du får en e-post.'}</span>`
+    : h.state === 'work' || h.state === 'extra' ? `<span>${h.state === 'extra' && !R.plan ? 'Du får ett hus gratis. Start en pakke for å legge til flere.' : 'Vi lager det. Du får en e-post.'}</span>`
     : `<span>${pl(h.visitors, _('{n} besøkende'), _('{n} besøkende'))}</span><span>${_('{n} i AR').replace('{n}', nf(h.ar))}</span><span>${pl(h.inquiries, _('{n} forespørsel'), _('{n} forespørsler'))}</span>`;
   return `<div class="h"><a class="img" href="${h.state === 'fix' || h.state === 'work' ? '/h/' + h.id : '#options/' + h.id}" style="${thumb(h) ? `background-image:url(${thumb(h)})` : ''}" data-thumb="${h.id}"><span class="chip ${chipOf(h)}">${esc(h.state === 'preview' && h.days != null ? pl(h.days, _('Forhåndsvisning · {n} dag'), _('Forhåndsvisning · {n} dager')) : labelOf(h))}</span></a>
     <div class="b"><div class="t"><b>${esc(h.house)}</b><small>${h.area ? h.area + ' m²' : ''}</small></div><div class="m">${meta}</div>
@@ -383,7 +383,7 @@ function siteCard() {
     return `<div class="card"><h3>På nettsiden din</h3><p>Én linje på nettsiden din, limt inn én gang. Nye hus og alle endringer dukker opp der av seg selv.</p><div class="row"><a class="p" href="/no/go/${first ? '?h=' + first.id : ''}">Start 7 dager gratis</a></div></div>`;
   }
   const s = R.site.seen;
-  return `<div class="card"><h3>På nettsiden din</h3>${s ? `<div class="ok">Installert på ${esc(s.host)} · sett ${dayWord(s.ts)}</div>` : '<div style="height:8px"></div>'}
+  return `<div class="card"><h3>På nettsiden din</h3>${s ? `<div class="ok">Installert på ${esc(s.host)} · sist sett ${dayWord(s.ts)}</div>` : '<div style="height:8px"></div>'}
     <pre>${esc(R.site.snippet)}</pre>
     <div class="row"><button class="p" type="button" data-copy="${esc(R.site.snippet)}">Kopier koden</button><a href="#website/mail">Send installasjonsveiledning på e-post</a><a href="mailto:hello@tryahouse.com?subject=${encodeURIComponent('Please install Try a House on our website')}&body=${encodeURIComponent('Our website: ' + (R.company.domain || '') + '\nPage where the houses should go: \nAccess (we will send it separately): ')}">Vi installerer · 99 €</a></div>
     <p>Limt inn én gang. Nye hus og alle endringer dukker opp på nettsiden din av seg selv.</p></div>`;
@@ -395,7 +395,7 @@ function pageHome() {
   return `<div class="top"><div><span class="mono">${hello()}</span><h1>${L ? 'Husene dine, <em>publisert.</em>' : 'Husene <em>dine.</em>'}</h1></div>
     <div class="acts">${R.plan && L ? `<button class="btn gh" type="button" data-copy="${esc(R.site.page)}">Copy link to all houses</button>` : ''}<a class="btn ac" href="/no/start/">+ Legg til et hus</a></div></div>
     <div class="stats">
-      <div class="st"><span class="mono">Besøkende · 30 dager</span><b>${nf(st.visitors)}</b><small>${delta(st.visitors, st.prev.visitors) || 'personer åpnet et hus'}</small></div>
+      <div class="st"><span class="mono">Besøkende · 30 dager</span><b>${nf(st.visitors)}</b><small>${delta(st.visitors, st.prev.visitors) || 'personer har åpnet et hus'}</small></div>
       <div class="st"><span class="mono">Hus som er satt sammen</span><b>${nf(st.designed)}</b><small>kjøpere som endret et valg</small></div>
       <div class="st"><span class="mono">Sett på egen tomt</span><b>${nf(st.ar)}</b><small>åpnet i AR på mobilen</small></div>
       <div class="st"><span class="mono">Forespørsler</span><b>${nf(st.inquiries)}</b><small>${st.week ? `<em>${st.week} nye</em> denne uken` : 'sendt til deg på e-post'}</small></div>
@@ -454,7 +454,7 @@ async function pageOptions(id) {
     <div class="acts"><button class="btn gh" type="button" id="pvb" ${h && ok.includes(h) ? '' : 'disabled'}>Forhåndsvis som kjøper</button><button class="btn ac" type="button" id="pub" ${dirty ? '' : 'disabled'}>${dirty ? 'Publiser endringene' : 'Publisert'}</button></div></div>
     ${others.length ? `<div class="cp"><label for="cpy">Kopier innstillinger fra</label><select id="cpy" class="sel"><option value="">Velg et hus…</option>${others.map(x => `<option value="${x.id}">${esc(x.house)}</option>`).join('')}</select></div>` : ''}
     <div class="ed"><div class="pv" style="${h && thumb(h) ? `background-image:url(${thumb(h)})` : ''}" data-thumb="${h ? h.id : ''}"></div>
-    <div><p class="note">Trykk på et valg for å skru det av. Legg til egne farger med en kode. Kjøperen kan også skrive inn hvilken som helst fargekode — skru det av der du ikke kan lage alle farger. Endringene vises på nettsiden når du publiserer.</p>
+    <div><p class="note">Trykk på et valg for å skru det av. Legg til egne farger med en kode. Kjøperen kan også skrive inn en hvilken som helst fargekode — skru det av der du ikke kan lage alle farger. Endringene vises på nettsiden når du publiserer.</p>
     <p class="msg" id="amsg" style="margin:0"></p>
     ${OGROUPS.map(([g, label, custom]) => {
       const lib = LIB[g] || [], own = (D.own[g] || []).map(c => ({ id: 'own-' + c.hex.slice(1).toLowerCase(), name: c.name, hex: c.hex, own: 1 }));
@@ -463,7 +463,7 @@ async function pageOptions(id) {
         ${g === 'garage' ? '<p class="hint2">Vises bare på hus med garasje.</p>' : ''}
         <div class="opts">${list.map(o => `<button type="button" class="op ${'hex' in o && o.hex ? '' : 'nb'} ${off.has(o.id) ? 'off' : ''}" data-o="${esc(o.id)}" aria-pressed="${!off.has(o.id)}">${'hex' in o && o.hex ? `<i style="background:${esc(o.hex)}"></i>` : ''}${esc(name(o))}${o.own ? `<span class="x" data-del="${esc(o.hex)}" title="Remove">×</span>` : ''}</button>`).join('')}${custom ? '<button type="button" class="op add" data-add>+ Legg til farge</button>' : ''}</div>
         ${custom ? `<div class="hex" hidden><input type="color" value="#6B5B4B" aria-label="Farge"><input type="text" value="#6B5B4B" maxlength="7" aria-label="Fargekode"><input type="text" class="n" placeholder="Navn" maxlength="40" aria-label="Fargenavn"><button type="button" data-addok>Legg til</button></div>
-        <div class="any ${any ? '' : 'off'}"><span>Kjøperen kan skrive inn hvilken som helst fargekode</span><span class="ex">#6B5B4B</span><button type="button" class="tog" data-any="${g}">${any ? 'På' : 'Av'} <i class="sw ${any ? '' : 'off'}"></i></button></div>` : ''}</div>`;
+        <div class="any ${any ? '' : 'off'}"><span>Kjøperen kan skrive inn en hvilken som helst fargekode</span><span class="ex">#6B5B4B</span><button type="button" class="tog" data-any="${g}">${any ? 'På' : 'Av'} <i class="sw ${any ? '' : 'off'}"></i></button></div>` : ''}</div>`;
     }).join('')}
     <div class="grp"><div class="hd"><b>Noe vi ikke tilbyr ennå?</b></div>
       <form class="ask" id="ask">
@@ -472,7 +472,7 @@ async function pageOptions(id) {
           <div class="bar3"><label class="att" title="Legg til et bilde" aria-label="Legg til et bilde"><input type="file" name="image" accept="image/*"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/></svg></label>
           <span class="pic" id="pic"></span><button class="btn send" type="submit">Send</button></div></div>
         <input type="hidden" name="house" value="${h ? h.id : ''}"></form>
-      ${R.requests.length ? `<div class="reqs">${R.requests.map(r => `<div>${esc(r.text || '(bilde eller lenke)')}${r.scope === 'house' && r.house ? ` · ${esc(r.house)}` : ''}<small class="${r.status === 'done' ? 'dn' : ''}">${r.status === 'done' ? 'Ferdig' : 'Ønsket — vi svarer innen 2 arbeidsdager'}</small></div>`).join('')}</div>` : ''}
+      ${R.requests.length ? `<div class="reqs">${R.requests.map(r => `<div>${esc(r.text || '(bilde eller lenke)')}${r.scope === 'house' && r.house ? ` · ${esc(r.house)}` : ''}<small class="${r.status === 'done' ? 'dn' : ''}">${r.status === 'done' ? 'Ferdig' : 'Sendt — vi svarer innen 2 arbeidsdager'}</small></div>`).join('')}</div>` : ''}
     </div></div></div>`;
 }
 function wireOptions(id) {
@@ -567,11 +567,11 @@ function pageWebsite() {
   if (!R.plan) return `<div class="top"><div><span class="mono">På nettsiden din</span><h1>Én linje, <em>limt inn én gang.</em></h1></div></div><div class="wide">${siteCard()}</div>`;
   const s = R.site;
   return `<div class="top"><div><span class="mono">På nettsiden din</span><h1>Én linje, <em>limt inn én gang.</em></h1></div></div>
-    <div class="wide"><div class="card"><h3>Koden</h3>${s.seen ? `<div class="ok">Installert på ${esc(s.seen.host)} · sett ${dayWord(s.seen.ts)}</div>` : '<div style="height:8px"></div>'}
+    <div class="wide"><div class="card"><h3>Koden</h3>${s.seen ? `<div class="ok">Installert på ${esc(s.seen.host)} · sist sett ${dayWord(s.seen.ts)}</div>` : '<div style="height:8px"></div>'}
       <pre>${esc(s.snippet)}</pre>
       <div class="row"><button class="p" type="button" data-copy="${esc(s.snippet)}">Kopier koden</button><button type="button" id="mailb">Send installasjonsveiledning på e-post</button><a href="mailto:hello@tryahouse.com?subject=${encodeURIComponent('Please install Try a House on our website')}">Vi installerer · 99 €</a></div>
       <form class="row" id="send" ${location.hash === '#website/mail' ? '' : 'hidden'}><input type="email" name="to" placeholder="E-posten til den som drifter nettsiden" required aria-label="E-post"><button class="p" type="submit">Send</button></form>
-      <ul class="guides"><li><b>WordPress</b> · legg til blokken «Egendefinert HTML», lim inn, Oppdater.</li><li><b>Wix</b> · Add → Embed Code → Embed HTML, lim inn, gjør den fullbredde, Publish.</li><li><b>Squarespace</b> · legg til en Code-blokk, lim inn, Save.</li><li><b>Webflow</b> · legg til Code Embed, lim inn, Publish.</li></ul>
+      <ul class="guides"><li><b>WordPress</b> · legg til blokken «Egendefinert HTML», lim inn, Oppdater.</li><li><b>Wix</b> · Add → Embed Code → Embed HTML, lim inn, sett den til full bredde, Publish.</li><li><b>Squarespace</b> · legg til en Code-blokk, lim inn, Save.</li><li><b>Webflow</b> · legg til Code Embed, lim inn, Publish.</li></ul>
       <div class="row"><button type="button" data-copy="${esc(s.iframe)}">Kopier iframe-versjonen</button></div></div>
     <div class="card"><h3>Lenker</h3><div class="row"><input readonly value="${esc(s.page)}" aria-label="All houses"><button type="button" data-copy="${esc(s.page)}">Kopier</button></div>
       ${s.links.map(l => `<div class="row"><input readonly value="${esc(l.url)}" aria-label="${esc(l.house)}"><button type="button" data-copy="${esc(l.url)}">${esc(l.house)}</button></div>`).join('')}</div>
@@ -640,7 +640,7 @@ function pageTeam() {
       <label class="lrow"><span>Ditt språk</span><select id="mylang" aria-label="Ditt språk">${LANGS.map(l => `<option value="${l}" ${l === (R.mylang || LANG) ? 'selected' : ''}>${LNAME[l]}</option>`).join('')}</select><small>Denne oversikten og e-postene du får.</small></label>
       <div class="lrow"><span>Kjøperne dine</span><div class="lchips" id="blangs">${LANGS.map(l => `<label class="lc"><input type="checkbox" value="${l}" ${(R.langs || []).includes(l) ? 'checked' : ''}> ${LNAME[l]}</label>`).join('')}</div>
         <small>Husene dine snakker disse språkene. Kjøperen får sitt eget hvis det er med, ellers det første.</small>
-        <select id="bdef" aria-label="Førstespråk">${(R.langs || []).map(l => `<option value="${l}">${LNAME[l]}</option>`).join('')}</select></div></div>
+        <select id="bdef" aria-label="Hovedspråk">${(R.langs || []).map(l => `<option value="${l}">${LNAME[l]}</option>`).join('')}</select></div></div>
     <p class="msg" id="amsg"></p>
     ${AS ? '' : `<button class="out" type="button" id="out">Logg ut (${esc(R.email)})</button>`}</div>`;
 }

@@ -90,7 +90,7 @@
     <figure class="fig">
       <picture>
         <source media="(max-width:860px)" srcset="/start/hero-wide.jpg">
-        <img src="/start/hero-desk.jpg" alt="Sume: vasemmalla julkisivupiirustus, oikealla sama talo oikealla tontilla" width="2400" height="1500" fetchpriority="high">
+        <img src="/start/hero-desk.jpg" alt="Sume: vasemmalla julkisivupiirustus, oikealla sama talo todellisella tontilla" width="2400" height="1500" fetchpriority="high">
       </picture>
       <span class="tag t1">PIIRUSTUS</span><span class="tag t2">TONTILLA</span>
     </figure>
@@ -106,11 +106,11 @@
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div>
           <div class="drop" id="drop" role="button" tabindex="0">
-            <b>Pudota piirustukset tähän tai <u>valitse tiedostot</u></b> <small>IFC TAI PDF · ENINTÄÄN 8 TIEDOSTOA<br>PDF: POHJAT, JULKISIVUT JA LEIKKAUS</small>
+            <b>Vedä piirustukset tähän tai <u>valitse tiedostot</u></b> <small>IFC TAI PDF · ENINTÄÄN 8 TIEDOSTOA<br>PDF: POHJAT, JULKISIVUT JA LEIKKAUS</small>
           </div>
           <input id="pick" type="file" accept=".pdf,.ifc,application/pdf" multiple hidden>
           <ul class="files" id="list" style="margin-top:8px"></ul>
-          <label class="orsite"><span class="k">Tai liitä kotisivujesi osoite</span><input type="text" name="fromsite" inputmode="url" autocomplete="url" maxlength="200" placeholder="yrityksesi.fi/talot"><small class="hint">Eikö piirustuksia ole käsillä? Etsimme talon sivuiltasi ja teemme sen sen piirustuksista.</small></label>
+          <label class="orsite"><span class="k">Tai liitä kotisivujesi osoite</span><input type="text" name="fromsite" inputmode="url" autocomplete="url" maxlength="200" placeholder="yrityksesi.fi/talot"><small class="hint">Eikö piirustuksia ole käsillä? Etsimme talon kotisivuiltasi ja teemme sen sieltä löytyvistä piirustuksista.</small></label>
         </div>
         <div class="err" id="err" role="alert"></div>
         <div class="act"><button class="go" id="go" type="submit">Lataa piirustukset</button><span class="when">VALMIS MINUUTEISSA, VIIMEISTÄÄN PARISSA TUNNISSA</span></div>
@@ -126,7 +126,7 @@
 const $ = (id) => document.getElementById(id);
 // the server's reasons, in this page's language
 const ERR = { busy: 'Meillä on tänään paljon taloja työn alla. Kokeile huomenna uudelleen.', email: 'Tarkista sähköpostiosoite.', missing: 'Lisää yrityksen ja talon nimi.',
-  no_files: 'Lisää piirustukset tai kotisivujesi osoite.', too_many: 'Enintään 8 tiedostoa.', type: 'Vain aitoja PDF- tai IFC-tiedostoja.', too_large: 'Tiedostot ovat yhteensä yli 60 Mt.' };
+  no_files: 'Lisää piirustukset tai kotisivujesi osoite.', too_many: 'Enintään 8 tiedostoa.', type: 'Vain kelvollisia PDF- tai IFC-tiedostoja.', too_large: 'Tiedostot ovat yhteensä yli 60 Mt.' };
 const API = '/api/tah';
 const MAX_FILE = 24 * 1024 * 1024, MAX_TOTAL = 60 * 1024 * 1024;
 let files = [];

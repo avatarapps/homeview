@@ -43,13 +43,13 @@
 <header><div class="bar"><a class="logo" href="/fi/">Try <em>a</em> House<span>1:1</span></a></div></header>
 <main>
 <h1>Talosi <em>kotisivuillesi.</em></h1>
-<p class="lead">Jokaisessa paketissa on kaikki ominaisuudet. Liitä kerran – jokainen uusi talo ja muutos näkyy siellä itsestään.</p>
+<p class="lead">Jokaisessa paketissa on kaikki ominaisuudet. Liität koodin kerran – jokainen uusi talo ja muutos näkyy siellä itsestään.</p>
 <div class="per" role="group" aria-label="Laskutusjakso">
   <button type="button" data-per="m" aria-pressed="true">Kuukausittain</button>
   <button type="button" data-per="y" aria-pressed="false">Vuosittain<small>2 kuukautta ilmaiseksi</small></button>
 </div>
 <div class="plans" id="plans"></div>
-<label class="inst"><input type="checkbox" id="install"><span>Asennamme sen puolestasi — 99 € kertamaksu<small>Lisäämme konfiguraattorin kotisivuillesi puolestasi.</small></span></label>
+<label class="inst"><input type="checkbox" id="install"><span>Asennamme sen puolestasi – 99 € kertamaksu<small>Lisäämme konfiguraattorin kotisivuillesi.</small></span></label>
 <p class="msg" id="msg" role="status"></p>
 <p class="more">Yli 50 taloa, useita brändejä tai jotain erityistä? <a href="mailto:hello@tryahouse.com?subject=Try%20a%20House%20%E2%80%93%20custom%20plan">Jutellaan</a>.</p>
 <p class="fine">Ensimmäinen paketti alkaa 7 ilmaisella päivällä · hinnat ilman arvonlisäveroa · peru milloin tahansa · <a href="/fi/terms/">Ehdot</a> · <a href="/fi/refunds/">Palautukset</a></p>
@@ -69,7 +69,7 @@ const money = (n) => new Intl.NumberFormat(LOC, { style: 'currency', currency: '
 function draw() {
   $('#plans').innerHTML = Object.entries(P).map(([n, p]) => `<div class="plan"><span class="n">${n} TALOA</span>
     <span class="p">${money(p[per])}</span><span class="s">${per === 'm' ? 'kuukaudessa' : 'vuodessa'}</span>
-    <button type="button" data-n="${n}">Valitse ${n} taloa</button></div>`).join('');
+    <button type="button" data-n="${n}">Valitse ${n} talon paketti</button></div>`).join('');
 }
 document.querySelectorAll('.per button').forEach(b => b.onclick = () => {
   per = b.dataset.per; document.querySelectorAll('.per button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw();
@@ -77,15 +77,15 @@ document.querySelectorAll('.per button').forEach(b => b.onclick = () => {
 $('#plans').onclick = async (e) => {
   const b = e.target.closest('button[data-n]'); if (!b) return;
   const btns = document.querySelectorAll('.plan button'); btns.forEach(x => x.disabled = true);
-  $('#msg').textContent = 'Avataan suojattu maksu…';
+  $('#msg').textContent = 'Siirrytään suojattuun maksuun…';
   let s = ''; try { s = localStorage.getItem('tah-s') || ''; } catch (err) {}
   try {
     const r = await fetch('/api/tah/checkout', { method: 'POST', headers: { 'content-type': 'application/json', ...(s ? { authorization: 'Bearer ' + s } : {}) },
       body: JSON.stringify({ id: /^[a-z0-9]{8,12}$/.test(house) ? house : undefined, houses: Number(b.dataset.n), period: per, install: $('#install').checked, lang: window.TAH_PAGE_LANG }) });
     const d = await r.json().catch(() => ({}));
     if (d.ok && d.url) { location.href = d.url; return; }
-    $('#msg').textContent = 'Maksun avaaminen epäonnistui. Yritä uudelleen.';
-  } catch (err) { $('#msg').textContent = 'Maksun avaaminen epäonnistui. Tarkista verkkoyhteys.'; }
+    $('#msg').textContent = 'Maksusivun avaaminen epäonnistui. Yritä uudelleen.';
+  } catch (err) { $('#msg').textContent = 'Maksusivun avaaminen epäonnistui. Tarkista verkkoyhteys.'; }
   btns.forEach(x => x.disabled = false);
 };
 draw();

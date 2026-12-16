@@ -93,7 +93,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
       <sc-for list="{{ houses }}" as="h" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{ h.on }}" onClick="{{ h.pick }}" style="{{ h.style }}">{{ h.name }}<span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; margin-left: 6px; opacity: 0.7">{{ h.area }}</span></button></sc-for>
     </div>
     <div style="margin-left: auto; display: flex; align-items: center; gap: 10px; pointer-events: auto">
-      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #44484A; opacity: 1; white-space: nowrap">Dra for å snu · scroll for å zoome</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #44484A; opacity: 1; white-space: nowrap">Dra for å rotere · scroll for å zoome</span>
     </div>
     </div>
     <div style="position: absolute; left: 0; right: 0; bottom: 0; background: rgba(238,236,230,0.94); border-top: 1px solid #C9C5BA; padding: 11px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; backdrop-filter: blur(6px)">
@@ -126,8 +126,8 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
   </div>
   <div style="position: relative; margin: 0 -16px; background: #E3E0D7">
     <dc-import name="Viewer3" house="{{ house }}" facade="{{ facadeHex }}" facade-mat="{{ facadeMat }}" roof="{{ roofHex }}" roof-mat="{{ roofMat }}" bg="#E3E0D7" height="clamp(300px, 52vh, 440px)" reset-key="{{ resetKey }}" on-snap="{{ onHeroSnap }}" on-touch="{{ onTouch }}" hint-size="100%,380px"></dc-import>
-    <span style="position: absolute; left: 12px; top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #44484A; opacity: 1">Dra for å snu · knip for å zoome</span>
-    <a href="{{ arLink }}" target="_blank" rel="noopener" class="g2-b" style="position: absolute; right: 12px; bottom: 12px; background: #A5532E; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 500; padding: 12px 14px">Se på min tomt · AR</a>
+    <span style="position: absolute; left: 12px; top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #44484A; opacity: 1">Dra for å rotere · knip for å zoome</span>
+    <a href="{{ arLink }}" target="_blank" rel="noopener" class="g2-b" style="position: absolute; right: 12px; bottom: 12px; background: #A5532E; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 500; padding: 12px 14px">Se det på min tomt · AR</a>
   </div>
   <div style="display: flex; flex-direction: column; gap: 12px; padding: 14px 0 4px; border-bottom: 1px solid #C9C5BA">
     <div style="display: flex; flex-direction: column; gap: 8px">
@@ -151,7 +151,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
 <section style="max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 2.4vw, 32px)">
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); border-top: 1px solid #1B1D1C; border-bottom: 1px solid #1B1D1C">
     <div style="padding: clamp(14px, 2vw, 24px) 18px clamp(14px, 2vw, 24px) 0; border-right: 1px solid #C9C5BA"><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(48px, 6vw, 96px); line-height: 0.9"><em>Minutter</em></p><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: #44484A">Fra tegningene dine til et ferdig hus.</p></div>
-    <div style="padding: clamp(14px, 2vw, 24px) 18px; border-right: 1px solid #C9C5BA"><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(48px, 6vw, 96px); line-height: 0.9">1:1</p><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: #44484A">Hvert mål fra tegningene dine.</p></div>
+    <div style="padding: clamp(14px, 2vw, 24px) 18px; border-right: 1px solid #C9C5BA"><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(48px, 6vw, 96px); line-height: 0.9">1:1</p><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: #44484A">Alle mål er hentet fra tegningene dine.</p></div>
     <div style="padding: clamp(14px, 2vw, 24px) 18px; border-right: 1px solid #C9C5BA"><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(48px, 6vw, 96px); line-height: 0.9">0 <em>apper</em></p><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: #44484A">AR åpnes fra en lenke, på iPhone og Android.</p></div>
     <div style="padding: clamp(14px, 2vw, 24px) 0 clamp(14px, 2vw, 24px) 18px"><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(48px, 6vw, 96px); line-height: 0.9; color: #A5532E">0 €</p><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: #44484A">Etableringsgebyr. En månedspris, ingenting på forskudd.</p></div>
   </div>
@@ -167,7 +167,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
       <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}">
         <div style="display: flex; gap: 14px; align-items: center; margin-top: 8px">
           <div style="flex: 0 0 84px; background: #FFFFFF; padding: 5px"><dc-import name="Qr" text="{{ arLink }}" color="#1F2A24" bg="#FFFFFF" hint-size="74px,74px"></dc-import></div>
-          <span style="font-size: 14px; line-height: 1.4; color: #CFD6CF">Prøv på ekte: skann, og pek telefonen mot bakken.</span>
+          <span style="font-size: 14px; line-height: 1.4; color: #CFD6CF">Prøv på ekte: skann og pek telefonen mot bakken.</span>
         </div>
       </sc-if>
       <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
@@ -176,7 +176,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     </div>
     <figure style="flex: 2.4 1 560px; min-width: 0; margin: 0">
       <dc-import name="ArPlot3" house="{{ house }}" facade="{{ facadeHex }}" facade-mat="{{ facadeMat }}" roof="{{ roofHex }}" roof-mat="{{ roofMat }}" label="{{ houseFull }}" phone-w="{{ phoneW }}" on-snap="{{ onArSnap }}" on-photo="{{ onPhoto }}" hint-size="100%,640px"></dc-import>
-      <figcaption style="margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #B9C2BA">Fig. 2 — {{ houseFull }} på en tom tomt, sett gjennom kjøperens telefon.</figcaption>
+      <figcaption style="margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #B9C2BA">Fig. 2 — {{ houseFull }} på en ubebygd tomt, sett gjennom kjøperens telefon.</figcaption>
     </figure>
   </div>
 </section>
@@ -186,7 +186,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em">III. — FRA TEGNINGER</span>
     <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(38px, 4vw, 60px); line-height: 0.98">Fra tegninger <em>til full størrelse.</em></h2>
     <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #44484A">Last opp tegningene du allerede sender til kunder. Det samme huset blir en modell, så en konfigurator, et hus på en ekte tomt og til slutt en forespørsel.</p>
-    <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; color: #55595A">PLANER · FASADER · SNITT<br>IFC ELLER PDF<br>VIST MED SUME 162 M²</p>
+    <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; color: #55595A">PLANER · FASADER · SNITT<br>IFC ELLER PDF<br>EKSEMPEL: SUME 162 M²</p>
   </div>
   <div style="flex: 2.6 1 560px; min-width: 0">
     <dc-import name="Morph2" ink="#1B1D1C" muted="#6A6E70" accent="#A5532E" mono="'IBM Plex Mono', monospace" hint-size="100%,720px"></dc-import>
@@ -266,7 +266,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
                 </sc-if>
                 <sc-if value="{{ p.isMon }}" hint-placeholder-val="{{ false }}">
                   <div style="width: 100%; max-width: 620px; background: #FFFFFF; color: #1B1D1C; box-shadow: 0 24px 60px rgba(27,29,28,0.16); font-size: 13px">
-                    <div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 18px; border-bottom: 1px solid #E5E2DA"><span><strong style="font-weight: 600">Ny forespørsel · {{ houseFull }}</strong> <span style="color: #6A6E70">· fra nettsiden din</span></span><span style="font-family: 'IBM Plex Mono', monospace; color: #6A6E70">man. 08:30</span></div>
+                    <div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 18px; border-bottom: 1px solid #E5E2DA"><span><strong style="font-weight: 600">Ny forespørsel · {{ houseFull }}</strong> <span style="color: #6A6E70">· fra nettsiden din</span></span><span style="font-family: 'IBM Plex Mono', monospace; color: #6A6E70">man. 08.30</span></div>
                     <div style="display: flex; gap: 18px; padding: 14px 18px">
                       <div style="flex: 0 0 42%; display: flex; flex-direction: column; gap: 8px">
                         <div style="aspect-ratio: 4 / 3; background: #E3E0D7; overflow: hidden"><img src="{{ heroImg }}" alt="{{ houseFull }}, kjøperens valg" style="width: 100%; height: 100%; object-fit: cover"></div>
@@ -289,7 +289,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
                         <span style="color: #6A6E70">Tak</span><span>{{ roofName }}, {{ roofMatName }}</span>
                         <span style="color: #6A6E70">Tomt</span><span>Espoo, Finland · 1 640 m²</span>
                         <span style="color: #6A6E70">Leveransenivå</span><span>Tett hus</span>
-                        <span style="color: #6A6E70">Tidspunkt</span><span>Bygge våren 2027</span>
+                        <span style="color: #6A6E70">Tidspunkt</span><span>Bygger våren 2027</span>
                         <span style="color: #6A6E70">Kjøper</span><span>Emma Virtanen<br>emma.virtanen@example.com<br>+358 40 555 0100</span>
                         <span style="color: #6A6E70">Lagret</span><a href="{{ arLink }}" target="_blank" rel="noopener" class="g2-l" style="color: #A5532E; word-break: break-all">tryahouse.com/c/{{ code }}</a>
                       </div>
@@ -337,7 +337,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     <div style="flex: 1 1 280px; min-width: 0; padding: clamp(20px, 3vw, 36px); display: flex; flex-direction: column; gap: 12px">
       <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em">V. — KOM I GANG · INGEN REGISTRERING</span>
       <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(32px, 3vw, 44px); line-height: 1">Prøv en demo.</h2>
-      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #44484A; max-width: 360px">Fire eksempelhus. Snu dem, endre dem og sett ett på din egen tomt.</p>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #44484A; max-width: 360px">Fire eksempelhus. Roter dem, endre dem og sett ett på din egen tomt.</p>
       <a href="#g2-demo" class="g2-l" style="font-size: 15px; align-self: flex-start; margin-top: auto">Tilbake til demoen ↑</a>
     </div>
     <div style="flex: 2 1 460px; min-width: 0; background: #A5532E; color: #FFFFFF; padding: clamp(20px, 3vw, 36px); display: flex; flex-wrap: wrap; gap: 20px 36px">
@@ -367,9 +367,9 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     <div style="flex: 1 1 200px; padding: 18px 20px; border-left: 1px solid #C9C5BA"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #1B1D1C">5 HUS</span><span style="display: block; font-family: 'Instrument Serif', serif; font-size: clamp(36px, 3.4vw, 52px); line-height: 1; margin: 8px 0 6px">149 €</span><span style="display: block; font-size: 13px; line-height: 1.45; color: #55595A">per måned</span></div>
     <div style="flex: 1 1 200px; padding: 18px 20px; border-left: 1px solid #C9C5BA"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #1B1D1C">15 HUS</span><span style="display: block; font-family: 'Instrument Serif', serif; font-size: clamp(36px, 3.4vw, 52px); line-height: 1; margin: 8px 0 6px">299 €</span><span style="display: block; font-size: 13px; line-height: 1.45; color: #55595A">per måned</span></div>
     <div style="flex: 1 1 200px; padding: 18px 20px; border-left: 1px solid #C9C5BA"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #1B1D1C">50 HUS</span><span style="display: block; font-family: 'Instrument Serif', serif; font-size: clamp(36px, 3.4vw, 52px); line-height: 1; margin: 8px 0 6px">590 €</span><span style="display: block; font-size: 13px; line-height: 1.45; color: #55595A">per måned</span></div>
-    <div style="flex: 1 1 200px; padding: 18px 0 18px 20px; border-left: 1px solid #C9C5BA"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #1B1D1C">SKREDDERSYDD</span><span style="display: block; font-family: 'Instrument Serif', serif; font-size: clamp(36px, 3.4vw, 52px); line-height: 1; margin: 8px 0 6px"><a href="mailto:hello@tryahouse.com" class="g2-l" style="color: #1B1D1C"><em>La oss snakke</em></a></span><span style="display: block; font-size: 13px; line-height: 1.45; color: #55595A">Flere hus, flere merkevarer, egne valgtyper, integrasjoner – eller vi setter opp alt for deg.</span></div>
+    <div style="flex: 1 1 200px; padding: 18px 0 18px 20px; border-left: 1px solid #C9C5BA"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #1B1D1C">SKREDDERSYDD</span><span style="display: block; font-family: 'Instrument Serif', serif; font-size: clamp(36px, 3.4vw, 52px); line-height: 1; margin: 8px 0 6px"><a href="mailto:hello@tryahouse.com" class="g2-l" style="color: #1B1D1C"><em>Snakk med oss</em></a></span><span style="display: block; font-size: 13px; line-height: 1.45; color: #55595A">Flere hus, flere merkevarer, egne valgtyper, integrasjoner – eller vi setter opp alt for deg.</span></div>
   </div>
-  <p style="margin: 12px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; letter-spacing: 0.02em; color: #44484A">Alle pakker har alle funksjoner. Ingen etableringsgebyr · hus fra tegningene dine · alle dine farger og materialer · AR · ubegrensede oppdateringer · 2 måneder gratis ved årlig betaling · avslutt når du vil · priser eks. mva.</p>
+  <p style="margin: 12px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; letter-spacing: 0.02em; color: #44484A">Alle pakker har alle funksjoner. Ingen etableringsgebyr · hus fra tegningene dine · alle fargene og materialene dine · AR · ubegrensede oppdateringer · 2 måneder gratis ved årlig betaling · avslutt når du vil · priser eks. mva.</p>
 </section>
 
 <section id="g2-faq" style="max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 2.4vw, 32px) clamp(32px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 20px clamp(28px, 4vw, 64px)">
@@ -441,11 +441,11 @@ class Component extends DCLogic {
     const hi = H.findIndex(h => h[0] === s.house), h = H[hi];
     const state = hi + '0' + M[s.mat][1] + F[s.facade][2] + (s.roofMat === 'metaltile' ? '2' : '1') + R[s.roof][2] + h[6];
     const link = 'https://tryahouse.com/demo/' + LQ + '#h' + state;
-    const roofMatName = s.roofMat === 'metaltile' ? 'takstenprofil' : 'falset tak';
+    const roofMatName = s.roofMat === 'metaltile' ? 'takstensprofil' : 'falset tak';
     const sw = (on, hex, size) => 'width: ' + size + 'px; height: ' + size + 'px; padding: 0; cursor: pointer; background: ' + hex + '; border: 1px solid rgba(27,29,28,0.28); outline: ' + (on ? '1.5px solid #1B1D1C' : '1.5px solid transparent') + '; outline-offset: ' + (on ? 3 : 0) + 'px';
     const P = [
       { day: 'TIRSDAG', dayShort: 'TIR', time: '21:40', line: 'Hun sitter i sofaen og designer sitt fremtidige hjem.', text: 'Kontoret ditt stengte for flere timer siden. Hun prøver alle fasader og tak du tilbyr, i sitt eget tempo.', gains: ['Kjøperne prøver alle valg selv', 'Færre bestillinger av enkeltvisualiseringer'], bg: '#18211D', fg: '#ECEAE2', rule: 'rgba(236,234,226,0.25)' },
-      { day: 'LØRDAG', dayShort: 'LØR', time: '10:15', line: 'Hun står på sin egen tomt og ser utover den.', text: 'Det samme huset, åpnet fra en lenke på telefonen hennes, i full størrelse. Hun tar bilder til senere.', gains: ['Full størrelse, på kjøperens tomt', 'Ingen app å installere'], bg: '#F3F0E8', fg: '#1B1D1C', rule: '#C9C5BA' },
+      { day: 'LØRDAG', dayShort: 'LØR', time: '10:15', line: 'Hun står på sin egen tomt og ser ut over den.', text: 'Det samme huset, åpnet fra en lenke på telefonen hennes, i full størrelse. Hun tar bilder til senere.', gains: ['Full størrelse, på kjøperens tomt', 'Ingen app å installere'], bg: '#F3F0E8', fg: '#1B1D1C', rule: '#C9C5BA' },
       { day: 'MANDAG', dayShort: 'MAN', time: '08:30', line: 'Den ligger i innboksen din.', text: 'En detaljert forespørsel: valgene hennes, tomten hennes, bildene hennes og hvordan du når henne. Teamet ditt fortsetter der hun slapp.', gains: ['Forespørsler med valg, bilder og kontaktinfo', 'Visninger per hus i oversikten din', 'På nettsiden din, under din merkevare, på hennes språk'], bg: '#E2E7E9', fg: '#1B1D1C', rule: '#B9C2C6' },
     ];
     const pl = P[s.plate];
@@ -454,7 +454,7 @@ class Component extends DCLogic {
       ['Hvilke tegninger trenger dere?', 'Plantegninger, fasader og et snitt – tegningene du allerede sender til kunder. IFC eller PDF.'],
       ['Hvor raskt går det?', 'Vanligvis i løpet av noen minutter, maks noen timer. Vi sender deg lenken på e-post.'],
       ['Kan kjøperen bare velge det jeg selger?', 'Ja. Du velger kledning, farger og tak for hvert hus.'],
-      ['Hvordan kommer det inn på nettsiden min?', 'Med én kodelinje. Det kjører under din merkevare, på dine språk, og sender forespørsler til salgs-e-posten deres.'],
+      ['Hvordan kommer det inn på nettsiden min?', 'Med én kodelinje. Det kjører under din merkevare, på dine språk, og sender forespørsler til salgs-e-posten din.'],
       ['Hva regnes som et hus?', 'Et hus som er publisert på nettsiden din. Oppdater det så ofte du vil, og bytt ett hus mot et annet når som helst.'],
       ['Hvordan fungerer den gratis prøveperioden?', 'Last opp tegningene dine, så lager vi huset ditt gratis. Når det er klart, ser du det i 3D og på din egen tomt. For å legge det ut på nettsiden og dele det med kjøpere velger du en pakke og legger inn et kort: de første 7 dagene er gratis, og pakken starter etter det. Avslutt før, så betaler du ingenting.'],
       ['Hva skjer etter det gratis huset?', 'Velg en pakke for å få husene dine ut på nettsiden: 149 € i måneden for opptil 5 hus. Ingen etableringsgebyr.'],

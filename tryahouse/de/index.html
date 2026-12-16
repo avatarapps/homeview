@@ -80,7 +80,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     </div>
     <div style="margin-top: clamp(24px, 4vh, 56px); display: grid; gap: 10px; justify-items: start">
       <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: #1B1D1C">IHRE OPTIONEN, NICHT UNSERE</span>
-      <span style="font-size: 16px; line-height: 1.4; color: #44484A">Zeigen Sie, was Sie verkaufen. Blenden Sie aus, was nicht.</span>
+      <span style="font-size: 16px; line-height: 1.4; color: #44484A">Zeigen Sie, was Sie verkaufen. Blenden Sie den Rest aus.</span>
       <a href="{{ demoLink }}" class="g2-l" style="font-size: 15px">Alle Optionen →</a>
     </div>
   </div>
@@ -93,7 +93,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
       <sc-for list="{{ houses }}" as="h" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{ h.on }}" onClick="{{ h.pick }}" style="{{ h.style }}">{{ h.name }}<span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; margin-left: 6px; opacity: 0.7">{{ h.area }}</span></button></sc-for>
     </div>
     <div style="margin-left: auto; display: flex; align-items: center; gap: 10px; pointer-events: auto">
-      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #44484A; opacity: 1; white-space: nowrap">Ziehen zum Drehen · scrollen zum Zoomen</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #44484A; opacity: 1; white-space: nowrap">Ziehen zum Drehen · Scrollen zum Zoomen</span>
     </div>
     </div>
     <div style="position: absolute; left: 0; right: 0; bottom: 0; background: rgba(238,236,230,0.94); border-top: 1px solid #C9C5BA; padding: 11px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; backdrop-filter: blur(6px)">
@@ -126,7 +126,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
   </div>
   <div style="position: relative; margin: 0 -16px; background: #E3E0D7">
     <dc-import name="Viewer3" house="{{ house }}" facade="{{ facadeHex }}" facade-mat="{{ facadeMat }}" roof="{{ roofHex }}" roof-mat="{{ roofMat }}" bg="#E3E0D7" height="clamp(300px, 52vh, 440px)" reset-key="{{ resetKey }}" on-snap="{{ onHeroSnap }}" on-touch="{{ onTouch }}" hint-size="100%,380px"></dc-import>
-    <span style="position: absolute; left: 12px; top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #44484A; opacity: 1">Ziehen zum Drehen · mit zwei Fingern zoomen</span>
+    <span style="position: absolute; left: 12px; top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #44484A; opacity: 1">Ziehen zum Drehen · Zoomen mit zwei Fingern</span>
     <a href="{{ arLink }}" target="_blank" rel="noopener" class="g2-b" style="position: absolute; right: 12px; bottom: 12px; background: #A5532E; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 500; padding: 12px 14px">Auf meinem Grundstück ansehen · AR</a>
   </div>
   <div style="display: flex; flex-direction: column; gap: 12px; padding: 14px 0 4px; border-bottom: 1px solid #C9C5BA">
@@ -143,7 +143,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
       <div style="display: flex; gap: 12px"><sc-for list="{{ roofs }}" as="c" hint-placeholder-count="5"><button type="button" aria-label="{{ c.name }}" onClick="{{ c.pick }}" style="{{ c.mStyle }}"></button></sc-for></div>
     </div>
   </div>
-  <p style="margin: 10px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.6; color: #44484A">Ihre Optionen, nicht unsere: Zeigen Sie, was Sie verkaufen, blenden Sie aus, was nicht. <a href="{{ demoLink }}" class="g2-l" style="font-family: 'Inter Tight', sans-serif; font-size: 14px; color: #1B1D1C; white-space: nowrap">Alle Optionen →</a></p>
+  <p style="margin: 10px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.6; color: #44484A">Ihre Optionen, nicht unsere: Zeigen Sie, was Sie verkaufen, blenden Sie den Rest aus. <a href="{{ demoLink }}" class="g2-l" style="font-family: 'Inter Tight', sans-serif; font-size: 14px; color: #1B1D1C; white-space: nowrap">Alle Optionen →</a></p>
   <button type="button" class="g2-b" onClick="{{ openTrial }}" style="margin-top: 14px; font: inherit; font-size: 15px; font-weight: 500; background: #1B1D1C; color: #EEECE6; border: 0; padding: 13px 18px; cursor: pointer">Ein Haus kostenlos testen</button>
 </section>
 </sc-if>
@@ -153,7 +153,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     <div style="padding: clamp(14px, 2vw, 24px) 18px clamp(14px, 2vw, 24px) 0; border-right: 1px solid #C9C5BA"><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(48px, 6vw, 96px); line-height: 0.9"><em>Minuten</em></p><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: #44484A">Von Ihren Plänen zum fertigen Haus.</p></div>
     <div style="padding: clamp(14px, 2vw, 24px) 18px; border-right: 1px solid #C9C5BA"><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(48px, 6vw, 96px); line-height: 0.9">1:1</p><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: #44484A">Jedes Maß stammt aus Ihren Plänen.</p></div>
     <div style="padding: clamp(14px, 2vw, 24px) 18px; border-right: 1px solid #C9C5BA"><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(48px, 6vw, 96px); line-height: 0.9">0 <em>Apps</em></p><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: #44484A">AR öffnet sich per Link, auf iPhone und Android.</p></div>
-    <div style="padding: clamp(14px, 2vw, 24px) 0 clamp(14px, 2vw, 24px) 18px"><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(48px, 6vw, 96px); line-height: 0.9; color: #A5532E">0 €</p><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: #44484A">Einrichtungsgebühr. Ein Monatspaket, nichts im Voraus.</p></div>
+    <div style="padding: clamp(14px, 2vw, 24px) 0 clamp(14px, 2vw, 24px) 18px"><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(48px, 6vw, 96px); line-height: 0.9; color: #A5532E">0 €</p><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: #44484A">Einrichtungsgebühr. Nur das Monatspaket, keine Vorabkosten.</p></div>
   </div>
 </section>
 
@@ -162,7 +162,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     <div style="flex: 1 1 280px; min-width: 0; max-width: 380px; display: flex; flex-direction: column; gap: 16px">
       <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #B9C2BA">II. — DAS GRUNDSTÜCK</span>
       <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 4.4vw, 68px); line-height: 0.96">Auf dem Grundstück. <em>In Originalgröße.</em></h2>
-      <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #CFD6CF">Auf dem eigenen Grundstück sehen Käufer genau das Haus, das sie zusammengestellt haben: {{ houseFull }} in {{ facadeLower }}. Sie gehen darum herum, machen Fotos und schicken sie Ihnen.</p>
+      <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #CFD6CF">Auf dem eigenen Grundstück sehen Käufer genau das Haus, das sie zusammengestellt haben: {{ houseFull }} in {{ facadeLower }}. Sie gehen ums Haus herum, machen Fotos und schicken sie Ihnen.</p>
       <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: #B9C2BA">ÖFFNET PER LINK · IPHONE APP CLIP · ANDROID WEBXR</p>
       <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}">
         <div style="display: flex; gap: 14px; align-items: center; margin-top: 8px">
@@ -176,7 +176,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     </div>
     <figure style="flex: 2.4 1 560px; min-width: 0; margin: 0">
       <dc-import name="ArPlot3" house="{{ house }}" facade="{{ facadeHex }}" facade-mat="{{ facadeMat }}" roof="{{ roofHex }}" roof-mat="{{ roofMat }}" label="{{ houseFull }}" phone-w="{{ phoneW }}" on-snap="{{ onArSnap }}" on-photo="{{ onPhoto }}" hint-size="100%,640px"></dc-import>
-      <figcaption style="margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #B9C2BA">Abb. 2 — {{ houseFull }} auf einem leeren Grundstück, durch das Handy des Käufers gesehen.</figcaption>
+      <figcaption style="margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #B9C2BA">Abb. 2 – {{ houseFull }} auf einem leeren Grundstück, gesehen mit dem Handy des Käufers.</figcaption>
     </figure>
   </div>
 </section>
@@ -184,9 +184,9 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
 <section id="g2-drawings" style="max-width: 1440px; margin: 0 auto; padding: clamp(36px, 5vw, 72px) clamp(16px, 2.4vw, 32px); display: flex; flex-wrap: wrap; gap: 24px clamp(28px, 4vw, 64px); border-bottom: 1px solid #1B1D1C">
   <div style="flex: 1 1 260px; min-width: 0; max-width: 340px; display: flex; flex-direction: column; gap: 14px">
     <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em">III. — AUS IHREN PLÄNEN</span>
-    <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(38px, 4vw, 60px); line-height: 0.98">Aus Plänen <em>in Originalgröße.</em></h2>
-    <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #44484A">Laden Sie die Pläne hoch, die Sie ohnehin an Kunden schicken. Aus demselben Haus wird ein Modell, dann ein Konfigurator, ein Haus auf einem echten Grundstück und schließlich eine Anfrage.</p>
-    <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; color: #55595A">GRUNDRISSE · ANSICHTEN · SCHNITT<br>IFC ODER PDF<br>GEZEIGT MIT SUME 162 M²</p>
+    <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(38px, 4vw, 60px); line-height: 0.98">Aus Ihren Plänen. <em>In Originalgröße.</em></h2>
+    <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #44484A">Laden Sie die Pläne hoch, die Sie ohnehin an Kunden schicken. Dasselbe Haus wird zum Modell, dann zum Konfigurator, zum Haus auf einem echten Grundstück und schließlich zur Anfrage.</p>
+    <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; color: #55595A">GRUNDRISSE · ANSICHTEN · SCHNITT<br>IFC ODER PDF<br>BEISPIEL: SUME, 162 M²</p>
   </div>
   <div style="flex: 2.6 1 560px; min-width: 0">
     <dc-import name="Morph2" ink="#1B1D1C" muted="#6A6E70" accent="#A5532E" mono="'IBM Plex Mono', monospace" hint-size="100%,720px"></dc-import>
@@ -352,7 +352,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
       </div>
       <dl style="flex: 1 1 240px; min-width: 0; margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 9px 16px; align-content: start; font-size: 14px; line-height: 1.4; border-top: 1px solid rgba(255,255,255,0.35); padding-top: 14px">
         <dt style="color: #F6DCCD">Kosten</dt><dd style="margin: 0">Ihr erstes Haus erstellen wir kostenlos. Ohne Verkaufsgespräch.</dd>
-        <dt style="color: #F6DCCD">Sie</dt><dd style="margin: 0">Laden Pläne hoch, wählen Materialien und Farben.</dd>
+        <dt style="color: #F6DCCD">Sie</dt><dd style="margin: 0">Laden Sie Pläne hoch und wählen Sie Materialien und Farben.</dd>
         <dt style="color: #F6DCCD">Sie erhalten</dt><dd style="margin: 0">Ihr Haus in 3D und in AR.</dd>
         <dt style="color: #F6DCCD">7 Tage</dt><dd style="margin: 0">Kostenlos auf Ihrer Website, mit echten Käufern. Beim Start hinterlegen Sie eine Karte; kündigen Sie vorher, zahlen Sie nichts.</dd>
         <dt style="color: #F6DCCD">Veröffentlichen</dt><dd style="margin: 0">Auf Ihrer Website, mit einem Paket.</dd>
@@ -367,7 +367,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     <div style="flex: 1 1 200px; padding: 18px 20px; border-left: 1px solid #C9C5BA"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #1B1D1C">5 HÄUSER</span><span style="display: block; font-family: 'Instrument Serif', serif; font-size: clamp(36px, 3.4vw, 52px); line-height: 1; margin: 8px 0 6px">149 €</span><span style="display: block; font-size: 13px; line-height: 1.45; color: #55595A">pro Monat</span></div>
     <div style="flex: 1 1 200px; padding: 18px 20px; border-left: 1px solid #C9C5BA"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #1B1D1C">15 HÄUSER</span><span style="display: block; font-family: 'Instrument Serif', serif; font-size: clamp(36px, 3.4vw, 52px); line-height: 1; margin: 8px 0 6px">299 €</span><span style="display: block; font-size: 13px; line-height: 1.45; color: #55595A">pro Monat</span></div>
     <div style="flex: 1 1 200px; padding: 18px 20px; border-left: 1px solid #C9C5BA"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #1B1D1C">50 HÄUSER</span><span style="display: block; font-family: 'Instrument Serif', serif; font-size: clamp(36px, 3.4vw, 52px); line-height: 1; margin: 8px 0 6px">590 €</span><span style="display: block; font-size: 13px; line-height: 1.45; color: #55595A">pro Monat</span></div>
-    <div style="flex: 1 1 200px; padding: 18px 0 18px 20px; border-left: 1px solid #C9C5BA"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #1B1D1C">INDIVIDUELL</span><span style="display: block; font-family: 'Instrument Serif', serif; font-size: clamp(36px, 3.4vw, 52px); line-height: 1; margin: 8px 0 6px"><a href="mailto:hello@tryahouse.com" class="g2-l" style="color: #1B1D1C"><em>Sprechen wir</em></a></span><span style="display: block; font-size: 13px; line-height: 1.45; color: #55595A">Mehr Häuser, mehrere Marken, eigene Optionstypen, Integrationen – oder wir richten alles für Sie ein.</span></div>
+    <div style="flex: 1 1 200px; padding: 18px 0 18px 20px; border-left: 1px solid #C9C5BA"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #1B1D1C">INDIVIDUELL</span><span style="display: block; font-family: 'Instrument Serif', serif; font-size: clamp(36px, 3.4vw, 52px); line-height: 1; margin: 8px 0 6px"><a href="mailto:hello@tryahouse.com" class="g2-l" style="color: #1B1D1C"><em>Sprechen Sie uns an</em></a></span><span style="display: block; font-size: 13px; line-height: 1.45; color: #55595A">Mehr Häuser, mehrere Marken, eigene Optionstypen, Integrationen – oder wir richten alles für Sie ein.</span></div>
   </div>
   <p style="margin: 12px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; letter-spacing: 0.02em; color: #44484A">Jedes Paket enthält alle Funktionen. Keine Einrichtungsgebühr · Häuser aus Ihren Plänen · alle Ihre Farben und Materialien · AR · unbegrenzte Updates · 2 Monate gratis bei jährlicher Zahlung · jederzeit kündbar · Preise zzgl. MwSt.</p>
 </section>
@@ -376,7 +376,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
   <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 10px">
     <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em">VII. — FRAGEN</span>
     <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(34px, 3.4vw, 52px); line-height: 1">Häufig <em>gefragt.</em></h2>
-    <p style="margin: 4px 0 0; font-size: 14px; color: #44484A">Noch etwas? <a href="mailto:hello@tryahouse.com" class="g2-l">hello@tryahouse.com</a></p>
+    <p style="margin: 4px 0 0; font-size: 14px; color: #44484A">Noch Fragen? <a href="mailto:hello@tryahouse.com" class="g2-l">hello@tryahouse.com</a></p>
   </div>
   <div style="flex: 3 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); column-gap: 40px; border-top: 1px solid #1B1D1C">
     <sc-for list="{{ faq }}" as="q" hint-placeholder-count="6">
@@ -432,7 +432,7 @@ class Component extends DCLogic {
     const s = this.state, mob = s.w < 760;
     const L = window.TAH_PAGE_LANG || 'en', LQ = L === 'en' ? '' : '?lang=' + L, lc = (t) => L === 'de' ? t : t.toLowerCase();
     const H = [['sume', 'Sume', '162 m²', 'wood', 'boards_v', 'black', '41220000'], ['kuma', 'Kuma', '144 m²', 'slate', 'boards_v', 'graphite', '41220000'], ['sade', 'Nebel', '118 m²', 'ochre', 'boards_v', 'black', '01400000'], ['hobe', 'Mond', '222 m²', 'snow', 'boards_h', 'silver', '40001000']];
-    const F = { wood: ['Naturholz', '#CC9A5E', 'b'], storm: ['Sturmblau', '#2C3243', '0'], ochre: ['Ochsenblutrot', '#7A2E22', '9'], forest: ['Waldgrün', '#3D4A3E', '3'], slate: ['Schiefergrau', '#5E6B78', '4'], snow: ['Schneeweiß', '#F2F0EA', '8'] };
+    const F = { wood: ['Naturholz', '#CC9A5E', 'b'], storm: ['Sturmblau', '#2C3243', '0'], ochre: ['Schwedenrot', '#7A2E22', '9'], forest: ['Waldgrün', '#3D4A3E', '3'], slate: ['Schiefergrau', '#5E6B78', '4'], snow: ['Schneeweiß', '#F2F0EA', '8'] };
     const M = { boards_v: ['Vertikale Schalung', '0', 'Vertikal'], boards_h: ['Horizontale Schalung', '1', 'Horizontal'], plaster: ['Putz', '2', 'Putz'], logs: ['Blockbohlen', '3', 'Blockbohlen'] };
     const R = { black: ['Schwarz', '#1C1D1F', '1'], graphite: ['Graphit', '#2E3136', '2'], silver: ['Silber', '#A7AAAD', '5'], red: ['Rot', '#8E3B2A', '7'], green: ['Grün', '#2F3D33', '9'] };
     const AR = { sume: [0, 0], kuma: [0, 0], sade: [0, 0], hobe: [0, 0] };
@@ -444,9 +444,9 @@ class Component extends DCLogic {
     const roofMatName = s.roofMat === 'metaltile' ? 'Pfannenblech' : 'Stehfalzdach';
     const sw = (on, hex, size) => 'width: ' + size + 'px; height: ' + size + 'px; padding: 0; cursor: pointer; background: ' + hex + '; border: 1px solid rgba(27,29,28,0.28); outline: ' + (on ? '1.5px solid #1B1D1C' : '1.5px solid transparent') + '; outline-offset: ' + (on ? 3 : 0) + 'px';
     const P = [
-      { day: 'DIENSTAG', dayShort: 'DI', time: '21:40', line: 'Sie sitzt auf dem Sofa und gestaltet ihr künftiges Zuhause.', text: 'Ihr Büro hat seit Stunden geschlossen. Sie probiert jede Fassade und jedes Dach, das Sie anbieten, in aller Ruhe aus.', gains: ['Käufer probieren jede Option selbst aus', 'Weniger einzelne Visualisierungsanfragen'], bg: '#18211D', fg: '#ECEAE2', rule: 'rgba(236,234,226,0.25)' },
+      { day: 'DIENSTAG', dayShort: 'DI', time: '21:40', line: 'Sie sitzt auf dem Sofa und gestaltet ihr künftiges Zuhause.', text: 'Bei Ihnen im Büro ist längst Feierabend. Sie probiert jede Fassade und jedes Dach, das Sie anbieten, in aller Ruhe aus.', gains: ['Käufer probieren jede Option selbst aus', 'Weniger Anfragen nach Einzelvisualisierungen'], bg: '#18211D', fg: '#ECEAE2', rule: 'rgba(236,234,226,0.25)' },
       { day: 'SAMSTAG', dayShort: 'SA', time: '10:15', line: 'Sie steht auf ihrem eigenen Grundstück und schaut sich um.', text: 'Dasselbe Haus, per Link auf ihrem Handy geöffnet, in Originalgröße. Sie macht Fotos für später.', gains: ['Originalgröße, auf dem Grundstück der Käufer', 'Keine App nötig'], bg: '#F3F0E8', fg: '#1B1D1C', rule: '#C9C5BA' },
-      { day: 'MONTAG', dayShort: 'MO', time: '08:30', line: 'Es liegt in Ihrem Posteingang.', text: 'Eine ausführliche Anfrage: ihre Konfiguration, ihr Grundstück, ihre Fotos und wie Sie sie erreichen. Ihr Team macht dort weiter, wo sie aufgehört hat.', gains: ['Anfragen mit Auswahl, Fotos und Kontaktdaten', 'Aufrufe pro Haus in Ihrem Dashboard', 'Auf Ihrer Website, unter Ihrer Marke, in ihrer Sprache'], bg: '#E2E7E9', fg: '#1B1D1C', rule: '#B9C2C6' },
+      { day: 'MONTAG', dayShort: 'MO', time: '08:30', line: 'Die Anfrage landet in Ihrem Posteingang.', text: 'Eine ausführliche Anfrage: ihre Konfiguration, ihr Grundstück, ihre Fotos und wie Sie sie erreichen. Ihr Team macht dort weiter, wo sie aufgehört hat.', gains: ['Anfragen mit Auswahl, Fotos und Kontaktdaten', 'Aufrufe pro Haus in Ihrem Dashboard', 'Auf Ihrer Website, unter Ihrer Marke, in ihrer Sprache'], bg: '#E2E7E9', fg: '#1B1D1C', rule: '#B9C2C6' },
     ];
     const pl = P[s.plate];
     const FAQ = [
@@ -455,7 +455,7 @@ class Component extends DCLogic {
       ['Wie schnell geht das?', 'Meist in wenigen Minuten, höchstens in ein paar Stunden. Wir schicken Ihnen den Link per E-Mail.'],
       ['Können Käufer nur wählen, was ich verkaufe?', 'Ja. Sie legen für jedes Haus Verkleidungen, Farben und Dächer fest.'],
       ['Wie kommt es auf meine Website?', 'Mit einer Zeile Code. Es läuft unter Ihrer Marke, in Ihren Sprachen, und schickt Anfragen an Ihre Vertriebsadresse.'],
-      ['Was zählt als Haus?', 'Ein Haus, das auf Ihrer Website online ist. Aktualisieren Sie es so oft Sie möchten, und tauschen Sie jederzeit ein Haus gegen ein anderes.'],
+      ['Was zählt als Haus?', 'Ein Haus, das auf Ihrer Website online ist. Aktualisieren Sie es, so oft Sie möchten, und tauschen Sie jederzeit ein Haus gegen ein anderes.'],
       ['Wie funktioniert der kostenlose Test?', 'Laden Sie Ihre Pläne hoch, und wir erstellen Ihr Haus kostenlos. Sobald es fertig ist, sehen Sie es in 3D und auf Ihrem eigenen Grundstück. Um es auf Ihre Website zu bringen und mit Käufern zu teilen, wählen Sie ein Paket und hinterlegen eine Karte: Die ersten 7 Tage sind kostenlos, danach beginnt das Paket. Kündigen Sie vorher, zahlen Sie nichts.'],
       ['Was kommt nach dem kostenlosen Haus?', 'Wählen Sie ein Paket, um Ihre Häuser auf Ihre Website zu bringen: 149 € im Monat für bis zu 5 Häuser. Keine Einrichtungsgebühr.'],
       ['Wer sieht meine Pläne?', 'Nur Sie und unser Team. Wir nutzen sie ausschließlich, um Ihr Haus zu erstellen, und Sie behalten alle Rechte daran.'],

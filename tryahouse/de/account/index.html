@@ -266,7 +266,7 @@ const eur = (n) => new Intl.NumberFormat(LOC, { style: 'currency', currency: 'EU
 const PRICES = { 5: [149, 1490], 15: [299, 2990], 50: [590, 5900] };
 const priceOf = (p) => { const x = PRICES[p.houses]; return x ? (p.period === 'y' ? _('{price} im Jahr') : _('{price} im Monat')).replace('{price}', eur(x[p.period === 'y' ? 1 : 0])) : ''; };
 const LBL = { live: _('Online'), off: _('Nicht auf der Website'), ended: _('Paket beendet'), preview: _('Fertig'), fix: _('Fast fertig'), work: _('In Arbeit') };
-const labelOf = (h) => h.state === 'extra' ? (R.plan ? _('In Arbeit') : _('Braucht ein Paket')) : LBL[h.state] || h.label;
+const labelOf = (h) => h.state === 'extra' ? (R.plan ? _('In Arbeit') : _('Paket erforderlich')) : LBL[h.state] || h.label;
 const here = (path) => (LANG === 'en' ? '' : '/' + LANG) + path;   // a page of this site in this language
 let S = '', R = null;
 
@@ -337,7 +337,7 @@ function card(h) {
     : ['live', 'preview', 'off'].includes(h.state) ? `<a class="p" href="#options/${h.id}">Optionen bearbeiten</a><button type="button" data-copy="${esc(houseLink(h))}">Link kopieren</button>`
     : h.state === 'ended' ? `<a class="o" href="/de/go/?h=${h.id}">Online gehen</a>` : '';
   const meta = h.state === 'fix' ? `<span>${esc(h.fix[0] || 'Ergänzen Sie die fehlenden Pläne. Den Rest übernehmen wir.')}</span>`
-    : h.state === 'work' || h.state === 'extra' ? `<span>${h.state === 'extra' && !R.plan ? 'Das kostenlose Haus ist ein Haus. Starten Sie ein Paket, um weitere hinzuzufügen.' : 'Wir erstellen es gerade. Sie bekommen eine E-Mail.'}</span>`
+    : h.state === 'work' || h.state === 'extra' ? `<span>${h.state === 'extra' && !R.plan ? 'Kostenlos ist ein Haus. Starten Sie ein Paket, um weitere hinzuzufügen.' : 'Wir erstellen es gerade. Sie bekommen eine E-Mail.'}</span>`
     : `<span>${pl(h.visitors, _('{n} Besucher'), _('{n} Besucher'))}</span><span>${_('{n} in AR').replace('{n}', nf(h.ar))}</span><span>${pl(h.inquiries, _('{n} Anfrage'), _('{n} Anfragen'))}</span>`;
   return `<div class="h"><a class="img" href="${h.state === 'fix' || h.state === 'work' ? '/h/' + h.id : '#options/' + h.id}" style="${thumb(h) ? `background-image:url(${thumb(h)})` : ''}" data-thumb="${h.id}"><span class="chip ${chipOf(h)}">${esc(h.state === 'preview' && h.days != null ? pl(h.days, _('Vorschau · {n} Tag'), _('Vorschau · {n} Tage')) : labelOf(h))}</span></a>
     <div class="b"><div class="t"><b>${esc(h.house)}</b><small>${h.area ? h.area + ' m²' : ''}</small></div><div class="m">${meta}</div>
@@ -383,7 +383,7 @@ function siteCard() {
     return `<div class="card"><h3>Auf Ihrer Website</h3><p>Eine Zeile auf Ihrer Website, einmal eingefügt. Neue Häuser und jede Änderung erscheinen dort von selbst.</p><div class="row"><a class="p" href="/de/go/${first ? '?h=' + first.id : ''}">7 Tage kostenlos starten</a></div></div>`;
   }
   const s = R.site.seen;
-  return `<div class="card"><h3>Auf Ihrer Website</h3>${s ? `<div class="ok">Eingebunden auf ${esc(s.host)} · gesehen ${dayWord(s.ts)}</div>` : '<div style="height:8px"></div>'}
+  return `<div class="card"><h3>Auf Ihrer Website</h3>${s ? `<div class="ok">Eingebunden auf ${esc(s.host)} · zuletzt aufgerufen ${dayWord(s.ts)}</div>` : '<div style="height:8px"></div>'}
     <pre>${esc(R.site.snippet)}</pre>
     <div class="row"><button class="p" type="button" data-copy="${esc(R.site.snippet)}">Code kopieren</button><a href="#website/mail">Anleitung per E-Mail senden</a><a href="mailto:hello@tryahouse.com?subject=${encodeURIComponent('Please install Try a House on our website')}&body=${encodeURIComponent('Our website: ' + (R.company.domain || '') + '\nPage where the houses should go: \nAccess (we will send it separately): ')}">Wir binden es ein · 99 €</a></div>
     <p>Einmal eingefügt. Neue Häuser und jede Änderung erscheinen von selbst auf Ihrer Website.</p></div>`;
@@ -396,7 +396,7 @@ function pageHome() {
     <div class="acts">${R.plan && L ? `<button class="btn gh" type="button" data-copy="${esc(R.site.page)}">Copy link to all houses</button>` : ''}<a class="btn ac" href="/de/start/">+ Haus hinzufügen</a></div></div>
     <div class="stats">
       <div class="st"><span class="mono">Besucher · 30 Tage</span><b>${nf(st.visitors)}</b><small>${delta(st.visitors, st.prev.visitors) || 'Personen haben ein Haus geöffnet'}</small></div>
-      <div class="st"><span class="mono">Gestaltete Häuser</span><b>${nf(st.designed)}</b><small>Käufer haben eine Option geändert</small></div>
+      <div class="st"><span class="mono">Konfigurierte Häuser</span><b>${nf(st.designed)}</b><small>Käufer haben eine Option geändert</small></div>
       <div class="st"><span class="mono">Auf dem eigenen Grundstück gesehen</span><b>${nf(st.ar)}</b><small>auf dem Handy in AR geöffnet</small></div>
       <div class="st"><span class="mono">Anfragen</span><b>${nf(st.inquiries)}</b><small>${st.week ? `<em>${st.week} neu</em> diese Woche` : 'an Sie per E-Mail geschickt'}</small></div>
     </div>
@@ -436,7 +436,7 @@ function fillHouses() {
 // options: what buyers can choose, for all the company's houses (Eva 11.12)
 let LIB = null, D = null, dirty = false;
 const OGROUPS = [['facadeMat', 'Fassadenmaterial'], ['facadeColor', 'Fassadenfarbe', 1], ['roofMat', 'Dacheindeckung'], ['roofColor', 'Dachfarbe', 1], ['frame', 'Fensterrahmen', 1],
-  ['muntins', 'Sprossen'], ['fascia', 'Ortgang und Blenden'], ['door', 'Haustür', 1], ['garage', 'Garagentor', 1], ['deck', 'Terrassendielen', 1]];
+  ['muntins', 'Sprossen'], ['fascia', 'Ortgang und Traufe'], ['door', 'Haustür', 1], ['garage', 'Garagentor', 1], ['deck', 'Terrassendielen', 1]];
 const draftOf = (h) => JSON.parse(JSON.stringify({ id: h && h.id, off: {}, hide: [], noCustom: [], ...((h && h.choices) || {}), own: (R.opts || {}).own || {} }));
 async function pageOptions(id) {
   if (!LIB) {   // the option names in this page's language (the same names buyers see)
@@ -454,7 +454,7 @@ async function pageOptions(id) {
     <div class="acts"><button class="btn gh" type="button" id="pvb" ${h && ok.includes(h) ? '' : 'disabled'}>Als Käufer ansehen</button><button class="btn ac" type="button" id="pub" ${dirty ? '' : 'disabled'}>${dirty ? 'Änderungen veröffentlichen' : 'Veröffentlicht'}</button></div></div>
     ${others.length ? `<div class="cp"><label for="cpy">Einstellungen übernehmen von</label><select id="cpy" class="sel"><option value="">Haus wählen…</option>${others.map(x => `<option value="${x.id}">${esc(x.house)}</option>`).join('')}</select></div>` : ''}
     <div class="ed"><div class="pv" style="${h && thumb(h) ? `background-image:url(${thumb(h)})` : ''}" data-thumb="${h ? h.id : ''}"></div>
-    <div><p class="note">Tippen Sie auf eine Option, um sie auszublenden. Eigene Farben fügen Sie per Code hinzu. Käufer können auch selbst einen beliebigen Farbcode eingeben — schalten Sie das dort aus, wo Sie nicht jede Farbe anbieten. Änderungen erscheinen auf Ihrer Website, sobald Sie veröffentlichen.</p>
+    <div><p class="note">Tippen Sie auf eine Option, um sie auszublenden. Eigene Farben fügen Sie per Farbcode hinzu. Käufer können auch selbst einen beliebigen Farbcode eingeben – schalten Sie das dort aus, wo Sie nicht jede Farbe anbieten. Änderungen erscheinen auf Ihrer Website, sobald Sie veröffentlichen.</p>
     <p class="msg" id="amsg" style="margin:0"></p>
     ${OGROUPS.map(([g, label, custom]) => {
       const lib = LIB[g] || [], own = (D.own[g] || []).map(c => ({ id: 'own-' + c.hex.slice(1).toLowerCase(), name: c.name, hex: c.hex, own: 1 }));
@@ -472,7 +472,7 @@ async function pageOptions(id) {
           <div class="bar3"><label class="att" title="Bild hinzufügen" aria-label="Bild hinzufügen"><input type="file" name="image" accept="image/*"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/></svg></label>
           <span class="pic" id="pic"></span><button class="btn send" type="submit">Senden</button></div></div>
         <input type="hidden" name="house" value="${h ? h.id : ''}"></form>
-      ${R.requests.length ? `<div class="reqs">${R.requests.map(r => `<div>${esc(r.text || '(Bild oder Link)')}${r.scope === 'house' && r.house ? ` · ${esc(r.house)}` : ''}<small class="${r.status === 'done' ? 'dn' : ''}">${r.status === 'done' ? 'Erledigt' : 'Angefragt — wir antworten innerhalb von 2 Werktagen'}</small></div>`).join('')}</div>` : ''}
+      ${R.requests.length ? `<div class="reqs">${R.requests.map(r => `<div>${esc(r.text || '(Bild oder Link)')}${r.scope === 'house' && r.house ? ` · ${esc(r.house)}` : ''}<small class="${r.status === 'done' ? 'dn' : ''}">${r.status === 'done' ? 'Erledigt' : 'Angefragt – wir antworten innerhalb von 2 Werktagen'}</small></div>`).join('')}</div>` : ''}
     </div></div></div>`;
 }
 function wireOptions(id) {
@@ -567,11 +567,11 @@ function pageWebsite() {
   if (!R.plan) return `<div class="top"><div><span class="mono">Auf Ihrer Website</span><h1>Eine Zeile, <em>einmal eingefügt.</em></h1></div></div><div class="wide">${siteCard()}</div>`;
   const s = R.site;
   return `<div class="top"><div><span class="mono">Auf Ihrer Website</span><h1>Eine Zeile, <em>einmal eingefügt.</em></h1></div></div>
-    <div class="wide"><div class="card"><h3>Der Code</h3>${s.seen ? `<div class="ok">Eingebunden auf ${esc(s.seen.host)} · gesehen ${dayWord(s.seen.ts)}</div>` : '<div style="height:8px"></div>'}
+    <div class="wide"><div class="card"><h3>Der Code</h3>${s.seen ? `<div class="ok">Eingebunden auf ${esc(s.seen.host)} · zuletzt aufgerufen ${dayWord(s.seen.ts)}</div>` : '<div style="height:8px"></div>'}
       <pre>${esc(s.snippet)}</pre>
       <div class="row"><button class="p" type="button" data-copy="${esc(s.snippet)}">Code kopieren</button><button type="button" id="mailb">Anleitung per E-Mail senden</button><a href="mailto:hello@tryahouse.com?subject=${encodeURIComponent('Please install Try a House on our website')}">Wir binden es ein · 99 €</a></div>
       <form class="row" id="send" ${location.hash === '#website/mail' ? '' : 'hidden'}><input type="email" name="to" placeholder="E-Mail Ihres Webbetreuers" required aria-label="E-Mail"><button class="p" type="submit">Senden</button></form>
-      <ul class="guides"><li><b>WordPress</b> · Block „Individuelles HTML“ hinzufügen, einfügen, Aktualisieren.</li><li><b>Wix</b> · Add → Embed Code → Embed HTML, einfügen, auf volle Breite ziehen, Publish.</li><li><b>Squarespace</b> · Code-Block hinzufügen, einfügen, Save.</li><li><b>Webflow</b> · Code Embed hinzufügen, einfügen, Publish.</li></ul>
+      <ul class="guides"><li><b>WordPress</b> · Block „Individuelles HTML“ hinzufügen, einfügen, „Aktualisieren“.</li><li><b>Wix</b> · Add → Embed Code → Embed HTML, einfügen, auf volle Breite ziehen, Publish.</li><li><b>Squarespace</b> · Code-Block hinzufügen, einfügen, Speichern.</li><li><b>Webflow</b> · Code Embed hinzufügen, einfügen, Publish.</li></ul>
       <div class="row"><button type="button" data-copy="${esc(s.iframe)}">iframe-Version kopieren</button></div></div>
     <div class="card"><h3>Links</h3><div class="row"><input readonly value="${esc(s.page)}" aria-label="All houses"><button type="button" data-copy="${esc(s.page)}">Kopieren</button></div>
       ${s.links.map(l => `<div class="row"><input readonly value="${esc(l.url)}" aria-label="${esc(l.house)}"><button type="button" data-copy="${esc(l.url)}">${esc(l.house)}</button></div>`).join('')}</div>
@@ -631,15 +631,15 @@ function pageTeam() {
   const list = [...R.team];
   if (R.firstUploader && !list.some(t => t.email === R.firstUploader)) list.unshift({ email: R.firstUploader, how: 'domain', first: true });
   return `<div class="top"><div><span class="mono">Team und Konto</span><h1>Wer sich <em>anmelden kann.</em></h1></div></div>
-    <div class="pp"><table><tr><th>Person</th><th>Wie hinzugekommen</th><th>Zuletzt angemeldet</th><th></th></tr>
+    <div class="pp"><table><tr><th>Person</th><th>Zugang über</th><th>Zuletzt angemeldet</th><th></th></tr>
     ${list.map(t => { const [c, l] = how(t); const me = t.email === R.email; return `<tr><td><b>${esc(t.email)}</b>${t.first ? '<small>Hat das erste Haus hochgeladen</small>' : t.by ? `<small>Hinzugefügt von ${esc(t.by)}</small>` : ''}</td><td><span class="tag ${c}">${l}</span></td><td>${t.last ? esc(dayWord(t.last).replace(/^./, s => s.toUpperCase())) : '–'}</td><td>${me || t.first || t.email === R.co ? '' : `<button class="rm" type="button" data-rm="${esc(t.email)}">Entfernen</button>`}</td></tr>`; }).join('')}
     </table>
-    <form class="inv" id="inv"><input type="email" name="email" placeholder="name@beliebig.de" required aria-label="E-Mail"><button class="btn" type="submit">Zum Team hinzufügen</button></form>
-    <p class="hint">${dom ? `Alle mit einer <b>@${esc(dom)}</b>-Adresse können sich selbst anmelden. Fügen Sie hier alle anderen hinzu — sie erhalten einen Anmeldelink per E-Mail. Keine Passwörter.` : 'Fügen Sie hier beliebige Personen hinzu — sie erhalten einen Anmeldelink per E-Mail. Keine Passwörter.'}</p>
+    <form class="inv" id="inv"><input type="email" name="email" placeholder="name@beispiel.de" required aria-label="E-Mail"><button class="btn" type="submit">Zum Team hinzufügen</button></form>
+    <p class="hint">${dom ? `Alle mit einer <b>@${esc(dom)}</b>-Adresse können sich selbst anmelden. Fügen Sie hier alle anderen hinzu – sie erhalten einen Anmeldelink per E-Mail. Keine Passwörter.` : 'Fügen Sie hier beliebige Personen hinzu – sie erhalten einen Anmeldelink per E-Mail. Keine Passwörter.'}</p>
     <div class="card langs"><h3>Sprachen</h3>
       <label class="lrow"><span>Ihre Sprache</span><select id="mylang" aria-label="Ihre Sprache">${LANGS.map(l => `<option value="${l}" ${l === (R.mylang || LANG) ? 'selected' : ''}>${LNAME[l]}</option>`).join('')}</select><small>Dieses Dashboard und die E-Mails, die Sie erhalten.</small></label>
       <div class="lrow"><span>Ihre Käufer</span><div class="lchips" id="blangs">${LANGS.map(l => `<label class="lc"><input type="checkbox" value="${l}" ${(R.langs || []).includes(l) ? 'checked' : ''}> ${LNAME[l]}</label>`).join('')}</div>
-        <small>Ihre Häuser sprechen diese Sprachen. Käufer erhalten ihre eigene, wenn sie dabei ist, sonst die erste.</small>
+        <small>Ihre Häuser sprechen diese Sprachen. Käufer sehen ihre eigene Sprache, falls verfügbar, sonst die erste.</small>
         <select id="bdef" aria-label="Erste Sprache">${(R.langs || []).map(l => `<option value="${l}">${LNAME[l]}</option>`).join('')}</select></div></div>
     <p class="msg" id="amsg"></p>
     ${AS ? '' : `<button class="out" type="button" id="out">Abmelden (${esc(R.email)})</button>`}</div>`;

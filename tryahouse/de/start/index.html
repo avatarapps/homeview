@@ -110,7 +110,7 @@
           </div>
           <input id="pick" type="file" accept=".pdf,.ifc,application/pdf" multiple hidden>
           <ul class="files" id="list" style="margin-top:8px"></ul>
-          <label class="orsite"><span class="k">Oder fügen Sie Ihre Website ein</span><input type="text" name="fromsite" inputmode="url" autocomplete="url" maxlength="200" placeholder="ihrefirma.de/haeuser"><small class="hint">Keine Pläne zur Hand? Wir suchen ein Haus auf Ihrer Website und erstellen es aus dessen Plänen.</small></label>
+          <label class="orsite"><span class="k">Oder Ihre Website-Adresse einfügen</span><input type="text" name="fromsite" inputmode="url" autocomplete="url" maxlength="200" placeholder="ihrefirma.de/haeuser"><small class="hint">Keine Pläne zur Hand? Wir suchen ein Haus auf Ihrer Website und erstellen es aus dessen Plänen.</small></label>
         </div>
         <div class="err" id="err" role="alert"></div>
         <div class="act"><button class="go" id="go" type="submit">Pläne hochladen</button><span class="when">FERTIG IN MINUTEN, SPÄTESTENS IN EIN PAAR STUNDEN</span></div>
@@ -126,7 +126,7 @@
 const $ = (id) => document.getElementById(id);
 // the server's reasons, in this page's language
 const ERR = { busy: 'Heute sind viele Häuser in Arbeit. Bitte versuchen Sie es morgen erneut.', email: 'Bitte prüfen Sie die E-Mail-Adresse.', missing: 'Bitte geben Sie Unternehmen und Hausnamen an.',
-  no_files: 'Fügen Sie die Pläne oder Ihre Website hinzu.', too_many: 'Bis zu 8 Dateien.', type: 'Nur echte PDF- oder IFC-Dateien.', too_large: 'Die Dateien sind zusammen größer als 60 MB.' };
+  no_files: 'Bitte fügen Sie Pläne oder Ihre Website hinzu.', too_many: 'Bis zu 8 Dateien.', type: 'Nur echte PDF- oder IFC-Dateien.', too_large: 'Die Dateien sind zusammen größer als 60 MB.' };
 const API = '/api/tah';
 const MAX_FILE = 24 * 1024 * 1024, MAX_TOTAL = 60 * 1024 * 1024;
 let files = [];
@@ -172,7 +172,7 @@ $('f').onsubmit = (e) => {
   const site = String(fd.get('fromsite') || '').trim();
   if (!fd.get('maker').trim() || (!fd.get('house').trim() && !(site && !files.length))) return err.textContent = failEv('Bitte geben Sie Unternehmen und Hausnamen an.');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fd.get('email').trim())) return err.textContent = failEv('Bitte prüfen Sie die E-Mail-Adresse.');
-  if (!files.length && !/^(https?:\/\/)?[^\s/]+\.[a-z]{2,}/i.test(site)) return err.textContent = failEv('Fügen Sie die Pläne oder Ihre Website hinzu.');
+  if (!files.length && !/^(https?:\/\/)?[^\s/]+\.[a-z]{2,}/i.test(site)) return err.textContent = failEv('Bitte fügen Sie Pläne oder Ihre Website hinzu.');
   if (files.length) fd.delete('fromsite');
   if (files.some(f => f.size > MAX_FILE)) return err.textContent = failEv('Eine Datei ist größer als 24 MB.');
   if (files.reduce((a, f) => a + f.size, 0) > MAX_TOTAL) return err.textContent = failEv('Die Dateien sind zusammen größer als 60 MB.');

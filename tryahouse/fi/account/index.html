@@ -266,7 +266,7 @@ const eur = (n) => new Intl.NumberFormat(LOC, { style: 'currency', currency: 'EU
 const PRICES = { 5: [149, 1490], 15: [299, 2990], 50: [590, 5900] };
 const priceOf = (p) => { const x = PRICES[p.houses]; return x ? (p.period === 'y' ? _('{price} vuodessa') : _('{price} kuukaudessa')).replace('{price}', eur(x[p.period === 'y' ? 1 : 0])) : ''; };
 const LBL = { live: _('Kotisivuilla'), off: _('Ei kotisivuilla'), ended: _('Paketti päättynyt'), preview: _('Valmis'), fix: _('Melkein valmis'), work: _('Työn alla') };
-const labelOf = (h) => h.state === 'extra' ? (R.plan ? _('Työn alla') : _('Tarvitsee paketin')) : LBL[h.state] || h.label;
+const labelOf = (h) => h.state === 'extra' ? (R.plan ? _('Työn alla') : _('Paketti puuttuu')) : LBL[h.state] || h.label;
 const here = (path) => (LANG === 'en' ? '' : '/' + LANG) + path;   // a page of this site in this language
 let S = '', R = null;
 
@@ -284,13 +284,13 @@ const post = (p, body, s) => fetch('/api/tah/' + p, { method: 'POST', headers: {
 
 function signIn(note) {
   document.body.classList.remove('in');
-  $('#solo').innerHTML = `<h1>Sinun <em>talosi</em></h1><p>${note || 'Lähetämme sinulle kirjautumislinkin sähköpostilla. Ei salasanaa.'}</p>
+  $('#solo').innerHTML = `<h1>Sinun <em>talosi</em></h1><p>${note || 'Lähetämme sinulle kirjautumislinkin sähköpostilla. Salasanaa ei tarvita.'}</p>
     <form id="f"><input type="email" name="email" placeholder="nimi@yritys.fi" autocomplete="email" required><button class="btn" type="submit">Lähetä minulle linkki</button></form><p class="msg" id="smsg" role="status"></p>`;
   $('#f').onsubmit = async (e) => {
     e.preventDefault(); const email = e.target.email.value.trim();
     $('#smsg').textContent = 'Lähetetään…';
     const r = await post('login', { email });
-    $('#smsg').textContent = r.ok ? `Jos ${email} voi kirjautua Try a Houseen, linkki on matkalla. Tarkista sähköpostisi.` : (r.message || 'Lähetys epäonnistui. Yritä uudelleen.');
+    $('#smsg').textContent = r.ok ? `Jos osoitteella ${email} on pääsy Try a Houseen, linkki on matkalla. Tarkista sähköpostisi.` : (r.message || 'Lähetys epäonnistui. Yritä uudelleen.');
   };
 }
 
@@ -302,7 +302,7 @@ const ago = (ms) => {
   const d = Math.floor(m / 1440); return d === 1 ? _('eilen') : _('{n} päivää sitten').replace('{n}', d);
 };
 const dayWord = (ms) => { const d = Math.floor((new Date().setHours(24, 0, 0, 0) - ms) / 864e5); return d <= 0 ? _('tänään') : d === 1 ? _('eilen') : _('{n} päivää sitten').replace('{n}', d); };
-const delta = (a, b) => { if (!b) return ''; const p = Math.round(100 * (a - b) / b); return p ? `<em class="${p < 0 ? 'dn' : ''}">${p > 0 ? '+' : ''}${p}%</em> edelliseen kuukauteen` : 'sama kuin edellisessä kuussa'; };
+const delta = (a, b) => { if (!b) return ''; const p = Math.round(100 * (a - b) / b); return p ? `<em class="${p < 0 ? 'dn' : ''}">${p > 0 ? '+' : ''}${p} %</em> edelliseen kuukauteen` : 'sama kuin edellisessä kuussa'; };
 const thumb = (h) => h.thumb ? `/api/tah/thumb/${h.id}.jpg?v=${h.tv || 1}` : '';
 const houseLink = (h) => { const l = R.site.links.find(x => x.id === h.id); return l ? l.url : `${location.origin}/h/${h.id}`; };
 async function copy(t, b) {
@@ -337,7 +337,7 @@ function card(h) {
     : ['live', 'preview', 'off'].includes(h.state) ? `<a class="p" href="#options/${h.id}">Muokkaa vaihtoehtoja</a><button type="button" data-copy="${esc(houseLink(h))}">Kopioi linkki</button>`
     : h.state === 'ended' ? `<a class="o" href="/fi/go/?h=${h.id}">Julkaise</a>` : '';
   const meta = h.state === 'fix' ? `<span>${esc(h.fix[0] || 'Lisää puuttuvat piirustukset. Me hoidamme loput.')}</span>`
-    : h.state === 'work' || h.state === 'extra' ? `<span>${h.state === 'extra' && !R.plan ? 'Ilmainen talo on yksi talo. Aloita paketti lisätäksesi taloja.' : 'Teemme sitä. Saat sähköpostin.'}</span>`
+    : h.state === 'work' || h.state === 'extra' ? `<span>${h.state === 'extra' && !R.plan ? 'Ilmaiseksi saat yhden talon. Valitse paketti, niin voit lisätä taloja.' : 'Työ on käynnissä. Ilmoitamme sähköpostilla.'}</span>`
     : `<span>${pl(h.visitors, _('{n} kävijä'), _('{n} kävijää'))}</span><span>${_('{n} AR:ssä').replace('{n}', nf(h.ar))}</span><span>${pl(h.inquiries, _('{n} tarjouspyyntö'), _('{n} tarjouspyyntöä'))}</span>`;
   return `<div class="h"><a class="img" href="${h.state === 'fix' || h.state === 'work' ? '/h/' + h.id : '#options/' + h.id}" style="${thumb(h) ? `background-image:url(${thumb(h)})` : ''}" data-thumb="${h.id}"><span class="chip ${chipOf(h)}">${esc(h.state === 'preview' && h.days != null ? pl(h.days, _('Esikatselu · {n} päivä'), _('Esikatselu · {n} päivää')) : labelOf(h))}</span></a>
     <div class="b"><div class="t"><b>${esc(h.house)}</b><small>${h.area ? h.area + ' m²' : ''}</small></div><div class="m">${meta}</div>
@@ -396,7 +396,7 @@ function pageHome() {
     <div class="acts">${R.plan && L ? `<button class="btn gh" type="button" data-copy="${esc(R.site.page)}">Copy link to all houses</button>` : ''}<a class="btn ac" href="/fi/start/">+ Lisää talo</a></div></div>
     <div class="stats">
       <div class="st"><span class="mono">Kävijät · 30 päivää</span><b>${nf(st.visitors)}</b><small>${delta(st.visitors, st.prev.visitors) || 'henkilöä avasi talon'}</small></div>
-      <div class="st"><span class="mono">Suunnitellut talot</span><b>${nf(st.designed)}</b><small>ostajaa muutti jotain valintaa</small></div>
+      <div class="st"><span class="mono">Suunnitellut talot</span><b>${nf(st.designed)}</b><small>ostajaa muutti valintoja</small></div>
       <div class="st"><span class="mono">Nähty omalla tontilla</span><b>${nf(st.ar)}</b><small>avattu AR:ssä puhelimella</small></div>
       <div class="st"><span class="mono">Tarjouspyynnöt</span><b>${nf(st.inquiries)}</b><small>${st.week ? `<em>${st.week} uutta</em> tällä viikolla` : 'lähetetty sinulle sähköpostilla'}</small></div>
     </div>
@@ -436,7 +436,7 @@ function fillHouses() {
 // options: what buyers can choose, for all the company's houses (Eva 11.12)
 let LIB = null, D = null, dirty = false;
 const OGROUPS = [['facadeMat', 'Julkisivumateriaali'], ['facadeColor', 'Julkisivun väri', 1], ['roofMat', 'Kattomateriaali'], ['roofColor', 'Katon väri', 1], ['frame', 'Ikkunanpuitteet', 1],
-  ['muntins', 'Ikkunoiden ruudutus'], ['fascia', 'Otsalaudat ja listat'], ['door', 'Ulko-ovi', 1], ['garage', 'Autotallin ovi', 1], ['deck', 'Terassilauta', 1]];
+  ['muntins', 'Ikkunoiden ruutujako'], ['fascia', 'Otsalaudat ja listat'], ['door', 'Ulko-ovi', 1], ['garage', 'Autotallin ovi', 1], ['deck', 'Terassilauta', 1]];
 const draftOf = (h) => JSON.parse(JSON.stringify({ id: h && h.id, off: {}, hide: [], noCustom: [], ...((h && h.choices) || {}), own: (R.opts || {}).own || {} }));
 async function pageOptions(id) {
   if (!LIB) {   // the option names in this page's language (the same names buyers see)
@@ -454,7 +454,7 @@ async function pageOptions(id) {
     <div class="acts"><button class="btn gh" type="button" id="pvb" ${h && ok.includes(h) ? '' : 'disabled'}>Esikatsele ostajana</button><button class="btn ac" type="button" id="pub" ${dirty ? '' : 'disabled'}>${dirty ? 'Julkaise muutokset' : 'Julkaistu'}</button></div></div>
     ${others.length ? `<div class="cp"><label for="cpy">Kopioi asetukset talosta</label><select id="cpy" class="sel"><option value="">Valitse talo…</option>${others.map(x => `<option value="${x.id}">${esc(x.house)}</option>`).join('')}</select></div>` : ''}
     <div class="ed"><div class="pv" style="${h && thumb(h) ? `background-image:url(${thumb(h)})` : ''}" data-thumb="${h ? h.id : ''}"></div>
-    <div><p class="note">Napauta vaihtoehtoa poistaaksesi sen käytöstä. Lisää omat värisi koodilla. Ostaja voi myös syöttää minkä tahansa värikoodin — poista se käytöstä siellä, missä et voi tehdä mitä tahansa väriä. Muutokset näkyvät kotisivuillasi, kun julkaiset.</p>
+    <div><p class="note">Poista vaihtoehto käytöstä napauttamalla sitä. Lisää omat värisi värikoodilla. Ostaja voi myös syöttää minkä tahansa värikoodin – poista tämä käytöstä, jos et voi toimittaa mitä tahansa väriä. Muutokset näkyvät kotisivuillasi, kun julkaiset ne.</p>
     <p class="msg" id="amsg" style="margin:0"></p>
     ${OGROUPS.map(([g, label, custom]) => {
       const lib = LIB[g] || [], own = (D.own[g] || []).map(c => ({ id: 'own-' + c.hex.slice(1).toLowerCase(), name: c.name, hex: c.hex, own: 1 }));
@@ -472,7 +472,7 @@ async function pageOptions(id) {
           <div class="bar3"><label class="att" title="Lisää kuva" aria-label="Lisää kuva"><input type="file" name="image" accept="image/*"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/></svg></label>
           <span class="pic" id="pic"></span><button class="btn send" type="submit">Lähetä</button></div></div>
         <input type="hidden" name="house" value="${h ? h.id : ''}"></form>
-      ${R.requests.length ? `<div class="reqs">${R.requests.map(r => `<div>${esc(r.text || '(kuva tai linkki)')}${r.scope === 'house' && r.house ? ` · ${esc(r.house)}` : ''}<small class="${r.status === 'done' ? 'dn' : ''}">${r.status === 'done' ? 'Valmis' : 'Pyydetty — vastaamme 2 arkipäivän kuluessa'}</small></div>`).join('')}</div>` : ''}
+      ${R.requests.length ? `<div class="reqs">${R.requests.map(r => `<div>${esc(r.text || '(kuva tai linkki)')}${r.scope === 'house' && r.house ? ` · ${esc(r.house)}` : ''}<small class="${r.status === 'done' ? 'dn' : ''}">${r.status === 'done' ? 'Valmis' : 'Pyydetty – vastaamme 2 arkipäivän kuluessa'}</small></div>`).join('')}</div>` : ''}
     </div></div></div>`;
 }
 function wireOptions(id) {
@@ -550,7 +550,7 @@ function wireOptions(id) {
 }
 function pageInquiries() {
   return `<div class="top"><div><span class="mono">Tarjouspyynnöt</span><h1>${R.inquiries.length ? pl(R.inquiries.length, _('{n} <em>tarjouspyyntö.</em>'), _('{n} <em>tarjouspyyntöä.</em>')) : 'Ei tarjouspyyntöjä <em>vielä.</em>'}</h1></div></div>
-    <div class="wide"><div class="card">${R.inquiries.map(q => inqHtml(q, true)).join('') || '<p class="empty" style="border:0">Kun ostaja lähettää talonsa, se tulee sähköpostiisi ja tänne.</p>'}</div></div>`;
+    <div class="wide"><div class="card">${R.inquiries.map(q => inqHtml(q, true)).join('') || '<p class="empty" style="border:0">Kun ostaja lähettää tarjouspyynnön, se tulee sähköpostiisi ja tänne.</p>'}</div></div>`;
 }
 function wireInquiries() {
   $$('[data-ph]').forEach(b => b.onclick = async () => {
@@ -570,7 +570,7 @@ function pageWebsite() {
     <div class="wide"><div class="card"><h3>Koodi</h3>${s.seen ? `<div class="ok">Asennettu: ${esc(s.seen.host)} · nähty ${dayWord(s.seen.ts)}</div>` : '<div style="height:8px"></div>'}
       <pre>${esc(s.snippet)}</pre>
       <div class="row"><button class="p" type="button" data-copy="${esc(s.snippet)}">Kopioi koodi</button><button type="button" id="mailb">Lähetä asennusohjeet sähköpostilla</button><a href="mailto:hello@tryahouse.com?subject=${encodeURIComponent('Please install Try a House on our website')}">Asennamme sen · 99 €</a></div>
-      <form class="row" id="send" ${location.hash === '#website/mail' ? '' : 'hidden'}><input type="email" name="to" placeholder="Verkkosivuista vastaavan sähköposti" required aria-label="Sähköposti"><button class="p" type="submit">Lähetä</button></form>
+      <form class="row" id="send" ${location.hash === '#website/mail' ? '' : 'hidden'}><input type="email" name="to" placeholder="Kotisivuista vastaavan sähköposti" required aria-label="Sähköposti"><button class="p" type="submit">Lähetä</button></form>
       <ul class="guides"><li><b>WordPress</b> · lisää ”Mukautettu HTML” -lohko, liitä, Päivitä.</li><li><b>Wix</b> · Add → Embed Code → Embed HTML, liitä, tee täysleveäksi, Publish.</li><li><b>Squarespace</b> · lisää Code-lohko, liitä, Save.</li><li><b>Webflow</b> · lisää Code Embed, liitä, Publish.</li></ul>
       <div class="row"><button type="button" data-copy="${esc(s.iframe)}">Kopioi iframe-versio</button></div></div>
     <div class="card"><h3>Linkit</h3><div class="row"><input readonly value="${esc(s.page)}" aria-label="All houses"><button type="button" data-copy="${esc(s.page)}">Kopioi</button></div>
@@ -614,7 +614,7 @@ function wireBrand() {
 function pageBilling() {
   const p = R.plan, first = R.houses[0];
   const P = Object.entries(PRICES).map(([n, [m, y]]) => [Number(n), eur(m), eur(y)]);
-  return `<div class="top"><div><span class="mono">Paketti ja laskutus</span><h1>${p ? (p.period === 'y' ? _('{n} taloa, <em>vuosittain.</em>') : _('{n} taloa, <em>kuukausittain.</em>')).replace('{n}', p.houses) : 'Sinun <em>pakettisi.</em>'}</h1></div>
+  return `<div class="top"><div><span class="mono">Paketti ja laskutus</span><h1>${p ? (p.period === 'y' ? _('{n} taloa, <em>vuosimaksu.</em>') : _('{n} taloa, <em>kuukausimaksu.</em>')).replace('{n}', p.houses) : 'Sinun <em>pakettisi.</em>'}</h1></div>
     <div class="acts">${p ? '<button class="btn gh" type="button" id="bill">Invoices &amp; card</button>' : ''}</div></div>
     <div class="wide"><div class="card">${p ? `<h3>${esc(priceOf(p))}</h3><p>${live().length} / ${p.houses} taloa kotisivuilla${p.ends ? ` · renews ${new Date(p.ends).toLocaleDateString(LOC, { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}${p.status === 'past_due' ? ' · <b>payment due</b>' : ''}. Hinnat ilman arvonlisäveroa.</p>`
       : `<h3>Ei aloitettu</h3><p>Ensimmäinen paketti alkaa 7 ilmaisella päivällä · jokaisessa paketissa kaikki ominaisuudet · ei avausmaksua · hinnat ilman arvonlisäveroa</p>`}
@@ -632,14 +632,14 @@ function pageTeam() {
   if (R.firstUploader && !list.some(t => t.email === R.firstUploader)) list.unshift({ email: R.firstUploader, how: 'domain', first: true });
   return `<div class="top"><div><span class="mono">Tiimi ja tili</span><h1>Kuka voi <em>kirjautua.</em></h1></div></div>
     <div class="pp"><table><tr><th>Henkilö</th><th>Miten liittyi</th><th>Viimeksi kirjautunut</th><th></th></tr>
-    ${list.map(t => { const [c, l] = how(t); const me = t.email === R.email; return `<tr><td><b>${esc(t.email)}</b>${t.first ? '<small>Latasi ensimmäisen talon</small>' : t.by ? `<small>Lisännyt ${esc(t.by)}</small>` : ''}</td><td><span class="tag ${c}">${l}</span></td><td>${t.last ? esc(dayWord(t.last).replace(/^./, s => s.toUpperCase())) : '–'}</td><td>${me || t.first || t.email === R.co ? '' : `<button class="rm" type="button" data-rm="${esc(t.email)}">Poista</button>`}</td></tr>`; }).join('')}
+    ${list.map(t => { const [c, l] = how(t); const me = t.email === R.email; return `<tr><td><b>${esc(t.email)}</b>${t.first ? '<small>Latasi ensimmäisen talon</small>' : t.by ? `<small>${esc(t.by)} lisäsi</small>` : ''}</td><td><span class="tag ${c}">${l}</span></td><td>${t.last ? esc(dayWord(t.last).replace(/^./, s => s.toUpperCase())) : '–'}</td><td>${me || t.first || t.email === R.co ? '' : `<button class="rm" type="button" data-rm="${esc(t.email)}">Poista</button>`}</td></tr>`; }).join('')}
     </table>
     <form class="inv" id="inv"><input type="email" name="email" placeholder="nimi@mikatahansa.fi" required aria-label="Sähköposti"><button class="btn" type="submit">Lisää tiimiin</button></form>
-    <p class="hint">${dom ? `Kuka tahansa <b>@${esc(dom)}</b>-osoitteella voi kirjautua itse. Lisää muut täällä — he saavat kirjautumislinkin sähköpostilla. Ei salasanoja.` : 'Lisää kuka tahansa täällä — hän saa kirjautumislinkin sähköpostilla. Ei salasanoja.'}</p>
+    <p class="hint">${dom ? `Kuka tahansa <b>@${esc(dom)}</b>-osoitteella voi kirjautua itse. Lisää muut täällä – he saavat kirjautumislinkin sähköpostilla. Salasanoja ei tarvita.` : 'Lisää kuka tahansa täällä – hän saa kirjautumislinkin sähköpostilla. Salasanoja ei tarvita.'}</p>
     <div class="card langs"><h3>Kielet</h3>
       <label class="lrow"><span>Oma kielesi</span><select id="mylang" aria-label="Oma kielesi">${LANGS.map(l => `<option value="${l}" ${l === (R.mylang || LANG) ? 'selected' : ''}>${LNAME[l]}</option>`).join('')}</select><small>Tämä hallintapaneeli ja saamasi sähköpostit.</small></label>
       <div class="lrow"><span>Ostajasi</span><div class="lchips" id="blangs">${LANGS.map(l => `<label class="lc"><input type="checkbox" value="${l}" ${(R.langs || []).includes(l) ? 'checked' : ''}> ${LNAME[l]}</label>`).join('')}</div>
-        <small>Talosi puhuvat näitä kieliä. Ostaja saa oman kielensä, jos se on mukana, muuten ensimmäisen.</small>
+        <small>Talosi puhuvat näitä kieliä. Ostaja näkee talon omalla kielellään, jos se on valittu, muuten ensimmäisellä.</small>
         <select id="bdef" aria-label="Ensisijainen kieli">${(R.langs || []).map(l => `<option value="${l}">${LNAME[l]}</option>`).join('')}</select></div></div>
     <p class="msg" id="amsg"></p>
     ${AS ? '' : `<button class="out" type="button" id="out">Kirjaudu ulos (${esc(R.email)})</button>`}</div>`;

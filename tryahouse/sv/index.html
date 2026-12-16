@@ -72,7 +72,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
 <section id="g2-demo" style="max-width: 1440px; margin: 0 auto; padding: 14px clamp(16px, 2.4vw, 32px) 18px; display: flex; gap: clamp(24px, 3vw, 48px); align-items: stretch">
   <div style="flex: 0 0 clamp(360px, 29vw, 580px); display: flex; flex-direction: column; gap: 22px; padding: 10px 0 2px; animation: g2In 0.8s ease both">
     <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em">I. — HUSET</span>
-    <h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(56px, 5.9vw, 112px); line-height: 0.88; letter-spacing: -0.035em; text-wrap: balance">Köparen <em style="color: #A5532E">blir kär</em> före första samtalet.</h1>
+    <h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(56px, 5.9vw, 112px); line-height: 0.88; letter-spacing: -0.035em; text-wrap: balance">Köparen <em style="color: #A5532E">blir kär</em> redan före första samtalet.</h1>
     <p style="margin: 0; max-width: 34em; font-size: clamp(17px, 1.25vw, 20px); line-height: 1.5; color: #44484A">Dina hus på din webbplats, i varje utförande du säljer. Sedan på köparens egen tomt, i verklig storlek.</p>
     <div style="display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center">
       <button type="button" class="g2-b" onClick="{{ openTrial }}" style="font: inherit; font-size: 15px; font-weight: 500; background: #1B1D1C; color: #EEECE6; border: 0; padding: 13px 18px; cursor: pointer">Prova ett hus gratis</button>
@@ -119,7 +119,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
 <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
 <section id="g2-demo" style="padding: 18px 16px 8px">
   <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.08em">I. — HUSET</span>
-  <h1 style="margin: 8px 0 10px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 48px; line-height: 0.9; letter-spacing: -0.03em">Köparen <em style="color: #A5532E">blir kär</em> före första samtalet.</h1>
+  <h1 style="margin: 8px 0 10px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 48px; line-height: 0.9; letter-spacing: -0.03em">Köparen <em style="color: #A5532E">blir kär</em> redan före första samtalet.</h1>
   <p style="margin: 0 0 14px; font-size: 16px; line-height: 1.45; color: #44484A">För husleverantörer: dina hus på din webbplats, i varje utförande du säljer. Sedan på köparens egen tomt, i verklig storlek.</p>
   <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding-bottom: 8px">
     <sc-for list="{{ houses }}" as="h" hint-placeholder-count="4"><button type="button" onClick="{{ h.pick }}" style="{{ h.mStyle }}">{{ h.name }}<span style="display: block; font-family: 'IBM Plex Mono', monospace; font-size: 10px; opacity: 0.7">{{ h.area }}</span></button></sc-for>
@@ -176,7 +176,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     </div>
     <figure style="flex: 2.4 1 560px; min-width: 0; margin: 0">
       <dc-import name="ArPlot3" house="{{ house }}" facade="{{ facadeHex }}" facade-mat="{{ facadeMat }}" roof="{{ roofHex }}" roof-mat="{{ roofMat }}" label="{{ houseFull }}" phone-w="{{ phoneW }}" on-snap="{{ onArSnap }}" on-photo="{{ onPhoto }}" hint-size="100%,640px"></dc-import>
-      <figcaption style="margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #B9C2BA">Fig. 2 — {{ houseFull }} på en tom tomt, sett genom köparens telefon.</figcaption>
+      <figcaption style="margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #B9C2BA">Fig. 2 — {{ houseFull }} på en obebyggd tomt, sett genom köparens telefon.</figcaption>
     </figure>
   </div>
 </section>
@@ -186,7 +186,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em">III. — FRÅN RITNINGAR</span>
     <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(38px, 4vw, 60px); line-height: 0.98">Från ritningar <em>till verklig skala.</em></h2>
     <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #44484A">Ladda upp ritningarna du redan skickar till kunder. Samma hus blir en modell, sedan en konfigurator, ett hus på en riktig tomt och till sist en förfrågan.</p>
-    <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; color: #55595A">PLANER · FASADER · SEKTION<br>IFC ELLER PDF<br>VISAS MED SUME 162 M²</p>
+    <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; color: #55595A">PLANRITNINGAR · FASADER · SEKTION<br>IFC ELLER PDF<br>EXEMPEL: SUME 162 M²</p>
   </div>
   <div style="flex: 2.6 1 560px; min-width: 0">
     <dc-import name="Morph2" ink="#1B1D1C" muted="#6A6E70" accent="#A5532E" mono="'IBM Plex Mono', monospace" hint-size="100%,720px"></dc-import>
@@ -289,7 +289,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
                         <span style="color: #6A6E70">Tak</span><span>{{ roofName }}, {{ roofMatName }}</span>
                         <span style="color: #6A6E70">Tomt</span><span>Esbo, Finland · 1 640 m²</span>
                         <span style="color: #6A6E70">Utförande</span><span>Tätt hus</span>
-                        <span style="color: #6A6E70">Tidplan</span><span>Bygga våren 2027</span>
+                        <span style="color: #6A6E70">Tidplan</span><span>Byggstart våren 2027</span>
                         <span style="color: #6A6E70">Köpare</span><span>Emma Virtanen<br>emma.virtanen@example.com<br>+358 40 555 0100</span>
                         <span style="color: #6A6E70">Sparad</span><a href="{{ arLink }}" target="_blank" rel="noopener" class="g2-l" style="color: #A5532E; word-break: break-all">tryahouse.com/c/{{ code }}</a>
                       </div>
@@ -354,7 +354,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
         <dt style="color: #F6DCCD">Kostnad</dt><dd style="margin: 0">Ditt första hus gör vi gratis. Inget säljsamtal.</dd>
         <dt style="color: #F6DCCD">Du</dt><dd style="margin: 0">Laddar upp ritningar, väljer material och färger.</dd>
         <dt style="color: #F6DCCD">Du får</dt><dd style="margin: 0">Ditt hus i 3D och i AR.</dd>
-        <dt style="color: #F6DCCD">7 dagar</dt><dd style="margin: 0">Gratis på din webbplats, med riktiga köpare. Du lägger till ett kort när du börjar; säg upp innan, så betalar du ingenting.</dd>
+        <dt style="color: #F6DCCD">7 dagar</dt><dd style="margin: 0">Gratis på din webbplats, med riktiga köpare. Du lägger till ett kort när du börjar. Säg upp under de 7 dagarna, så betalar du ingenting.</dd>
         <dt style="color: #F6DCCD">Publicera</dt><dd style="margin: 0">På din webbplats, med ett paket.</dd>
       </dl>
     </div>
@@ -369,7 +369,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     <div style="flex: 1 1 200px; padding: 18px 20px; border-left: 1px solid #C9C5BA"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #1B1D1C">50 HUS</span><span style="display: block; font-family: 'Instrument Serif', serif; font-size: clamp(36px, 3.4vw, 52px); line-height: 1; margin: 8px 0 6px">590 €</span><span style="display: block; font-size: 13px; line-height: 1.45; color: #55595A">per månad</span></div>
     <div style="flex: 1 1 200px; padding: 18px 0 18px 20px; border-left: 1px solid #C9C5BA"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #1B1D1C">SKRÄDDARSYTT</span><span style="display: block; font-family: 'Instrument Serif', serif; font-size: clamp(36px, 3.4vw, 52px); line-height: 1; margin: 8px 0 6px"><a href="mailto:hello@tryahouse.com" class="g2-l" style="color: #1B1D1C"><em>Hör av dig</em></a></span><span style="display: block; font-size: 13px; line-height: 1.45; color: #55595A">Fler hus, flera varumärken, egna valtyper, integrationer – eller så sätter vi upp allt åt dig.</span></div>
   </div>
-  <p style="margin: 12px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; letter-spacing: 0.02em; color: #44484A">Alla paket har alla funktioner. Ingen startavgift · hus från dina ritningar · alla dina färger och material · AR · obegränsat med uppdateringar · 2 månader gratis vid årsbetalning · säg upp när du vill · priser exkl. moms</p>
+  <p style="margin: 12px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; letter-spacing: 0.02em; color: #44484A">Alla paket har alla funktioner. Ingen startavgift · hus från dina ritningar · alla dina färger och material · AR · obegränsade uppdateringar · 2 månader gratis vid årsbetalning · säg upp när du vill · priser exkl. moms</p>
 </section>
 
 <section id="g2-faq" style="max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 2.4vw, 32px) clamp(32px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 20px clamp(28px, 4vw, 64px)">
@@ -444,9 +444,9 @@ class Component extends DCLogic {
     const roofMatName = s.roofMat === 'metaltile' ? 'plåtpannor' : 'falsat plåttak';
     const sw = (on, hex, size) => 'width: ' + size + 'px; height: ' + size + 'px; padding: 0; cursor: pointer; background: ' + hex + '; border: 1px solid rgba(27,29,28,0.28); outline: ' + (on ? '1.5px solid #1B1D1C' : '1.5px solid transparent') + '; outline-offset: ' + (on ? 3 : 0) + 'px';
     const P = [
-      { day: 'TISDAG', dayShort: 'TIS', time: '21:40', line: 'Hon sitter i soffan och formger sitt framtida hem.', text: 'Ditt kontor stängde för flera timmar sedan. Hon provar varje fasad och tak du erbjuder, i sin egen takt.', gains: ['Köparna provar alla val själva', 'Färre beställningar av enstaka visualiseringar'], bg: '#18211D', fg: '#ECEAE2', rule: 'rgba(236,234,226,0.25)' },
+      { day: 'TISDAG', dayShort: 'TIS', time: '21:40', line: 'Hon sitter i soffan och planerar sitt framtida hem.', text: 'Ditt kontor stängde för flera timmar sedan. Hon provar varje fasad och tak du erbjuder, i sin egen takt.', gains: ['Köparna provar alla val själva', 'Färre beställningar av enstaka visualiseringar'], bg: '#18211D', fg: '#ECEAE2', rule: 'rgba(236,234,226,0.25)' },
       { day: 'LÖRDAG', dayShort: 'LÖR', time: '10:15', line: 'Hon står på sin egen tomt och tittar ut över den.', text: 'Samma hus, öppnat från en länk i hennes telefon, i verklig storlek. Hon tar bilder till senare.', gains: ['Verklig skala, på köparens tomt', 'Ingen app att installera'], bg: '#F3F0E8', fg: '#1B1D1C', rule: '#C9C5BA' },
-      { day: 'MÅNDAG', dayShort: 'MÅN', time: '08:30', line: 'Den ligger i din inkorg.', text: 'En detaljerad förfrågan: hennes val, hennes tomt, hennes bilder och hur du når henne. Ditt team fortsätter där hon slutade.', gains: ['Förfrågningar med val, bilder och kontaktuppgifter', 'Visningar per hus i din översikt', 'På din webbplats, under ditt varumärke, på hennes språk'], bg: '#E2E7E9', fg: '#1B1D1C', rule: '#B9C2C6' },
+      { day: 'MÅNDAG', dayShort: 'MÅN', time: '08:30', line: 'Förfrågan ligger i din inkorg.', text: 'En detaljerad förfrågan: hennes val, hennes tomt, hennes bilder och hur du når henne. Ditt team fortsätter där hon slutade.', gains: ['Förfrågningar med val, bilder och kontaktuppgifter', 'Visningar per hus i din översikt', 'På din webbplats, under ditt varumärke, på hennes språk'], bg: '#E2E7E9', fg: '#1B1D1C', rule: '#B9C2C6' },
     ];
     const pl = P[s.plate];
     const FAQ = [
@@ -454,9 +454,9 @@ class Component extends DCLogic {
       ['Vilka ritningar behöver ni?', 'Planritningar, fasader och en sektion – ritningarna du redan skickar till kunder. IFC eller PDF.'],
       ['Hur snabbt går det?', 'Oftast inom några minuter, som mest några timmar. Vi mejlar dig länken.'],
       ['Kan köparen bara välja det jag säljer?', 'Ja. Du väljer paneler, färger och tak för varje hus.'],
-      ['Hur kommer det in på min webbplats?', 'Med en rad kod. Det körs under ditt varumärke, på dina språk, och skickar förfrågningar till er säljmejl.'],
+      ['Hur kommer det in på min webbplats?', 'Med en rad kod. Det körs under ditt varumärke, på dina språk, och skickar förfrågningar direkt till ditt säljteam.'],
       ['Vad räknas som ett hus?', 'Ett hus som är publicerat på din webbplats. Uppdatera det så ofta du vill och byt ut ett hus mot ett annat när som helst.'],
-      ['Hur fungerar den kostnadsfria provperioden?', 'Ladda upp dina ritningar så gör vi ditt hus gratis. När det är klart ser du det i 3D och på din egen tomt. För att lägga ut det på din webbplats och dela det med köpare väljer du ett paket och lägger till ett kort: de första 7 dagarna är gratis, och paketet börjar efter det. Säg upp innan, så betalar du ingenting.'],
+      ['Hur fungerar den kostnadsfria provperioden?', 'Ladda upp dina ritningar så gör vi ditt hus gratis. När det är klart ser du det i 3D och på din egen tomt. För att lägga ut det på din webbplats och dela det med köpare väljer du ett paket och lägger till ett kort: de första 7 dagarna är gratis, och paketet börjar efter det. Säg upp innan dess, så betalar du ingenting.'],
       ['Vad händer efter det kostnadsfria huset?', 'Välj ett paket för att lägga ut dina hus på din webbplats: 149 € i månaden för upp till 5 hus. Ingen startavgift.'],
       ['Vem ser mina ritningar?', 'Bara du och vårt team. Vi använder dem enbart för att bygga ditt hus, och du behåller hela äganderätten.'],
     ];

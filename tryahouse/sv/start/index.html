@@ -106,11 +106,11 @@
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div>
           <div class="drop" id="drop" role="button" tabindex="0">
-            <b>Släpp ritningarna här eller <u>välj filer</u></b> <small>IFC ELLER PDF · UPP TILL 8 FILER<br>PDF: PLANER, FASADER OCH EN SEKTION</small>
+            <b>Släpp ritningarna här eller <u>välj filer</u></b> <small>IFC ELLER PDF · UPP TILL 8 FILER<br>PDF: PLANRITNINGAR, FASADER OCH EN SEKTION</small>
           </div>
           <input id="pick" type="file" accept=".pdf,.ifc,application/pdf" multiple hidden>
           <ul class="files" id="list" style="margin-top:8px"></ul>
-          <label class="orsite"><span class="k">Eller klistra in din webbplats</span><input type="text" name="fromsite" inputmode="url" autocomplete="url" maxlength="200" placeholder="dittforetag.se/hus"><small class="hint">Har du inga ritningar till hands? Vi hittar ett hus på din webbplats och bygger det från dess ritningar.</small></label>
+          <label class="orsite"><span class="k">Eller klistra in din webbadress</span><input type="text" name="fromsite" inputmode="url" autocomplete="url" maxlength="200" placeholder="dittforetag.se/hus"><small class="hint">Har du inga ritningar till hands? Vi hittar ett hus på din webbplats och bygger det utifrån ritningarna där.</small></label>
         </div>
         <div class="err" id="err" role="alert"></div>
         <div class="act"><button class="go" id="go" type="submit">Ladda upp ritningar</button><span class="when">KLART PÅ NÅGRA MINUTER, SOM MEST NÅGRA TIMMAR</span></div>
@@ -126,7 +126,7 @@
 const $ = (id) => document.getElementById(id);
 // the server's reasons, in this page's language
 const ERR = { busy: 'Vi har många hus på gång i dag. Försök igen i morgon.', email: 'Kontrollera e-postadressen.', missing: 'Fyll i företagets och husets namn.',
-  no_files: 'Lägg till ritningarna eller din webbplats.', too_many: 'Upp till 8 filer.', type: 'Bara riktiga PDF- eller IFC-filer.', too_large: 'Filerna är över 60 MB totalt.' };
+  no_files: 'Lägg till ritningar eller din webbadress.', too_many: 'Upp till 8 filer.', type: 'Bara riktiga PDF- eller IFC-filer.', too_large: 'Filerna är över 60 MB totalt.' };
 const API = '/api/tah';
 const MAX_FILE = 24 * 1024 * 1024, MAX_TOTAL = 60 * 1024 * 1024;
 let files = [];
@@ -172,7 +172,7 @@ $('f').onsubmit = (e) => {
   const site = String(fd.get('fromsite') || '').trim();
   if (!fd.get('maker').trim() || (!fd.get('house').trim() && !(site && !files.length))) return err.textContent = failEv('Fyll i företagets och husets namn.');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fd.get('email').trim())) return err.textContent = failEv('Kontrollera e-postadressen.');
-  if (!files.length && !/^(https?:\/\/)?[^\s/]+\.[a-z]{2,}/i.test(site)) return err.textContent = failEv('Lägg till ritningarna eller din webbplats.');
+  if (!files.length && !/^(https?:\/\/)?[^\s/]+\.[a-z]{2,}/i.test(site)) return err.textContent = failEv('Lägg till ritningar eller din webbadress.');
   if (files.length) fd.delete('fromsite');
   if (files.some(f => f.size > MAX_FILE)) return err.textContent = failEv('En fil är över 24 MB.');
   if (files.reduce((a, f) => a + f.size, 0) > MAX_TOTAL) return err.textContent = failEv('Filerna är över 60 MB totalt.');

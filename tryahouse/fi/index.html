@@ -73,7 +73,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
   <div style="flex: 0 0 clamp(360px, 29vw, 580px); display: flex; flex-direction: column; gap: 22px; padding: 10px 0 2px; animation: g2In 0.8s ease both">
     <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em">I. — TALO</span>
     <h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(56px, 5.9vw, 112px); line-height: 0.88; letter-spacing: -0.035em; text-wrap: balance">Ostaja <em style="color: #A5532E">rakastuu</em> ennen ensimmäistä puhelua.</h1>
-    <p style="margin: 0; max-width: 34em; font-size: clamp(17px, 1.25vw, 20px); line-height: 1.5; color: #44484A">Talosi kotisivuillasi, jokaisessa myymässäsi viimeistelyssä. Ja sitten ostajan omalla tontilla, oikeassa koossa.</p>
+    <p style="margin: 0; max-width: 34em; font-size: clamp(17px, 1.25vw, 20px); line-height: 1.5; color: #44484A">Talosi kotisivuillasi kaikissa myymissäsi väreissä ja materiaaleissa. Ja sitten ostajan omalla tontilla, oikeassa koossa.</p>
     <div style="display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center">
       <button type="button" class="g2-b" onClick="{{ openTrial }}" style="font: inherit; font-size: 15px; font-weight: 500; background: #1B1D1C; color: #EEECE6; border: 0; padding: 13px 18px; cursor: pointer">Kokeile yhtä taloa ilmaiseksi</button>
       <button type="button" class="g2-b" onClick="{{ openAr }}" style="font: inherit; cursor: pointer; background: transparent; display: inline-flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 500; color: #A5532E; border: 1px solid #A5532E; padding: 12px 17px; "><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3z"/><path d="M4 7.3l8 4.5 8-4.5M12 11.8v9.4"/></svg>Katso tontilla</button>
@@ -120,7 +120,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
 <section id="g2-demo" style="padding: 18px 16px 8px">
   <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.08em">I. — TALO</span>
   <h1 style="margin: 8px 0 10px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 48px; line-height: 0.9; letter-spacing: -0.03em">Ostaja <em style="color: #A5532E">rakastuu</em> ennen ensimmäistä puhelua.</h1>
-  <p style="margin: 0 0 14px; font-size: 16px; line-height: 1.45; color: #44484A">Talotoimittajille: talosi kotisivuillasi, jokaisessa myymässäsi viimeistelyssä. Ja sitten ostajan omalla tontilla, oikeassa koossa.</p>
+  <p style="margin: 0 0 14px; font-size: 16px; line-height: 1.45; color: #44484A">Talotoimittajille: talosi kotisivuillasi kaikissa myymissäsi väreissä ja materiaaleissa. Ja sitten ostajan omalla tontilla, oikeassa koossa.</p>
   <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding-bottom: 8px">
     <sc-for list="{{ houses }}" as="h" hint-placeholder-count="4"><button type="button" onClick="{{ h.pick }}" style="{{ h.mStyle }}">{{ h.name }}<span style="display: block; font-family: 'IBM Plex Mono', monospace; font-size: 10px; opacity: 0.7">{{ h.area }}</span></button></sc-for>
   </div>
@@ -150,7 +150,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
 
 <section style="max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 2.4vw, 32px)">
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); border-top: 1px solid #1B1D1C; border-bottom: 1px solid #1B1D1C">
-    <div style="padding: clamp(14px, 2vw, 24px) 18px clamp(14px, 2vw, 24px) 0; border-right: 1px solid #C9C5BA"><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(48px, 6vw, 96px); line-height: 0.9"><em>Minuutit</em></p><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: #44484A">Piirustuksistasi valmiiksi taloksi.</p></div>
+    <div style="padding: clamp(14px, 2vw, 24px) 18px clamp(14px, 2vw, 24px) 0; border-right: 1px solid #C9C5BA"><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(48px, 6vw, 96px); line-height: 0.9"><em>Minuuteissa</em></p><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: #44484A">Piirustuksistasi valmiiksi taloksi.</p></div>
     <div style="padding: clamp(14px, 2vw, 24px) 18px; border-right: 1px solid #C9C5BA"><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(48px, 6vw, 96px); line-height: 0.9">1:1</p><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: #44484A">Jokainen mitta suoraan piirustuksistasi.</p></div>
     <div style="padding: clamp(14px, 2vw, 24px) 18px; border-right: 1px solid #C9C5BA"><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(48px, 6vw, 96px); line-height: 0.9">0 <em>sovellusta</em></p><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: #44484A">AR avautuu linkistä, iPhonessa ja Androidissa.</p></div>
     <div style="padding: clamp(14px, 2vw, 24px) 0 clamp(14px, 2vw, 24px) 18px"><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(48px, 6vw, 96px); line-height: 0.9; color: #A5532E">0 €</p><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: #44484A">Avausmaksu. Kuukausihinta, ei mitään etukäteen.</p></div>
@@ -162,7 +162,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     <div style="flex: 1 1 280px; min-width: 0; max-width: 380px; display: flex; flex-direction: column; gap: 16px">
       <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #B9C2BA">II. — TONTTI</span>
       <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 4.4vw, 68px); line-height: 0.96">Ostajan tontilla. <em>Oikeassa koossa.</em></h2>
-      <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #CFD6CF">Omalla tontillaan ostaja näkee juuri sen talon, jonka hän suunnitteli: {{ houseFull }}, julkisivu {{ facadeLower }}. Hän kiertää talon, ottaa kuvia ja lähettää ne sinulle.</p>
+      <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #CFD6CF">Omalla tontillaan ostaja näkee juuri sen talon, jonka hän suunnitteli: {{ houseFull }}, julkisivu {{ facadeLower }}. Hän kiertää talon ympäri, ottaa kuvia ja lähettää ne sinulle.</p>
       <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: #B9C2BA">AVAUTUU LINKISTÄ · IPHONE APP CLIP · ANDROID WEBXR</p>
       <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}">
         <div style="display: flex; gap: 14px; align-items: center; margin-top: 8px">
@@ -176,7 +176,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     </div>
     <figure style="flex: 2.4 1 560px; min-width: 0; margin: 0">
       <dc-import name="ArPlot3" house="{{ house }}" facade="{{ facadeHex }}" facade-mat="{{ facadeMat }}" roof="{{ roofHex }}" roof-mat="{{ roofMat }}" label="{{ houseFull }}" phone-w="{{ phoneW }}" on-snap="{{ onArSnap }}" on-photo="{{ onPhoto }}" hint-size="100%,640px"></dc-import>
-      <figcaption style="margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #B9C2BA">Kuva 2 — {{ houseFull }} tyhjällä tontilla ostajan puhelimen kautta.</figcaption>
+      <figcaption style="margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #B9C2BA">Kuva 2 — {{ houseFull }} tyhjällä tontilla ostajan puhelimen näytöllä.</figcaption>
     </figure>
   </div>
 </section>
@@ -185,8 +185,8 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
   <div style="flex: 1 1 260px; min-width: 0; max-width: 340px; display: flex; flex-direction: column; gap: 14px">
     <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em">III. — PIIRUSTUKSISTA</span>
     <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(38px, 4vw, 60px); line-height: 0.98">Piirustuksista <em>oikeaan kokoon.</em></h2>
-    <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #44484A">Lataa samat piirustukset, jotka lähetät jo asiakkaillesi. Samasta talosta tulee malli, sitten konfiguraattori, talo oikealla tontilla ja lopulta tarjouspyyntö.</p>
-    <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; color: #55595A">POHJAT · JULKISIVUT · LEIKKAUS<br>IFC TAI PDF<br>KUVASSA SUME 162 M²</p>
+    <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #44484A">Lataa samat piirustukset, jotka lähetät jo asiakkaillesi. Niistä syntyy malli, sitten konfiguraattori, talo oikealla tontilla ja lopulta tarjouspyyntö.</p>
+    <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; color: #55595A">POHJAT · JULKISIVUT · LEIKKAUS<br>IFC TAI PDF<br>KUVASSA SUME 162 m²</p>
   </div>
   <div style="flex: 2.6 1 560px; min-width: 0">
     <dc-import name="Morph2" ink="#1B1D1C" muted="#6A6E70" accent="#A5532E" mono="'IBM Plex Mono', monospace" hint-size="100%,720px"></dc-import>
@@ -197,7 +197,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
   <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 32px; margin-bottom: 22px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 1080px">
       <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em">IV. — TYÖAJAN JÄLKEEN</span>
-      <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(44px, 6.2vw, 112px); line-height: 0.9; letter-spacing: -0.03em; text-wrap: balance">Myyjät lähtevät kotiin. <em style="color: #A5532E">Kotisivusi myy edelleen.</em></h2>
+      <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(44px, 6.2vw, 112px); line-height: 0.9; letter-spacing: -0.03em; text-wrap: balance">Myyjät lähtevät kotiin. <em style="color: #A5532E">Kotisivusi myyvät yhä.</em></h2>
     </div>
     <p style="margin: 0; max-width: 340px; font-size: 15px; line-height: 1.5; color: #44484A">Yksi ostaja, yksi viikko ja sama talo, jonka juuri suunnittelit yllä.</p>
   </div>
@@ -256,8 +256,8 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
                         <div style="position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #6E7B5C">
                           <div style="position: absolute; inset: 0; transform: scale({{ r.z }}); transform-origin: {{ r.o }}">
                             <img src="../a/053f0eeea38670c74ffb1c5898d6545d.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
-                            <sc-if value="{{ hasArSnap }}" hint-placeholder-val="{{ false }}"><img src="{{ arSnap }}" alt="Tonttikuva talon kanssa" style="position: absolute; inset: 0; width: 100%; height: 100%; transform: translate({{ arDx }}%, {{ arDy }}%)"></sc-if>
-                            <sc-if value="{{ noArSnap }}" hint-placeholder-val="{{ true }}"><img src="{{ arFb }}" alt="Tonttikuva talon kanssa" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if>
+                            <sc-if value="{{ hasArSnap }}" hint-placeholder-val="{{ false }}"><img src="{{ arSnap }}" alt="Tonttikuva, jossa talo" style="position: absolute; inset: 0; width: 100%; height: 100%; transform: translate({{ arDx }}%, {{ arDy }}%)"></sc-if>
+                            <sc-if value="{{ noArSnap }}" hint-placeholder-val="{{ true }}"><img src="{{ arFb }}" alt="Tonttikuva, jossa talo" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if>
                           </div>
                         </div>
                       </sc-for>
@@ -354,8 +354,8 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
         <dt style="color: #F6DCCD">Hinta</dt><dd style="margin: 0">Ensimmäinen talo tehdään ilmaiseksi. Ei puheluita.</dd>
         <dt style="color: #F6DCCD">Sinä</dt><dd style="margin: 0">Lataat piirustukset, valitset materiaalit ja värit.</dd>
         <dt style="color: #F6DCCD">Saat</dt><dd style="margin: 0">Talosi 3D:nä ja AR:nä.</dd>
-        <dt style="color: #F6DCCD">7 päivää</dt><dd style="margin: 0">Ilmaiseksi kotisivuillasi, oikeiden ostajien kanssa. Lisäät kortin aloittaessasi; peru ennen ja et maksa mitään.</dd>
-        <dt style="color: #F6DCCD">Julkaise</dt><dd style="margin: 0">Kotisivuillasi, paketilla.</dd>
+        <dt style="color: #F6DCCD">7 päivää</dt><dd style="margin: 0">Ilmaiseksi kotisivuillasi, oikeiden ostajien kanssa. Lisäät kortin aloittaessasi – peru ajoissa, niin et maksa mitään.</dd>
+        <dt style="color: #F6DCCD">Julkaise</dt><dd style="margin: 0">Kotisivuillesi, kun valitset paketin.</dd>
       </dl>
     </div>
   </div>
@@ -376,7 +376,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
   <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 10px">
     <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em">VII. — KYSYMYKSET</span>
     <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(34px, 3.4vw, 52px); line-height: 1">Usein <em>kysyttyä.</em></h2>
-    <p style="margin: 4px 0 0; font-size: 14px; color: #44484A">Jotain muuta? <a href="mailto:hello@tryahouse.com" class="g2-l">hello@tryahouse.com</a></p>
+    <p style="margin: 4px 0 0; font-size: 14px; color: #44484A">Muuta kysyttävää? <a href="mailto:hello@tryahouse.com" class="g2-l">hello@tryahouse.com</a></p>
   </div>
   <div style="flex: 3 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); column-gap: 40px; border-top: 1px solid #1B1D1C">
     <sc-for list="{{ faq }}" as="q" hint-placeholder-count="6">
@@ -451,12 +451,12 @@ class Component extends DCLogic {
     const pl = P[s.plate];
     const FAQ = [
       ['Tarvitseeko ostaja sovelluksen?', 'Ei. AR avautuu linkistä: iPhonessa App Clipinä, Androidissa WebXR:n kautta. Tietokoneella hän skannaa QR-koodin.'],
-      ['Mitä piirustuksia tarvitsette?', 'Pohjapiirustukset, julkisivut ja leikkauksen – samat piirustukset, jotka lähetät jo asiakkaillesi. IFC tai PDF.'],
-      ['Kuinka nopeasti?', 'Yleensä muutamassa minuutissa, korkeintaan muutamassa tunnissa. Lähetämme linkin sähköpostilla.'],
+      ['Mitä piirustuksia tarvitsette?', 'Pohjapiirustukset, julkisivut ja leikkaus – samat piirustukset, jotka lähetät jo asiakkaillesi. IFC tai PDF.'],
+      ['Kuinka nopeasti?', 'Yleensä muutamassa minuutissa, viimeistään parissa tunnissa. Lähetämme linkin sähköpostilla.'],
       ['Voiko ostaja valita vain sitä, mitä myyn?', 'Kyllä. Valitset itse verhoukset, värit ja katot jokaiselle talolle.'],
-      ['Miten se tulee kotisivuilleni?', 'Yhdellä koodirivillä. Se toimii brändilläsi, kielilläsi ja lähettää tarjouspyynnöt myynnin sähköpostiin.'],
+      ['Miten saan sen kotisivuilleni?', 'Yhdellä koodirivillä. Se on brändisi näköinen, puhuu kieliäsi ja lähettää tarjouspyynnöt myynnin sähköpostiin.'],
       ['Mikä lasketaan taloksi?', 'Talo, joka on näkyvissä kotisivuillasi. Päivitä sitä niin usein kuin haluat ja vaihda talo toiseen milloin tahansa.'],
-      ['Miten ilmainen kokeilu toimii?', 'Lataa piirustuksesi, niin teemme talosi ilmaiseksi. Kun se on valmis, näet sen 3D:nä ja omalla tontillasi. Kun haluat sen kotisivuillesi ja ostajien nähtäväksi, valitse paketti ja lisää kortti: ensimmäiset 7 päivää ovat ilmaisia, ja paketti alkaa sen jälkeen. Peru ennen ja et maksa mitään.'],
+      ['Miten ilmainen kokeilu toimii?', 'Lataa piirustuksesi, niin teemme talosi ilmaiseksi. Kun se on valmis, näet sen 3D:nä ja omalla tontillasi. Kun haluat sen kotisivuillesi ja ostajien nähtäväksi, valitse paketti ja lisää kortti: ensimmäiset 7 päivää ovat ilmaisia, ja paketti alkaa sen jälkeen. Jos perut sitä ennen, et maksa mitään.'],
       ['Mitä ilmaisen talon jälkeen?', 'Valitse paketti, niin talosi näkyvät kotisivuillasi: 149 € kuukaudessa enintään 5 talosta. Ei avausmaksua.'],
       ['Kuka näkee piirustukseni?', 'Vain sinä ja tiimimme. Käytämme niitä ainoastaan talosi tekemiseen, ja ne pysyvät kokonaan sinun omistuksessasi.'],
     ];

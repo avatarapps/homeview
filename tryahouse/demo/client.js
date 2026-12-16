@@ -151,5 +151,6 @@ export default {
     timings: ['Within 6 months', 'In 6–12 months', 'In 1–2 years', 'Just exploring'],
     sent: 'Thank you. We’ll get back to you soon.', sending: 'Sending…', sentBtn: 'Sent ✓',
     sendFail: 'Could not send. Please try again.', sendFailNet: 'Could not send. Please check your connection.',
+    inqNote: 'Try it — inquiries from this page go to {email}', madeWith: 'Made with Try a House',
   },
 };

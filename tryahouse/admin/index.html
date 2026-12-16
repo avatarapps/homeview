@@ -223,7 +223,7 @@ async function showOne(id) {
   }
 }
 
-const PAGES = ['overview', 'queue', 'makers', 'trials', 'requests', 'contacts', 'traffic', 'payments'];
+const PAGES = ['overview', 'queue', 'prospects', 'makers', 'trials', 'requests', 'contacts', 'traffic', 'payments'];
 async function route() {
   $('login').hidden = !needLogin; $('list').hidden = true; $('one').hidden = true; $('page').hidden = true;
   if (needLogin) return;
@@ -235,6 +235,7 @@ async function route() {
     else if (id === 'queue') { $('list').hidden = false; await showList(); }
     else if (id === 'makers' || id === 'trials' || id === 'payments') { $('page').hidden = false; await showMakers(id); }
     else if (id === 'requests') { $('page').hidden = false; await showRequests(); }
+    else if (id === 'prospects') { $('page').hidden = false; await showProspects(); }
     else if (id === 'contacts') { $('page').hidden = false; $('page').innerHTML = '<div class="top"><div><span class="mono">Contacts &amp; emails</span><h1>Contacts</h1></div></div><div id="contacts" style="margin-top:16px"></div>'; await showContacts(); }
     else if (id === 'traffic') { $('page').hidden = false; $('page').innerHTML = '<div class="top"><div><span class="mono">Traffic &amp; ?ref</span><h1>Traffic</h1></div></div><div id="funnel" style="margin-top:16px"></div>'; await showFunnel(); }
     else if (/^[a-z0-9]{8,12}$/.test(id)) { $('one').hidden = false; await showOne(id); }
@@ -249,7 +250,7 @@ const nf = (n) => Number(n || 0).toLocaleString('en-US');
 function nav(cur) {
   const o = OV || { queue: [], makers: [], kpi: {}, requests: 0 };
   const c = { queue: o.kpi.waiting || '', makers: o.makers.length || '', trials: o.kpi.trials || '', requests: o.requests || '' };
-  const L = [['overview', 'Overview'], ['queue', 'Review queue'], ['makers', 'Makers'], ['trials', 'Trials'], ['requests', 'Option requests'], ['contacts', 'Contacts &amp; emails'], ['traffic', 'Traffic &amp; ?ref'], ['payments', 'Payments']];
+  const L = [['overview', 'Overview'], ['queue', 'Review queue'], ['prospects', 'Prospects'], ['makers', 'Makers'], ['trials', 'Trials'], ['requests', 'Option requests'], ['contacts', 'Contacts &amp; emails'], ['traffic', 'Traffic &amp; ?ref'], ['payments', 'Payments']];
   $('nav').innerHTML = L.map(([k, l]) => `<a href="#${k}" class="${k === cur ? 'on' : ''}">${l}${c[k] ? `<span>${c[k]}</span>` : ''}</a>`).join('');
 }
 const asLink = (co) => `/account/?as=${encodeURIComponent(co)}`;
@@ -303,6 +304,32 @@ async function showRequests() {
       <div><button class="sb" data-done="${q.id}" data-undo="${q.status === 'done' ? 1 : ''}">${q.status === 'done' ? 'Undo' : 'Done'}</button> <a class="sb" href="${asLink(q.co)}" target="_blank" rel="noopener">Dashboard</a></div></div>`).join('') || '<p class="empty">No requests yet.</p>'}</div>`;
   for (const el of document.querySelectorAll('[data-img]')) { const u = await blobUrl('request-img/' + el.dataset.img); if (u) el.innerHTML = `<a href="${u}" target="_blank"><img src="${u}" alt=""></a>`; }
   document.querySelectorAll('[data-done]').forEach(b => b.onclick = async () => { await call('request-done', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: b.dataset.done, undo: !!b.dataset.undo }) }); OV = null; showRequests(); });
+}
+// ---- prospects: houses we made for makers from their public drawings (Eva 16.12) -------------------------------------------
+// sent → opened → AR → claimed → plan. An unclaimed one is deleted after 30 days.
+async function showProspects() {
+  const r = await (await call('prospects')).json(); nav('prospects');
+  const P = r.prospects || [], d = (ms) => ms ? new Date(ms).toLocaleDateString('et-EE', { day: 'numeric', month: 'numeric' }) : '–';
+  const n = (f) => P.filter(f).length;
+  const PLAN = { trialing: ['tr', 'Trial'], active: ['pd', 'Paying'], past_due: ['mk', 'Past due'], canceled: ['ex', 'Ended'] };
+  $('page').innerHTML = `<div class="top"><div><span class="mono">Prospects · unclaimed ones go after ${r.keepDays} days</span><h1>${P.length} ${P.length === 1 ? 'house' : 'houses'} made for makers</h1></div></div>
+    <div class="kpi">
+      <div class="kp"><span class="mono">Sent</span><b>${n(p => p.sent)}</b><small>of ${P.length}</small></div>
+      <div class="kp"><span class="mono">Opened</span><b>${n(p => p.opens)}</b><small>the house page</small></div>
+      <div class="kp hot"><span class="mono">Opened AR</span><b>${n(p => p.ar)}</b><small>call or write to them</small></div>
+      <div class="kp"><span class="mono">Claimed</span><b>${n(p => p.claimed)}</b><small>moved to their account</small></div>
+      <div class="kp"><span class="mono">Plan</span><b>${n(p => p.plan === 'trialing' || p.plan === 'active')}</b><small>trial or paying</small></div>
+    </div>
+    <div class="box" style="margin-top:16px">${P.length ? `<table><tr><th>Maker</th><th>House</th><th>Lang</th><th>Made</th><th>Sent</th><th class="n">Opened</th><th class="n">AR</th><th>Claimed</th><th>Plan</th><th class="n">Days left</th><th></th></tr>
+      ${P.map(p => { const pl = PLAN[p.plan]; return `<tr${p.ar && !p.claimed ? ' style="background:#FBF1EA"' : ''}><td><b>${esc(p.maker)}</b><br><small style="color:#6A6E70">${esc(p.website || p.email)}</small></td>
+        <td>${esc(p.house)}${p.status !== 'published' && p.status !== 'gone' ? ` <span class="t tr">${esc(ST[p.status] || p.status)}</span>` : ''}${p.status === 'gone' ? ' <span class="t ex">kustutatud</span>' : ''}</td>
+        <td>${esc((p.lang || '').toUpperCase())}</td><td>${d(p.ts)}</td><td>${d(p.sent)}</td>
+        <td class="n">${p.opens ? `${p.opens}× <small style="color:#6A6E70">${d(p.opened)}</small>` : '–'}</td>
+        <td class="n" style="${p.ar ? 'color:#A5532E;font-weight:600' : ''}">${p.ar ? `${p.ar}× <small>${d(p.arAt)}</small>` : '–'}</td>
+        <td>${p.claimed ? `${d(p.claimed)}<br><small style="color:#6A6E70">${esc(p.claimEmail)}</small>` : '–'}</td>
+        <td>${pl ? `<span class="t ${pl[0]}">${pl[1]}</span>` : '–'}</td><td class="n">${p.daysLeft == null ? '' : p.daysLeft}</td>
+        <td>${p.status !== 'gone' ? `<a class="sb" href="/h/${p.id}?x=1" target="_blank" rel="noopener">Open</a>` : ''} <a class="sb" href="#${p.id}">Job</a></td></tr>`; }).join('')}</table>`
+      : '<p class="empty">No prospects yet. The drawings chat makes them (POST /api/tah/prospect).</p>'}</div>`;
 }
 addEventListener('hashchange', route);
 route();

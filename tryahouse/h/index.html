@@ -82,6 +82,18 @@ body.st-body *{box-sizing:border-box}
 .br .h1 small{display:block;font-weight:400;font-size:12.5px;color:#6A6E70;margin-top:2px}
 @media (max-width:1100px){.gl{grid-template-columns:1fr}.gl .plans{grid-template-columns:repeat(2,minmax(0,1fr))}.gl .pl:nth-child(3){border-left:0;padding-left:0}.gl h2{font-size:60px}.br{transform:none;margin-right:0}}
 @media (max-width:760px){.gl{padding:44px 16px 36px;gap:28px}.gl h2{font-size:46px}.gl .plans{grid-template-columns:1fr}.gl .pl,.gl .pl:nth-child(3){border-left:0;padding:24px 0;border-top:1px solid rgba(238,236,230,.12)}.gl .pl:first-child{border-top:0}.gl .pl .v,.gl .pl .lt{font-size:60px}.br .bnav span:not(.blogo){display:none}.br .h1{font-size:17px}.br .chips span:nth-child(n+3){display:none}.br .hero{aspect-ratio:1/1}.br .hero img{object-position:50% 55%}}
+.gl .claim{margin:24px 0 4px;max-width:30em}
+.gl .claim label{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#C9C5BA;margin-bottom:8px}
+.gl .claim .crow{display:flex;gap:0}
+.gl .claim input{flex:1;min-width:0;font:16px 'Inter Tight',sans-serif;padding:13px 14px;border:1px solid rgba(238,236,230,.4);border-right:0;background:transparent;color:#EEECE6;border-radius:0}
+.gl .claim input::placeholder{color:#8E9192}
+.gl .claim input:focus{outline:none;border-color:#E59A6E}
+.gl .claim button{font:500 15px 'Inter Tight',sans-serif;background:var(--acc);color:#fff;border:0;padding:0 18px;cursor:pointer;white-space:nowrap}
+.gl .claim button:disabled{opacity:.6}
+.gl .claim .csent{font-size:16px;color:#EEECE6;border-left:2px solid #E59A6E;padding:4px 0 4px 14px;margin:0}
+.gl.pros .gmsg{margin-top:-24px}
+@media (max-width:760px){.gl .claim .crow{flex-direction:column}.gl .claim input{border-right:1px solid rgba(238,236,230,.4);border-bottom:0}.gl .claim button{padding:14px}}
+.tah-lang{font:14px 'Inter Tight',sans-serif;background:transparent;border:1px solid currentColor;padding:6px 8px;margin-left:auto;margin-right:10px;color:inherit;border-radius:0}
 /* status pages (in the works, almost ready, ended …) */
 .st-bar{border-bottom:1px solid #1B1D1C}
 .st-bar div{max-width:1440px;margin:0 auto;height:56px;padding:0 clamp(16px,2.4vw,32px);display:flex;align-items:center}
@@ -100,52 +112,64 @@ body.st-body *{box-sizing:border-box}
 .st-msg{font-size:14px;color:#44484A;margin-top:12px;min-height:1.4em}
 </style>
 <script src="/a/ev.js"></script>
+<script src="/a/i18n.js?v=1"></script>
+<script src="/a/t-h.js?v=1"></script>
 </head>
 <body class="st-body">
 <div id="app"></div>
 <script>
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const I = window.tahI18n, T = I.t(window.TAH_T_H), TH = I.th(window.TAH_T_H);
 // /h/<id> = one house (preview or live); /m/<slug>/ = the maker's page for their website: all live houses, arrows between them
 const MK = (location.pathname.match(/^\/m\/([a-z0-9]{6,12})/) || [])[1] || '';
 let id = MK ? '' : location.pathname.split('/')[2] || '';
 const API = (p) => `/api/tah/${p}/${id}`;
-let LINK = `https://tryahouse.com/h/${id}`;
-const PRICE = () => `<b>Put this house on your website.</b> 7 days free, then €149 a month for up to 5 houses.`;
+const QS = new URLSearchParams(location.search);
+const PREVIEW = QS.has('x');   // Eva's own look (admin link): no events, no hot signals
+const SESSION = (v) => { try { if (v) localStorage.setItem('tah-s', v); return localStorage.getItem('tah-s') || ''; } catch (e) { return v || ''; } };
 const goLive = () => `/go/?h=${id}`;   // plan → Stripe Checkout
-const NEED = { elevations: 'Add elevations', scale: 'Add a drawing with a scale', vector_pdf: 'Add the original PDF', file_type: 'Add a PDF or IFC file', drawings: 'Add drawings' };
-const CUBE = '<svg viewBox="0 0 24 24" width="WH" height="WH" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3z"/><path d="M4 7.3l8 4.5 8-4.5M12 11.8v9.4"/></svg>';
-const ev = (s) => { try { window.tahEv && tahEv('h-' + s, id); } catch (e) {} };
+const ev = (s) => { try { if (!PREVIEW && window.tahEv) tahEv('h-' + s, id); } catch (e) {} };
+if (PREVIEW) try { localStorage.setItem('tah-me', '1'); } catch (e) {}
+// the language: buyers get the maker's languages (their browser's if it is one of them); the maker's own side the same
+function useLang(d) {
+  const langs = d.langs && d.langs.length ? d.langs : ['en'];
+  I.set(I.pick(langs, d.prospect ? '' : 'buyer'));
+  return langs;
+}
 
 let timer = 0;
 async function loadMaker() {
   let d = {};
   try { d = await (await fetch(`/api/tah/maker/${MK}`, { cache: 'no-store' })).json(); } catch (e) {}
-  if (!d.ok) return page(`<h1>Not <em>found</em></h1><p>This link doesn’t lead to any houses.</p>`);
-  if (!d.houses.length) return page(`<h1>Coming <em>soon</em></h1><p>These houses are not online yet.</p>`);
-  document.title = `${(d.brand && d.brand.name) || d.maker} · houses in 3D`;
-  boot({ status: 'live', brand: d.brand, maker: d.maker }, d.houses);
+  useLang(d.ok ? d : {});
+  if (!d.ok) return page(`<h1>${TH('notFound')}</h1><p>${TH('noHouses')}</p>`);
+  if (!d.houses.length) return page(`<h1>${TH('soon')}</h1><p>${TH('soonP')}</p>`);
+  document.title = T('titleMaker', { maker: (d.brand && d.brand.name) || d.maker });
+  boot({ status: 'live', brand: d.brand, maker: d.maker, langs: d.langs }, d.houses);
 }
 async function load() {
   if (MK) return loadMaker();
   clearTimeout(timer);
+  if (QS.get('c')) return claimDone(QS.get('c'));
   let d = {};
   try { d = await (await fetch(API('house'), { cache: 'no-store' })).json(); } catch (e) {}
   if (d.status === 'moved' && d.id) { location.replace('/h/' + d.id); return; }
-  if (!d.ok) return page(`<h1>Not <em>found</em></h1><p>This link doesn’t lead to a house.</p>`);
+  useLang(d.ok ? d : {});
+  if (!d.ok) return page(`<h1>${TH('notFound')}</h1><p>${TH('noHouse')}</p>`);
   document.title = `${d.house} · ${(d.brand && d.brand.name) || d.maker || 'Try a House'}`;
   if (d.status === 'ready' || d.status === 'live') return boot(d, [{ id: d.id, house: d.house, area: d.area, model: d.model, usdz: d.usdz }]);
-  if (d.status === 'ended') return page(`<h1>${esc(d.house)} is <em>resting</em></h1><p><b>Put it back on your website.</b> From €149 a month for up to 5 houses.</p><a class="st-go acc" href="${goLive(d.house)}">Choose a plan</a>`);
-  if (d.status === 'extra') return page(`<h1>Your free house is <em>${esc(d.free ? d.free.house : '')}</em></h1><p>Want more houses? We’ll be in touch.</p>` +
-    (d.free ? `<a class="st-go" href="/h/${esc(d.free.id)}">See ${esc(d.free.house)}</a>` : ''));
+  if (d.status === 'ended') return page(`<h1>${TH('ended', { house: d.house })}</h1><p>${TH('endedP', { price: I.eur(149) })}</p><a class="st-go acc" href="${goLive()}">${TH('choosePlan')}</a>`);
+  if (d.status === 'extra') return page(`<h1>${TH('extra', { house: d.free ? d.free.house : '' })}</h1><p>${TH('extraP')}</p>` +
+    (d.free ? `<a class="st-go" href="/h/${esc(d.free.id)}">${TH('see', { house: d.free.house })}</a>` : ''));
   if (d.status === 'fix' && d.fix && d.fix.length) {
-    page(`<h1>${esc(d.house)} is <em>almost ready</em></h1><p>To finish it we need:</p><ul>${d.fix.map(f => `<li>${esc(f.text)}</li>`).join('')}</ul>` +
-      `<label class="st-go acc">${esc(NEED[d.fix[0].need] || 'Add drawings')}<input type="file" accept=".pdf,.ifc,application/pdf" multiple id="add"></label>` +
-      `<p class="st-msg" id="msg">Add only the missing part. We put it together with what you sent.</p>`);
+    page(`<h1>${TH('fix', { house: d.house })}</h1><p>${TH('fixP')}</p><ul>${d.fix.map(f => `<li>${esc(f.text)}</li>`).join('')}</ul>` +
+      `<label class="st-go acc">${TH('need_' + d.fix[0].need) !== 'need_' + d.fix[0].need ? TH('need_' + d.fix[0].need) : TH('need_drawings')}<input type="file" accept=".pdf,.ifc,application/pdf" multiple id="add"></label>` +
+      `<p class="st-msg" id="msg">${TH('fixMsg')}</p>`);
     $('#add').onchange = (e) => addFiles(e.target.files, $('#msg'));
     return;
   }
-  page(`<h1>${esc(d.house)} is <em>in the works</em></h1><p>Ready in minutes, at most a few hours. We email you when it is.</p>`);
+  page(`<h1>${TH('working', { house: d.house })}</h1><p>${TH('workingP')}</p>`);
   timer = setTimeout(load, 20000);
 }
 function page(html) {
@@ -154,13 +178,13 @@ function page(html) {
 async function addFiles(files, msg) {
   const fd = new FormData();
   for (const f of files) if (/\.(pdf|ifc)$/i.test(f.name)) fd.append('files', f, f.name);
-  if (!fd.has('files')) { msg.textContent = 'Only IFC or PDF files.'; return; }
-  msg.textContent = 'Uploading…';
+  if (!fd.has('files')) { msg.textContent = T('onlyFiles'); return; }
+  msg.textContent = T('uploading');
   try {
     const r = await (await fetch(API('add'), { method: 'POST', body: fd })).json();
-    if (r.ok) { page(`<h1>Thanks — <em>back in the works</em></h1><p>Ready in minutes, at most a few hours. We email you when it is.</p>`); timer = setTimeout(load, 20000); }
-    else msg.textContent = r.message || 'Upload failed. Please try again.';
-  } catch (e) { msg.textContent = 'Upload failed. Please try again.'; }
+    if (r.ok) { page(`<h1>${TH('back')}</h1><p>${TH('workingP')}</p>`); timer = setTimeout(load, 20000); }
+    else msg.textContent = T('upFail');
+  } catch (e) { msg.textContent = T('upFail'); }
 }
 
 // the maker's brand from their website (pipeline result "brand"): colours, font, logo, icon
@@ -188,11 +212,11 @@ function applyBrand(b) {
 let D = null;
 // the full configurator (engine) for this one house; in the preview: the bar, the note, where inquiries go, and the plans at the end
 async function boot(d, list) {
-  D = d; window.__H = { ...d, list: MK ? list : null };
+  D = d; window.__H = { ...d, list: MK ? list : null, lang: I.lang, noEv: PREVIEW };
   document.body.classList.remove('st-body');
   const live = d.status === 'live';
   $('#app').remove();
-  const V = '20261214e';
+  const V = '20261216a';
   const E = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? '/engine/' : 'https://homeview.secondsun.ee/engine/';
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = E + 'configurator.css?v=' + V; document.head.prepend(l);
   const logo = applyBrand(d.brand);
@@ -200,63 +224,68 @@ async function boot(d, list) {
   const hdr = document.querySelector('header');
   if (logo) hdr.prepend(logo);
   else { const a = document.createElement('a'); a.className = 'tah-logo'; a.href = '/'; a.innerHTML = 'Try <em>a</em> House<span>1:1</span>'; hdr.prepend(a); }
+  // more than one language: a switch in the header (the page loads again in that language)
+  const pk = I.picker(d.langs, (l) => { I.save('buyer', l); const u = new URL(location.href); u.searchParams.set('lang', l); location.replace(u); });
+  if (pk) { const ar = hdr.querySelector('.hdr-ar'); ar ? ar.before(pk) : hdr.appendChild(pk); }
   if (live) return;
-  // the bar on top. No plan yet: the 7 free days start with a plan and a card (Eva 14.12). On a plan: this house is switched off.
+  // the bar on top. A prospect: put it on your website (claim). No plan yet: the 7 free days start with a plan and a card (Eva 14.12).
+  // On a plan: this house is switched off.
   const bar = document.createElement('div'); bar.className = 'mk';
-  bar.innerHTML = d.start === false
-    ? `<span class="left"><span class="dot"></span><span class="mono">Not on your website</span></span><span class="price"><b>${esc(d.house)} is switched off.</b> Turn it on in your dashboard.</span><a class="go" href="/account/#houses">Open dashboard</a>`
-    : `<span class="left"><span class="dot"></span><span class="mono">Your house is ready</span></span>
-    <span class="price">${PRICE()}</span><a class="go" href="#golive">Start 7 days free</a>`;
+  bar.innerHTML = d.prospect
+    ? `<span class="left"><span class="dot"></span><span class="mono">${TH('prosK', { maker: (d.brand && d.brand.name) || d.maker })}</span></span>
+    <span class="price">${TH('prosP', { house: d.house })}</span><a class="go" href="#golive">${TH('prosGo')}</a>`
+    : d.start === false
+    ? `<span class="left"><span class="dot"></span><span class="mono">${TH('offK')}</span></span><span class="price">${TH('offP', { house: d.house })}</span><a class="go" href="/account/#houses">${TH('openDash')}</a>`
+    : `<span class="left"><span class="dot"></span><span class="mono">${TH('readyK')}</span></span>
+    <span class="price">${TH('price', { price: I.eur(149) })}</span><a class="go" href="#golive">${TH('start')}</a>`;
   document.body.prepend(bar); document.body.classList.add('pv');
   const setMk = () => document.documentElement.style.setProperty('--mkh', bar.offsetHeight + 'px');
   new ResizeObserver(setMk).observe(bar); setMk();
   // every option is the maker's to choose
   const note = document.createElement('div'); note.className = 'note-ex';
-  note.innerHTML = `These materials and colours are examples. You choose every option your buyers see, add your own, and switch off what you don’t sell.<label>Add drawings<input type="file" accept=".pdf,.ifc,application/pdf" multiple id="add2"></label> <span id="msg2"></span>`;
+  note.innerHTML = d.prospect ? TH('prosNote', { house: d.house })
+    : `${TH('note')}<label>${TH('addDrawings')}<input type="file" accept=".pdf,.ifc,application/pdf" multiple id="add2"></label> <span id="msg2"></span>`;
   const panel = document.querySelector('.panel'); if (panel) panel.prepend(note);
-  $('#add2').onchange = (e) => addFiles(e.target.files, $('#msg2'));
-  if (d.start === false) return;
-  // the plans, at the very end of the page
+  if ($('#add2')) $('#add2').onchange = (e) => addFiles(e.target.files, $('#msg2'));
+  if (d.start === false && !d.prospect) return;
+  // the plans (or, for a prospect, the claim), at the very end of the page
   const wrap = document.createElement('div'); wrap.innerHTML = goLiveBlock(d);
   const gl = wrap.firstElementChild, foot = document.querySelector('.made-with-foot');
   (foot || document.querySelector('.quote') || document.body.lastElementChild).after(gl);
   gl.addEventListener('click', golive);
-  bar.querySelector('.go').onclick = (e) => { e.preventDefault(); snap(); gl.scrollIntoView({ behavior: 'smooth' }); };
+  if (d.prospect) $('#claimf').addEventListener('submit', claimAsk);
+  bar.querySelector('.go').onclick = (e) => { e.preventDefault(); snap(); gl.scrollIntoView({ behavior: 'smooth' }); if (d.prospect) setTimeout(() => $('#cemail').focus({ preventScroll: true }), 600); };
   new IntersectionObserver((es) => { if (es.some(x => x.isIntersecting)) snap(); }, { rootMargin: '300px' }).observe(gl);
-}
-async function share() {
-  const b = $('#share'), u = `https://tryahouse.com/h/${id}`;
-  try { await navigator.clipboard.writeText(u); b.textContent = 'Link copied ✓'; }
-  catch (e) { prompt('Share this link:', u); }
-  setTimeout(() => { b.textContent = 'Share link'; }, 2000);
+  if (sessionStorage.getItem('tah-claimed') === id) { sessionStorage.removeItem('tah-claimed'); $('#gmsg').textContent = T('claimed', { house: d.house }); setTimeout(() => gl.scrollIntoView({ behavior: 'smooth' }), 400); }
 }
 
-// the maker's own site in a browser window, this house in it with their choices, and every plan
+// the maker's own site in a browser window, this house in it with their choices, and every plan (a prospect: the claim form first)
 function goLiveBlock(d) {
   const b = d.brand || {}, host = (u) => { try { return new URL(/^https?:/.test(u) ? u : 'https://' + u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
   const dom = host(b.website || d.site || '') || 'yourcompany.com';
-  const name = b.name || (d.site ? d.maker : '') || 'Your Company';
+  const name = b.name || (d.site ? d.maker : '') || T('yourCo');
   const logo = b.logo && /^https:\/\//.test(b.logo) ? b.logo : b.logo_svg ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(b.logo_svg) : '';
   const brandMark = logo ? `<img src="${esc(logo)}" alt="${esc(name)}">` : `<span${b.colors && /^#[0-9a-f]{3,8}$/i.test(b.colors.accent || '') ? ` style="background:${b.colors.accent}"` : ''}></span>${esc(name)}`;
-  const h = esc(d.house), slug = (d.house || 'house').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const P = [[5, 149, 1490, 'Your signature houses, live on your site.'], [15, 299, 2990, 'Your whole range, every house configurable.'], [50, 590, 5900, 'A large catalogue, all in AR.']];
-  const n = (x) => x.toLocaleString('en-US');
-  return `<section class="gl" id="golive">
-    <div><span class="k">7 days free · €0 today</span>
-      <h2>This is ${h} on <em>your website.</em></h2>
-      <p>Your buyers choose every colour, stand the house on their own plot, and send you an inquiry with everything they chose. Pick a plan and add your card: it goes live today, and the first 7 days are free.</p>
-      <ul><li>Easy to install: one line on your website, pasted once.</li><li>Add or change houses any time. Your website updates by itself.</li><li>Or we install it for you <span>· €99 one-off</span></li></ul></div>
+  const h = d.house, slug = (d.house || 'house').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const P = [[5, 149, 1490, 'w5'], [15, 299, 2990, 'w15'], [50, 590, 5900, 'w50']];
+  const claim = d.prospect ? `<form class="claim" id="claimf" novalidate><label for="cemail">${TH('claimEmail')}</label>
+      <div class="crow"><input id="cemail" type="email" autocomplete="email" required placeholder="${esc(T('claimPh'))}"><button type="submit">${TH('claimBtn')}</button></div></form>` : '';
+  return `<section class="gl${d.prospect ? ' pros' : ''}" id="golive">
+    <div><span class="k">${TH('glK')}</span>
+      <h2>${d.prospect ? TH('claimH', { house: h }) : TH('glH', { house: h })}</h2>
+      <p>${d.prospect ? TH('claimP', { house: h }) : TH('glP')}</p>${claim}
+      <ul><li>${TH('gl1')}</li><li>${TH('gl2')}</li><li>${TH('gl3')} <span>${TH('gl3b', { price: I.eur(99) })}</span></li></ul></div>
     <div class="br" aria-hidden="true"><div class="tb"><i></i><i></i><i></i><div class="url">${esc(dom)}<b>/houses/${esc(slug)}</b></div></div>
-      <div class="site"><div class="bnav"><span class="blogo">${brandMark}</span><span>Houses</span><span>About</span><span>Contact</span></div>
-        <div class="hero"><img id="glimg" alt=""><div class="h1">${h}<small>${d.area ? Math.round(d.area) + ' m²' : ''}</small></div>
-          <div class="chips" id="glchips"></div><div class="arp">View on my plot</div></div></div></div>
-    <div class="plans">${P.map(([k, m, y, w], i) => `<div class="pl${i === 0 ? ' rec' : ''}"><span class="n">${k} houses${i === 0 ? ` · ${h} + 4 more` : ''}</span>
-        <div class="v">€${m}<small>a month</small></div><div class="y">or <button type="button" data-n="${k}" data-per="y">€${n(y)} a year</button>, 2 months free</div>
-        <div class="w">${w}</div><button class="c" type="button" data-n="${k}" data-per="m">Start free with ${k}</button></div>`).join('')}
-      <div class="pl"><span class="n">Custom</span><div class="lt">Let’s talk</div><div class="y">&nbsp;</div><div class="w">More houses, several brands, your own option types or integrations.</div>
-        <a class="c" href="mailto:hello@tryahouse.com?subject=${encodeURIComponent('Try a House – ' + (d.maker || 'custom plan'))}">Talk to us</a></div></div>
+      <div class="site"><div class="bnav"><span class="blogo">${brandMark}</span><span>${TH('navHouses')}</span><span>${TH('navAbout')}</span><span>${TH('navContact')}</span></div>
+        <div class="hero"><img id="glimg" alt=""><div class="h1">${esc(h)}<small>${d.area ? I.m2(Math.round(d.area)) : ''}</small></div>
+          <div class="chips" id="glchips"></div><div class="arp">${TH('arChip')}</div></div></div></div>
+    <div class="plans">${P.map(([k, m, y, w], i) => `<div class="pl${i === 0 ? ' rec' : ''}"><span class="n">${TH('plHouses', { n: k })}${i === 0 ? ` · ${TH('plPlus', { house: h })}` : ''}</span>
+        <div class="v">${esc(I.eur(m))}<small>${TH('perMonth')}</small></div><div class="y">${TH('yearPre')} <button type="button" data-n="${k}" data-per="y">${TH('yearBtn', { price: I.eur(y) })}</button>, ${TH('twoFree')}</div>
+        <div class="w">${TH(w)}</div><button class="c" type="button" data-n="${k}" data-per="m">${TH('startWith', { n: k })}</button></div>`).join('')}
+      <div class="pl"><span class="n">${TH('custom')}</span><div class="lt">${TH('talk')}</div><div class="y">&nbsp;</div><div class="w">${TH('customW')}</div>
+        <a class="c" href="mailto:hello@tryahouse.com?subject=${encodeURIComponent('Try a House – ' + (d.maker || 'custom plan'))}">${TH('talkBtn')}</a></div></div>
     <p class="gmsg" id="gmsg" role="status"></p>
-    <div class="foot"><span class="f">Every plan has every feature · no setup fee · prices excl. VAT</span><span>Your plan starts after 7 days. Cancel before and you pay nothing. <b>${h} stays saved.</b></span></div>
+    <div class="foot"><span class="f">${TH('foot1')}</span><span>${TH('foot2')} <b>${TH('saved', { house: h })}</b></span></div>
   </section>`;
 }
 // the picture in the browser window: the 3D view as it is now, with the maker's own choices
@@ -264,21 +293,47 @@ let snapT = 0;
 function snap() {
   const hv = window.hvEngine; if (!$('#glimg') || !hv) return;
   const nm = (k) => { const o = hv.find(k, hv.state[k]); return hv.state.custom[k] ? hv.state.custom[k] : o ? o.name : ''; };
-  $('#glchips').innerHTML = [nm('facadeColor'), nm('facadeMat'), nm('roofColor') + ' roof'].filter(t => t.trim()).map(t => `<span>${esc(t)}</span>`).join('');
+  $('#glchips').innerHTML = [nm('facadeColor'), nm('facadeMat'), T('roof', { name: nm('roofColor') })].filter(t => t.trim()).map(t => `<span>${esc(t)}</span>`).join('');
   clearTimeout(snapT);
   snapT = setTimeout(() => { try { if (hv.view) $('#glimg').src = hv.view.snapshot(); } catch (e) {} }, 150);
 }
 async function golive(e) {
   const b = e.target.closest('button[data-n]'); if (!b) return;
+  if (D && D.prospect) { $('#cemail').focus(); $('#claimf').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }   // first: whose house it is
   const all = document.querySelectorAll('#golive button[data-n]'); all.forEach(x => x.disabled = true);
-  $('#gmsg').textContent = 'Opening secure payment…';
+  $('#gmsg').textContent = T('opening');
   try {
-    const r = await fetch('/api/tah/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, houses: Number(b.dataset.n), period: b.dataset.per }) });
+    const s = SESSION();
+    const r = await fetch('/api/tah/checkout', { method: 'POST', headers: { 'content-type': 'application/json', ...(s ? { authorization: 'Bearer ' + s } : {}) }, body: JSON.stringify({ id, houses: Number(b.dataset.n), period: b.dataset.per }) });
     const x = await r.json().catch(() => ({}));
     if (x.ok && x.url) { location.href = x.url; return; }
-    $('#gmsg').textContent = x.message || 'Could not open payment. Please try again.';
-  } catch (err) { $('#gmsg').textContent = 'Could not open payment. Please check your connection.'; }
+    $('#gmsg').textContent = T('payFail');
+  } catch (err) { $('#gmsg').textContent = T('payNet'); }
   all.forEach(x => x.disabled = false);
+}
+// a prospect: the maker gives their e-mail, gets a link, and the house moves to their account
+async function claimAsk(e) {
+  e.preventDefault();
+  const f = $('#claimf'), inp = $('#cemail'), btn = f.querySelector('button'), msg = $('#gmsg');
+  const email = inp.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = T('claimBad'); inp.focus(); return; }
+  btn.disabled = true; btn.textContent = T('claimSending'); msg.textContent = '';
+  try {
+    const r = await (await fetch(API('claim'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, lang: I.lang }) })).json();
+    if (r.ok) { f.innerHTML = `<p class="csent">${TH('claimSent', { email })}</p>`; return; }
+    msg.textContent = r.error === 'email' ? T('claimBad') : r.error === 'taken' ? T('claimTaken') : T('claimFail');
+  } catch (err) { msg.textContent = T('claimFail'); }
+  btn.disabled = false; btn.textContent = T('claimBtn');
+}
+// the link from the claim mail: the house becomes theirs, they are signed in, the plans open
+async function claimDone(tok) {
+  let r = {};
+  try { r = await (await fetch(API('claim'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t: tok }) })).json(); } catch (e) {}
+  const u = new URL(location.href); u.searchParams.delete('c'); history.replaceState(null, '', u.pathname + u.search + u.hash);
+  QS.delete('c');
+  if (r.ok) { SESSION(r.s); sessionStorage.setItem('tah-claimed', id); return load(); }
+  await load();
+  const m = $('#gmsg'); if (m) m.textContent = r.error === 'taken' ? T('claimTaken') : T('claimExpired');
 }
 load();
 </script>

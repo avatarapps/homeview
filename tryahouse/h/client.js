@@ -2,7 +2,9 @@
 // index.html has already fetched the house (window.__H); texts and option names come from the Try a House demo.
 // ?draft=1: the dashboard's "Preview as a buyer" (unpublished choices from this browser).
 import demo from '/demo/client.js';
+import packs from '/h/i18n.js?v=1';   // the buyer's texts in the maker's languages (English = demo/client.js)
 const H = window.__H;
+const L = H.lang || 'en', P = (L !== 'en' && packs[L]) || {};
 const LIVE = H.status === 'live';
 // what buyers can choose, per house: { off: {group: [ids]}, hide: [groups], noCustom: [groups] }; own colours: one palette per maker
 let OWN = (H.opts && H.opts.own) || {}, draft = null;
@@ -10,7 +12,9 @@ if (/[?&]draft=1/.test(location.search)) { try { draft = JSON.parse(localStorage
 const options = {};
 for (const [g, list] of Object.entries(demo.options)) {
   const own = (OWN[g] || []).map(c => ({ id: 'own-' + c.hex.slice(1).toLowerCase(), name: c.name, hex: c.hex }));
-  options[g] = own.length ? [...list, ...own] : list;
+  const names = (P.options && P.options[g]) || {};
+  const tr = list.map(o => names[o.id] ? { ...o, name: names[o.id] } : o);
+  options[g] = own.length ? [...tr, ...own] : tr;
 }
 const DEF = { size: '1', facadeMat: 'boards_v', facadeColor: 'puit', roofMat: 'valts', roofColor: 'must', frame: 'must', muntins: 'ei', fascia: 'tume', door: 'must', garage: 'fassaad', deck: 'lehis' };
 // a house opens with its usual look, unless the maker switched that option off: then the first one they offer
@@ -31,16 +35,19 @@ export default {
   quote: LIVE,   // inquiries start with the 7 free days (card first)
   madeWith: true,
   css: '/h/house.css',
+  lang: L,
+  labels: { ...demo.labels, ...(P.labels || {}) },
+  texts: { ...demo.texts, ...(P.texts || {}) },
   options,
   hidden: ['size', 'garage'],
   extras: [],
   // h-open per house (switching houses on the maker's page counts too), h-design = the first option a buyer changes
   onEvent: (ev) => {
     const hv = window.hvEngine, s = ev === 'house' ? 'open' : ev;
-    if (['open', 'design', 'ar', 'inquiry'].includes(s) && window.tahEv) tahEv('h-' + s, (hv && hv.house && hv.house.jobId) || H.id || '');
+    if (['open', 'design', 'ar', 'inquiry'].includes(s) && window.tahEv && !H.noEv) tahEv('h-' + s, (hv && hv.house && hv.house.jobId) || H.id || '');
   },
   inquiryApi: (house) => `/api/tah/inquiry/${house.jobId}`,
-  inquiryNote: !LIVE && H.email ? `Try it — inquiries from this page go to ${H.email}` : '',
+  inquiryNote: !LIVE && H.email ? ((P.texts && P.texts.inqNote) || demo.texts.inqNote).replace('{email}', H.email) : '',
   houses: list.map(h => { const c = draft && h.id === H.id ? draft : (h.opts || {}); return {
     id: h.slug, jobId: h.id, name: h.house, glb: h.model, usdz: h.usdz, extras: [],
     sizes: [{ id: '1', name: '', short: h.area ? String(Math.round(h.area)) : '' }],

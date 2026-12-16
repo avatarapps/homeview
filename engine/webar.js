@@ -82,12 +82,20 @@ function buildUI() {
   return ui;
 }
 
-// texts: Estonian for the Homeview client sites, English for tryahouse.com (startWebAR({ lang: 'en' }))
+// texts: Estonian for the Homeview client sites; Try a House passes the page's language (en, et, fi, sv, no, de)
 const TX = {
   et: { close: 'Sulge', place: '⌂ Aseta maja', tip: 'Lohista sõrmega · keera kahe sõrmega', lock: 'Lukusta', locked: 'Lukus', loading: 'Laen maja…',
     failed: 'Maja laadimine ebaõnnestus. Kontrolli internetiühendust ja proovi uuesti.', comma: true },
   en: { close: 'Close', place: '⌂ Place the house', tip: 'Drag with one finger · turn with two', lock: 'Lock', locked: 'Locked', loading: 'Loading the house…',
     failed: 'The house could not load. Check your connection and try again.', comma: false },
+  fi: { close: 'Sulje', place: '⌂ Aseta talo', tip: 'Vedä yhdellä sormella · käännä kahdella', lock: 'Lukitse', locked: 'Lukittu', loading: 'Ladataan taloa…',
+    failed: 'Talon lataus epäonnistui. Tarkista verkkoyhteys ja yritä uudelleen.', comma: true },
+  sv: { close: 'Stäng', place: '⌂ Placera huset', tip: 'Dra med ett finger · vrid med två', lock: 'Lås', locked: 'Låst', loading: 'Laddar huset…',
+    failed: 'Huset kunde inte laddas. Kontrollera uppkopplingen och försök igen.', comma: true },
+  no: { close: 'Lukk', place: '⌂ Plasser huset', tip: 'Dra med én finger · vri med to', lock: 'Lås', locked: 'Låst', loading: 'Laster huset…',
+    failed: 'Huset kunne ikke lastes. Sjekk internettforbindelsen og prøv igjen.', comma: true },
+  de: { close: 'Schließen', place: '⌂ Haus platzieren', tip: 'Mit einem Finger ziehen · mit zwei drehen', lock: 'Fixieren', locked: 'Fixiert', loading: 'Haus wird geladen…',
+    failed: 'Das Haus konnte nicht geladen werden. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.', comma: true },
 };
 let L = TX.et;
 const fmt = m => (L.comma ? m.toFixed(1).replace('.', ',') : m.toFixed(1)) + ' m';

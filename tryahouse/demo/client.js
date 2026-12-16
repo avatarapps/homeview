@@ -2,7 +2,7 @@
 // Models, posters and App Clip files come from the Homeview demo folder; ids and list ORDER match
 // engine/options.js, so links from the homepage (#h<state>) open the same house with the same choices.
 const S = (id, gross, net) => [{ id, name: `Gross ${gross} m² · net ${net} m²`, short: id, brutto: gross, netto: net }];
-export default {
+const C = {
   id: 'tryahouse',
   name: 'Try a House demo',
   publicUrl: 'https://tryahouse.com/demo/',
@@ -154,3 +154,21 @@ export default {
     inqNote: 'Try it — inquiries from this page go to {email}', madeWith: 'Made with Try a House',
   },
 };
+
+// /demo/?lang=et …: the demo in the language of the homepage it was opened from (h/i18n.js; Eva 16.12)
+if (/^\/demo\//.test(location.pathname)) {
+  let L = ''; try { L = String(new URL(location.href).searchParams.get('lang') || '').toLowerCase(); } catch (e) {}
+  const P = L && L !== 'en' ? ((await import('/h/i18n.js?v=1')).default[L] || null) : null;
+  if (P) {
+    document.documentElement.lang = L === 'no' ? 'nb' : L;
+    Object.assign(C.labels, P.labels || {}); Object.assign(C.texts, P.texts || {});
+    for (const [g, names] of Object.entries(P.options || {})) for (const o of C.options[g] || []) if (names[o.id]) o.name = names[o.id];
+    const loc = { et: 'et-EE', fi: 'fi-FI', sv: 'sv-SE', no: 'nb-NO', de: 'de-DE' }[L], nf = (n) => Number(n).toLocaleString(loc, { maximumFractionDigits: 1 });
+    for (const h of C.houses) {
+      if (P.houses && P.houses[h.id]) h.name = P.houses[h.id];
+      for (const z of h.sizes) z.name = `${C.texts.areaA} ${nf(z.brutto)} m² · ${C.texts.areaB} ${nf(z.netto)} m²`;
+    }
+    C.lang = L; C.publicUrl = 'https://tryahouse.com/demo/?lang=' + L;
+  }
+}
+export default C;

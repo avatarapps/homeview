@@ -26,7 +26,7 @@
  "Every measurement from your plans.": "Jokainen mitta suoraan piirustuksistasi.",
  "0 <em>apps</em>": "0 <em>sovellusta</em>",
  "AR opens from a link, iPhone and Android.": "AR avautuu linkistä, iPhonessa ja Androidissa.",
- "Setup fee. A monthly plan, nothing up front.": "Avausmaksu. Kuukausihinta, ei mitään etukäteen.",
+ "Setup fee. Pay monthly or yearly.": "Avausmaksu. Maksat kuukausittain tai vuosittain.",
  "II. — THE PLOT": "II. — TONTTI",
  "On their plot. <em>At true scale.</em>": "Ostajan tontilla. <em>Oikeassa koossa.</em>",
  "Standing on their own land, buyers see the house they configured: {{ houseFull }} in {{ facadeLower }}. They walk around it, take photos, and send them to you.": "Omalla tontillaan ostaja näkee juuri sen talon, jonka hän suunnitteli: {{ houseFull }}, julkisivu {{ facadeLower }}. Hän kiertää talon ympäri, ottaa kuvia ja lähettää ne sinulle.",

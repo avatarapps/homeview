@@ -1,5 +1,4 @@
 {
- "Try a House": "Try a House",
  "<a>Demo</a> <a>AR</a> <a>How it works</a> <a>Pricing</a> <a>FAQ</a> <a>Log in</a>": "<a>Demo</a> <a>AR</a> <a>Näin se toimii</a> <a>Hinnat</a> <a>UKK</a> <a>Kirjaudu</a>",
  "EN": "FI",
  "Try one house free": "Kokeile yhtä taloa ilmaiseksi",
@@ -163,5 +162,7 @@
  "SAT": "LA",
  "MONDAY": "MAANANTAI",
  "MON": "MA",
- "Mon 08:30": "ma 08.30"
+ "Mon 08:30": "ma 08.30",
+ "Try a House – 3D and AR house configurator for house manufacturers": "Try a House – talokonfiguraattori 3D:nä ja AR:nä talotoimittajille",
+ "Your houses on your website in 3D, in every finish you sell, and on the buyer’s own plot in AR. Made from your drawings in minutes. No setup fee.": "Talosi kotisivuillasi 3D:nä kaikissa myymissäsi vaihtoehdoissa ja ostajan omalla tontilla AR:nä. Tehdään piirustuksistasi minuuteissa. Ei avausmaksua."
 }

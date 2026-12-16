@@ -1,5 +1,4 @@
 {
- "Try a House": "Try a House",
  "<a>Demo</a> <a>AR</a> <a>How it works</a> <a>Pricing</a> <a>FAQ</a> <a>Log in</a>": "<a>Demo</a> <a>AR</a> <a>Kuidas see töötab</a> <a>Hinnad</a> <a>KKK</a> <a>Logi sisse</a>",
  "EN": "ET",
  "Try one house free": "Proovi üht maja tasuta",
@@ -163,5 +162,7 @@
  "SAT": "L",
  "MONDAY": "ESMASPÄEV",
  "MON": "E",
- "Mon 08:30": "E 08:30"
+ "Mon 08:30": "E 08:30",
+ "Try a House – 3D and AR house configurator for house manufacturers": "Try a House – majade 3D- ja AR-konfiguraator majatootjatele",
+ "Your houses on your website in 3D, in every finish you sell, and on the buyer’s own plot in AR. Made from your drawings in minutes. No setup fee.": "Sinu majad sinu kodulehel 3D-s, kõigis viimistlustes, mida müüd, ja ostja enda krundil AR-is. Valmivad sinu joonistest mõne minutiga. Liitumistasu pole."
 }

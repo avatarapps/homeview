@@ -267,8 +267,41 @@ def head_tags(s, name, lang):
           '<link rel="alternate" hreflang="x-default" href="%s">' % url('en')
     s = re.sub(r'\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*">', '', s)
     s = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s">' % url(lang), s)
-    s = s.replace('</head>', alt + '\n</head>', 1)
+    s = re.sub(r'<meta property="og:(url|locale)" content="[^"]*">', '', s)
+    og = '<meta property="og:url" content="%s"><meta property="og:locale" content="%s">' % (url(lang), OG_LOCALE[lang]) if 'og:title' in s else ''
+    s = s.replace('</head>', alt + og + '\n</head>', 1)
+    if name == 'home': s = with_ld(s, lang)
     return s
+
+OG_LOCALE = {'en': 'en_GB', 'et': 'et_EE', 'fi': 'fi_FI', 'sv': 'sv_SE', 'no': 'nb_NO', 'de': 'de_DE'}
+def with_ld(s, lang):
+    """JSON-LD for search engines: the product and the FAQ, in the page's language"""
+    tr = {} if lang == 'en' else {**load(lang, '_all'), **load(lang, 'home')}
+    t = lambda k: tr.get(k, k)
+    keys = list(wanted('home'))
+    qa = []
+    for i, k in enumerate(keys):
+        if k.endswith('?') and i + 1 < len(keys) and k[0].isupper() and len(k) < 80 and not keys[i + 1].endswith('?'):
+            qa.append({'@type': 'Question', 'name': t(k), 'acceptedAnswer': {'@type': 'Answer', 'text': t(keys[i + 1])}})
+    desc = [k for k in keys if k.startswith('Your houses on your website in 3D')]
+    ld = [{'@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': 'Try a House', 'applicationCategory': 'BusinessApplication',
+           'operatingSystem': 'Web, iOS, Android', 'url': 'https://tryahouse.com/' + ('' if lang == 'en' else lang + '/'), 'inLanguage': HTML_LANG[lang],
+           'description': t(desc[0]) if desc else '', 'offers': {'@type': 'Offer', 'price': '149', 'priceCurrency': 'EUR'},
+           'publisher': {'@type': 'Organization', 'name': 'Second Sun OÜ', 'url': 'https://tryahouse.com/'}},
+          {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': HTML_LANG[lang], 'mainEntity': qa}]
+    s = re.sub(r'\s*<script type="application/ld\+json" id="ld">.*?</script>', '', s, flags=re.S)
+    return s.replace('</head>', '<script type="application/ld+json" id="ld">%s</script>\n</head>' % json.dumps(ld, ensure_ascii=False), 1)
+
+def sitemap():
+    """tryahouse/sitemap.xml: the homepage and the legal pages in every language, with their alternates"""
+    rows = []
+    for name in ['home', 'terms', 'privacy', 'refunds']:
+        path = os.path.dirname(PAGES[name])
+        u = lambda l: 'https://tryahouse.com/' + ('' if l == 'en' else l + '/') + (path + '/' if path else '')
+        langs = ['en'] + [l for l in LANGS if load(l, name)]
+        alts = ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (HTML_LANG[l], u(l)) for l in langs)
+        for l in langs: rows.append('<url><loc>%s</loc>%s</url>' % (u(l), alts))
+    open(os.path.join(SITE, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(rows) + '\n</urlset>\n')
 
 def build():
     report = {}
@@ -309,7 +342,7 @@ if __name__ == '__main__':
             if u.key not in keys: keys.append(u.key)
         print(json.dumps({k: k for k in keys}, ensure_ascii=False, indent=1))
     elif cmd == 'build':
-        r = build()
+        r = build(); sitemap()
         print(json.dumps({l: {p: len(m) for p, m in x.items()} for l, x in r.items()}, indent=1) if r else 'all translated')
     elif cmd == 'missing':
         for name in PAGES:

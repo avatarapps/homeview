@@ -1,0 +1,158 @@
+Try a House
+<a>Demo</a> <a>AR</a> <a>Kuidas see töötab</a> <a>Hinnad</a> <a>KKK</a> <a>Logi sisse</a>
+ET
+Proovi üht maja tasuta
+<a>Logi sisse</a>
+Proovi tasuta
+I. — MAJA
+Ostja <em>armub ära</em> enne esimest kõnet.
+Sinu majad sinu kodulehel, kõigis viimistlustes, mida müüd. Ja siis ostja enda krundil, päris suuruses.
+Vaata krundil
+SINU VALIKUD, MITTE MEIE OMAD
+Lisa, mida müüd. Peida, mida ei müü.
+<a>Kõik valikud →</a>
+Lohista, et pöörata · keri, et suumida
+FASSAAD
+VOODER
+KATUS
+Majatootjale: sinu majad sinu kodulehel, kõigis viimistlustes, mida müüd. Ja siis ostja enda krundil, päris suuruses.
+Lohista, et pöörata · näpista, et suumida
+<a>Vaata oma krundil · AR</a>
+FASSAAD ·
+KATUS ·
+Sinu valikud, mitte meie omad: lisa, mida müüd, peida, mida ei müü. <a>Kõik valikud →</a>
+<em>Minutid</em>
+Sinu joonistest valmis majani.
+Iga mõõt tuleb sinu joonistelt.
+0 <em>äppi</em>
+AR avaneb lingist, iPhone’is ja Androidis.
+Liitumistasu. Ainult kuutasu, ette ei maksa midagi.
+II. — KRUNT
+Ostja krundil. <em>Päris suuruses.</em>
+Oma krundil seistes näeb ostja just seda maja, mille ta kokku pani: {{ houseFull }}, fassaad {{ facadeLower }}. Ta käib sellest ümber, teeb pilte ja saadab need sulle.
+AVANEB LINGIST · IPHONE APP CLIP · ANDROID WEBXR
+Proovi päriselt: skänni ja suuna telefon maapinnale.
+<a>Ava {{ houseShort }} AR-is</a>
+Joonis 2 — {{ houseFull }} tühjal krundil ostja telefoni kaudu.
+III. — JOONISTEST
+Joonistest <em>päris mõõtu.</em>
+Laadi üles joonised, mida saadad niikuinii klientidele. Samast majast saab mudel, siis konfiguraator, maja päris krundil ja lõpuks päring.
+PLAANID · VAATED · LÕIGE<br>IFC VÕI PDF<br>NÄIDE: SUME 162 M²
+IV. — PÄRAST TÖÖAEGA
+Müügimeeskond läheb koju. <em>Koduleht müüb edasi.</em>
+Üks ostja, üks nädal ja sama maja, mille sa just üleval kokku panid.
+☾ ÕHTUVALGUS
+FOTOD
+<strong>Uus päring · {{ houseFull }}</strong>
+· sinu kodulehelt
+Maja
+Fassaad
+Katus
+Krunt
+Espoo, Soome · 1 640 m²
+Valmidus
+Suletud karp
+Aeg
+Ehitus 2027. aasta kevadel
+Ostja
+Salvestatud
+Espoo, Soome · 1 640 m² · {{ photoNote }}
+Suletud karp, kevad 2027
+V. — ALUSTA · ILMA KONTOTA
+Proovi demo.
+Neli näidismaja. Pööra, muuda ja pane üks oma krundile.
+<a>Tagasi demo juurde ↑</a>
+TASUTA · SINU ENDA MAJA
+Proovi üht oma maja, <em>tasuta.</em>
+Laadi üles joonised. Juba täna näed oma maja 3D-s ja oma krundil.
+Laadi joonised üles
+Kõigepealt sinu maja · siis 7 päeva tasuta
+Hind
+Esimese maja teeme tasuta. Helistama ei pea.
+Sina
+Laadid joonised üles, valid materjalid ja värvid.
+Saad
+Oma maja 3D-s ja AR-is.
+7 päeva
+Tasuta sinu kodulehel, päris ostjatega. Kaardi lisad alustades; tühista enne ja sa ei maksa midagi.
+Avalda
+Sinu kodulehel, paketiga.
+VI. — HINNAD
+Selged hinnad.
+5 MAJA
+kuus
+15 MAJA
+50 MAJA
+ERILAHENDUS
+<a><em>Räägime</em></a>
+Rohkem maju, mitu brändi, oma valikutüübid, liidestused või seame kõik sinu eest üles.
+Igas paketis on kõik võimalused. Liitumistasu pole · majad sinu joonistest · kõik sinu värvid ja materjalid · AR · piiramatult muudatusi · aastamaksega 2 kuud tasuta · tühista millal tahes · hinnad ilma käibemaksuta
+VII. — KÜSIMUSED
+Sageli <em>küsitakse.</em>
+Midagi muud? <a>hello@tryahouse.com</a>
+<a>Tingimused</a><a>Privaatsus</a><a>Tagasimaksed</a><a>Kontakt</a>
+Skänni <em>telefoniga</em>
+Keel
+Majad
+{{ houseFull }} krundil
+Maja krundil
+Krundifoto majaga
+Krundifoto majaga
+{{ houseFull }}, ostja valikud
+AR-foto krundilt
+Ostja nädal
+Sulge
+Sade
+Hõbe
+Naturaalne puit
+Tormisinine
+Punamuld
+Metsaroheline
+Sinihall
+Lumivalge
+Püstlaudis
+Püst
+Rõhtlaudis
+Rõht
+Krohv
+Palk
+Must
+Grafiit
+Hõbedane
+Punane
+Roheline
+profiilplekk
+valtsplekk
+Ta istub diivanil ja kujundab oma tulevast kodu.
+Sinu kontor sulgus tunde tagasi. Ta proovib kõiki fassaade ja katuseid, mida pakud, omas tempos.
+Ostjad proovivad kõik valikud ise läbi
+Vähem üksikuid visualiseeringute palveid
+Ta seisab oma krundil ja vaatab.
+Sama maja, avatud lingist tema telefonis, päris suuruses. Ta teeb hilisemaks pilte.
+Päris suurus, ostja krundil
+Äppi pole vaja paigaldada
+See on sinu postkastis.
+Põhjalik päring: tema valikud, tema krunt, tema pildid ja kuidas temaga ühendust saada. Sinu meeskond jätkab sealt, kus tema pooleli jäi.
+Päringud koos valikute, piltide ja kontaktiga
+Iga maja vaatamised sinu töölaual
+Sinu kodulehel, sinu brändiga, tema keeles
+Kas ostja vajab äppi?
+Ei. AR avaneb lingist: iPhone’is App Clip, Androidis WebXR. Arvutis skännib ta QR-koodi.
+Milliseid jooniseid on vaja?
+Korruseplaanid, vaated ja lõige ehk need joonised, mida saadad niikuinii klientidele. IFC või PDF.
+Kui kiiresti see käib?
+Tavaliselt mõne minutiga, kõige rohkem paari tunniga. Saadame lingi e-postiga.
+Kas ostja saab valida ainult seda, mida ma müün?
+Jah. Iga maja puhul valid ise voodrid, värvid ja katused.
+Kuidas see minu kodulehele jõuab?
+Ühe koodireaga. See töötab sinu brändi all, sinu keeltes ja saadab päringud sinu müügi e-postile.
+Mis loetakse majaks?
+Maja, mis on sinu kodulehel üleval. Muuda seda nii tihti, kui tahad, ja vaheta üks maja teise vastu millal tahes.
+Kuidas tasuta proov käib?
+Laadi üles joonised ja me teeme sinu maja tasuta. Kui see on valmis, näed seda 3D-s ja oma krundil. Et panna see kodulehele ja jagada ostjatega, vali pakett ja lisa kaart: esimesed 7 päeva on tasuta ja pakett algab pärast seda. Tühista enne ja sa ei maksa midagi.
+Mis saab pärast tasuta maja?
+Vali pakett ja su majad on kodulehel: 149 € kuus kuni 5 maja eest. Liitumistasu pole.
+Kes näeb minu jooniseid?
+Ainult sina ja meie meeskond. Kasutame neid ainult sinu maja tegemiseks ja need jäävad täielikult sinu omaks.
+1 AR-foto krundilt
+{n} AR-fotot krundilt

@@ -1,0 +1,158 @@
+Try a House
+<a>Demo</a> <a>AR</a> <a>Så fungerar det</a> <a>Priser</a> <a>Frågor</a> <a>Logga in</a>
+SV
+Prova ett hus gratis
+<a>Logga in</a>
+Prova gratis
+I. — HUSET
+Köparen <em>blir kär</em> före första samtalet.
+Dina hus på din webbplats, i varje utförande du säljer. Sedan på köparens egen tomt, i verklig storlek.
+Se det på en tomt
+DINA VAL, INTE VÅRA
+Visa det du säljer. Dölj det du inte säljer.
+<a>Alla val →</a>
+Dra för att vrida · scrolla för att zooma
+FASAD
+PANEL
+TAK
+För husleverantörer: dina hus på din webbplats, i varje utförande du säljer. Sedan på köparens egen tomt, i verklig storlek.
+Dra för att vrida · nyp för att zooma
+<a>Se på min tomt · AR</a>
+FASAD ·
+TAK ·
+Dina val, inte våra: visa det du säljer, dölj det du inte säljer. <a>Alla val →</a>
+<em>Minuter</em>
+Från dina ritningar till ett färdigt hus.
+Varje mått från dina ritningar.
+0 <em>appar</em>
+AR öppnas från en länk, på iPhone och Android.
+Startavgift. En månadsavgift, inget i förskott.
+II. — TOMTEN
+På köparens tomt. <em>I verklig skala.</em>
+På sin egen tomt ser köparen exakt det hus hen har satt ihop: {{ houseFull }} i {{ facadeLower }}. Hen går runt det, tar bilder och skickar dem till dig.
+ÖPPNAS FRÅN EN LÄNK · IPHONE APP CLIP · ANDROID WEBXR
+Prova på riktigt: skanna och rikta telefonen mot marken.
+<a>Öppna {{ houseShort }} i AR</a>
+Fig. 2 — {{ houseFull }} på en tom tomt, sett genom köparens telefon.
+III. — FRÅN RITNINGAR
+Från ritningar <em>till verklig skala.</em>
+Ladda upp ritningarna du redan skickar till kunder. Samma hus blir en modell, sedan en konfigurator, ett hus på en riktig tomt och till sist en förfrågan.
+PLANER · FASADER · SEKTION<br>IFC ELLER PDF<br>VISAS MED SUME 162 M²
+IV. — EFTER ARBETSTID
+Säljarna går hem. <em>Din webbplats säljer vidare.</em>
+En köpare, en vecka och huset du nyss satte ihop här ovanför.
+☾ KVÄLLSLJUS
+KAMERARULLE
+<strong>Ny förfrågan · {{ houseFull }}</strong>
+· från din webbplats
+Hus
+Fasad
+Tak
+Tomt
+Esbo, Finland · 1 640 m²
+Utförande
+Tätt hus
+Tidplan
+Bygga våren 2027
+Köpare
+Sparad
+Esbo, Finland · 1 640 m² · {{ photoNote }}
+Tätt hus, våren 2027
+V. — BÖRJA · INGEN REGISTRERING
+Prova en demo.
+Fyra exempelhus. Vrid dem, ändra dem och ställ ett på din egen tomt.
+<a>Tillbaka till demon ↑</a>
+GRATIS · DITT EGET HUS
+Prova ett av dina hus <em>gratis.</em>
+Ladda upp dina ritningar. Se ditt hus i 3D och på din egen tomt redan i dag.
+Ladda upp ritningar
+Ditt hus först · sedan 7 dagar gratis
+Kostnad
+Ditt första hus gör vi gratis. Inget säljsamtal.
+Du
+Laddar upp ritningar, väljer material och färger.
+Du får
+Ditt hus i 3D och i AR.
+7 dagar
+Gratis på din webbplats, med riktiga köpare. Du lägger till ett kort när du börjar; säg upp innan, så betalar du ingenting.
+Publicera
+På din webbplats, med ett paket.
+VI. — PRISER
+Raka priser.
+5 HUS
+per månad
+15 HUS
+50 HUS
+SKRÄDDARSYTT
+<a><em>Hör av dig</em></a>
+Fler hus, flera varumärken, egna valtyper, integrationer – eller så sätter vi upp allt åt dig.
+Alla paket har alla funktioner. Ingen startavgift · hus från dina ritningar · alla dina färger och material · AR · obegränsat med uppdateringar · 2 månader gratis vid årsbetalning · säg upp när du vill · priser exkl. moms
+VII. — FRÅGOR
+Vanliga <em>frågor.</em>
+Något annat? <a>hello@tryahouse.com</a>
+<a>Villkor</a><a>Integritet</a><a>Återbetalning</a><a>Kontakt</a>
+Skanna med <em>telefonen</em>
+Språk
+Hus
+{{ houseFull }} på tomten
+Ett hus på tomten
+Tomtbild med huset
+Tomtbild med ett hus
+{{ houseFull }}, köparens val
+AR-bild från tomten
+En köpares vecka
+Stäng
+Dimma
+Måne
+Naturträ
+Stormblå
+Faluröd
+Skogsgrön
+Skiffergrå
+Snövit
+Stående panel
+Stående
+Liggande panel
+Liggande
+Puts
+Timmer
+Svart
+Grafit
+Silver
+Röd
+Grön
+plåtpannor
+falsat plåttak
+Hon sitter i soffan och formger sitt framtida hem.
+Ditt kontor stängde för flera timmar sedan. Hon provar varje fasad och tak du erbjuder, i sin egen takt.
+Köparna provar alla val själva
+Färre beställningar av enstaka visualiseringar
+Hon står på sin egen tomt och tittar ut över den.
+Samma hus, öppnat från en länk i hennes telefon, i verklig storlek. Hon tar bilder till senare.
+Verklig skala, på köparens tomt
+Ingen app att installera
+Den ligger i din inkorg.
+En detaljerad förfrågan: hennes val, hennes tomt, hennes bilder och hur du når henne. Ditt team fortsätter där hon slutade.
+Förfrågningar med val, bilder och kontaktuppgifter
+Visningar per hus i din översikt
+På din webbplats, under ditt varumärke, på hennes språk
+Behöver köparen en app?
+Nej. AR öppnas från en länk: som App Clip på iPhone och via WebXR på Android. På en dator skannar hen en QR-kod.
+Vilka ritningar behöver ni?
+Planritningar, fasader och en sektion – ritningarna du redan skickar till kunder. IFC eller PDF.
+Hur snabbt går det?
+Oftast inom några minuter, som mest några timmar. Vi mejlar dig länken.
+Kan köparen bara välja det jag säljer?
+Ja. Du väljer paneler, färger och tak för varje hus.
+Hur kommer det in på min webbplats?
+Med en rad kod. Det körs under ditt varumärke, på dina språk, och skickar förfrågningar till er säljmejl.
+Vad räknas som ett hus?
+Ett hus som är publicerat på din webbplats. Uppdatera det så ofta du vill och byt ut ett hus mot ett annat när som helst.
+Hur fungerar den kostnadsfria provperioden?
+Ladda upp dina ritningar så gör vi ditt hus gratis. När det är klart ser du det i 3D och på din egen tomt. För att lägga ut det på din webbplats och dela det med köpare väljer du ett paket och lägger till ett kort: de första 7 dagarna är gratis, och paketet börjar efter det. Säg upp innan, så betalar du ingenting.
+Vad händer efter det kostnadsfria huset?
+Välj ett paket för att lägga ut dina hus på din webbplats: 149 € i månaden för upp till 5 hus. Ingen startavgift.
+Vem ser mina ritningar?
+Bara du och vårt team. Vi använder dem enbart för att bygga ditt hus, och du behåller hela äganderätten.
+1 AR-bild från tomten
+{n} AR-bilder från tomten

@@ -1,0 +1,158 @@
+Try a House
+<a>Demo</a> <a>AR</a> <a>Näin se toimii</a> <a>Hinnat</a> <a>UKK</a> <a>Kirjaudu</a>
+FI
+Kokeile yhtä taloa ilmaiseksi
+<a>Kirjaudu</a>
+Kokeile ilmaiseksi
+I. — TALO
+Ostaja <em>rakastuu</em> ennen ensimmäistä puhelua.
+Talosi kotisivuillasi, jokaisessa myymässäsi viimeistelyssä. Ja sitten ostajan omalla tontilla, oikeassa koossa.
+Katso tontilla
+SINUN VAIHTOEHTOSI, EI MEIDÄN
+Lisää se, mitä myyt. Piilota se, mitä et myy.
+<a>Kaikki vaihtoehdot →</a>
+Käännä vetämällä · zoomaa rullalla
+JULKISIVU
+VERHOUS
+KATTO
+Talotoimittajille: talosi kotisivuillasi, jokaisessa myymässäsi viimeistelyssä. Ja sitten ostajan omalla tontilla, oikeassa koossa.
+Käännä vetämällä · zoomaa nipistämällä
+<a>Katso omalla tontilla · AR</a>
+JULKISIVU ·
+KATTO ·
+Sinun vaihtoehtosi, ei meidän: lisää se, mitä myyt, piilota se, mitä et myy. <a>Kaikki vaihtoehdot →</a>
+<em>Minuutit</em>
+Piirustuksistasi valmiiksi taloksi.
+Jokainen mitta suoraan piirustuksistasi.
+0 <em>sovellusta</em>
+AR avautuu linkistä, iPhonessa ja Androidissa.
+Avausmaksu. Kuukausihinta, ei mitään etukäteen.
+II. — TONTTI
+Ostajan tontilla. <em>Oikeassa koossa.</em>
+Omalla tontillaan ostaja näkee juuri sen talon, jonka hän suunnitteli: {{ houseFull }}, julkisivu {{ facadeLower }}. Hän kiertää talon, ottaa kuvia ja lähettää ne sinulle.
+AVAUTUU LINKISTÄ · IPHONE APP CLIP · ANDROID WEBXR
+Kokeile oikeasti: skannaa ja osoita puhelimella maahan.
+<a>Avaa {{ houseShort }} AR:ssä</a>
+Kuva 2 — {{ houseFull }} tyhjällä tontilla ostajan puhelimen kautta.
+III. — PIIRUSTUKSISTA
+Piirustuksista <em>oikeaan kokoon.</em>
+Lataa samat piirustukset, jotka lähetät jo asiakkaillesi. Samasta talosta tulee malli, sitten konfiguraattori, talo oikealla tontilla ja lopulta tarjouspyyntö.
+POHJAT · JULKISIVUT · LEIKKAUS<br>IFC TAI PDF<br>KUVASSA SUME 162 M²
+IV. — TYÖAJAN JÄLKEEN
+Myyjät lähtevät kotiin. <em>Kotisivusi myy edelleen.</em>
+Yksi ostaja, yksi viikko ja sama talo, jonka juuri suunnittelit yllä.
+☾ ILTAVALO
+KAMERARULLA
+<strong>Uusi tarjouspyyntö · {{ houseFull }}</strong>
+· kotisivuiltasi
+Talo
+Julkisivu
+Katto
+Tontti
+Espoo, Suomi · 1 640 m²
+Valmiusaste
+Ulkovalmis
+Aikataulu
+Rakentaminen keväällä 2027
+Ostaja
+Tallennettu
+Espoo, Suomi · 1 640 m² · {{ photoNote }}
+Ulkovalmis, kevät 2027
+V. — ALOITA · ILMAN REKISTERÖITYMISTÄ
+Kokeile demoa.
+Neljä esimerkkitaloa. Käännä, muokkaa ja aseta yksi omalle tontillesi.
+<a>Takaisin demoon ↑</a>
+ILMAINEN · OMA TALOSI
+Kokeile yhtä taloistasi <em>ilmaiseksi.</em>
+Lataa piirustuksesi. Näet talosi 3D:nä ja omalla tontillasi jo tänään.
+Lataa piirustukset
+Ensin talosi · sitten 7 päivää ilmaiseksi
+Hinta
+Ensimmäinen talo tehdään ilmaiseksi. Ei puheluita.
+Sinä
+Lataat piirustukset, valitset materiaalit ja värit.
+Saat
+Talosi 3D:nä ja AR:nä.
+7 päivää
+Ilmaiseksi kotisivuillasi, oikeiden ostajien kanssa. Lisäät kortin aloittaessasi; peru ennen ja et maksa mitään.
+Julkaise
+Kotisivuillasi, paketilla.
+VI. — HINNAT
+Selkeät hinnat.
+5 TALOA
+kuukaudessa
+15 TALOA
+50 TALOA
+RÄÄTÄLÖITY
+<a><em>Jutellaan</em></a>
+Enemmän taloja, useita brändejä, omia vaihtoehtotyyppejä, integraatioita – tai hoidamme koko käyttöönoton puolestasi.
+Jokaisessa paketissa on kaikki ominaisuudet. Ei avausmaksua · talot piirustuksistasi · kaikki värisi ja materiaalisi · AR · rajattomasti päivityksiä · vuosimaksulla 2 kuukautta ilmaiseksi · peru milloin tahansa · hinnat ilman arvonlisäveroa
+VII. — KYSYMYKSET
+Usein <em>kysyttyä.</em>
+Jotain muuta? <a>hello@tryahouse.com</a>
+<a>Ehdot</a><a>Tietosuoja</a><a>Palautukset</a><a>Yhteystiedot</a>
+Skannaa <em>puhelimella</em>
+Kieli
+Talot
+{{ houseFull }} tontilla
+Talo tontilla
+Tonttikuva talon kanssa
+Tonttikuva talon kanssa
+{{ houseFull }}, ostajan valinnat
+AR-kuva tontilta
+Ostajan viikko
+Sulje
+Usva
+Kuu
+Luonnonpuu
+Myrskynsininen
+Punamulta
+Metsänvihreä
+Siniharmaa
+Lumivalkoinen
+Pystylaudoitus
+Pysty
+Vaakalaudoitus
+Vaaka
+Rappaus
+Hirsi
+Musta
+Grafiitti
+Hopea
+Punainen
+Vihreä
+tiilikuviopelti
+konesaumapelti
+Hän istuu sohvalla ja suunnittelee tulevaa kotiaan.
+Toimistosi meni kiinni tunteja sitten. Hän kokeilee jokaista tarjoamaasi julkisivua ja kattoa omaan tahtiinsa.
+Ostajat kokeilevat kaikki vaihtoehdot itse
+Vähemmän yksittäisiä havainnekuvapyyntöjä
+Hän seisoo omalla tontillaan ja katselee sitä.
+Sama talo, avattuna linkistä hänen puhelimessaan, oikeassa koossa. Hän ottaa kuvia myöhempää varten.
+Oikea koko, ostajan tontilla
+Ei asennettavaa sovellusta
+Se on sähköpostissasi.
+Yksityiskohtainen tarjouspyyntö: hänen valintansa, tonttinsa, kuvansa ja yhteystietonsa. Tiimisi jatkaa siitä, mihin hän jäi.
+Tarjouspyynnöt valintoineen, kuvineen ja yhteystietoineen
+Katselut taloittain hallintapaneelissasi
+Kotisivuillasi, brändilläsi, hänen kielellään
+Tarvitseeko ostaja sovelluksen?
+Ei. AR avautuu linkistä: iPhonessa App Clipinä, Androidissa WebXR:n kautta. Tietokoneella hän skannaa QR-koodin.
+Mitä piirustuksia tarvitsette?
+Pohjapiirustukset, julkisivut ja leikkauksen – samat piirustukset, jotka lähetät jo asiakkaillesi. IFC tai PDF.
+Kuinka nopeasti?
+Yleensä muutamassa minuutissa, korkeintaan muutamassa tunnissa. Lähetämme linkin sähköpostilla.
+Voiko ostaja valita vain sitä, mitä myyn?
+Kyllä. Valitset itse verhoukset, värit ja katot jokaiselle talolle.
+Miten se tulee kotisivuilleni?
+Yhdellä koodirivillä. Se toimii brändilläsi, kielilläsi ja lähettää tarjouspyynnöt myynnin sähköpostiin.
+Mikä lasketaan taloksi?
+Talo, joka on näkyvissä kotisivuillasi. Päivitä sitä niin usein kuin haluat ja vaihda talo toiseen milloin tahansa.
+Miten ilmainen kokeilu toimii?
+Lataa piirustuksesi, niin teemme talosi ilmaiseksi. Kun se on valmis, näet sen 3D:nä ja omalla tontillasi. Kun haluat sen kotisivuillesi ja ostajien nähtäväksi, valitse paketti ja lisää kortti: ensimmäiset 7 päivää ovat ilmaisia, ja paketti alkaa sen jälkeen. Peru ennen ja et maksa mitään.
+Mitä ilmaisen talon jälkeen?
+Valitse paketti, niin talosi näkyvät kotisivuillasi: 149 € kuukaudessa enintään 5 talosta. Ei avausmaksua.
+Kuka näkee piirustukseni?
+Vain sinä ja tiimimme. Käytämme niitä ainoastaan talosi tekemiseen, ja ne pysyvät kokonaan sinun omistuksessasi.
+1 AR-kuva tontilta
+{n} AR-kuvaa tontilta

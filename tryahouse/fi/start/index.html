@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#EEECE6">
+<title>Lataa piirustukset – Try a House</title>
+<link rel="canonical" href="https://tryahouse.com/fi/start/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1B1D1C; --paper:#EEECE6; --accent:#A5532E; --line:#C9C5BA; --mute:#6A6E70; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 'Inter Tight', system-ui, sans-serif; }
+  a { color:var(--ink); }
+  header { border-bottom:1px solid var(--ink); }
+  .bar { max-width:1440px; margin:0 auto; height:56px; padding:0 clamp(16px,2.4vw,32px); display:flex; align-items:center; }
+  .logo { text-decoration:none; font:30px/1 'Instrument Serif', serif; letter-spacing:-0.015em; display:flex; align-items:flex-start; gap:5px; white-space:nowrap; }
+  .logo em { color:var(--accent); }
+  .logo span { font:9px 'IBM Plex Mono', monospace; letter-spacing:.04em; border:1px solid var(--ink); padding:2px 3px; margin-top:3px; }
+  main { max-width:720px; margin:0 auto; padding:clamp(28px,6vw,72px) clamp(16px,2.4vw,32px) 80px; }
+  main.up { max-width:1440px; padding-top:clamp(20px,3vw,40px); }
+  h1 { font:400 clamp(40px,7vw,64px)/1 'Instrument Serif', serif; letter-spacing:-0.02em; margin:0 0 clamp(24px,4vw,40px); }
+  h1 em { color:var(--accent); }
+  /* upload: headline + form on the left, the house (drawing | plot) on the right */
+  .up-grid { display:grid; grid-template-columns:minmax(340px,500px) minmax(0,1fr); grid-template-areas:"head fig" "form fig"; column-gap:clamp(28px,4vw,64px); align-items:start; }
+  .up-head { grid-area:head; }
+  .up-head h1 { font-size:clamp(46px,4.8vw,84px); line-height:.9; letter-spacing:-0.03em; margin:0 0 clamp(20px,2.4vw,32px); text-wrap:balance; }
+  .up-form { grid-area:form; }
+  .fig { grid-area:fig; align-self:stretch; position:relative; margin:0; border:1px solid var(--ink); background:#E3E0D7; min-height:440px; overflow:hidden; }
+  .fig img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 62%; display:block; }
+  .fig .tag { position:absolute; bottom:12px; font:500 10.5px/1 'IBM Plex Mono', monospace; letter-spacing:.08em; padding:5px 7px; }
+  .fig .t1 { left:12px; color:var(--ink); }
+  .fig .t2 { left:calc(50% + 12px); color:#fff; background:rgba(27,29,28,.45); }
+  @media (max-width:860px) {
+    .up-grid { grid-template-columns:1fr; grid-template-areas:"head" "fig" "form"; }
+    .up-head h1 { font-size:clamp(40px,11vw,56px); margin-bottom:18px; }
+    .fig { min-height:0; aspect-ratio:12/5; margin:0 calc(-1 * clamp(16px,2.4vw,32px)) 24px; border-left:0; border-right:0; }
+    .fig .tag { bottom:8px; font-size:9px; padding:4px 5px; } .fig .t1 { left:8px; } .fig .t2 { left:calc(50% + 8px); }
+    .fig img { object-position:50% 50%; }
+  }
+  .lead { margin:0 0 18px; font-size:17px; line-height:1.5; color:#44484A; max-width:30em; }
+  form { display:grid; gap:12px; }
+  label { display:grid; gap:5px; }
+  .hint { font-size:13px; color:var(--mute); }
+  .k { font:500 11px/1 'IBM Plex Mono', monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); }
+  input[type=text], input[type=email] { font:inherit; font-size:15px; height:40px; padding:0 12px; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:0; width:100%; }
+  input:focus { outline:2px solid var(--ink); outline-offset:-1px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:340px) { .row { grid-template-columns:1fr; } }
+  .drop { border:1px dashed var(--ink); background:#F6F5F1; padding:18px 16px; text-align:center; cursor:pointer; display:grid; gap:5px; place-items:center; transition:background-color .2s; }
+  .drop:hover, .drop.over { background:#F6DCCD; }
+  .drop b { font-weight:500; font-size:15px; }
+  .drop b u { text-underline-offset:3px; text-decoration-color:var(--accent); }
+  .drop small { color:var(--mute); font:500 10.5px/1.6 'IBM Plex Mono', monospace; letter-spacing:.05em; }
+  .orsite { margin-top:14px; padding-top:12px; border-top:1px solid var(--line); }
+  .files { list-style:none; margin:0; padding:0; display:grid; gap:6px; font-size:14px; }
+  .files li { display:flex; justify-content:space-between; gap:10px; border-bottom:1px solid var(--line); padding:6px 0; }
+  .files button { font:inherit; border:0; background:none; color:var(--mute); cursor:pointer; padding:0 4px; }
+  .act { display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin-top:4px; }
+  .go { font:inherit; font-size:15px; font-weight:500; background:var(--ink); color:var(--paper); border:0; padding:13px 18px; cursor:pointer; transition:background-color .2s; }
+  .go:hover { background:var(--accent); }
+  .go:disabled { opacity:.5; cursor:default; }
+  .safe { margin:2px 0 0; font-size:13px; line-height:1.45; color:#44484A; display:flex; gap:8px; align-items:flex-start; }
+  .safe:before { content:''; flex:none; width:12px; height:14px; margin-top:2px; background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14' fill='none' stroke='%2344484A' stroke-width='1.3'%3E%3Crect x='1' y='6' width='10' height='7'/%3E%3Cpath d='M3.5 6V4a2.5 2.5 0 0 1 5 0v2'/%3E%3C/svg%3E"); }
+  .when { font:500 10.5px/1.5 'IBM Plex Mono', monospace; letter-spacing:.05em; color:var(--mute); }
+  .err { color:#B3261E; font-size:14px; min-height:0; }
+  .err:empty { display:none; }
+  .hp { position:absolute; left:-9999px; }
+  .done p { font-size:18px; color:#44484A; margin:0 0 14px; }
+  .viewer { position:relative; height:min(62vh,560px); background:#E3E0D7; margin:0 calc(-1 * clamp(16px,2.4vw,32px)) 18px; }
+  .viewer canvas { position:absolute; inset:0; width:100%; height:100%; display:block; cursor:grab; }
+  .wide { max-width:1100px; }
+  .bar2 { height:2px; background:var(--line); overflow:hidden; margin-top:6px; }
+  .bar2 i { display:block; height:100%; width:0; background:var(--ink); transition:width .2s; }
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="alternate" hreflang="en" href="https://tryahouse.com/start/"><link rel="alternate" hreflang="et" href="https://tryahouse.com/et/start/"><link rel="alternate" hreflang="fi" href="https://tryahouse.com/fi/start/"><link rel="alternate" hreflang="sv" href="https://tryahouse.com/sv/start/"><link rel="alternate" hreflang="nb" href="https://tryahouse.com/no/start/"><link rel="alternate" hreflang="de" href="https://tryahouse.com/de/start/"><link rel="alternate" hreflang="x-default" href="https://tryahouse.com/start/">
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="/fi/" aria-label="Try a House">Try <em>a</em> House<span>1:1</span></a></div></header>
+<main id="main">
+  <section id="up" class="up-grid" hidden>
+    <div class="up-head"><h1>Mitä taloa ostajasi <em>kokeilevat ensin?</em></h1></div>
+    <figure class="fig">
+      <picture>
+        <source media="(max-width:860px)" srcset="/start/hero-wide.jpg">
+        <img src="/start/hero-desk.jpg" alt="Sume: vasemmalla julkisivupiirustus, oikealla sama talo oikealla tontilla" width="2400" height="1500" fetchpriority="high">
+      </picture>
+      <span class="tag t1">PIIRUSTUS</span><span class="tag t2">TONTILLA</span>
+    </figure>
+    <div class="up-form">
+      <p class="lead">Lataa yksi talo ilmaiseksi. Lähetämme sinulle yksityisen linkin, josta näet sen 3D:nä ja AR:nä. Sen jälkeen voit kokeilla sitä kotisivuillasi 7 päivää ilmaiseksi.</p>
+      <form id="f" novalidate>
+        <div class="row">
+          <label><span class="k">Yritys</span><input type="text" name="maker" autocomplete="organization" required maxlength="120"></label>
+          <label><span class="k">Talon nimi</span><input type="text" name="house" required maxlength="120"></label>
+        </div>
+        <label><span class="k">Sähköposti</span><input type="email" name="email" autocomplete="email" required maxlength="200"></label>
+        <label><span class="k">Kotisivusi · vapaaehtoinen</span><input type="text" name="site" inputmode="url" autocomplete="url" maxlength="200" placeholder="yrityksesi.fi"><small class="hint">Näytämme talosi logollasi ja väreilläsi.</small></label>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div>
+          <div class="drop" id="drop" role="button" tabindex="0">
+            <b>Pudota piirustukset tähän tai <u>valitse tiedostot</u></b> <small>IFC TAI PDF · ENINTÄÄN 8 TIEDOSTOA<br>PDF: POHJAT, JULKISIVUT JA LEIKKAUS</small>
+          </div>
+          <input id="pick" type="file" accept=".pdf,.ifc,application/pdf" multiple hidden>
+          <ul class="files" id="list" style="margin-top:8px"></ul>
+          <label class="orsite"><span class="k">Tai liitä kotisivujesi osoite</span><input type="text" name="fromsite" inputmode="url" autocomplete="url" maxlength="200" placeholder="yrityksesi.fi/talot"><small class="hint">Eikö piirustuksia ole käsillä? Etsimme talon sivuiltasi ja teemme sen sen piirustuksista.</small></label>
+        </div>
+        <div class="err" id="err" role="alert"></div>
+        <div class="act"><button class="go" id="go" type="submit">Lataa piirustukset</button><span class="when">VALMIS MINUUTEISSA, VIIMEISTÄÄN PARISSA TUNNISSA</span></div>
+        <p class="safe">Piirustuksesi pysyvät yksityisinä. Niitä näkevät vain sinä ja tiimimme, ja ne pysyvät kokonaan sinun omistuksessasi.</p>
+        <div class="bar2" id="prog" hidden><i></i></div>
+      </form>
+    </div>
+  </section>
+</main>
+<script src="/a/ev.js"></script>
+<script>window.TAH_PAGE_LANG = 'fi';</script>
+<script>
+const $ = (id) => document.getElementById(id);
+// the server's reasons, in this page's language
+const ERR = { busy: 'Meillä on tänään paljon taloja työn alla. Kokeile huomenna uudelleen.', email: 'Tarkista sähköpostiosoite.', missing: 'Lisää yrityksen ja talon nimi.',
+  no_files: 'Lisää piirustukset tai kotisivujesi osoite.', too_many: 'Enintään 8 tiedostoa.', type: 'Vain aitoja PDF- tai IFC-tiedostoja.', too_large: 'Tiedostot ovat yhteensä yli 60 Mt.' };
+const API = '/api/tah';
+const MAX_FILE = 24 * 1024 * 1024, MAX_TOTAL = 60 * 1024 * 1024;
+let files = [];
+
+function show(id) { for (const s of ['up']) $(s).hidden = s !== id; $('main').classList.toggle('up', id === 'up'); }
+function render() {
+  $('list').innerHTML = '';
+  files.forEach((f, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<span></span><span><span class="k"></span><button type="button" aria-label="Poista">×</button></span>`;
+    li.firstChild.textContent = f.name;
+    li.querySelector('.k').textContent = (f.size / 1048576).toFixed(1) + ' MB';
+    li.querySelector('button').onclick = () => { files.splice(i, 1); render(); goLabel(); };
+    $('list').appendChild(li);
+  });
+}
+function add(list) {
+  let skipped = 0;
+  for (const f of list) {
+    if (!/\.(pdf|ifc)$/i.test(f.name)) { skipped++; continue; }
+    if (!files.some(x => x.name === f.name && x.size === f.size)) files.push(f);
+  }
+  files = files.slice(0, 8); render(); goLabel(); $('err').textContent = skipped ? 'Vain IFC- tai PDF-tiedostoja.' : '';
+}
+// iPhone/iPad: .ifc has no system file type, so an accept filter greys IFC files out in the picker; check in add() instead
+if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) $('pick').removeAttribute('accept');
+$('drop').onclick = () => $('pick').click();
+$('drop').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('pick').click(); } };
+$('pick').onchange = (e) => { add(e.target.files); e.target.value = ''; };
+['dragenter', 'dragover'].forEach(t => $('drop').addEventListener(t, (e) => { e.preventDefault(); $('drop').classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => $('drop').addEventListener(t, (e) => { e.preventDefault(); $('drop').classList.remove('over'); }));
+$('drop').addEventListener('drop', (e) => add(e.dataTransfer.files));
+
+// the button says what happens: drawings are uploaded, or we look for a house on the website
+const GO_FILES = 'Lataa piirustukset', GO_SITE = 'Etsi taloni';
+function goLabel() { $('go').textContent = !files.length && $('f').fromsite.value.trim() ? GO_SITE : GO_FILES; }
+$('f').fromsite.addEventListener('input', goLabel);
+const failEv = (m) => { tahEv('fail', m); return m; };
+$('f').onsubmit = (e) => {
+  e.preventDefault();
+  tahEv('attempt', files.length + ' f, ' + (files.reduce((a, f) => a + f.size, 0) / 1048576).toFixed(1) + ' MB');
+  const fd = new FormData($('f')), err = $('err');
+  const site = String(fd.get('fromsite') || '').trim();
+  if (!fd.get('maker').trim() || (!fd.get('house').trim() && !(site && !files.length))) return err.textContent = failEv('Lisää yrityksen ja talon nimi.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fd.get('email').trim())) return err.textContent = failEv('Tarkista sähköpostiosoite.');
+  if (!files.length && !/^(https?:\/\/)?[^\s/]+\.[a-z]{2,}/i.test(site)) return err.textContent = failEv('Lisää piirustukset tai kotisivujesi osoite.');
+  if (files.length) fd.delete('fromsite');
+  if (files.some(f => f.size > MAX_FILE)) return err.textContent = failEv('Yksi tiedosto on yli 24 Mt.');
+  if (files.reduce((a, f) => a + f.size, 0) > MAX_TOTAL) return err.textContent = failEv('Tiedostot ovat yhteensä yli 60 Mt.');
+  files.forEach(f => fd.append('files', f, f.name));
+  fd.append('lang', window.TAH_PAGE_LANG || 'en');
+  if (window.tahRef) fd.append('ref', window.tahRef);
+  const xhr = new XMLHttpRequest();
+  $('go').disabled = true; $('prog').hidden = false; err.textContent = '';
+  xhr.upload.onprogress = (ev) => { if (ev.lengthComputable) $('prog').firstChild.style.width = (100 * ev.loaded / ev.total) + '%'; };
+  xhr.onload = () => {
+    let r = {}; try { r = JSON.parse(xhr.responseText); } catch {}
+    if (r.ok && r.id) { tahEv('ok', r.id); try { localStorage.setItem('tah-last', r.id); if (r.o) localStorage.setItem('tah-o-' + r.id, r.o); } catch {} location.href = '/h/' + r.id; }
+    else { err.textContent = ERR[r.error] || 'Lataus epäonnistui. Yritä uudelleen.'; tahEv('fail', (r.message || 'HTTP ' + xhr.status)); $('go').disabled = false; $('prog').hidden = true; }
+  };
+  xhr.onerror = () => { tahEv('fail', 'network'); err.textContent = 'Lataus epäonnistui. Yritä uudelleen.'; $('go').disabled = false; $('prog').hidden = true; };
+  xhr.open('POST', API + '/upload'); xhr.send(fd);
+};
+
+let started = false;
+// the upload form only; a house (also from older /start#<id> links) lives on its own page /h/<id>
+function route() {
+  const id = location.hash.slice(1);
+  if (/^[a-z0-9]{8,12}$/.test(id)) { location.replace('/h/' + id); return; }
+  if (!started) { started = true; tahEv('start'); }
+  show('up');
+}
+addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>

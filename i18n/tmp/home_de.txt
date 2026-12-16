@@ -1,0 +1,158 @@
+Try a House
+<a>Demo</a> <a>AR</a> <a>So funktioniert’s</a> <a>Preise</a> <a>FAQ</a> <a>Anmelden</a>
+DE
+Ein Haus kostenlos testen
+<a>Anmelden</a>
+Kostenlos testen
+I. — DAS HAUS
+Käufer <em>verlieben sich</em> vor dem ersten Anruf.
+Ihre Häuser auf Ihrer Website, in jeder Ausführung, die Sie anbieten. Dann auf dem eigenen Grundstück des Käufers, in Originalgröße.
+Auf einem Grundstück ansehen
+IHRE OPTIONEN, NICHT UNSERE
+Zeigen Sie, was Sie verkaufen. Blenden Sie aus, was nicht.
+<a>Alle Optionen →</a>
+Ziehen zum Drehen · scrollen zum Zoomen
+FASSADE
+VERKLEIDUNG
+DACH
+Für Hausanbieter: Ihre Häuser auf Ihrer Website, in jeder Ausführung, die Sie anbieten. Dann auf dem eigenen Grundstück des Käufers, in Originalgröße.
+Ziehen zum Drehen · mit zwei Fingern zoomen
+<a>Auf meinem Grundstück ansehen · AR</a>
+FASSADE ·
+DACH ·
+Ihre Optionen, nicht unsere: Zeigen Sie, was Sie verkaufen, blenden Sie aus, was nicht. <a>Alle Optionen →</a>
+<em>Minuten</em>
+Von Ihren Plänen zum fertigen Haus.
+Jedes Maß stammt aus Ihren Plänen.
+0 <em>Apps</em>
+AR öffnet sich per Link, auf iPhone und Android.
+Einrichtungsgebühr. Ein Monatspaket, nichts im Voraus.
+II. — DAS GRUNDSTÜCK
+Auf dem Grundstück. <em>In Originalgröße.</em>
+Auf dem eigenen Grundstück sehen Käufer genau das Haus, das sie zusammengestellt haben: {{ houseFull }} in {{ facadeLower }}. Sie gehen darum herum, machen Fotos und schicken sie Ihnen.
+ÖFFNET PER LINK · IPHONE APP CLIP · ANDROID WEBXR
+Probieren Sie es selbst: scannen und das Handy auf den Boden richten.
+<a>{{ houseShort }} in AR öffnen</a>
+Abb. 2 — {{ houseFull }} auf einem leeren Grundstück, durch das Handy des Käufers gesehen.
+III. — AUS IHREN PLÄNEN
+Aus Plänen <em>in Originalgröße.</em>
+Laden Sie die Pläne hoch, die Sie ohnehin an Kunden schicken. Aus demselben Haus wird ein Modell, dann ein Konfigurator, ein Haus auf einem echten Grundstück und schließlich eine Anfrage.
+GRUNDRISSE · ANSICHTEN · SCHNITT<br>IFC ODER PDF<br>GEZEIGT MIT SUME 162 M²
+IV. — NACH FEIERABEND
+Ihr Vertrieb geht nach Hause. <em>Ihre Website verkauft weiter.</em>
+Eine Käuferin, eine Woche und das Haus, das Sie gerade oben konfiguriert haben.
+☾ ABENDLICHT
+AUFNAHMEN
+<strong>Neue Anfrage · {{ houseFull }}</strong>
+· über Ihre Website
+Haus
+Fassade
+Dach
+Grundstück
+Espoo, Finnland · 1 640 m²
+Ausbaustufe
+Ausbauhaus
+Zeitplan
+Baubeginn im Frühjahr 2027
+Käuferin
+Gespeichert
+Espoo, Finnland · 1 640 m² · {{ photoNote }}
+Ausbauhaus, Frühjahr 2027
+V. — LOSLEGEN · OHNE ANMELDUNG
+Demo testen.
+Vier Beispielhäuser. Drehen, anpassen und eines auf Ihr eigenes Grundstück stellen.
+<a>Zurück zur Demo ↑</a>
+KOSTENLOS · IHR EIGENES HAUS
+Testen Sie eines Ihrer Häuser <em>kostenlos.</em>
+Laden Sie Ihre Pläne hoch. Sehen Sie Ihr Haus noch heute in 3D und auf Ihrem eigenen Grundstück.
+Pläne hochladen
+Erst Ihr Haus · dann 7 Tage kostenlos
+Kosten
+Ihr erstes Haus erstellen wir kostenlos. Ohne Verkaufsgespräch.
+Sie
+Laden Pläne hoch, wählen Materialien und Farben.
+Sie erhalten
+Ihr Haus in 3D und in AR.
+7 Tage
+Kostenlos auf Ihrer Website, mit echten Käufern. Beim Start hinterlegen Sie eine Karte; kündigen Sie vorher, zahlen Sie nichts.
+Veröffentlichen
+Auf Ihrer Website, mit einem Paket.
+VI. — PREISE
+Klare Preise.
+5 HÄUSER
+pro Monat
+15 HÄUSER
+50 HÄUSER
+INDIVIDUELL
+<a><em>Sprechen wir</em></a>
+Mehr Häuser, mehrere Marken, eigene Optionstypen, Integrationen – oder wir richten alles für Sie ein.
+Jedes Paket enthält alle Funktionen. Keine Einrichtungsgebühr · Häuser aus Ihren Plänen · alle Ihre Farben und Materialien · AR · unbegrenzte Updates · 2 Monate gratis bei jährlicher Zahlung · jederzeit kündbar · Preise zzgl. MwSt.
+VII. — FRAGEN
+Häufig <em>gefragt.</em>
+Noch etwas? <a>hello@tryahouse.com</a>
+<a>AGB</a><a>Datenschutz</a><a>Erstattungen</a><a>Kontakt</a>
+Mit dem <em>Handy</em> scannen
+Sprache
+Häuser
+{{ houseFull }} auf dem Grundstück
+Ein Haus auf dem Grundstück
+Grundstücksfoto mit dem Haus
+Grundstücksfoto mit einem Haus
+{{ houseFull }}, Konfiguration der Käuferin
+AR-Foto vom Grundstück
+Die Woche einer Käuferin
+Schließen
+Nebel
+Mond
+Naturholz
+Sturmblau
+Ochsenblutrot
+Waldgrün
+Schiefergrau
+Schneeweiß
+Vertikale Schalung
+Vertikal
+Horizontale Schalung
+Horizontal
+Putz
+Blockbohlen
+Schwarz
+Graphit
+Silber
+Rot
+Grün
+Pfannenblech
+Stehfalzdach
+Sie sitzt auf dem Sofa und gestaltet ihr künftiges Zuhause.
+Ihr Büro hat seit Stunden geschlossen. Sie probiert jede Fassade und jedes Dach, das Sie anbieten, in aller Ruhe aus.
+Käufer probieren jede Option selbst aus
+Weniger einzelne Visualisierungsanfragen
+Sie steht auf ihrem eigenen Grundstück und schaut sich um.
+Dasselbe Haus, per Link auf ihrem Handy geöffnet, in Originalgröße. Sie macht Fotos für später.
+Originalgröße, auf dem Grundstück der Käufer
+Keine App nötig
+Es liegt in Ihrem Posteingang.
+Eine ausführliche Anfrage: ihre Konfiguration, ihr Grundstück, ihre Fotos und wie Sie sie erreichen. Ihr Team macht dort weiter, wo sie aufgehört hat.
+Anfragen mit Auswahl, Fotos und Kontaktdaten
+Aufrufe pro Haus in Ihrem Dashboard
+Auf Ihrer Website, unter Ihrer Marke, in ihrer Sprache
+Brauchen Käufer eine App?
+Nein. AR öffnet sich per Link: als App Clip auf dem iPhone, über WebXR auf Android. Am Computer scannen sie einen QR-Code.
+Welche Pläne brauchen Sie?
+Grundrisse, Ansichten und einen Schnitt – die Pläne, die Sie ohnehin an Kunden schicken. IFC oder PDF.
+Wie schnell geht das?
+Meist in wenigen Minuten, höchstens in ein paar Stunden. Wir schicken Ihnen den Link per E-Mail.
+Können Käufer nur wählen, was ich verkaufe?
+Ja. Sie legen für jedes Haus Verkleidungen, Farben und Dächer fest.
+Wie kommt es auf meine Website?
+Mit einer Zeile Code. Es läuft unter Ihrer Marke, in Ihren Sprachen, und schickt Anfragen an Ihre Vertriebsadresse.
+Was zählt als Haus?
+Ein Haus, das auf Ihrer Website online ist. Aktualisieren Sie es so oft Sie möchten, und tauschen Sie jederzeit ein Haus gegen ein anderes.
+Wie funktioniert der kostenlose Test?
+Laden Sie Ihre Pläne hoch, und wir erstellen Ihr Haus kostenlos. Sobald es fertig ist, sehen Sie es in 3D und auf Ihrem eigenen Grundstück. Um es auf Ihre Website zu bringen und mit Käufern zu teilen, wählen Sie ein Paket und hinterlegen eine Karte: Die ersten 7 Tage sind kostenlos, danach beginnt das Paket. Kündigen Sie vorher, zahlen Sie nichts.
+Was kommt nach dem kostenlosen Haus?
+Wählen Sie ein Paket, um Ihre Häuser auf Ihre Website zu bringen: 149 € im Monat für bis zu 5 Häuser. Keine Einrichtungsgebühr.
+Wer sieht meine Pläne?
+Nur Sie und unser Team. Wir nutzen sie ausschließlich, um Ihr Haus zu erstellen, und Sie behalten alle Rechte daran.
+1 AR-Foto vom Grundstück
+{n} AR-Fotos vom Grundstück

@@ -58,6 +58,7 @@
   .drop b { font-weight:500; font-size:15px; }
   .drop b u { text-underline-offset:3px; text-decoration-color:var(--accent); }
   .drop small { color:var(--mute); font:500 10.5px/1.6 'IBM Plex Mono', monospace; letter-spacing:.05em; }
+  .orsite { margin-top:14px; padding-top:12px; border-top:1px solid var(--line); }
   .files { list-style:none; margin:0; padding:0; display:grid; gap:6px; font-size:14px; }
   .files li { display:flex; justify-content:space-between; gap:10px; border-bottom:1px solid var(--line); padding:6px 0; }
   .files button { font:inherit; border:0; background:none; color:var(--mute); cursor:pointer; padding:0 4px; }
@@ -79,6 +80,7 @@
   .bar2 i { display:block; height:100%; width:0; background:var(--ink); transition:width .2s; }
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="alternate" hreflang="en" href="https://tryahouse.com/start/"><link rel="alternate" hreflang="et" href="https://tryahouse.com/et/start/"><link rel="alternate" hreflang="fi" href="https://tryahouse.com/fi/start/"><link rel="alternate" hreflang="sv" href="https://tryahouse.com/sv/start/"><link rel="alternate" hreflang="nb" href="https://tryahouse.com/no/start/"><link rel="alternate" hreflang="de" href="https://tryahouse.com/de/start/"><link rel="alternate" hreflang="x-default" href="https://tryahouse.com/start/">
 </head>
 <body>
 <header><div class="bar"><a class="logo" href="/" aria-label="Try a House">Try <em>a</em> House<span>1:1</span></a></div></header>
@@ -109,6 +111,7 @@
           </div>
           <input id="pick" type="file" accept=".pdf,.ifc,application/pdf" multiple hidden>
           <ul class="files" id="list" style="margin-top:8px"></ul>
+          <label class="orsite"><span class="k">Or paste your website</span><input type="text" name="fromsite" inputmode="url" autocomplete="url" maxlength="200" placeholder="yourcompany.com/houses"><small class="hint">No drawings at hand? We find a house on your site and build it from its drawings.</small></label>
         </div>
         <div class="err" id="err" role="alert"></div>
         <div class="act"><button class="go" id="go" type="submit">Upload drawings</button><span class="when">READY IN MINUTES, AT MOST A FEW HOURS</span></div>
@@ -119,8 +122,12 @@
   </section>
 </main>
 <script src="/a/ev.js"></script>
+<script>window.TAH_PAGE_LANG = 'en';</script>
 <script>
 const $ = (id) => document.getElementById(id);
+// the server's reasons, in this page's language
+const ERR = { busy: 'We have many houses in the works today. Please try again tomorrow.', email: 'Check the e-mail address.', missing: 'Add the company and house name.',
+  no_files: 'Add the drawings or your website.', too_many: 'Up to 8 files.', type: 'Only real PDF or IFC files.', too_large: 'Files over 60 MB in total.' };
 const API = '/api/tah';
 const MAX_FILE = 24 * 1024 * 1024, MAX_TOTAL = 60 * 1024 * 1024;
 let files = [];
@@ -133,7 +140,7 @@ function render() {
     li.innerHTML = `<span></span><span><span class="k"></span><button type="button" aria-label="Remove">×</button></span>`;
     li.firstChild.textContent = f.name;
     li.querySelector('.k').textContent = (f.size / 1048576).toFixed(1) + ' MB';
-    li.querySelector('button').onclick = () => { files.splice(i, 1); render(); };
+    li.querySelector('button').onclick = () => { files.splice(i, 1); render(); goLabel(); };
     $('list').appendChild(li);
   });
 }
@@ -143,7 +150,7 @@ function add(list) {
     if (!/\.(pdf|ifc)$/i.test(f.name)) { skipped++; continue; }
     if (!files.some(x => x.name === f.name && x.size === f.size)) files.push(f);
   }
-  files = files.slice(0, 8); render(); $('err').textContent = skipped ? 'Only IFC or PDF files.' : '';
+  files = files.slice(0, 8); render(); goLabel(); $('err').textContent = skipped ? 'Only IFC or PDF files.' : '';
 }
 // iPhone/iPad: .ifc has no system file type, so an accept filter greys IFC files out in the picker; check in add() instead
 if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) $('pick').removeAttribute('accept');
@@ -154,17 +161,24 @@ $('pick').onchange = (e) => { add(e.target.files); e.target.value = ''; };
 ['dragleave', 'drop'].forEach(t => $('drop').addEventListener(t, (e) => { e.preventDefault(); $('drop').classList.remove('over'); }));
 $('drop').addEventListener('drop', (e) => add(e.dataTransfer.files));
 
+// the button says what happens: drawings are uploaded, or we look for a house on the website
+const GO_FILES = 'Upload drawings', GO_SITE = 'Find my house';
+function goLabel() { $('go').textContent = !files.length && $('f').fromsite.value.trim() ? GO_SITE : GO_FILES; }
+$('f').fromsite.addEventListener('input', goLabel);
 const failEv = (m) => { tahEv('fail', m); return m; };
 $('f').onsubmit = (e) => {
   e.preventDefault();
   tahEv('attempt', files.length + ' f, ' + (files.reduce((a, f) => a + f.size, 0) / 1048576).toFixed(1) + ' MB');
   const fd = new FormData($('f')), err = $('err');
-  if (!fd.get('maker').trim() || !fd.get('house').trim()) return err.textContent = failEv('Add the company and house name.');
+  const site = String(fd.get('fromsite') || '').trim();
+  if (!fd.get('maker').trim() || (!fd.get('house').trim() && !(site && !files.length))) return err.textContent = failEv('Add the company and house name.');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fd.get('email').trim())) return err.textContent = failEv('Check the e-mail address.');
-  if (!files.length) return err.textContent = failEv('Add the drawings.');
+  if (!files.length && !/^(https?:\/\/)?[^\s/]+\.[a-z]{2,}/i.test(site)) return err.textContent = failEv('Add the drawings or your website.');
+  if (files.length) fd.delete('fromsite');
   if (files.some(f => f.size > MAX_FILE)) return err.textContent = failEv('One file is over 24 MB.');
   if (files.reduce((a, f) => a + f.size, 0) > MAX_TOTAL) return err.textContent = failEv('Files over 60 MB in total.');
   files.forEach(f => fd.append('files', f, f.name));
+  fd.append('lang', window.TAH_PAGE_LANG || 'en');
   if (window.tahRef) fd.append('ref', window.tahRef);
   const xhr = new XMLHttpRequest();
   $('go').disabled = true; $('prog').hidden = false; err.textContent = '';
@@ -172,7 +186,7 @@ $('f').onsubmit = (e) => {
   xhr.onload = () => {
     let r = {}; try { r = JSON.parse(xhr.responseText); } catch {}
     if (r.ok && r.id) { tahEv('ok', r.id); try { localStorage.setItem('tah-last', r.id); if (r.o) localStorage.setItem('tah-o-' + r.id, r.o); } catch {} location.href = '/h/' + r.id; }
-    else { err.textContent = r.message || 'Upload failed. Please try again.'; tahEv('fail', (r.message || 'HTTP ' + xhr.status)); $('go').disabled = false; $('prog').hidden = true; }
+    else { err.textContent = ERR[r.error] || 'Upload failed. Please try again.'; tahEv('fail', (r.message || 'HTTP ' + xhr.status)); $('go').disabled = false; $('prog').hidden = true; }
   };
   xhr.onerror = () => { tahEv('fail', 'network'); err.textContent = 'Upload failed. Please try again.'; $('go').disabled = false; $('prog').hidden = true; };
   xhr.open('POST', API + '/upload'); xhr.send(fd);

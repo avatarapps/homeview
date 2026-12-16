@@ -1,0 +1,158 @@
+Try a House
+<a>Demo</a> <a>AR</a> <a>Slik fungerer det</a> <a>Priser</a> <a>Spørsmål</a> <a>Logg inn</a>
+NO
+Prøv ett hus gratis
+<a>Logg inn</a>
+Prøv gratis
+I. — HUSET
+Kjøperen <em>forelsker seg</em> før første samtale.
+Husene dine på nettsiden din, i alle utførelser du selger. Deretter på kjøperens egen tomt, i full størrelse.
+Se det på en tomt
+DINE VALG, IKKE VÅRE
+Vis det du selger. Skjul det du ikke selger.
+<a>Alle valg →</a>
+Dra for å snu · scroll for å zoome
+FASADE
+KLEDNING
+TAK
+For husleverandører: husene dine på nettsiden din, i alle utførelser du selger. Deretter på kjøperens egen tomt, i full størrelse.
+Dra for å snu · knip for å zoome
+<a>Se på min tomt · AR</a>
+FASADE ·
+TAK ·
+Dine valg, ikke våre: vis det du selger, skjul det du ikke selger. <a>Alle valg →</a>
+<em>Minutter</em>
+Fra tegningene dine til et ferdig hus.
+Hvert mål fra tegningene dine.
+0 <em>apper</em>
+AR åpnes fra en lenke, på iPhone og Android.
+Etableringsgebyr. En månedspris, ingenting på forskudd.
+II. — TOMTEN
+På kjøperens tomt. <em>I full størrelse.</em>
+På sin egen tomt ser kjøperen akkurat det huset de har satt sammen: {{ houseFull }} i {{ facadeLower }}. De går rundt det, tar bilder og sender dem til deg.
+ÅPNES FRA EN LENKE · IPHONE APP CLIP · ANDROID WEBXR
+Prøv på ekte: skann, og pek telefonen mot bakken.
+<a>Åpne {{ houseShort }} i AR</a>
+Fig. 2 — {{ houseFull }} på en tom tomt, sett gjennom kjøperens telefon.
+III. — FRA TEGNINGER
+Fra tegninger <em>til full størrelse.</em>
+Last opp tegningene du allerede sender til kunder. Det samme huset blir en modell, så en konfigurator, et hus på en ekte tomt og til slutt en forespørsel.
+PLANER · FASADER · SNITT<br>IFC ELLER PDF<br>VIST MED SUME 162 M²
+IV. — ETTER ARBEIDSTID
+Selgerne drar hjem. <em>Nettsiden din fortsetter å selge.</em>
+Én kjøper, én uke og huset du nettopp satte sammen her oppe.
+☾ KVELDSLYS
+KAMERARULL
+<strong>Ny forespørsel · {{ houseFull }}</strong>
+· fra nettsiden din
+Hus
+Fasade
+Tak
+Tomt
+Espoo, Finland · 1 640 m²
+Leveransenivå
+Tett hus
+Tidspunkt
+Bygge våren 2027
+Kjøper
+Lagret
+Espoo, Finland · 1 640 m² · {{ photoNote }}
+Tett hus, våren 2027
+V. — KOM I GANG · INGEN REGISTRERING
+Prøv en demo.
+Fire eksempelhus. Snu dem, endre dem og sett ett på din egen tomt.
+<a>Tilbake til demoen ↑</a>
+GRATIS · DITT EGET HUS
+Prøv ett av husene dine <em>gratis.</em>
+Last opp tegningene dine. Se huset ditt i 3D og på din egen tomt allerede i dag.
+Last opp tegninger
+Huset ditt først · deretter 7 dager gratis
+Kostnad
+Det første huset lager vi gratis. Ingen salgssamtale.
+Du
+Laster opp tegninger, velger materialer og farger.
+Du får
+Huset ditt i 3D og i AR.
+7 dager
+Gratis på nettsiden din, med ekte kjøpere. Du legger inn et kort når du starter; avslutt før, så betaler du ingenting.
+Publiser
+På nettsiden din, med en pakke.
+VI. — PRISER
+Enkle priser.
+5 HUS
+per måned
+15 HUS
+50 HUS
+SKREDDERSYDD
+<a><em>La oss snakke</em></a>
+Flere hus, flere merkevarer, egne valgtyper, integrasjoner – eller vi setter opp alt for deg.
+Alle pakker har alle funksjoner. Ingen etableringsgebyr · hus fra tegningene dine · alle dine farger og materialer · AR · ubegrensede oppdateringer · 2 måneder gratis ved årlig betaling · avslutt når du vil · priser eks. mva.
+VII. — SPØRSMÅL
+Ofte <em>stilte spørsmål.</em>
+Noe annet? <a>hello@tryahouse.com</a>
+<a>Vilkår</a><a>Personvern</a><a>Refusjon</a><a>Kontakt</a>
+Skann med <em>telefonen</em>
+Språk
+Hus
+{{ houseFull }} på tomten
+Et hus på tomten
+Tomtebilde med huset
+Tomtebilde med et hus
+{{ houseFull }}, kjøperens valg
+AR-bilde fra tomten
+En kjøpers uke
+Lukk
+Tåke
+Måne
+Naturtre
+Stormblå
+Rødoker
+Skoggrønn
+Skifergrå
+Snøhvit
+Stående kledning
+Stående
+Liggende kledning
+Liggende
+Puss
+Laft
+Svart
+Grafitt
+Sølv
+Rød
+Grønn
+takstenprofil
+falset tak
+Hun sitter i sofaen og designer sitt fremtidige hjem.
+Kontoret ditt stengte for flere timer siden. Hun prøver alle fasader og tak du tilbyr, i sitt eget tempo.
+Kjøperne prøver alle valg selv
+Færre bestillinger av enkeltvisualiseringer
+Hun står på sin egen tomt og ser utover den.
+Det samme huset, åpnet fra en lenke på telefonen hennes, i full størrelse. Hun tar bilder til senere.
+Full størrelse, på kjøperens tomt
+Ingen app å installere
+Den ligger i innboksen din.
+En detaljert forespørsel: valgene hennes, tomten hennes, bildene hennes og hvordan du når henne. Teamet ditt fortsetter der hun slapp.
+Forespørsler med valg, bilder og kontaktinfo
+Visninger per hus i oversikten din
+På nettsiden din, under din merkevare, på hennes språk
+Trenger kjøperen en app?
+Nei. AR åpnes fra en lenke: som App Clip på iPhone og via WebXR på Android. På en datamaskin skanner de en QR-kode.
+Hvilke tegninger trenger dere?
+Plantegninger, fasader og et snitt – tegningene du allerede sender til kunder. IFC eller PDF.
+Hvor raskt går det?
+Vanligvis i løpet av noen minutter, maks noen timer. Vi sender deg lenken på e-post.
+Kan kjøperen bare velge det jeg selger?
+Ja. Du velger kledning, farger og tak for hvert hus.
+Hvordan kommer det inn på nettsiden min?
+Med én kodelinje. Det kjører under din merkevare, på dine språk, og sender forespørsler til salgs-e-posten deres.
+Hva regnes som et hus?
+Et hus som er publisert på nettsiden din. Oppdater det så ofte du vil, og bytt ett hus mot et annet når som helst.
+Hvordan fungerer den gratis prøveperioden?
+Last opp tegningene dine, så lager vi huset ditt gratis. Når det er klart, ser du det i 3D og på din egen tomt. For å legge det ut på nettsiden og dele det med kjøpere velger du en pakke og legger inn et kort: de første 7 dagene er gratis, og pakken starter etter det. Avslutt før, så betaler du ingenting.
+Hva skjer etter det gratis huset?
+Velg en pakke for å få husene dine ut på nettsiden: 149 € i måneden for opptil 5 hus. Ingen etableringsgebyr.
+Hvem ser tegningene mine?
+Bare du og teamet vårt. Vi bruker dem kun til å lage huset ditt, og du beholder fullt eierskap.
+1 AR-bilde fra tomten
+{n} AR-bilder fra tomten

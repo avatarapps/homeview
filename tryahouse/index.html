@@ -10,11 +10,19 @@
 <meta name="theme-color" content="#EEECE6">
 <title>Try a House</title>
 <link rel="canonical" href="https://tryahouse.com/">
+<script>window.TAH_PAGE_LANG = 'en';
+// the visitor's language choice (tryahouse.com/ sends them to /<their language>/ next time; Eva 16.12)
+document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[hreflang]'); if (a) document.cookie = 'tah-lang=' + a.getAttribute('data-l') + ';path=/;max-age=31536000;samesite=lax'; });
+try { if (window.TAH_PAGE_LANG !== 'en') document.cookie = 'tah-lang=' + window.TAH_PAGE_LANG + ';path=/;max-age=31536000;samesite=lax'; } catch (e) {}</script>
+<style>.g2-lang{position:relative}.g2-lang summary{list-style:none;cursor:pointer;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;border:1px solid #1B1D1C;padding:4px 6px}.g2-lang summary::-webkit-details-marker{display:none}
+.g2-lang div{position:absolute;right:0;top:calc(100% + 6px);background:#EEECE6;border:1px solid #1B1D1C;display:grid;min-width:120px;z-index:20}.g2-lang div a{padding:8px 12px;text-decoration:none;color:#1B1D1C;font-size:14px}.g2-lang div a:hover{background:#E3E0D7}
+.g2-langs a{color:#44484A;text-decoration:none;font-family:'IBM Plex Mono',monospace;font-size:12px}.g2-langs a:hover{color:#1B1D1C}</style>
 <script src="/a/ev.js"></script>
 <script>tahEv('home');</script>
 <script src="./support.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="./a/tah-render.js?v=3g"></script>
+<link rel="alternate" hreflang="en" href="https://tryahouse.com/"><link rel="alternate" hreflang="et" href="https://tryahouse.com/et/"><link rel="alternate" hreflang="fi" href="https://tryahouse.com/fi/"><link rel="alternate" hreflang="sv" href="https://tryahouse.com/sv/"><link rel="alternate" hreflang="nb" href="https://tryahouse.com/no/"><link rel="alternate" hreflang="de" href="https://tryahouse.com/de/"><link rel="alternate" hreflang="x-default" href="https://tryahouse.com/">
 </head>
 <body>
 <x-dc>
@@ -50,11 +58,13 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
         <a href="#g2-price" class="g2-l">Pricing</a>
         <a href="#g2-faq" class="g2-l">FAQ</a>
         <a href="/account/" class="g2-l">Log in</a>
+        <details class="g2-lang"><summary aria-label="Language">EN</summary><div><a href="https://tryahouse.com/" hreflang="en" data-l="en" lang="en">English</a><a href="https://tryahouse.com/et/" hreflang="et" data-l="et" lang="et">Eesti</a><a href="https://tryahouse.com/fi/" hreflang="fi" data-l="fi" lang="fi">Suomi</a><a href="https://tryahouse.com/sv/" hreflang="sv" data-l="sv" lang="sv">Svenska</a><a href="https://tryahouse.com/no/" hreflang="nb" data-l="no" lang="nb">Norsk</a><a href="https://tryahouse.com/de/" hreflang="de" data-l="de" lang="de">Deutsch</a></div></details>
         <button type="button" class="g2-b" onClick="{{ openTrial }}" style="font: inherit; font-size: 14px; font-weight: 500; background: #1B1D1C; color: #EEECE6; border: 0; padding: 10px 14px; cursor: pointer">Try one house free</button>
       </nav>
     </sc-if>
     <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
       <div style="display: flex; align-items: center; gap: 14px; font-size: 14px">
+        <details class="g2-lang"><summary aria-label="Language">EN</summary><div><a href="https://tryahouse.com/" hreflang="en" data-l="en" lang="en">English</a><a href="https://tryahouse.com/et/" hreflang="et" data-l="et" lang="et">Eesti</a><a href="https://tryahouse.com/fi/" hreflang="fi" data-l="fi" lang="fi">Suomi</a><a href="https://tryahouse.com/sv/" hreflang="sv" data-l="sv" lang="sv">Svenska</a><a href="https://tryahouse.com/no/" hreflang="nb" data-l="no" lang="nb">Norsk</a><a href="https://tryahouse.com/de/" hreflang="de" data-l="de" lang="de">Deutsch</a></div></details>
         <a href="/account/" class="g2-l">Log in</a>
         <button type="button" class="g2-b" onClick="{{ openTrial }}" style="font: inherit; font-size: 14px; font-weight: 500; background: #1B1D1C; color: #EEECE6; border: 0; padding: 10px 12px; cursor: pointer">Try free</button>
       </div>
@@ -387,6 +397,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     <span style="font-family: 'Instrument Serif', serif; font-size: 26px; line-height: 1">Try <em style="color: #A5532E">a</em> House</span>
     <span style="font-size: 13px; color: #44484A">Second Sun OÜ · reg. 12818929 · Kõrkja tee 3, 74009 Viimsi, Estonia</span>
     <span style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px"><a href="/terms/" class="g2-l">Terms</a><a href="/privacy/" class="g2-l">Privacy</a><a href="/refunds/" class="g2-l">Refunds</a><a href="mailto:hello@tryahouse.com" class="g2-l">Contact</a></span>
+    <span class="g2-langs" style="display: flex; flex-wrap: wrap; gap: 8px 14px"><a href="https://tryahouse.com/" hreflang="en" data-l="en" lang="en">EN</a><a href="https://tryahouse.com/et/" hreflang="et" data-l="et" lang="et">ET</a><a href="https://tryahouse.com/fi/" hreflang="fi" data-l="fi" lang="fi">FI</a><a href="https://tryahouse.com/sv/" hreflang="sv" data-l="sv" lang="sv">SV</a><a href="https://tryahouse.com/no/" hreflang="nb" data-l="no" lang="nb">NO</a><a href="https://tryahouse.com/de/" hreflang="de" data-l="de" lang="de">DE</a></span>
   </div>
 </footer>
 
@@ -423,16 +434,17 @@ class Component extends DCLogic {
   componentWillUnmount() { window.removeEventListener('keydown', this.onKey); window.removeEventListener('resize', this.onR); clearInterval(this.iv); }
   renderVals() {
     const s = this.state, mob = s.w < 760;
+    const L = window.TAH_PAGE_LANG || 'en', LQ = L === 'en' ? '' : '?lang=' + L, lc = (t) => L === 'de' ? t : t.toLowerCase();
     const H = [['sume', 'Sume', '162 m²', 'wood', 'boards_v', 'black', '41220000'], ['kuma', 'Kuma', '144 m²', 'slate', 'boards_v', 'graphite', '41220000'], ['sade', 'Mist', '118 m²', 'ochre', 'boards_v', 'black', '01400000'], ['hobe', 'Moon', '222 m²', 'snow', 'boards_h', 'silver', '40001000']];
     const F = { wood: ['Natural wood', '#CC9A5E', 'b'], storm: ['Storm blue', '#2C3243', '0'], ochre: ['Red ochre', '#7A2E22', '9'], forest: ['Forest green', '#3D4A3E', '3'], slate: ['Slate', '#5E6B78', '4'], snow: ['Snow white', '#F2F0EA', '8'] };
-    const M = { boards_v: ['Vertical boards', '0'], boards_h: ['Horizontal boards', '1'], plaster: ['Plaster', '2'], logs: ['Log', '3'] };
+    const M = { boards_v: ['Vertical boards', '0', 'Vertical'], boards_h: ['Horizontal boards', '1', 'Horizontal'], plaster: ['Plaster', '2', 'Plaster'], logs: ['Log', '3', 'Log'] };
     const R = { black: ['Black', '#1C1D1F', '1'], graphite: ['Graphite', '#2E3136', '2'], silver: ['Silver', '#A7AAAD', '5'], red: ['Red', '#8E3B2A', '7'], green: ['Green', '#2F3D33', '9'] };
     const AR = { sume: [0, 0], kuma: [0, 0], sade: [0, 0], hobe: [0, 0] };
     const ARFB = { sume: './a/c92022c53263fec277ea2464ad474f50.jpg', kuma: './a/3a8990564b6470802b6e1fe5ad8d2788.jpg', sade: './a/9463401dbeb6b2f51a085b5fee17d45a.jpg', hobe: './a/8680f646e12acf200a8381bfc633e0e8.jpg' };
     const POST = { sume: './a/3ea191dd0062a3ec7dcfcbaef47c302e.jpg', kuma: './a/fb3029a81f11423ab7a67fb8d82ffc7b.jpg', sade: './a/ef31ba6778d4cdda18e20feb8db63160.jpg', hobe: './a/12e8828ab2ffcef9634bd1d717f2f9d3.jpg' };
     const hi = H.findIndex(h => h[0] === s.house), h = H[hi];
     const state = hi + '0' + M[s.mat][1] + F[s.facade][2] + (s.roofMat === 'metaltile' ? '2' : '1') + R[s.roof][2] + h[6];
-    const link = 'https://tryahouse.com/demo/#h' + state;
+    const link = 'https://tryahouse.com/demo/' + LQ + '#h' + state;
     const roofMatName = s.roofMat === 'metaltile' ? 'metal tile' : 'standing seam';
     const sw = (on, hex, size) => 'width: ' + size + 'px; height: ' + size + 'px; padding: 0; cursor: pointer; background: ' + hex + '; border: 1px solid rgba(27,29,28,0.28); outline: ' + (on ? '1.5px solid #1B1D1C' : '1.5px solid transparent') + '; outline-offset: ' + (on ? 3 : 0) + 'px';
     const P = [
@@ -456,10 +468,10 @@ class Component extends DCLogic {
     return {
       isMobile: mob, notMobile: !mob,
       house: s.house, houseShort: h[1], houseFull: h[1] + ' ' + h[2],
-      facadeHex: F[s.facade][1], facadeName: F[s.facade][0], facadeLower: F[s.facade][0].toLowerCase(),
-      facadeMat: s.mat, matLower: M[s.mat][0].toLowerCase(), roofHex: R[s.roof][1], roofName: R[s.roof][0], roofMat: s.roofMat, roofMatName,
-      specLine: h[1] + ' ' + h[2] + ' · ' + F[s.facade][0] + ' · ' + M[s.mat][0].toLowerCase() + ' · ' + R[s.roof][0].toLowerCase() + ' ' + roofMatName,
-      arLink: link, demoLink: '/demo/#h' + state, code: state.toUpperCase().slice(0, 9),
+      facadeHex: F[s.facade][1], facadeName: F[s.facade][0], facadeLower: lc(F[s.facade][0]),
+      facadeMat: s.mat, matLower: lc(M[s.mat][0]), roofHex: R[s.roof][1], roofName: R[s.roof][0], roofMat: s.roofMat, roofMatName,
+      specLine: h[1] + ' ' + h[2] + ' · ' + F[s.facade][0] + ' · ' + lc(M[s.mat][0]) + ' · ' + lc(R[s.roof][0]) + ' ' + roofMatName,
+      arLink: link, demoLink: '/demo/' + LQ + '#h' + state, code: state.toUpperCase().slice(0, 9),
       resetKey: s.resetKey, reset: () => this.setState({ resetKey: s.resetKey + 1 }),
       hintO: s.touched ? 0 : 1, onTouch: () => { if (!this.state.touched) this.setState({ touched: true }); },
       onHeroSnap: (u) => this.setState({ heroSnap: u }),
@@ -467,7 +479,7 @@ class Component extends DCLogic {
       onPhoto: (n) => this.setState({ photos: n }),
       heroImg,
       hasArSnap: !!s.arSnap, noArSnap: !s.arSnap, arSnap: s.arSnap || '', arDx: AR[s.house][0], arDy: AR[s.house][1], arFb: ARFB[s.house], satLeft: ({ sume: -59.8, kuma: -63.1, sade: -40.9, hobe: -59.5 })[s.house] + '%',
-      photoNote: s.photos ? s.photos + ' AR photo' + (s.photos === 1 ? '' : 's') + ' from the plot' : '3 AR photos from the plot',
+      photoNote: (s.photos === 1 ? '1 AR photo from the plot' : '{n} AR photos from the plot').replace('{n}', s.photos || 3),
       rollShots: [{ z: 2.2, o: '31% 55%' }, { z: 1.5, o: '28% 60%' }, { z: 1, o: '50% 50%' }],
       phoneW: mob ? 70 : 58,
       qrOpen: !!s.qrOpen, closeQr: () => this.setState({ qrOpen: false }), keepQr: (e) => { e && e.stopPropagation && e.stopPropagation(); },
@@ -480,7 +492,7 @@ class Component extends DCLogic {
         mStyle: 'font: inherit; font-size: 14px; line-height: 1.2; padding: 7px 4px; min-height: 48px; text-align: center; cursor: pointer; border: 1px solid ' + (x[0] === s.house ? '#1B1D1C' : '#C9C5BA') + '; ' + (x[0] === s.house ? 'background: #1B1D1C; color: #EEECE6' : 'background: transparent; color: #1B1D1C') })),
       facades: Object.keys(F).map(k => ({ name: F[k][0], on: k === s.facade, pick: () => this.setState({ facade: k }), style: sw(k === s.facade, F[k][1], 22), mStyle: sw(k === s.facade, F[k][1], 34) })),
       roofs: Object.keys(R).map(k => ({ name: R[k][0], on: k === s.roof, pick: () => this.setState({ roof: k }), style: sw(k === s.roof, R[k][1], 22), mStyle: sw(k === s.roof, R[k][1], 34) })),
-      mats: Object.keys(M).map(k => ({ label: M[k][0].split(' ')[0], on: k === s.mat, pick: () => this.setState({ mat: k }),
+      mats: Object.keys(M).map(k => ({ label: M[k][2], on: k === s.mat, pick: () => this.setState({ mat: k }),
         style: 'font: inherit; font-size: 13px; padding: 7px 8px; min-height: 36px; cursor: pointer; background: transparent; border: 0; border-bottom: 1.5px solid ' + (k === s.mat ? '#A5532E' : 'transparent') + '; color: ' + (k === s.mat ? '#1B1D1C' : '#55595A') + '; transition: color .2s, border-color .2s' })),
       plates: P.map((p, i) => {
         const on = i === s.plate;

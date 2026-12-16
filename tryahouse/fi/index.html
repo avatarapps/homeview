@@ -168,7 +168,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     <div style="flex: 1 1 280px; min-width: 0; max-width: 380px; display: flex; flex-direction: column; gap: 16px">
       <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #B9C2BA">II. — TONTTI</span>
       <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 4.4vw, 68px); line-height: 0.96">Ostajan tontilla. <em>Oikeassa koossa.</em></h2>
-      <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #CFD6CF">He seisovat omalla tontillaan ja kiertävät talon, jonka juuri suunnittelivat. Sitten he lähettävät kuvat sinulle.</p>
+      <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #CFD6CF">He seisovat omalla tontillaan ja kävelevät juuri suunnittelemansa talon ympäri. Sitten he lähettävät kuvat sinulle.</p>
       <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: #B9C2BA">AVAUTUU LINKISTÄ · IPHONE APP CLIP · ANDROID WEBXR</p>
       <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}">
         <div style="display: flex; gap: 14px; align-items: center; margin-top: 8px">
@@ -190,8 +190,8 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
 <section id="g2-drawings" style="max-width: 1440px; margin: 0 auto; padding: clamp(36px, 5vw, 72px) clamp(16px, 2.4vw, 32px); display: flex; flex-wrap: wrap; gap: 24px clamp(28px, 4vw, 64px); border-bottom: 1px solid #1B1D1C">
   <div style="flex: 1 1 260px; min-width: 0; max-width: 340px; display: flex; flex-direction: column; gap: 14px">
     <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em">III. — PIIRUSTUKSISTA</span>
-    <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(38px, 4vw, 60px); line-height: 0.98">Sinä lähetät piirustukset. <em>Me lähetämme talon takaisin.</em></h2>
-    <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #44484A">Piirustuksistasi syntyy malli, konfiguraattori, talo tontilla ja tarjouspyyntö.</p>
+    <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(38px, 4vw, 60px); line-height: 0.98">Sinä lähetät piirustukset. <em>Me lähetämme takaisin talon.</em></h2>
+    <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #44484A">Valmiista piirustuksistasi syntyy malli, konfiguraattori, talo tontilla ja tarjouspyyntö.</p>
     <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; color: #55595A">POHJAT · JULKISIVUT · LEIKKAUS<br>IFC TAI PDF<br>KUVASSA SUME 162 m²</p>
   </div>
   <div style="flex: 2.6 1 560px; min-width: 0">
@@ -454,8 +454,8 @@ class Component extends DCLogic {
     const sw = (on, hex, size) => 'width: ' + size + 'px; height: ' + size + 'px; padding: 0; cursor: pointer; background: ' + hex + '; border: 1px solid rgba(27,29,28,0.28); outline: ' + (on ? '1.5px solid #1B1D1C' : '1.5px solid transparent') + '; outline-offset: ' + (on ? 3 : 0) + 'px';
     const P = [
       { day: 'TIISTAI', dayShort: 'TI', time: '21:40', line: 'Hän suunnittelee taloaan sohvalla.', gains: ['Ostajat kokeilevat kaikki vaihtoehdot itse', 'Vähemmän yksittäisiä havainnekuvapyyntöjä'], bg: '#18211D', fg: '#ECEAE2', rule: 'rgba(236,234,226,0.25)' },
-      { day: 'LAUANTAI', dayShort: 'LA', time: '10:15', line: 'Hän seisoo omalla tontillaan ja katselee sitä.', gains: ['Oikea koko, ostajan tontilla', 'Ei asennettavaa sovellusta'], bg: '#F3F0E8', fg: '#1B1D1C', rule: '#C9C5BA' },
-      { day: 'MAANANTAI', dayShort: 'MA', time: '08:30', line: 'Hänen tarjouspyyntönsä on sähköpostissasi. Hänen valintansa, hänen kuvansa.', gains: ['Tarjouspyynnöt valintoineen, kuvineen ja yhteystietoineen', 'Katselut taloittain hallintapaneelissasi', 'Kotisivuillasi, brändilläsi, hänen kielellään'], bg: '#E2E7E9', fg: '#1B1D1C', rule: '#B9C2C6' },
+      { day: 'LAUANTAI', dayShort: 'LA', time: '10:15', line: 'Hän seisoo omalla tontillaan ja katsoo taloaan.', gains: ['Oikea koko, ostajan tontilla', 'Ei asennettavaa sovellusta'], bg: '#F3F0E8', fg: '#1B1D1C', rule: '#C9C5BA' },
+      { day: 'MAANANTAI', dayShort: 'MA', time: '08:30', line: 'Hänen tarjouspyyntönsä odottaa sähköpostissasi. Valinnat ja kuvat mukana.', gains: ['Tarjouspyynnöt valintoineen, kuvineen ja yhteystietoineen', 'Katselut taloittain hallintapaneelissasi', 'Kotisivuillasi, brändilläsi, hänen kielellään'], bg: '#E2E7E9', fg: '#1B1D1C', rule: '#B9C2C6' },
     ];
     const pl = P[s.plate];
     const FAQ = [

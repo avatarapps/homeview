@@ -785,7 +785,7 @@ export default {
    "hobe": "Mond"
   },
   "texts": {
-   "demoInq": "Die Anfrage geht an die E-Mail-Adresse, die Sie eingeben.",
+   "demoInq": "Die Anfrage geht an die von Ihnen angegebene E-Mail-Adresse.",
    "arNo": "Dieses Smartphone unterstützt kein AR. Sie können das Haus aber in 3D ansehen.",
    "view3d": "In 3D ansehen",
    "tagline": "auf Ihrem Grundstück testen",

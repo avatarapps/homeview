@@ -168,7 +168,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     <div style="flex: 1 1 280px; min-width: 0; max-width: 380px; display: flex; flex-direction: column; gap: 16px">
       <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #B9C2BA">II. — DAS GRUNDSTÜCK</span>
       <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 4.4vw, 68px); line-height: 0.96">Auf dem Grundstück. <em>In Originalgröße.</em></h2>
-      <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #CFD6CF">Sie stehen auf ihrem eigenen Grundstück und gehen um das Haus herum, das sie gerade gestaltet haben. Dann schicken sie Ihnen die Fotos.</p>
+      <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #CFD6CF">Ihre Käufer stehen auf dem eigenen Grundstück und gehen um das Haus herum, das sie gerade gestaltet haben. Dann schicken sie Ihnen die Fotos.</p>
       <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: #B9C2BA">ÖFFNET PER LINK · IPHONE APP CLIP · ANDROID WEBXR</p>
       <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}">
         <div style="display: flex; gap: 14px; align-items: center; margin-top: 8px">
@@ -191,7 +191,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
   <div style="flex: 1 1 260px; min-width: 0; max-width: 340px; display: flex; flex-direction: column; gap: 14px">
     <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em">III. — AUS IHREN PLÄNEN</span>
     <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(38px, 4vw, 60px); line-height: 0.98">Sie schicken die Pläne. <em>Wir schicken ein Haus zurück.</em></h2>
-    <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #44484A">Aus den Plänen, die Sie schon haben, werden ein Modell, ein Konfigurator, ein Haus auf dem Grundstück und eine Anfrage.</p>
+    <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #44484A">Aus Ihren vorhandenen Plänen werden ein Modell, ein Konfigurator, ein Haus auf dem Grundstück und eine Anfrage.</p>
     <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; color: #55595A">GRUNDRISSE · ANSICHTEN · SCHNITT<br>IFC ODER PDF<br>BEISPIEL: SUME, 162 M²</p>
   </div>
   <div style="flex: 2.6 1 560px; min-width: 0">
@@ -347,7 +347,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     <div style="flex: 2 1 460px; min-width: 0; background: #A5532E; color: #FFFFFF; padding: clamp(20px, 3vw, 36px); display: flex; flex-wrap: wrap; gap: 20px 36px">
       <div style="flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.35)">
         <p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(26px, 2.4vw, 36px); line-height: 1.05">Ihr Haus. Ihre Marke. <em>Das Erlebnis Ihrer Käufer.</em></p>
-        <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #FBEDE5">Geben Sie Ihre Website an und sehen Sie genau, was Ihre Käufer sehen werden.</p>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #FBEDE5">Geben Sie Ihre Website an und sehen Sie genau, was Ihre Käufer sehen.</p>
       </div>
       <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
         <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #F6DCCD">KOSTENLOS · IHR EIGENES HAUS</span>
@@ -453,9 +453,9 @@ class Component extends DCLogic {
     const roofMatName = s.roofMat === 'metaltile' ? 'Pfannenblech' : 'Stehfalzdach';
     const sw = (on, hex, size) => 'width: ' + size + 'px; height: ' + size + 'px; padding: 0; cursor: pointer; background: ' + hex + '; border: 1px solid rgba(27,29,28,0.28); outline: ' + (on ? '1.5px solid #1B1D1C' : '1.5px solid transparent') + '; outline-offset: ' + (on ? 3 : 0) + 'px';
     const P = [
-      { day: 'DIENSTAG', dayShort: 'DI', time: '21:40', line: 'Sie gestaltet ihr Haus auf dem Sofa.', gains: ['Käufer probieren jede Option selbst aus', 'Weniger Anfragen nach Einzelvisualisierungen'], bg: '#18211D', fg: '#ECEAE2', rule: 'rgba(236,234,226,0.25)' },
-      { day: 'SAMSTAG', dayShort: 'SA', time: '10:15', line: 'Sie steht auf ihrem eigenen Grundstück und schaut es sich an.', gains: ['Originalgröße, auf dem Grundstück der Käufer', 'Keine App nötig'], bg: '#F3F0E8', fg: '#1B1D1C', rule: '#C9C5BA' },
-      { day: 'MONTAG', dayShort: 'MO', time: '08:30', line: 'Ihre Anfrage liegt in Ihrem Posteingang. Mit ihren Wünschen, mit ihren Fotos.', gains: ['Anfragen mit Auswahl, Fotos und Kontaktdaten', 'Aufrufe pro Haus in Ihrem Dashboard', 'Auf Ihrer Website, unter Ihrer Marke, in ihrer Sprache'], bg: '#E2E7E9', fg: '#1B1D1C', rule: '#B9C2C6' },
+      { day: 'DIENSTAG', dayShort: 'DI', time: '21:40', line: 'Sie plant ihr Haus vom Sofa aus.', gains: ['Käufer probieren jede Option selbst aus', 'Weniger Anfragen nach Einzelvisualisierungen'], bg: '#18211D', fg: '#ECEAE2', rule: 'rgba(236,234,226,0.25)' },
+      { day: 'SAMSTAG', dayShort: 'SA', time: '10:15', line: 'Sie steht auf ihrem Grundstück und betrachtet ihr Haus.', gains: ['Originalgröße, auf dem Grundstück der Käufer', 'Keine App nötig'], bg: '#F3F0E8', fg: '#1B1D1C', rule: '#C9C5BA' },
+      { day: 'MONTAG', dayShort: 'MO', time: '08:30', line: 'Im Posteingang: ihre Anfrage. Mit ihrer Auswahl, mit ihren Fotos.', gains: ['Anfragen mit Auswahl, Fotos und Kontaktdaten', 'Aufrufe pro Haus in Ihrem Dashboard', 'Auf Ihrer Website, unter Ihrer Marke, in ihrer Sprache'], bg: '#E2E7E9', fg: '#1B1D1C', rule: '#B9C2C6' },
     ];
     const pl = P[s.plate];
     const FAQ = [

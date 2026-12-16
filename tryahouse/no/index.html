@@ -346,7 +346,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     </div>
     <div style="flex: 2 1 460px; min-width: 0; background: #A5532E; color: #FFFFFF; padding: clamp(20px, 3vw, 36px); display: flex; flex-wrap: wrap; gap: 20px 36px">
       <div style="flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.35)">
-        <p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(26px, 2.4vw, 36px); line-height: 1.05">Ditt hus. Ditt merke. <em>Kjøpernes opplevelse.</em></p>
+        <p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(26px, 2.4vw, 36px); line-height: 1.05">Ditt hus. Din merkevare. <em>Dine kjøperes opplevelse.</em></p>
         <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #FBEDE5">Legg til nettsiden din og se nøyaktig det kjøperne dine vil se.</p>
       </div>
       <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
@@ -454,7 +454,7 @@ class Component extends DCLogic {
     const sw = (on, hex, size) => 'width: ' + size + 'px; height: ' + size + 'px; padding: 0; cursor: pointer; background: ' + hex + '; border: 1px solid rgba(27,29,28,0.28); outline: ' + (on ? '1.5px solid #1B1D1C' : '1.5px solid transparent') + '; outline-offset: ' + (on ? 3 : 0) + 'px';
     const P = [
       { day: 'TIRSDAG', dayShort: 'TIR', time: '21:40', line: 'Hun designer huset sitt i sofaen.', gains: ['Kjøperne prøver alle valg selv', 'Færre bestillinger av enkeltvisualiseringer'], bg: '#18211D', fg: '#ECEAE2', rule: 'rgba(236,234,226,0.25)' },
-      { day: 'LØRDAG', dayShort: 'LØR', time: '10:15', line: 'Hun står på sin egen tomt og ser på den.', gains: ['Full størrelse, på kjøperens tomt', 'Ingen app å installere'], bg: '#F3F0E8', fg: '#1B1D1C', rule: '#C9C5BA' },
+      { day: 'LØRDAG', dayShort: 'LØR', time: '10:15', line: 'Hun står på sin egen tomt og ser på huset.', gains: ['Full størrelse, på kjøperens tomt', 'Ingen app å installere'], bg: '#F3F0E8', fg: '#1B1D1C', rule: '#C9C5BA' },
       { day: 'MANDAG', dayShort: 'MAN', time: '08:30', line: 'Forespørselen hennes ligger i innboksen din. Hennes valg, hennes bilder.', gains: ['Forespørsler med valg, bilder og kontaktinfo', 'Visninger per hus i oversikten din', 'På nettsiden din, under din merkevare, på hennes språk'], bg: '#E2E7E9', fg: '#1B1D1C', rule: '#B9C2C6' },
     ];
     const pl = P[s.plate];

@@ -347,7 +347,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     <div style="flex: 2 1 460px; min-width: 0; background: #A5532E; color: #FFFFFF; padding: clamp(20px, 3vw, 36px); display: flex; flex-wrap: wrap; gap: 20px 36px">
       <div style="flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.35)">
         <p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(26px, 2.4vw, 36px); line-height: 1.05">Ditt hus. Ditt varumärke. <em>Dina köpares upplevelse.</em></p>
-        <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #FBEDE5">Lägg till din webbplats och se exakt det dina köpare kommer att se.</p>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #FBEDE5">Lägg till din webbplats och se exakt vad dina köpare kommer att se.</p>
       </div>
       <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
         <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #F6DCCD">GRATIS · DITT EGET HUS</span>
@@ -454,7 +454,7 @@ class Component extends DCLogic {
     const sw = (on, hex, size) => 'width: ' + size + 'px; height: ' + size + 'px; padding: 0; cursor: pointer; background: ' + hex + '; border: 1px solid rgba(27,29,28,0.28); outline: ' + (on ? '1.5px solid #1B1D1C' : '1.5px solid transparent') + '; outline-offset: ' + (on ? 3 : 0) + 'px';
     const P = [
       { day: 'TISDAG', dayShort: 'TIS', time: '21:40', line: 'Hon planerar sitt hus i soffan.', gains: ['Köparna provar alla val själva', 'Färre beställningar av enstaka visualiseringar'], bg: '#18211D', fg: '#ECEAE2', rule: 'rgba(236,234,226,0.25)' },
-      { day: 'LÖRDAG', dayShort: 'LÖR', time: '10:15', line: 'Hon står på sin egen tomt och tittar på den.', gains: ['Verklig skala, på köparens tomt', 'Ingen app att installera'], bg: '#F3F0E8', fg: '#1B1D1C', rule: '#C9C5BA' },
+      { day: 'LÖRDAG', dayShort: 'LÖR', time: '10:15', line: 'Hon står på sin egen tomt och tittar på huset.', gains: ['Verklig skala, på köparens tomt', 'Ingen app att installera'], bg: '#F3F0E8', fg: '#1B1D1C', rule: '#C9C5BA' },
       { day: 'MÅNDAG', dayShort: 'MÅN', time: '08:30', line: 'Hennes förfrågan ligger i din inkorg. Hennes val, hennes bilder.', gains: ['Förfrågningar med val, bilder och kontaktuppgifter', 'Visningar per hus i din översikt', 'På din webbplats, under ditt varumärke, på hennes språk'], bg: '#E2E7E9', fg: '#1B1D1C', rule: '#B9C2C6' },
     ];
     const pl = P[s.plate];

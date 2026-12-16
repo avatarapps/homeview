@@ -147,7 +147,7 @@
     <div class="run" id="srun"><i></i></div>
     <div class="hl" id="hl"></div>
     <div class="err" id="serr" role="alert"></div>
-    <div class="act" id="sact" hidden><button class="go" id="sgo" type="button" disabled></button><a class="go" id="splan" href="/fi/go/" hidden style="text-decoration:none">Aloita 7 päivää maksutta</a></div>
+    <div class="act" id="sact" hidden><button class="go" id="sgo" type="button" disabled></button><a class="go" id="splan" href="/fi/go/" hidden style="text-decoration:none">Aloita 7 päivää ilmaiseksi</a></div>
   </section>
 </main>
 <script src="/a/ev.js"></script>
@@ -237,11 +237,11 @@ function drawScan() {
   const site = esc((S.site || '').split('/')[0]);
   const ok = S.houses.filter(h => h.buildable), n = ok.length;
   $('srun').hidden = S.status !== 'working';
-  if (S.status === 'working') { $('sh').innerHTML = 'Käymme läpi <em>sivustoasi</em>'; $('sl').innerHTML = `Etsimme taloja sivustolta ${site}. Se vie muutaman minuutin. Lähetämme myös sähköpostin, kun olemme valmiita.`; $('hl').innerHTML = ''; $('sact').hidden = true; return; }
+  if (S.status === 'working') { $('sh').innerHTML = 'Käymme <em>sivustoasi</em> läpi'; $('sl').innerHTML = `Etsimme taloja sivustolta ${site}. Tämä vie muutaman minuutin. Saat myös sähköpostin, kun olemme valmiita.`; $('hl').innerHTML = ''; $('sact').hidden = true; return; }
   if (!n) { $('sh').innerHTML = 'Piirustuksia <em>ei löytynyt</em>'; $('sl').innerHTML = `Kävimme sivuston ${site} läpi, mutta emme löytäneet talopiirustuksia, joista mallin voisi tehdä. Lataa yhden talon piirustukset, niin teemme sen maksutta.`; }
   else {
     $('sh').innerHTML = n === 1 ? 'Löysimme sivustoltasi <em>1 talon</em>' : `Löysimme sivustoltasi <em>${n} taloa</em>`;
-    $('sl').textContent = S.max === 0 ? (S.plan ? 'Pakettisi on täynnä. Valitse isompi paketti, niin voit lisätä taloja.' : 'Olet jo käyttänyt ilmaisen talosi. Aloita paketti, niin voit lisätä taloja.')
+    $('sl').textContent = S.max === 0 ? (S.plan ? 'Pakettisi on täynnä. Valitse isompi paketti, niin voit lisätä taloja.' : 'Olet jo käyttänyt ilmaisen talosi. Ota paketti käyttöön, niin voit lisätä taloja.')
       : S.max === 1 ? (S.plan ? 'Valitse yksi talo.' : 'Valitse yksi talo. Se on maksuton.') : `Valitse enintään ${S.max} taloa.`;
   }
   $('hl').innerHTML = S.houses.map(h => `<div class="hc ${h.added ? 'added' : h.buildable ? '' : 'no'} ${chosen.has(h.key) ? 'on' : ''}" data-k="${esc(h.key)}" role="${h.buildable && !h.added ? 'button' : ''}" tabindex="${h.buildable && !h.added ? 0 : -1}">
@@ -253,7 +253,7 @@ function drawScan() {
   $$('[data-up]').forEach(b => b.onclick = () => { $('f').maker.value = S.maker || ''; $('f').house.value = b.dataset.up; history.replaceState(null, '', location.pathname); show('up'); scrollTo(0, 0); });
   $('sact').hidden = false;
   if (!n) { upOnly(); return; }
-  $('splan').hidden = S.max !== 0; $('splan').textContent = 'Aloita 7 päivää maksutta'; $('splan').href = '/fi/go/';
+  $('splan').hidden = S.max !== 0; $('splan').textContent = 'Aloita 7 päivää ilmaiseksi'; $('splan').href = '/fi/go/';
   $('sgo').hidden = S.max === 0;
   $('sgo').disabled = !chosen.size;
   $('sgo').textContent = chosen.size > 1 ? `Tee ${chosen.size} taloa` : 'Tee tämä talo';

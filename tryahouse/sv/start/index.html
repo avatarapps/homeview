@@ -147,7 +147,7 @@
     <div class="run" id="srun"><i></i></div>
     <div class="hl" id="hl"></div>
     <div class="err" id="serr" role="alert"></div>
-    <div class="act" id="sact" hidden><button class="go" id="sgo" type="button" disabled></button><a class="go" id="splan" href="/sv/go/" hidden style="text-decoration:none">Börja 7 dagar gratis</a></div>
+    <div class="act" id="sact" hidden><button class="go" id="sgo" type="button" disabled></button><a class="go" id="splan" href="/sv/go/" hidden style="text-decoration:none">Prova 7 dagar gratis</a></div>
   </section>
 </main>
 <script src="/a/ev.js"></script>
@@ -237,11 +237,11 @@ function drawScan() {
   const site = esc((S.site || '').split('/')[0]);
   const ok = S.houses.filter(h => h.buildable), n = ok.length;
   $('srun').hidden = S.status !== 'working';
-  if (S.status === 'working') { $('sh').innerHTML = 'Vi går igenom <em>din webbplats</em>'; $('sl').innerHTML = `Vi letar efter husen på ${site}. Det tar några minuter. Vi mejlar dig också när det är klart.`; $('hl').innerHTML = ''; $('sact').hidden = true; return; }
+  if (S.status === 'working') { $('sh').innerHTML = 'Vi går igenom <em>din webbplats</em>'; $('sl').innerHTML = `Vi letar efter hus på ${site}. Det tar några minuter. Vi mejlar dig också när det är klart.`; $('hl').innerHTML = ''; $('sact').hidden = true; return; }
   if (!n) { $('sh').innerHTML = 'Inga ritningar <em>hittades</em>'; $('sl').innerHTML = `Vi har gått igenom ${site} men hittade inga husritningar att bygga från. Ladda upp ritningarna till ett hus så bygger vi det gratis.`; }
   else {
     $('sh').innerHTML = n === 1 ? 'Vi hittade <em>1 hus</em> på din webbplats' : `Vi hittade <em>${n} hus</em> på din webbplats`;
-    $('sl').textContent = S.max === 0 ? (S.plan ? 'Ditt paket är fullt. Välj ett större paket för att lägga till fler.' : 'Du har redan använt ditt gratishus. Starta ett paket för att lägga till fler.')
+    $('sl').textContent = S.max === 0 ? (S.plan ? 'Ditt paket är fullt. Välj ett större paket för att lägga till fler.' : 'Du har redan använt ditt gratishus. Välj ett paket för att lägga till fler.')
       : S.max === 1 ? (S.plan ? 'Välj ett hus.' : 'Välj ett hus. Det är gratis.') : `Välj upp till ${S.max} hus.`;
   }
   $('hl').innerHTML = S.houses.map(h => `<div class="hc ${h.added ? 'added' : h.buildable ? '' : 'no'} ${chosen.has(h.key) ? 'on' : ''}" data-k="${esc(h.key)}" role="${h.buildable && !h.added ? 'button' : ''}" tabindex="${h.buildable && !h.added ? 0 : -1}">
@@ -253,7 +253,7 @@ function drawScan() {
   $$('[data-up]').forEach(b => b.onclick = () => { $('f').maker.value = S.maker || ''; $('f').house.value = b.dataset.up; history.replaceState(null, '', location.pathname); show('up'); scrollTo(0, 0); });
   $('sact').hidden = false;
   if (!n) { upOnly(); return; }
-  $('splan').hidden = S.max !== 0; $('splan').textContent = 'Börja 7 dagar gratis'; $('splan').href = '/sv/go/';
+  $('splan').hidden = S.max !== 0; $('splan').textContent = 'Prova 7 dagar gratis'; $('splan').href = '/sv/go/';
   $('sgo').hidden = S.max === 0;
   $('sgo').disabled = !chosen.size;
   $('sgo').textContent = chosen.size > 1 ? `Bygg ${chosen.size} hus` : 'Bygg det här huset';

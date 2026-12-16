@@ -132,7 +132,7 @@
           </div>
           <input id="pick" type="file" accept=".pdf,.ifc,application/pdf" multiple hidden>
           <ul class="files" id="list" style="margin-top:8px"></ul>
-          <label class="orsite"><span class="k">Eller lim inn nettadressen din</span><input type="text" name="fromsite" inputmode="url" autocomplete="url" maxlength="200" placeholder="dittfirma.no/hus"><small class="hint">Har du ikke tegningene for hånden? Vi går gjennom nettsiden din og viser husene vi kan bygge. Du velger.</small></label>
+          <label class="orsite"><span class="k">Eller lim inn nettadressen din</span><input type="text" name="fromsite" inputmode="url" autocomplete="url" maxlength="200" placeholder="dittfirma.no/hus"><small class="hint">Har du ikke tegninger for hånden? Vi går gjennom nettsiden din og viser husene vi kan bygge. Du velger.</small></label>
         </div>
         <div class="err" id="err" role="alert"></div>
         <div class="act"><button class="go" id="go" type="submit">Last opp tegninger</button><span class="when">KLART PÅ NOEN MINUTTER, MAKS NOEN TIMER</span></div>
@@ -237,11 +237,11 @@ function drawScan() {
   const site = esc((S.site || '').split('/')[0]);
   const ok = S.houses.filter(h => h.buildable), n = ok.length;
   $('srun').hidden = S.status !== 'working';
-  if (S.status === 'working') { $('sh').innerHTML = 'Vi går gjennom <em>nettsiden din</em>'; $('sl').innerHTML = `Vi leter etter husene på ${site}. Det tar noen minutter. Vi sender deg også en e-post når det er klart.`; $('hl').innerHTML = ''; $('sact').hidden = true; return; }
+  if (S.status === 'working') { $('sh').innerHTML = 'Vi går gjennom <em>nettsiden din</em>'; $('sl').innerHTML = `Vi leter etter hus på ${site}. Det tar noen minutter. Vi sender deg også en e-post når det er klart.`; $('hl').innerHTML = ''; $('sact').hidden = true; return; }
   if (!n) { $('sh').innerHTML = 'Ingen tegninger <em>funnet</em>'; $('sl').innerHTML = `Vi har gått gjennom ${site}, men fant ingen hustegninger å bygge fra. Last opp tegningene til ett hus, så bygger vi det gratis.`; }
   else {
     $('sh').innerHTML = n === 1 ? 'Vi fant <em>1 hus</em> på nettsiden din' : `Vi fant <em>${n} hus</em> på nettsiden din`;
-    $('sl').textContent = S.max === 0 ? (S.plan ? 'Pakken din er full. Velg en større pakke for å legge til flere.' : 'Du har allerede brukt gratishuset ditt. Start en pakke for å legge til flere.')
+    $('sl').textContent = S.max === 0 ? (S.plan ? 'Pakken din er full. Velg en større pakke for å legge til flere.' : 'Du har allerede brukt gratishuset ditt. Velg en pakke for å legge til flere.')
       : S.max === 1 ? (S.plan ? 'Velg ett hus.' : 'Velg ett hus. Det er gratis.') : `Velg opptil ${S.max} hus.`;
   }
   $('hl').innerHTML = S.houses.map(h => `<div class="hc ${h.added ? 'added' : h.buildable ? '' : 'no'} ${chosen.has(h.key) ? 'on' : ''}" data-k="${esc(h.key)}" role="${h.buildable && !h.added ? 'button' : ''}" tabindex="${h.buildable && !h.added ? 0 : -1}">

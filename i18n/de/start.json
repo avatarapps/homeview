@@ -34,12 +34,12 @@
  "We couldn’t read <em>your website</em>": "Wir konnten <em>Ihre Website</em> nicht lesen",
  "Upload the drawings of one house and we’ll build it for free.": "Laden Sie die Pläne eines Hauses hoch – wir erstellen es kostenlos.",
  "Looking at <em>your website</em>": "Wir sehen uns <em>Ihre Website</em> an",
- "We’re finding the houses on ⟦0⟧. It takes a few minutes. We’ll also email you when it’s done.": "Wir suchen die Häuser auf ⟦0⟧. Das dauert ein paar Minuten. Wir schicken Ihnen auch eine E-Mail, sobald alles fertig ist.",
+ "We’re finding the houses on ⟦0⟧. It takes a few minutes. We’ll also email you when it’s done.": "Wir suchen auf ⟦0⟧ nach Häusern. Das dauert ein paar Minuten. Wir schicken Ihnen auch eine E-Mail, sobald alles fertig ist.",
  "No drawings <em>found</em>": "Keine Pläne <em>gefunden</em>",
- "We looked through ⟦0⟧ but didn’t find house drawings we can build from. Upload the drawings of one house and we’ll build it for free.": "Wir haben ⟦0⟧ durchgesehen, aber keine Hauspläne gefunden, aus denen wir ein Modell erstellen können. Laden Sie die Pläne eines Hauses hoch – wir erstellen es kostenlos.",
+ "We looked through ⟦0⟧ but didn’t find house drawings we can build from. Upload the drawings of one house and we’ll build it for free.": "Wir haben ⟦0⟧ durchgesehen, aber keine Hauspläne gefunden, aus denen wir ein Modell erstellen könnten. Laden Sie die Pläne eines Hauses hoch – wir erstellen es kostenlos.",
  "We found <em>1 house</em> on your website": "Wir haben <em>1 Haus</em> auf Ihrer Website gefunden",
  "We found <em>⟦0⟧ houses</em> on your website": "Wir haben <em>⟦0⟧ Häuser</em> auf Ihrer Website gefunden",
- "Your plan is full. Choose a bigger plan to add more.": "Ihr Paket ist voll. Wählen Sie ein größeres Paket, um weitere Häuser hinzuzufügen.",
+ "Your plan is full. Choose a bigger plan to add more.": "Ihr Paket ist ausgeschöpft. Wählen Sie ein größeres Paket, um weitere Häuser hinzuzufügen.",
  "Choose one house.": "Wählen Sie ein Haus.",
  "Choose one house. It’s free.": "Wählen Sie ein Haus. Es ist kostenlos.",
  "Choose up to ⟦0⟧ houses.": "Wählen Sie bis zu ⟦0⟧ Häuser.",
@@ -51,5 +51,5 @@
  "Build ⟦0⟧ houses": "⟦0⟧ Häuser erstellen",
  "Build this house": "Dieses Haus erstellen",
  "Could not start. Please try again.": "Start fehlgeschlagen. Bitte versuchen Sie es erneut.",
- "You’ve used your free house. Start a plan to add more.": "Ihr kostenloses Haus haben Sie bereits genutzt. Starten Sie ein Paket, um weitere Häuser hinzuzufügen."
+ "You’ve used your free house. Start a plan to add more.": "Ihr kostenloses Haus haben Sie bereits genutzt. Wählen Sie ein Paket, um weitere Häuser hinzuzufügen."
 }

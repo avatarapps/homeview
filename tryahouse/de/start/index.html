@@ -237,11 +237,11 @@ function drawScan() {
   const site = esc((S.site || '').split('/')[0]);
   const ok = S.houses.filter(h => h.buildable), n = ok.length;
   $('srun').hidden = S.status !== 'working';
-  if (S.status === 'working') { $('sh').innerHTML = 'Wir sehen uns <em>Ihre Website</em> an'; $('sl').innerHTML = `Wir suchen die Häuser auf ${site}. Das dauert ein paar Minuten. Wir schicken Ihnen auch eine E-Mail, sobald alles fertig ist.`; $('hl').innerHTML = ''; $('sact').hidden = true; return; }
-  if (!n) { $('sh').innerHTML = 'Keine Pläne <em>gefunden</em>'; $('sl').innerHTML = `Wir haben ${site} durchgesehen, aber keine Hauspläne gefunden, aus denen wir ein Modell erstellen können. Laden Sie die Pläne eines Hauses hoch – wir erstellen es kostenlos.`; }
+  if (S.status === 'working') { $('sh').innerHTML = 'Wir sehen uns <em>Ihre Website</em> an'; $('sl').innerHTML = `Wir suchen auf ${site} nach Häusern. Das dauert ein paar Minuten. Wir schicken Ihnen auch eine E-Mail, sobald alles fertig ist.`; $('hl').innerHTML = ''; $('sact').hidden = true; return; }
+  if (!n) { $('sh').innerHTML = 'Keine Pläne <em>gefunden</em>'; $('sl').innerHTML = `Wir haben ${site} durchgesehen, aber keine Hauspläne gefunden, aus denen wir ein Modell erstellen könnten. Laden Sie die Pläne eines Hauses hoch – wir erstellen es kostenlos.`; }
   else {
     $('sh').innerHTML = n === 1 ? 'Wir haben <em>1 Haus</em> auf Ihrer Website gefunden' : `Wir haben <em>${n} Häuser</em> auf Ihrer Website gefunden`;
-    $('sl').textContent = S.max === 0 ? (S.plan ? 'Ihr Paket ist voll. Wählen Sie ein größeres Paket, um weitere Häuser hinzuzufügen.' : 'Ihr kostenloses Haus haben Sie bereits genutzt. Starten Sie ein Paket, um weitere Häuser hinzuzufügen.')
+    $('sl').textContent = S.max === 0 ? (S.plan ? 'Ihr Paket ist ausgeschöpft. Wählen Sie ein größeres Paket, um weitere Häuser hinzuzufügen.' : 'Ihr kostenloses Haus haben Sie bereits genutzt. Wählen Sie ein Paket, um weitere Häuser hinzuzufügen.')
       : S.max === 1 ? (S.plan ? 'Wählen Sie ein Haus.' : 'Wählen Sie ein Haus. Es ist kostenlos.') : `Wählen Sie bis zu ${S.max} Häuser.`;
   }
   $('hl').innerHTML = S.houses.map(h => `<div class="hc ${h.added ? 'added' : h.buildable ? '' : 'no'} ${chosen.has(h.key) ? 'on' : ''}" data-k="${esc(h.key)}" role="${h.buildable && !h.added ? 'button' : ''}" tabindex="${h.buildable && !h.added ? 0 : -1}">

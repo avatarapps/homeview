@@ -28,13 +28,13 @@
  "Only IFC or PDF files.": "Bare IFC- eller PDF-filer.",
  "One file is over 24 MB.": "Én fil er over 24 MB.",
  "Upload failed. Please try again.": "Opplastingen mislyktes. Prøv igjen.",
- "<small>No drawings at hand? We look through your site and show you the houses we can build. You choose.</small>": "<small>Har du ikke tegningene for hånden? Vi går gjennom nettsiden din og viser husene vi kan bygge. Du velger.</small>",
+ "<small>No drawings at hand? We look through your site and show you the houses we can build. You choose.</small>": "<small>Har du ikke tegninger for hånden? Vi går gjennom nettsiden din og viser husene vi kan bygge. Du velger.</small>",
  "<a>Start 7 days free</a>": "<a>Start 7 dager gratis</a>",
  "Find my houses": "Finn husene mine",
  "We couldn’t read <em>your website</em>": "Vi klarte ikke å lese <em>nettsiden din</em>",
  "Upload the drawings of one house and we’ll build it for free.": "Last opp tegningene til ett hus, så bygger vi det gratis.",
  "Looking at <em>your website</em>": "Vi går gjennom <em>nettsiden din</em>",
- "We’re finding the houses on ⟦0⟧. It takes a few minutes. We’ll also email you when it’s done.": "Vi leter etter husene på ⟦0⟧. Det tar noen minutter. Vi sender deg også en e-post når det er klart.",
+ "We’re finding the houses on ⟦0⟧. It takes a few minutes. We’ll also email you when it’s done.": "Vi leter etter hus på ⟦0⟧. Det tar noen minutter. Vi sender deg også en e-post når det er klart.",
  "No drawings <em>found</em>": "Ingen tegninger <em>funnet</em>",
  "We looked through ⟦0⟧ but didn’t find house drawings we can build from. Upload the drawings of one house and we’ll build it for free.": "Vi har gått gjennom ⟦0⟧, men fant ingen hustegninger å bygge fra. Last opp tegningene til ett hus, så bygger vi det gratis.",
  "We found <em>1 house</em> on your website": "Vi fant <em>1 hus</em> på nettsiden din",
@@ -51,5 +51,5 @@
  "Build ⟦0⟧ houses": "Bygg ⟦0⟧ hus",
  "Build this house": "Bygg dette huset",
  "Could not start. Please try again.": "Kunne ikke starte. Prøv igjen.",
- "You’ve used your free house. Start a plan to add more.": "Du har allerede brukt gratishuset ditt. Start en pakke for å legge til flere."
+ "You’ve used your free house. Start a plan to add more.": "Du har allerede brukt gratishuset ditt. Velg en pakke for å legge til flere."
 }

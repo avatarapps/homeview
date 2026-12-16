@@ -29,12 +29,12 @@
  "One file is over 24 MB.": "En fil är över 24 MB.",
  "Upload failed. Please try again.": "Uppladdningen misslyckades. Försök igen.",
  "<small>No drawings at hand? We look through your site and show you the houses we can build. You choose.</small>": "<small>Har du inga ritningar till hands? Vi går igenom din webbplats och visar husen vi kan bygga. Du väljer.</small>",
- "<a>Start 7 days free</a>": "<a>Börja 7 dagar gratis</a>",
+ "<a>Start 7 days free</a>": "<a>Prova 7 dagar gratis</a>",
  "Find my houses": "Hitta mina hus",
  "We couldn’t read <em>your website</em>": "Vi kunde inte läsa <em>din webbplats</em>",
  "Upload the drawings of one house and we’ll build it for free.": "Ladda upp ritningarna till ett hus så bygger vi det gratis.",
  "Looking at <em>your website</em>": "Vi går igenom <em>din webbplats</em>",
- "We’re finding the houses on ⟦0⟧. It takes a few minutes. We’ll also email you when it’s done.": "Vi letar efter husen på ⟦0⟧. Det tar några minuter. Vi mejlar dig också när det är klart.",
+ "We’re finding the houses on ⟦0⟧. It takes a few minutes. We’ll also email you when it’s done.": "Vi letar efter hus på ⟦0⟧. Det tar några minuter. Vi mejlar dig också när det är klart.",
  "No drawings <em>found</em>": "Inga ritningar <em>hittades</em>",
  "We looked through ⟦0⟧ but didn’t find house drawings we can build from. Upload the drawings of one house and we’ll build it for free.": "Vi har gått igenom ⟦0⟧ men hittade inga husritningar att bygga från. Ladda upp ritningarna till ett hus så bygger vi det gratis.",
  "We found <em>1 house</em> on your website": "Vi hittade <em>1 hus</em> på din webbplats",
@@ -47,9 +47,9 @@
  "<span class=\"mk y\">Drawings found</span>": "<span class=\"mk y\">Ritningar hittade</span>",
  "No drawings found": "Inga ritningar hittade",
  "Upload its drawings": "Ladda upp ritningarna",
- "Start 7 days free": "Börja 7 dagar gratis",
+ "Start 7 days free": "Prova 7 dagar gratis",
  "Build ⟦0⟧ houses": "Bygg ⟦0⟧ hus",
  "Build this house": "Bygg det här huset",
  "Could not start. Please try again.": "Det gick inte att starta. Försök igen.",
- "You’ve used your free house. Start a plan to add more.": "Du har redan använt ditt gratishus. Starta ett paket för att lägga till fler."
+ "You’ve used your free house. Start a plan to add more.": "Du har redan använt ditt gratishus. Välj ett paket för att lägga till fler."
 }

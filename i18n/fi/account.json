@@ -233,11 +233,11 @@
  "<h1>Not found</h1><p>Open this maker from the admin again.</p>": "<h1>Ei löytynyt</h1><p>Avaa tämä toimittaja uudelleen hallinnasta.</p>",
  "⟦0⟧ – Try a House": "⟦0⟧ – Try a House",
  "This link has expired. We’ll email you a new one.": "Linkki on vanhentunut. Lähetämme sinulle uuden.",
- "Made from your website. Add your drawings for exact measurements.": "Tehty sivustosi pohjalta. Lisää omat piirustuksesi, niin mitat ovat tarkat.",
+ "Made from your website. Add your drawings for exact measurements.": "Tehty sivustosi pohjalta. Lisää omat piirustuksesi, niin mitoista tulee tarkat.",
  "Only IFC or PDF files.": "Vain IFC- tai PDF-tiedostoja.",
  "Upload failed. Please try again.": "Lataus ei onnistunut. Yritä uudelleen.",
  "Thanks. We’re building {house} again from your drawings.": "Kiitos! Teemme talon {house} uudelleen piirustustesi pohjalta.",
- "Looking through {site}. We’ll email you when it’s done.": "Käymme läpi sivustoa {site}. Lähetämme sähköpostin, kun olemme valmiita.",
+ "Looking through {site}. We’ll email you when it’s done.": "Käymme sivustoa {site} läpi. Saat sähköpostin, kun olemme valmiita.",
  "Paste your website and we’ll show you the houses we can build. You choose.": "Liitä sivustosi osoite, niin näytämme talot, joista voimme tehdä mallin. Sinä valitset.",
  "Find houses": "Etsi talot",
  "Your website": "Sivustosi",
@@ -251,5 +251,5 @@
  "Close": "Sulje",
  "Could not start. Please try again.": "Aloitus ei onnistunut. Yritä uudelleen.",
  "Remove {house}?": "Poistetaanko {house}?",
- "You’ve used your free house. Start a plan to add more.": "Olet jo käyttänyt ilmaisen talosi. Aloita paketti, niin voit lisätä taloja."
+ "You’ve used your free house. Start a plan to add more.": "Olet jo käyttänyt ilmaisen talosi. Ota paketti käyttöön, niin voit lisätä taloja."
 }

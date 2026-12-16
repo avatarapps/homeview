@@ -238,7 +238,7 @@
  "Upload failed. Please try again.": "Uppladdningen misslyckades. Försök igen.",
  "Thanks. We’re building {house} again from your drawings.": "Tack! Vi bygger {house} på nytt utifrån dina ritningar.",
  "Looking through {site}. We’ll email you when it’s done.": "Vi går igenom {site}. Vi mejlar dig när det är klart.",
- "Paste your website and we’ll show you the houses we can build. You choose.": "Klistra in din webbplats så visar vi husen vi kan bygga. Du väljer.",
+ "Paste your website and we’ll show you the houses we can build. You choose.": "Klistra in adressen till din webbplats så visar vi husen vi kan bygga. Du väljer.",
  "Find houses": "Hitta hus",
  "Your website": "Din webbplats",
  "From your website": "Från din webbplats",
@@ -247,9 +247,9 @@
  "No drawings found": "Inga ritningar hittade",
  "<a>Upload its drawings</a>": "<a>Ladda upp ritningarna</a>",
  "Your plan is full. Choose a bigger plan to add more.": "Ditt paket är fullt. Välj ett större paket för att lägga till fler.",
- "New on your website: {house}. Add it?": "Nytt på din webbplats: {house}. Lägga till?",
+ "New on your website: {house}. Add it?": "Nytt på din webbplats: {house}. Vill du lägga till det?",
  "Close": "Stäng",
  "Could not start. Please try again.": "Det gick inte att starta. Försök igen.",
  "Remove {house}?": "Ta bort {house}?",
- "You’ve used your free house. Start a plan to add more.": "Du har redan använt ditt gratishus. Starta ett paket för att lägga till fler."
+ "You’ve used your free house. Start a plan to add more.": "Du har redan använt ditt gratishus. Välj ett paket för att lägga till fler."
 }

@@ -427,18 +427,18 @@ function siteCard() {
 function webCard() {
   const w = R.web || {}, sc = w.scan;
   if (!sc) return `<div class="card" id="web"><h3>Från din webbplats</h3>${w.busy ? `<p>${_('Vi går igenom {site}. Vi mejlar dig när det är klart.').replace('{site}', esc(w.busy))}</p>`
-    : `<p>Klistra in din webbplats så visar vi husen vi kan bygga. Du väljer.</p><form class="row" id="wsf"><input name="site" placeholder="yourcompany.com/houses" inputmode="url" aria-label="Din webbplats"><button class="p" type="submit">Hitta hus</button></form>`}<p class="msg" id="wmsg"></p></div>`;
+    : `<p>Klistra in adressen till din webbplats så visar vi husen vi kan bygga. Du väljer.</p><form class="row" id="wsf"><input name="site" placeholder="yourcompany.com/houses" inputmode="url" aria-label="Din webbplats"><button class="p" type="submit">Hitta hus</button></form>`}<p class="msg" id="wmsg"></p></div>`;
   const rows = sc.houses.map(h => `<div class="wr"><span class="th" style="${h.image ? `background-image:url('${esc(h.image)}')` : ''}"></span>
     <span><b>${esc(h.name)}</b><small class="${h.buildable && !h.added ? 'y' : ''}">${[h.area ? h.area + ' m²' : '', h.added ? _('Tillagt') : h.buildable ? _('Ritningar hittade') : _('Inga ritningar hittade')].filter(Boolean).join(' · ')}</small></span>
     <span class="ac">${h.added ? `<button type="button" data-wrm="${esc(h.added)}" data-n="${esc(h.name)}">Ta bort</button>` : h.buildable ? `<button type="button" class="p" data-wadd="${esc(h.key)}" ${sc.max ? '' : 'disabled'}>Lägg till</button>` : `<a href="/sv/start/">Ladda upp ritningarna</a>`}</span></div>`).join('');
-  const full = sc.max ? '' : `<p>${sc.plan ? 'Ditt paket är fullt. Välj ett större paket för att lägga till fler.' : 'Du har redan använt ditt gratishus. Starta ett paket för att lägga till fler.'}</p>`;
+  const full = sc.max ? '' : `<p>${sc.plan ? 'Ditt paket är fullt. Välj ett större paket för att lägga till fler.' : 'Du har redan använt ditt gratishus. Välj ett paket för att lägga till fler.'}</p>`;
   return `<div class="card" id="web"><div class="sec" style="margin:0"><h3>Från din webbplats</h3><a href="https://${esc(sc.site)}" target="_blank" rel="noopener">${esc(sc.site.split('/')[0])}</a></div>
     ${w.busy ? `<p>${_('Vi går igenom {site}. Vi mejlar dig när det är klart.').replace('{site}', esc(w.busy))}</p>` : ''}${full}<div class="wl">${rows}</div><p class="msg" id="wmsg"></p></div>`;
 }
 function newsHtml() {
   const w = R.web || {}, sc = w.scan;
   if (!sc || !(w.fresh || []).length) return '';
-  return w.fresh.map(k => sc.houses.find(h => h.key === k)).filter(Boolean).map(h => `<div class="news"><span>${_('Nytt på din webbplats: {house}. Lägga till?').replace('{house}', '<b>' + esc(h.name) + '</b>')}</span><button type="button" data-wadd="${esc(h.key)}" ${sc.max ? '' : 'disabled'}>Lägg till</button><button type="button" class="x" data-wseen aria-label="Stäng">×</button></div>`).join('');
+  return w.fresh.map(k => sc.houses.find(h => h.key === k)).filter(Boolean).map(h => `<div class="news"><span>${_('Nytt på din webbplats: {house}. Vill du lägga till det?').replace('{house}', '<b>' + esc(h.name) + '</b>')}</span><button type="button" data-wadd="${esc(h.key)}" ${sc.max ? '' : 'disabled'}>Lägg till</button><button type="button" class="x" data-wseen aria-label="Stäng">×</button></div>`).join('');
 }
 function wireWeb(el) {
   const msg = (t) => { const m = $('#wmsg'); if (m) m.textContent = t; };
@@ -453,7 +453,7 @@ function wireWeb(el) {
   $$('[data-wadd]', el).forEach(b => b.onclick = async () => {
     b.disabled = true;
     const x = await api('site-add', { json: { key: b.dataset.wadd } });
-    if (!x.ok) { b.disabled = false; return msg(x.error === 'limit' ? (R.plan ? 'Ditt paket är fullt. Välj ett större paket för att lägga till fler.' : 'Du har redan använt ditt gratishus. Starta ett paket för att lägga till fler.') : (x.message || 'Det gick inte att starta. Försök igen.')); }
+    if (!x.ok) { b.disabled = false; return msg(x.error === 'limit' ? (R.plan ? 'Ditt paket är fullt. Välj ett större paket för att lägga till fler.' : 'Du har redan använt ditt gratishus. Välj ett paket för att lägga till fler.') : (x.message || 'Det gick inte att starta. Försök igen.')); }
     const y = await api('home').catch(() => null); if (y && y.ok) R = y; render();
   });
   $$('[data-wrm]', el).forEach(b => b.onclick = async () => {

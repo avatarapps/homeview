@@ -29,12 +29,12 @@
  "One file is over 24 MB.": "Yksi tiedosto on yli 24 Mt.",
  "Upload failed. Please try again.": "Lataus epäonnistui. Yritä uudelleen.",
  "<small>No drawings at hand? We look through your site and show you the houses we can build. You choose.</small>": "<small>Eikö piirustuksia ole käsillä? Käymme sivustosi läpi ja näytämme talot, joista voimme tehdä mallin. Sinä valitset.</small>",
- "<a>Start 7 days free</a>": "<a>Aloita 7 päivää maksutta</a>",
+ "<a>Start 7 days free</a>": "<a>Aloita 7 päivää ilmaiseksi</a>",
  "Find my houses": "Etsi taloni",
  "We couldn’t read <em>your website</em>": "Emme pystyneet lukemaan <em>sivustoasi</em>",
  "Upload the drawings of one house and we’ll build it for free.": "Lataa yhden talon piirustukset, niin teemme sen maksutta.",
- "Looking at <em>your website</em>": "Käymme läpi <em>sivustoasi</em>",
- "We’re finding the houses on ⟦0⟧. It takes a few minutes. We’ll also email you when it’s done.": "Etsimme taloja sivustolta ⟦0⟧. Se vie muutaman minuutin. Lähetämme myös sähköpostin, kun olemme valmiita.",
+ "Looking at <em>your website</em>": "Käymme <em>sivustoasi</em> läpi",
+ "We’re finding the houses on ⟦0⟧. It takes a few minutes. We’ll also email you when it’s done.": "Etsimme taloja sivustolta ⟦0⟧. Tämä vie muutaman minuutin. Saat myös sähköpostin, kun olemme valmiita.",
  "No drawings <em>found</em>": "Piirustuksia <em>ei löytynyt</em>",
  "We looked through ⟦0⟧ but didn’t find house drawings we can build from. Upload the drawings of one house and we’ll build it for free.": "Kävimme sivuston ⟦0⟧ läpi, mutta emme löytäneet talopiirustuksia, joista mallin voisi tehdä. Lataa yhden talon piirustukset, niin teemme sen maksutta.",
  "We found <em>1 house</em> on your website": "Löysimme sivustoltasi <em>1 talon</em>",
@@ -47,9 +47,9 @@
  "<span class=\"mk y\">Drawings found</span>": "<span class=\"mk y\">Piirustukset löytyivät</span>",
  "No drawings found": "Piirustuksia ei löytynyt",
  "Upload its drawings": "Lataa sen piirustukset",
- "Start 7 days free": "Aloita 7 päivää maksutta",
+ "Start 7 days free": "Aloita 7 päivää ilmaiseksi",
  "Build ⟦0⟧ houses": "Tee ⟦0⟧ taloa",
  "Build this house": "Tee tämä talo",
  "Could not start. Please try again.": "Aloitus ei onnistunut. Yritä uudelleen.",
- "You’ve used your free house. Start a plan to add more.": "Olet jo käyttänyt ilmaisen talosi. Aloita paketti, niin voit lisätä taloja."
+ "You’ve used your free house. Start a plan to add more.": "Olet jo käyttänyt ilmaisen talosi. Ota paketti käyttöön, niin voit lisätä taloja."
 }

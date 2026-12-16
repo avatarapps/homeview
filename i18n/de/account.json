@@ -238,7 +238,7 @@
  "Upload failed. Please try again.": "Upload fehlgeschlagen. Bitte versuchen Sie es erneut.",
  "Thanks. We’re building {house} again from your drawings.": "Danke! Wir erstellen {house} anhand Ihrer Pläne neu.",
  "Looking through {site}. We’ll email you when it’s done.": "Wir sehen uns {site} an. Sie erhalten eine E-Mail, sobald alles fertig ist.",
- "Paste your website and we’ll show you the houses we can build. You choose.": "Fügen Sie Ihre Website ein – wir zeigen Ihnen die Häuser, die wir erstellen können. Sie wählen aus.",
+ "Paste your website and we’ll show you the houses we can build. You choose.": "Fügen Sie die Adresse Ihrer Website ein – wir zeigen Ihnen die Häuser, die wir erstellen können. Sie wählen aus.",
  "Find houses": "Häuser finden",
  "Your website": "Ihre Website",
  "From your website": "Von Ihrer Website",
@@ -246,10 +246,10 @@
  "Drawings found": "Pläne gefunden",
  "No drawings found": "Keine Pläne gefunden",
  "<a>Upload its drawings</a>": "<a>Pläne hochladen</a>",
- "Your plan is full. Choose a bigger plan to add more.": "Ihr Paket ist voll. Wählen Sie ein größeres Paket, um weitere Häuser hinzuzufügen.",
+ "Your plan is full. Choose a bigger plan to add more.": "Ihr Paket ist ausgeschöpft. Wählen Sie ein größeres Paket, um weitere Häuser hinzuzufügen.",
  "New on your website: {house}. Add it?": "Neu auf Ihrer Website: {house}. Hinzufügen?",
  "Close": "Schließen",
  "Could not start. Please try again.": "Start fehlgeschlagen. Bitte versuchen Sie es erneut.",
  "Remove {house}?": "{house} entfernen?",
- "You’ve used your free house. Start a plan to add more.": "Ihr kostenloses Haus haben Sie bereits genutzt. Starten Sie ein Paket, um weitere Häuser hinzuzufügen."
+ "You’ve used your free house. Start a plan to add more.": "Ihr kostenloses Haus haben Sie bereits genutzt. Wählen Sie ein Paket, um weitere Häuser hinzuzufügen."
 }

@@ -238,7 +238,7 @@
  "Upload failed. Please try again.": "Opplastingen mislyktes. Prøv igjen.",
  "Thanks. We’re building {house} again from your drawings.": "Takk! Vi bygger {house} på nytt ut fra tegningene dine.",
  "Looking through {site}. We’ll email you when it’s done.": "Vi går gjennom {site}. Vi sender deg en e-post når det er klart.",
- "Paste your website and we’ll show you the houses we can build. You choose.": "Lim inn nettsiden din, så viser vi husene vi kan bygge. Du velger.",
+ "Paste your website and we’ll show you the houses we can build. You choose.": "Lim inn adressen til nettsiden din, så viser vi husene vi kan bygge. Du velger.",
  "Find houses": "Finn hus",
  "Your website": "Nettsiden din",
  "From your website": "Fra nettsiden din",
@@ -247,9 +247,9 @@
  "No drawings found": "Ingen tegninger funnet",
  "<a>Upload its drawings</a>": "<a>Last opp tegningene</a>",
  "Your plan is full. Choose a bigger plan to add more.": "Pakken din er full. Velg en større pakke for å legge til flere.",
- "New on your website: {house}. Add it?": "Nytt på nettsiden din: {house}. Legge til?",
+ "New on your website: {house}. Add it?": "Nytt på nettsiden din: {house}. Vil du legge det til?",
  "Close": "Lukk",
  "Could not start. Please try again.": "Kunne ikke starte. Prøv igjen.",
  "Remove {house}?": "Fjerne {house}?",
- "You’ve used your free house. Start a plan to add more.": "Du har allerede brukt gratishuset ditt. Start en pakke for å legge til flere."
+ "You’ve used your free house. Start a plan to add more.": "Du har allerede brukt gratishuset ditt. Velg en pakke for å legge til flere."
 }

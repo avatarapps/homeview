@@ -92,6 +92,22 @@
   .sw.off { background:#C9C5BA; } .sw.off:after { right:auto; left:2px; }
   button.tog:disabled { opacity:.4; cursor:default; }
   .card { background:#F6F4EF; border:1px solid #E3E0D7; padding:18px; margin-bottom:16px; }
+  /* From your website (Eva 16.12) */
+  .wl { display:grid; gap:0; margin-top:10px; }
+  .wr { display:grid; grid-template-columns:64px minmax(0,1fr) auto; gap:12px; align-items:center; padding:9px 0; border-top:1px solid #E3E0D7; font-size:14px; }
+  .wr .th { width:64px; height:44px; background:#E3E0D7 center/cover no-repeat; }
+  .wr b { font-weight:500; } .wr small { display:block; color:#6A6E70; font-size:12px; }
+  .wr small.y { color:#2F7A4B; }
+  .wr .ac { display:flex; gap:6px; align-items:center; }
+  .wr .ac button, .wr .ac a { font-size:12.5px; padding:6px 10px; border:1px solid #C9C5BA; background:#fff; color:#1B1D1C; cursor:pointer; }
+  .wr .ac button.p { background:#1B1D1C; color:#fff; border-color:#1B1D1C; }
+  .wr .ac button:disabled { opacity:.45; cursor:default; }
+  .news { display:flex; gap:12px; align-items:center; flex-wrap:wrap; background:#F6DCCD; padding:12px 16px; margin:0 0 16px; font-size:14px; }
+  .news b { font-weight:500; } .news button { font-size:13px; padding:7px 11px; border:1px solid #1B1D1C; background:#1B1D1C; color:#fff; cursor:pointer; }
+  .news button:disabled { opacity:.45; cursor:default; }
+  .news button.x { background:none; border:0; color:#1B1D1C; font-size:18px; padding:0 4px; margin-left:auto; }
+  .h .wb { font-size:13px; color:#44484A; margin:-4px 0 12px; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+  .h .wb button { font-size:12.5px; padding:5px 9px; border:1px solid #A5532E; background:#fff; color:#A5532E; cursor:pointer; }
   .card h3 { margin:0 0 4px; font-family:'Instrument Serif', serif; font-weight:400; font-size:24px; }
   .card p { font-size:13.5px; color:#44484A; margin:8px 0 0; }
   .ok { display:flex; align-items:center; gap:8px; font-size:13.5px; color:#2F7A4B; margin:6px 0 12px; }
@@ -339,8 +355,9 @@ function card(h) {
   const meta = h.state === 'fix' ? `<span>${esc(h.fix[0] || 'Lägg till ritningarna som saknas. Vi tar det därifrån.')}</span>`
     : h.state === 'work' || h.state === 'extra' ? `<span>${h.state === 'extra' && !R.plan ? 'Det kostnadsfria erbjudandet gäller ett hus. Starta ett paket för att lägga till fler.' : 'Vi bygger det. Du får ett mejl.'}</span>`
     : `<span>${pl(h.visitors, _('{n} besökare'), _('{n} besökare'))}</span><span>${_('{n} i AR').replace('{n}', nf(h.ar))}</span><span>${pl(h.inquiries, _('{n} förfrågan'), _('{n} förfrågningar'))}</span>`;
+  const wb = h.web && !['fix', 'work', 'extra'].includes(h.state) ? `<p class="wb"><span>Gjort utifrån din webbplats. Lägg till dina ritningar för exakta mått.</span><button type="button" data-draw="${h.id}">Lägg till ritningar</button></p>` : '';
   return `<div class="h"><a class="img" href="${h.state === 'fix' || h.state === 'work' ? '/h/' + h.id : '#options/' + h.id}" style="${thumb(h) ? `background-image:url(${thumb(h)})` : ''}" data-thumb="${h.id}"><span class="chip ${chipOf(h)}">${esc(h.state === 'preview' && h.days != null ? pl(h.days, _('Förhandsvisning · {n} dag'), _('Förhandsvisning · {n} dagar')) : labelOf(h))}</span></a>
-    <div class="b"><div class="t"><b>${esc(h.house)}</b><small>${h.area ? h.area + ' m²' : ''}</small></div><div class="m">${meta}</div>
+    <div class="b"><div class="t"><b>${esc(h.house)}</b><small>${h.area ? h.area + ' m²' : ''}</small></div><div class="m">${meta}</div>${wb}
     <div class="a">${act}${togHtml(h)}</div></div></div>`;
 }
 const togHtml = (h) => `<button type="button" class="tog" data-live="${h.id}" ${['live', 'off', 'preview', 'ended'].includes(h.state) ? '' : 'disabled'} aria-pressed="${h.state === 'live'}">Live <i class="sw ${h.state === 'live' ? '' : 'off'}"></i></button>`;
@@ -353,6 +370,7 @@ function rowHtml(h) {
     <span><span class="chip2 ${cls}">${esc(labelOf(h))}</span></span><span class="n">${n(h.visitors)}</span><span class="n">${n(h.ar)}</span><span class="n">${n(h.inquiries)}</span><span class="ac">${act}</span>${togHtml(h)}</div>`;
 }
 function wire(el) {
+  wireDraw(el); wireWeb(el);
   $$('[data-copy]', el).forEach(b => b.onclick = (e) => { e.preventDefault(); copy(b.dataset.copy, b); });
   $$('[data-live]', el).forEach(b => b.onclick = async () => {
     const h = R.houses.find(x => x.id === b.dataset.live), on = h.state !== 'live';
@@ -363,6 +381,24 @@ function wire(el) {
     if (!x.ok) { b.disabled = false; alertMsg(x.message || 'Det gick inte att ändra huset.'); return; }
     h.state = on ? 'live' : 'off'; h.label = on ? 'Live' : 'Inte på webbplatsen';
     side(); render();
+  });
+}
+// a house made from the website: the maker's own drawings rebuild it (POST /api/tah/add/<id>)
+function wireDraw(el) {
+  $$('[data-draw]', el).forEach(b => b.onclick = () => {
+    const h = R.houses.find(x => x.id === b.dataset.draw), inp = document.createElement('input');
+    inp.type = 'file'; inp.multiple = true; inp.accept = '.pdf,.ifc,application/pdf';
+    inp.onchange = async () => {
+      const fs = [...inp.files].filter(f => /\.(pdf|ifc)$/i.test(f.name)).slice(0, 8);
+      if (!fs.length) return alertMsg('Bara IFC- eller PDF-filer.');
+      const fd = new FormData(); fs.forEach(f => fd.append('files', f, f.name));
+      b.disabled = true;
+      const r = await fetch('/api/tah/add/' + h.id, { method: 'POST', body: fd }).then(x => x.json()).catch(() => ({}));
+      if (!r.ok) { b.disabled = false; return alertMsg(r.message || 'Uppladdningen misslyckades. Försök igen.'); }
+      h.state = 'work'; h.label = 'På gång'; h.web = false; render();
+      setTimeout(() => alertMsg(_('Tack! Vi bygger {house} på nytt utifrån dina ritningar.').replace('{house}', h.house)), 50);
+    };
+    inp.click();
   });
 }
 function alertMsg(t) { const m = $('#amsg'); if (m) { m.textContent = t; m.scrollIntoView({ block: 'nearest' }); } else alert(t); }
@@ -388,12 +424,54 @@ function siteCard() {
     <div class="row"><button class="p" type="button" data-copy="${esc(R.site.snippet)}">Kopiera koden</button><a href="#website/mail">Mejla installationsinstruktioner</a><a href="mailto:hello@tryahouse.com?subject=${encodeURIComponent('Please install Try a House on our website')}&body=${encodeURIComponent('Our website: ' + (R.company.domain || '') + '\nPage where the houses should go: \nAccess (we will send it separately): ')}">Vi installerar · 99 €</a></div>
     <p>Inklistrad en gång. Nya hus och ändringar dyker upp på din webbplats automatiskt.</p></div>`;
 }
+function webCard() {
+  const w = R.web || {}, sc = w.scan;
+  if (!sc) return `<div class="card" id="web"><h3>Från din webbplats</h3>${w.busy ? `<p>${_('Vi går igenom {site}. Vi mejlar dig när det är klart.').replace('{site}', esc(w.busy))}</p>`
+    : `<p>Klistra in din webbplats så visar vi husen vi kan bygga. Du väljer.</p><form class="row" id="wsf"><input name="site" placeholder="yourcompany.com/houses" inputmode="url" aria-label="Din webbplats"><button class="p" type="submit">Hitta hus</button></form>`}<p class="msg" id="wmsg"></p></div>`;
+  const rows = sc.houses.map(h => `<div class="wr"><span class="th" style="${h.image ? `background-image:url('${esc(h.image)}')` : ''}"></span>
+    <span><b>${esc(h.name)}</b><small class="${h.buildable && !h.added ? 'y' : ''}">${[h.area ? h.area + ' m²' : '', h.added ? _('Tillagt') : h.buildable ? _('Ritningar hittade') : _('Inga ritningar hittade')].filter(Boolean).join(' · ')}</small></span>
+    <span class="ac">${h.added ? `<button type="button" data-wrm="${esc(h.added)}" data-n="${esc(h.name)}">Ta bort</button>` : h.buildable ? `<button type="button" class="p" data-wadd="${esc(h.key)}" ${sc.max ? '' : 'disabled'}>Lägg till</button>` : `<a href="/sv/start/">Ladda upp ritningarna</a>`}</span></div>`).join('');
+  const full = sc.max ? '' : `<p>${sc.plan ? 'Ditt paket är fullt. Välj ett större paket för att lägga till fler.' : 'Du har redan använt ditt gratishus. Starta ett paket för att lägga till fler.'}</p>`;
+  return `<div class="card" id="web"><div class="sec" style="margin:0"><h3>Från din webbplats</h3><a href="https://${esc(sc.site)}" target="_blank" rel="noopener">${esc(sc.site.split('/')[0])}</a></div>
+    ${w.busy ? `<p>${_('Vi går igenom {site}. Vi mejlar dig när det är klart.').replace('{site}', esc(w.busy))}</p>` : ''}${full}<div class="wl">${rows}</div><p class="msg" id="wmsg"></p></div>`;
+}
+function newsHtml() {
+  const w = R.web || {}, sc = w.scan;
+  if (!sc || !(w.fresh || []).length) return '';
+  return w.fresh.map(k => sc.houses.find(h => h.key === k)).filter(Boolean).map(h => `<div class="news"><span>${_('Nytt på din webbplats: {house}. Lägga till?').replace('{house}', '<b>' + esc(h.name) + '</b>')}</span><button type="button" data-wadd="${esc(h.key)}" ${sc.max ? '' : 'disabled'}>Lägg till</button><button type="button" class="x" data-wseen aria-label="Stäng">×</button></div>`).join('');
+}
+function wireWeb(el) {
+  const msg = (t) => { const m = $('#wmsg'); if (m) m.textContent = t; };
+  const f = $('#wsf', el);
+  if (f) f.onsubmit = async (e) => {
+    e.preventDefault(); const site = f.site.value.trim(); if (!site) return;
+    f.querySelector('button').disabled = true;
+    const x = await api('site-scan', { json: { site } });
+    if (!x.ok) { f.querySelector('button').disabled = false; return msg(x.message || 'Det gick inte att starta. Försök igen.'); }
+    R.web = { ...(R.web || {}), busy: x.site }; render();
+  };
+  $$('[data-wadd]', el).forEach(b => b.onclick = async () => {
+    b.disabled = true;
+    const x = await api('site-add', { json: { key: b.dataset.wadd } });
+    if (!x.ok) { b.disabled = false; return msg(x.error === 'limit' ? (R.plan ? 'Ditt paket är fullt. Välj ett större paket för att lägga till fler.' : 'Du har redan använt ditt gratishus. Starta ett paket för att lägga till fler.') : (x.message || 'Det gick inte att starta. Försök igen.')); }
+    const y = await api('home').catch(() => null); if (y && y.ok) R = y; render();
+  });
+  $$('[data-wrm]', el).forEach(b => b.onclick = async () => {
+    if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = _('Ta bort {house}?').replace('{house}', b.dataset.n); return; }
+    b.disabled = true;
+    const x = await api('site-remove', { json: { id: b.dataset.wrm } });
+    if (!x.ok) { b.disabled = false; return msg(x.message || 'Det gick inte att ändra huset.'); }
+    const y = await api('home').catch(() => null); if (y && y.ok) R = y; side(); render();
+  });
+  $$('[data-wseen]', el).forEach(b => b.onclick = async () => { await api('site-seen', { json: {} }); R.web.fresh = []; render(); });
+}
 const hello = () => { const h = new Date().getHours(); return h < 5 ? 'God kväll' : h < 12 ? 'God morgon' : h < 18 ? 'God eftermiddag' : 'God kväll'; };
 function pageHome() {
   const st = R.stats, L = live().length, all = R.houses;
   const shown = all.length > 6 ? [...all].sort((a, b) => b.visitors - a.visitors || b.ts - a.ts).slice(0, 4) : all;
   return `<div class="top"><div><span class="mono">${hello()}</span><h1>${L ? 'Dina hus, <em>live.</em>' : 'Dina <em>hus.</em>'}</h1></div>
     <div class="acts">${R.plan && L ? `<button class="btn gh" type="button" data-copy="${esc(R.site.page)}">Copy link to all houses</button>` : ''}<a class="btn ac" href="/sv/start/">+ Lägg till ett hus</a></div></div>
+    ${newsHtml()}
     <div class="stats">
       <div class="st"><span class="mono">Besökare · 30 dagar</span><b>${nf(st.visitors)}</b><small>${delta(st.visitors, st.prev.visitors) || 'personer som öppnade ett hus'}</small></div>
       <div class="st"><span class="mono">Anpassade hus</span><b>${nf(st.designed)}</b><small>köpare som ändrade ett val</small></div>
@@ -401,7 +479,8 @@ function pageHome() {
       <div class="st"><span class="mono">Förfrågningar</span><b>${nf(st.inquiries)}</b><small>${st.week ? `<em>${st.week} nya</em> den här veckan` : 'skickade till dig via mejl'}</small></div>
     </div>
     <div class="grid2"><section><div class="sec"><h2>Hus</h2>${all.length > 6 ? `<a href="#houses">Alla ${all.length} hus</a>` : ''}</div>
-      <div class="houses">${shown.map(card).join('') || `<p class="empty">Inga hus än. <a href="/sv/start/" style="text-decoration:underline">Ladda upp ritningar</a></p>`}</div><p class="msg" id="amsg"></p></section>
+      <div class="houses">${shown.map(card).join('') || `<p class="empty">Inga hus än. <a href="/sv/start/" style="text-decoration:underline">Ladda upp ritningar</a></p>`}</div><p class="msg" id="amsg"></p>
+      ${webCard()}</section>
     <aside>${siteCard()}
       <div class="card"><div class="sec" style="margin:0"><h3>Senaste förfrågningarna</h3>${R.inquiries.length ? `<a href="#inquiries">Alla ${R.inquiries.length}</a>` : ''}</div>
       <div>${R.inquiries.slice(0, 3).map(q => inqHtml(q)).join('') || '<p class="empty">Köparnas förfrågningar hamnar här och i din inkorg.</p>'}</div></div>
@@ -734,6 +813,7 @@ async function go() {
   else if (r === 'team') { m.innerHTML = pageTeam(); wireTeam(); }
   else { m.innerHTML = pageHome(); thumbs(); }
   wire(m);
+  if (r === 'web') { const w = $('#web'); if (w) setTimeout(() => w.scrollIntoView({ block: 'start' }), 60); }
 }
 function render() { const y = scrollY; go().then(() => scrollTo(0, y)); }
 let lastHash = location.hash;

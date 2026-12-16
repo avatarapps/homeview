@@ -78,6 +78,28 @@
   .wide { max-width:1100px; }
   .bar2 { height:2px; background:var(--line); overflow:hidden; margin-top:6px; }
   .bar2 i { display:block; height:100%; width:0; background:var(--ink); transition:width .2s; }
+  /* the houses found on the maker's website: pick, then build */
+  .scan { max-width:1100px; margin:0 auto; }
+  .scan h1 { margin-bottom:14px; }
+  .run { height:2px; background:var(--line); overflow:hidden; max-width:420px; }
+  .run i { display:block; height:100%; width:30%; background:var(--ink); animation:run 1.6s ease-in-out infinite; }
+  @keyframes run { 0% { transform:translateX(-100%); } 100% { transform:translateX(340%); } }
+  .hl { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px; margin:24px 0 18px; }
+  .hc { position:relative; display:grid; grid-template-rows:auto 1fr; text-align:left; font:inherit; color:inherit; padding:0; border:1px solid var(--line); background:#F6F5F1; cursor:pointer; transition:border-color .2s; }
+  .hc:hover { border-color:var(--ink); }
+  .hc.on { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+  .hc .im { aspect-ratio:4/3; background:#E3E0D7 center/cover no-repeat; }
+  .hc .b { padding:10px 12px 12px; display:grid; gap:4px; }
+  .hc .b b { font-weight:500; font-size:15px; line-height:1.3; }
+  .hc .mk { font:500 10.5px/1.4 'IBM Plex Mono', monospace; letter-spacing:.05em; text-transform:uppercase; color:var(--mute); }
+  .hc .mk.y { color:#2E6B3F; }
+  .hc .tick { position:absolute; top:8px; right:8px; width:24px; height:24px; border:1px solid var(--ink); background:#fff; display:grid; place-items:center; font-size:14px; color:transparent; }
+  .hc .im.e { aspect-ratio:8/3; }
+  .hc .mk.a { text-transform:none; }
+  .hc.on .tick { background:var(--ink); color:#fff; }
+  .hc.no { cursor:default; } .hc.no:hover { border-color:var(--line); } .hc.no .im { opacity:.55; }
+  .hc .up2 { font-size:13px; text-decoration:underline; text-underline-offset:3px; justify-self:start; cursor:pointer; background:none; border:0; padding:0; color:var(--ink); }
+  .hc.added { cursor:default; }
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <link rel="alternate" hreflang="en" href="https://tryahouse.com/start/"><link rel="alternate" hreflang="et" href="https://tryahouse.com/et/start/"><link rel="alternate" hreflang="fi" href="https://tryahouse.com/fi/start/"><link rel="alternate" hreflang="sv" href="https://tryahouse.com/sv/start/"><link rel="alternate" hreflang="nb" href="https://tryahouse.com/no/start/"><link rel="alternate" hreflang="de" href="https://tryahouse.com/de/start/"><link rel="alternate" hreflang="x-default" href="https://tryahouse.com/start/">
@@ -110,7 +132,7 @@
           </div>
           <input id="pick" type="file" accept=".pdf,.ifc,application/pdf" multiple hidden>
           <ul class="files" id="list" style="margin-top:8px"></ul>
-          <label class="orsite"><span class="k">Eller lim inn nettadressen din</span><input type="text" name="fromsite" inputmode="url" autocomplete="url" maxlength="200" placeholder="dittfirma.no/hus"><small class="hint">Har du ikke tegningene for hånden? Vi finner et hus på nettsiden din og lager det ut fra tegningene der.</small></label>
+          <label class="orsite"><span class="k">Eller lim inn nettadressen din</span><input type="text" name="fromsite" inputmode="url" autocomplete="url" maxlength="200" placeholder="dittfirma.no/hus"><small class="hint">Har du ikke tegningene for hånden? Vi går gjennom nettsiden din og viser husene vi kan bygge. Du velger.</small></label>
         </div>
         <div class="err" id="err" role="alert"></div>
         <div class="act"><button class="go" id="go" type="submit">Last opp tegninger</button><span class="when">KLART PÅ NOEN MINUTTER, MAKS NOEN TIMER</span></div>
@@ -118,6 +140,14 @@
         <div class="bar2" id="prog" hidden><i></i></div>
       </form>
     </div>
+  </section>
+  <section id="scan" class="scan" hidden>
+    <h1 id="sh"></h1>
+    <p class="lead" id="sl"></p>
+    <div class="run" id="srun"><i></i></div>
+    <div class="hl" id="hl"></div>
+    <div class="err" id="serr" role="alert"></div>
+    <div class="act" id="sact" hidden><button class="go" id="sgo" type="button" disabled></button><a class="go" id="splan" href="/no/go/" hidden style="text-decoration:none">Start 7 dager gratis</a></div>
   </section>
 </main>
 <script src="/a/ev.js"></script>
@@ -131,7 +161,7 @@ const API = '/api/tah';
 const MAX_FILE = 24 * 1024 * 1024, MAX_TOTAL = 60 * 1024 * 1024;
 let files = [];
 
-function show(id) { for (const s of ['up']) $(s).hidden = s !== id; $('main').classList.toggle('up', id === 'up'); }
+function show(id) { for (const s of ['up', 'scan']) $(s).hidden = s !== id; $('main').classList.toggle('up', id === 'up'); }
 function render() {
   $('list').innerHTML = '';
   files.forEach((f, i) => {
@@ -161,7 +191,7 @@ $('pick').onchange = (e) => { add(e.target.files); e.target.value = ''; };
 $('drop').addEventListener('drop', (e) => add(e.dataTransfer.files));
 
 // the button says what happens: drawings are uploaded, or we look for a house on the website
-const GO_FILES = 'Last opp tegninger', GO_SITE = 'Finn huset mitt';
+const GO_FILES = 'Last opp tegninger', GO_SITE = 'Finn husene mine';
 function goLabel() { $('go').textContent = !files.length && $('f').fromsite.value.trim() ? GO_SITE : GO_FILES; }
 $('f').fromsite.addEventListener('input', goLabel);
 const failEv = (m) => { tahEv('fail', m); return m; };
@@ -184,6 +214,7 @@ $('f').onsubmit = (e) => {
   xhr.upload.onprogress = (ev) => { if (ev.lengthComputable) $('prog').firstChild.style.width = (100 * ev.loaded / ev.total) + '%'; };
   xhr.onload = () => {
     let r = {}; try { r = JSON.parse(xhr.responseText); } catch {}
+    if (r.ok && r.scan) { tahEv('ok', 'scan ' + r.scan); location.href = '?scan=' + r.scan + '&o=' + r.o; return; }
     if (r.ok && r.id) { tahEv('ok', r.id); try { localStorage.setItem('tah-last', r.id); if (r.o) localStorage.setItem('tah-o-' + r.id, r.o); } catch {} location.href = '/h/' + r.id; }
     else { err.textContent = ERR[r.error] || 'Opplastingen mislyktes. Prøv igjen.'; tahEv('fail', (r.message || 'HTTP ' + xhr.status)); $('go').disabled = false; $('prog').hidden = true; }
   };
@@ -191,9 +222,61 @@ $('f').onsubmit = (e) => {
   xhr.open('POST', API + '/upload'); xhr.send(fd);
 };
 
+// ---- the houses found on the website (?scan=<id>&o=<key>, also the link in the mail) ----
+const Q = new URLSearchParams(location.search), SID = Q.get('scan'), SO = Q.get('o');
+let S = null, chosen = new Set(), polls = 0;
+const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+async function loadScan() {
+  let r = null; try { r = await (await fetch(API + '/scan/' + SID + '?o=' + encodeURIComponent(SO || ''))).json(); } catch {}
+  if (!r || !r.ok) { $('sh').innerHTML = 'Vi klarte ikke å lese <em>nettsiden din</em>'; $('sl').textContent = 'Last opp tegningene til ett hus, så bygger vi det gratis.'; $('srun').hidden = true; upOnly(); return; }
+  S = r; drawScan();
+  if (r.status === 'working' && polls++ < 240) setTimeout(loadScan, 5000);
+}
+function upOnly() { $('sact').hidden = false; $('sgo').hidden = true; $('splan').hidden = false; $('splan').textContent = GO_FILES; $('splan').href = location.pathname; }
+function drawScan() {
+  const site = esc((S.site || '').split('/')[0]);
+  const ok = S.houses.filter(h => h.buildable), n = ok.length;
+  $('srun').hidden = S.status !== 'working';
+  if (S.status === 'working') { $('sh').innerHTML = 'Vi går gjennom <em>nettsiden din</em>'; $('sl').innerHTML = `Vi leter etter husene på ${site}. Det tar noen minutter. Vi sender deg også en e-post når det er klart.`; $('hl').innerHTML = ''; $('sact').hidden = true; return; }
+  if (!n) { $('sh').innerHTML = 'Ingen tegninger <em>funnet</em>'; $('sl').innerHTML = `Vi har gått gjennom ${site}, men fant ingen hustegninger å bygge fra. Last opp tegningene til ett hus, så bygger vi det gratis.`; }
+  else {
+    $('sh').innerHTML = n === 1 ? 'Vi fant <em>1 hus</em> på nettsiden din' : `Vi fant <em>${n} hus</em> på nettsiden din`;
+    $('sl').textContent = S.max === 0 ? (S.plan ? 'Pakken din er full. Velg en større pakke for å legge til flere.' : 'Du har allerede brukt gratishuset ditt. Start en pakke for å legge til flere.')
+      : S.max === 1 ? (S.plan ? 'Velg ett hus.' : 'Velg ett hus. Det er gratis.') : `Velg opptil ${S.max} hus.`;
+  }
+  $('hl').innerHTML = S.houses.map(h => `<div class="hc ${h.added ? 'added' : h.buildable ? '' : 'no'} ${chosen.has(h.key) ? 'on' : ''}" data-k="${esc(h.key)}" role="${h.buildable && !h.added ? 'button' : ''}" tabindex="${h.buildable && !h.added ? 0 : -1}">
+    <div class="im ${h.image ? '' : 'e'}" style="${h.image ? `background-image:url('${esc(h.image)}')` : ''}"></div>
+    ${h.buildable && !h.added ? '<span class="tick">✓</span>' : ''}
+    <div class="b"><b>${esc(h.name)}</b>${h.area ? `<span class="mk a">${h.area} m²</span>` : ''}
+      ${h.added ? `<a class="up2" href="/h/${esc(h.added)}">Lagt til</a>` : h.buildable ? '<span class="mk y">Tegninger funnet</span>' : `<span class="mk">Ingen tegninger funnet</span><button type="button" class="up2" data-up="${esc(h.name)}">Last opp tegningene</button>`}</div></div>`).join('');
+  $$('.hc[role=button]').forEach(c => { const t = () => pick(c.dataset.k); c.onclick = (e) => { if (!e.target.closest('[data-up]')) t(); }; c.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } }; });
+  $$('[data-up]').forEach(b => b.onclick = () => { $('f').maker.value = S.maker || ''; $('f').house.value = b.dataset.up; history.replaceState(null, '', location.pathname); show('up'); scrollTo(0, 0); });
+  $('sact').hidden = false;
+  if (!n) { upOnly(); return; }
+  $('splan').hidden = S.max !== 0; $('splan').textContent = 'Start 7 dager gratis'; $('splan').href = '/no/go/';
+  $('sgo').hidden = S.max === 0;
+  $('sgo').disabled = !chosen.size;
+  $('sgo').textContent = chosen.size > 1 ? `Bygg ${chosen.size} hus` : 'Bygg dette huset';
+}
+const $$ = (q) => [...document.querySelectorAll(q)];
+function pick(k) {
+  if (chosen.has(k)) chosen.delete(k);
+  else { if (S.max === 1) chosen.clear(); if (chosen.size >= S.max) return; chosen.add(k); }
+  drawScan();
+}
+$('sgo').onclick = async () => {
+  $('sgo').disabled = true; $('serr').textContent = '';
+  let r = null; try { r = await (await fetch(API + '/scan/' + SID + '/pick', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ o: SO, keys: [...chosen] }) })).json(); } catch {}
+  if (!r || !r.ok || !r.houses || !r.houses.length) { $('serr').textContent = 'Kunne ikke starte. Prøv igjen.'; $('sgo').disabled = false; return; }
+  tahEv('ok', 'pick ' + r.houses.length);
+  try { for (const h of r.houses) localStorage.setItem('tah-o-' + h.id, h.o); localStorage.setItem('tah-last', r.houses[0].id); } catch {}
+  location.href = '/h/' + r.houses[0].id;
+};
+
 let started = false;
-// the upload form only; a house (also from older /start#<id> links) lives on its own page /h/<id>
+// the upload form; the houses found on a website (?scan=…); a house (also from older /start#<id> links) lives on its own page /h/<id>
 function route() {
+  if (SID && SO && $('up').hidden !== false) { show('scan'); loadScan(); return; }
   const id = location.hash.slice(1);
   if (/^[a-z0-9]{8,12}$/.test(id)) { location.replace('/h/' + id); return; }
   if (!started) { started = true; tahEv('start'); }

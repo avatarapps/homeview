@@ -24,7 +24,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
 .g2-langs a{color:#44484A;text-decoration:none;font-family:'IBM Plex Mono',monospace;font-size:12px}.g2-langs a:hover{color:#1B1D1C}</style>
 <script src="/a/ev.js"></script>
 <script>tahEv('home');</script>
-<script>window.__resources = {"./ArPlot3.dc.html": "/ArPlot3.dc.html", "./Morph2.dc.html": "/Morph2.dc.html", "./Qr.dc.html": "/Qr.dc.html", "./Viewer3.dc.html": "/Viewer3.dc.html"};</script>
+<script>window.__resources = {"./ArPlot3.dc.html": "/de/ArPlot3.dc.html", "./Morph2.dc.html": "/de/Morph2.dc.html", "./Qr.dc.html": "/de/Qr.dc.html", "./Viewer3.dc.html": "/de/Viewer3.dc.html"};</script>
 <script src="../support.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="../a/tah-render.js?v=3g"></script>
@@ -79,7 +79,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
   <div style="flex: 0 0 clamp(360px, 29vw, 580px); display: flex; flex-direction: column; gap: 22px; padding: 10px 0 2px; animation: g2In 0.8s ease both">
     <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em">I. — DAS HAUS</span>
     <h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(56px, 5.9vw, 112px); line-height: 0.88; letter-spacing: -0.035em; text-wrap: balance">Käufer <em style="color: #A5532E">verlieben sich</em> vor dem ersten Anruf.</h1>
-    <p style="margin: 0; max-width: 34em; font-size: clamp(17px, 1.25vw, 20px); line-height: 1.5; color: #44484A">Ihre Häuser auf Ihrer Website, in jeder Ausführung, die Sie anbieten. Dann auf dem eigenen Grundstück des Käufers, in Originalgröße.</p>
+    <p style="margin: 0; max-width: 34em; font-size: clamp(17px, 1.25vw, 20px); line-height: 1.5; color: #44484A">Ihre Häuser in jeder Ausführung, die Sie anbieten. Auf dem eigenen Grundstück des Käufers, in Originalgröße.</p>
     <div style="display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center">
       <button type="button" class="g2-b" onClick="{{ openTrial }}" style="font: inherit; font-size: 15px; font-weight: 500; background: #1B1D1C; color: #EEECE6; border: 0; padding: 13px 18px; cursor: pointer">Ein Haus kostenlos testen</button>
       <button type="button" class="g2-b" onClick="{{ openAr }}" style="font: inherit; cursor: pointer; background: transparent; display: inline-flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 500; color: #A5532E; border: 1px solid #A5532E; padding: 12px 17px; "><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3z"/><path d="M4 7.3l8 4.5 8-4.5M12 11.8v9.4"/></svg>Auf einem Grundstück ansehen</button>
@@ -126,7 +126,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
 <section id="g2-demo" style="padding: 18px 16px 8px">
   <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.08em">I. — DAS HAUS</span>
   <h1 style="margin: 8px 0 10px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 48px; line-height: 0.9; letter-spacing: -0.03em">Käufer <em style="color: #A5532E">verlieben sich</em> vor dem ersten Anruf.</h1>
-  <p style="margin: 0 0 14px; font-size: 16px; line-height: 1.45; color: #44484A">Für Hausanbieter: Ihre Häuser auf Ihrer Website, in jeder Ausführung, die Sie anbieten. Dann auf dem eigenen Grundstück des Käufers, in Originalgröße.</p>
+  <p style="margin: 0 0 14px; font-size: 16px; line-height: 1.45; color: #44484A">Ihre Häuser in jeder Ausführung, die Sie anbieten. Auf dem eigenen Grundstück des Käufers, in Originalgröße.</p>
   <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding-bottom: 8px">
     <sc-for list="{{ houses }}" as="h" hint-placeholder-count="4"><button type="button" onClick="{{ h.pick }}" style="{{ h.mStyle }}">{{ h.name }}<span style="display: block; font-family: 'IBM Plex Mono', monospace; font-size: 10px; opacity: 0.7">{{ h.area }}</span></button></sc-for>
   </div>
@@ -168,7 +168,7 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     <div style="flex: 1 1 280px; min-width: 0; max-width: 380px; display: flex; flex-direction: column; gap: 16px">
       <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #B9C2BA">II. — DAS GRUNDSTÜCK</span>
       <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 4.4vw, 68px); line-height: 0.96">Auf dem Grundstück. <em>In Originalgröße.</em></h2>
-      <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #CFD6CF">Auf dem eigenen Grundstück sehen Käufer genau das Haus, das sie zusammengestellt haben: {{ houseFull }} in {{ facadeLower }}. Sie gehen ums Haus herum, machen Fotos und schicken sie Ihnen.</p>
+      <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #CFD6CF">Sie stehen auf ihrem eigenen Grundstück und gehen um das Haus herum, das sie gerade gestaltet haben. Dann schicken sie Ihnen die Fotos.</p>
       <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: #B9C2BA">ÖFFNET PER LINK · IPHONE APP CLIP · ANDROID WEBXR</p>
       <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}">
         <div style="display: flex; gap: 14px; align-items: center; margin-top: 8px">
@@ -190,8 +190,8 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
 <section id="g2-drawings" style="max-width: 1440px; margin: 0 auto; padding: clamp(36px, 5vw, 72px) clamp(16px, 2.4vw, 32px); display: flex; flex-wrap: wrap; gap: 24px clamp(28px, 4vw, 64px); border-bottom: 1px solid #1B1D1C">
   <div style="flex: 1 1 260px; min-width: 0; max-width: 340px; display: flex; flex-direction: column; gap: 14px">
     <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em">III. — AUS IHREN PLÄNEN</span>
-    <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(38px, 4vw, 60px); line-height: 0.98">Aus Ihren Plänen. <em>In Originalgröße.</em></h2>
-    <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #44484A">Laden Sie die Pläne hoch, die Sie ohnehin an Kunden schicken. Dasselbe Haus wird zum Modell, dann zum Konfigurator, zum Haus auf einem echten Grundstück und schließlich zur Anfrage.</p>
+    <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(38px, 4vw, 60px); line-height: 0.98">Sie schicken die Pläne. <em>Wir schicken ein Haus zurück.</em></h2>
+    <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #44484A">Aus den Plänen, die Sie schon haben, werden ein Modell, ein Konfigurator, ein Haus auf dem Grundstück und eine Anfrage.</p>
     <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; color: #55595A">GRUNDRISSE · ANSICHTEN · SCHNITT<br>IFC ODER PDF<br>BEISPIEL: SUME, 162 M²</p>
   </div>
   <div style="flex: 2.6 1 560px; min-width: 0">
@@ -220,7 +220,6 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
             <div style="display: flex; gap: 28px; flex: 1 1 auto; min-height: 0; margin-top: 18px; animation: g2In 0.7s ease both">
               <div style="flex: 0 0 250px; display: flex; flex-direction: column; gap: 14px">
                 <p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 28px; line-height: 1.08"><em>{{ p.line }}</em></p>
-                <p style="margin: 0; font-size: 15px; line-height: 1.55; opacity: 0.82">{{ p.text }}</p>
                 <div style="margin-top: auto; display: flex; flex-direction: column; gap: 7px; border-top: 1px solid {{ p.rule }}; padding-top: 12px">
                   <sc-for list="{{ p.gains }}" as="g" hint-placeholder-count="2"><span style="font-size: 13px; line-height: 1.4">— {{ g }}</span></sc-for>
                 </div>
@@ -316,7 +315,6 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     </div>
     <div style="background: {{ mBg }}; color: {{ mFg }}; padding: 20px 16px; transition: background-color 0.6s, color 0.6s">
       <p style="margin: 0 0 8px; font-family: 'Instrument Serif', serif; font-size: 26px; line-height: 1.1"><em>{{ mLine }}</em></p>
-      <p style="margin: 0 0 16px; font-size: 15px; line-height: 1.5; opacity: 0.85">{{ mText }}</p>
       <sc-if value="{{ mTue }}" hint-placeholder-val="{{ false }}"><div style="background: #0E1210; border-radius: 14px; padding: 8px"><div style="position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: #1B2338"><dc-import name="Viewer3" mood="dusk" zoomable="{{ false }}" house="{{ house }}" facade="{{ facadeHex }}" facade-mat="{{ facadeMat }}" roof="{{ roofHex }}" roof-mat="{{ roofMat }}" bg="#1B2338" height="100%" hint-size="100%,100%"></dc-import><span style="position: absolute; left: 8px; top: 8px; background: rgba(14,18,16,0.55); color: #F3D9B1; font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.06em; padding: 4px 7px; border-radius: 999px; pointer-events: none">☾ ABENDLICHT</span></div></div></sc-if>
       <sc-if value="{{ mSat }}" hint-placeholder-val="{{ false }}"><div style="position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden"><img src="../a/053f0eeea38670c74ffb1c5898d6545d.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><sc-if value="{{ hasArSnap }}" hint-placeholder-val="{{ false }}"><img src="{{ arSnap }}" alt="{{ houseFull }} auf dem Grundstück" style="position: absolute; inset: 0; width: 100%; height: 100%; transform: translate({{ arDx }}%, {{ arDy }}%)"></sc-if><sc-if value="{{ noArSnap }}" hint-placeholder-val="{{ true }}"><img src="{{ arFb }}" alt="Ein Haus auf dem Grundstück" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if></div></sc-if>
       <sc-if value="{{ mMon }}" hint-placeholder-val="{{ false }}">
@@ -343,10 +341,14 @@ a{color:#1B1D1C}a:hover{color:#A5532E}
     <div style="flex: 1 1 280px; min-width: 0; padding: clamp(20px, 3vw, 36px); display: flex; flex-direction: column; gap: 12px">
       <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em">V. — LOSLEGEN · OHNE ANMELDUNG</span>
       <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(32px, 3vw, 44px); line-height: 1">Demo testen.</h2>
-      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #44484A; max-width: 360px">Vier Beispielhäuser. Drehen, anpassen und eines auf Ihr eigenes Grundstück stellen.</p>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #44484A; max-width: 360px">Testen Sie es als Käufer. Erhalten Sie die Anfrage als Anbieter.</p>
       <a href="#g2-demo" class="g2-l" style="font-size: 15px; align-self: flex-start; margin-top: auto">Zurück zur Demo ↑</a>
     </div>
     <div style="flex: 2 1 460px; min-width: 0; background: #A5532E; color: #FFFFFF; padding: clamp(20px, 3vw, 36px); display: flex; flex-wrap: wrap; gap: 20px 36px">
+      <div style="flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.35)">
+        <p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(26px, 2.4vw, 36px); line-height: 1.05">Ihr Haus. Ihre Marke. <em>Das Erlebnis Ihrer Käufer.</em></p>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #FBEDE5">Geben Sie Ihre Website an und sehen Sie genau, was Ihre Käufer sehen werden.</p>
+      </div>
       <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
         <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #F6DCCD">KOSTENLOS · IHR EIGENES HAUS</span>
         <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 4.2vw, 64px); line-height: 0.95">Testen Sie eines Ihrer Häuser <em>kostenlos.</em></h2>
@@ -451,9 +453,9 @@ class Component extends DCLogic {
     const roofMatName = s.roofMat === 'metaltile' ? 'Pfannenblech' : 'Stehfalzdach';
     const sw = (on, hex, size) => 'width: ' + size + 'px; height: ' + size + 'px; padding: 0; cursor: pointer; background: ' + hex + '; border: 1px solid rgba(27,29,28,0.28); outline: ' + (on ? '1.5px solid #1B1D1C' : '1.5px solid transparent') + '; outline-offset: ' + (on ? 3 : 0) + 'px';
     const P = [
-      { day: 'DIENSTAG', dayShort: 'DI', time: '21:40', line: 'Sie sitzt auf dem Sofa und gestaltet ihr künftiges Zuhause.', text: 'Bei Ihnen im Büro ist längst Feierabend. Sie probiert jede Fassade und jedes Dach, das Sie anbieten, in aller Ruhe aus.', gains: ['Käufer probieren jede Option selbst aus', 'Weniger Anfragen nach Einzelvisualisierungen'], bg: '#18211D', fg: '#ECEAE2', rule: 'rgba(236,234,226,0.25)' },
-      { day: 'SAMSTAG', dayShort: 'SA', time: '10:15', line: 'Sie steht auf ihrem eigenen Grundstück und schaut sich um.', text: 'Dasselbe Haus, per Link auf ihrem Handy geöffnet, in Originalgröße. Sie macht Fotos für später.', gains: ['Originalgröße, auf dem Grundstück der Käufer', 'Keine App nötig'], bg: '#F3F0E8', fg: '#1B1D1C', rule: '#C9C5BA' },
-      { day: 'MONTAG', dayShort: 'MO', time: '08:30', line: 'Die Anfrage landet in Ihrem Posteingang.', text: 'Eine ausführliche Anfrage: ihre Konfiguration, ihr Grundstück, ihre Fotos und wie Sie sie erreichen. Ihr Team macht dort weiter, wo sie aufgehört hat.', gains: ['Anfragen mit Auswahl, Fotos und Kontaktdaten', 'Aufrufe pro Haus in Ihrem Dashboard', 'Auf Ihrer Website, unter Ihrer Marke, in ihrer Sprache'], bg: '#E2E7E9', fg: '#1B1D1C', rule: '#B9C2C6' },
+      { day: 'DIENSTAG', dayShort: 'DI', time: '21:40', line: 'Sie gestaltet ihr Haus auf dem Sofa.', gains: ['Käufer probieren jede Option selbst aus', 'Weniger Anfragen nach Einzelvisualisierungen'], bg: '#18211D', fg: '#ECEAE2', rule: 'rgba(236,234,226,0.25)' },
+      { day: 'SAMSTAG', dayShort: 'SA', time: '10:15', line: 'Sie steht auf ihrem eigenen Grundstück und schaut es sich an.', gains: ['Originalgröße, auf dem Grundstück der Käufer', 'Keine App nötig'], bg: '#F3F0E8', fg: '#1B1D1C', rule: '#C9C5BA' },
+      { day: 'MONTAG', dayShort: 'MO', time: '08:30', line: 'Ihre Anfrage liegt in Ihrem Posteingang. Mit ihren Wünschen, mit ihren Fotos.', gains: ['Anfragen mit Auswahl, Fotos und Kontaktdaten', 'Aufrufe pro Haus in Ihrem Dashboard', 'Auf Ihrer Website, unter Ihrer Marke, in ihrer Sprache'], bg: '#E2E7E9', fg: '#1B1D1C', rule: '#B9C2C6' },
     ];
     const pl = P[s.plate];
     const FAQ = [
@@ -499,14 +501,14 @@ class Component extends DCLogic {
         style: 'font: inherit; font-size: 13px; padding: 7px 8px; min-height: 36px; cursor: pointer; background: transparent; border: 0; border-bottom: 1.5px solid ' + (k === s.mat ? '#A5532E' : 'transparent') + '; color: ' + (k === s.mat ? '#1B1D1C' : '#55595A') + '; transition: color .2s, border-color .2s' })),
       plates: P.map((p, i) => {
         const on = i === s.plate;
-        return { day: p.day, dayShort: p.dayShort, time: p.time, line: p.line, text: p.text, gains: p.gains, rule: p.rule, on,
+        return { day: p.day, dayShort: p.dayShort, time: p.time, line: p.line, gains: p.gains, rule: p.rule, on,
           isTue: i === 0, isSat: i === 1, isMon: i === 2,
           timeSize: on ? '112px' : '64px',
           pick: () => this.setState({ plate: i, plateAuto: false }),
           style: 'flex: ' + (on ? '1 1 0' : '0 0 150px') + '; min-width: 0; display: flex; flex-direction: column; padding: 22px 24px; overflow: hidden; background-color: ' + p.bg + '; color: ' + p.fg + '; border-right: 1px solid #1B1D1C; ' + (on ? '' : 'cursor: pointer'),
           mTab: 'font: inherit; text-align: left; padding: 10px 10px 12px; min-height: 56px; cursor: pointer; border: 0; border-right: 1px solid #C9C5BA; ' + (on ? 'background: ' + p.bg + '; color: ' + p.fg : 'background: transparent; color: #1B1D1C') };
       }),
-      mBg: pl.bg, mFg: pl.fg, mLine: pl.line, mText: pl.text, mGains: pl.gains, mTue: s.plate === 0, mSat: s.plate === 1, mMon: s.plate === 2,
+      mBg: pl.bg, mFg: pl.fg, mLine: pl.line, mGains: pl.gains, mTue: s.plate === 0, mSat: s.plate === 1, mMon: s.plate === 2,
       faq: FAQ.map((f, i) => ({ q: f[0], a: f[1], open: s.faq === i, sign: s.faq === i ? '–' : '+', pick: () => this.setState({ faq: s.faq === i ? -1 : i }) })),
     };
   }

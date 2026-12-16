@@ -124,7 +124,7 @@
           <label><span class="k">Name des Hauses</span><input type="text" name="house" required maxlength="120"></label>
         </div>
         <label><span class="k">E-Mail</span><input type="email" name="email" autocomplete="email" required maxlength="200"></label>
-        <label><span class="k">Ihre Website · optional</span><input type="text" name="site" inputmode="url" autocomplete="url" maxlength="200" placeholder="ihrefirma.de"><small class="hint">Wir zeigen Ihr Haus mit Ihrem Logo und Ihren Farben.</small></label>
+        <label><span class="k">Ihre Website</span><input type="text" name="site" inputmode="url" autocomplete="url" maxlength="200" placeholder="ihrefirma.de"><small class="hint">Wir übernehmen Ihr Logo und Ihre Markenfarben.</small></label>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div>
           <div class="drop" id="drop" role="button" tabindex="0">
@@ -132,7 +132,6 @@
           </div>
           <input id="pick" type="file" accept=".pdf,.ifc,application/pdf" multiple hidden>
           <ul class="files" id="list" style="margin-top:8px"></ul>
-          <label class="orsite"><span class="k">Oder Ihre Website-Adresse einfügen</span><input type="text" name="fromsite" inputmode="url" autocomplete="url" maxlength="200" placeholder="ihrefirma.de/haeuser"><small class="hint">Keine Pläne zur Hand? Wir sehen uns Ihre Website an und zeigen Ihnen die Häuser, die wir erstellen können. Sie wählen aus.</small></label>
         </div>
         <div class="err" id="err" role="alert"></div>
         <div class="act"><button class="go" id="go" type="submit">Pläne hochladen</button><span class="when">FERTIG IN MINUTEN, SPÄTESTENS IN EIN PAAR STUNDEN</span></div>
@@ -190,20 +189,20 @@ $('pick').onchange = (e) => { add(e.target.files); e.target.value = ''; };
 ['dragleave', 'drop'].forEach(t => $('drop').addEventListener(t, (e) => { e.preventDefault(); $('drop').classList.remove('over'); }));
 $('drop').addEventListener('drop', (e) => add(e.dataTransfer.files));
 
-// the button says what happens: drawings are uploaded, or we look for a house on the website
+// one website field (Eva 16.12): with drawings it gives the brand; without drawings we look for the houses on it
 const GO_FILES = 'Pläne hochladen', GO_SITE = 'Meine Häuser finden';
-function goLabel() { $('go').textContent = !files.length && $('f').fromsite.value.trim() ? GO_SITE : GO_FILES; }
-$('f').fromsite.addEventListener('input', goLabel);
+function goLabel() { $('go').textContent = !files.length && $('f').site.value.trim() ? GO_SITE : GO_FILES; }
+$('f').site.addEventListener('input', goLabel);
 const failEv = (m) => { tahEv('fail', m); return m; };
 $('f').onsubmit = (e) => {
   e.preventDefault();
   tahEv('attempt', files.length + ' f, ' + (files.reduce((a, f) => a + f.size, 0) / 1048576).toFixed(1) + ' MB');
   const fd = new FormData($('f')), err = $('err');
-  const site = String(fd.get('fromsite') || '').trim();
+  const site = String(fd.get('site') || '').trim();
   if (!fd.get('maker').trim() || (!fd.get('house').trim() && !(site && !files.length))) return err.textContent = failEv('Bitte geben Sie Unternehmen und Hausnamen an.');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fd.get('email').trim())) return err.textContent = failEv('Bitte prüfen Sie die E-Mail-Adresse.');
   if (!files.length && !/^(https?:\/\/)?[^\s/]+\.[a-z]{2,}/i.test(site)) return err.textContent = failEv('Bitte fügen Sie Pläne oder Ihre Website hinzu.');
-  if (files.length) fd.delete('fromsite');
+  if (!files.length) fd.append('fromsite', site);
   if (files.some(f => f.size > MAX_FILE)) return err.textContent = failEv('Eine Datei ist größer als 24 MB.');
   if (files.reduce((a, f) => a + f.size, 0) > MAX_TOTAL) return err.textContent = failEv('Die Dateien sind zusammen größer als 60 MB.');
   files.forEach(f => fd.append('files', f, f.name));

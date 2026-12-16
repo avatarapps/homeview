@@ -1,0 +1,15 @@
+{
+ "{{ label }} · true scale": "{{ label }} · in Originalgröße",
+ "Placed on the ground": "Auf dem Boden platziert",
+ "Drag to move the phone · tap the shutter": "Ziehen, um das Smartphone zu bewegen · Auslöser antippen",
+ "An empty plot at the edge of a forest": "Ein leeres Grundstück am Waldrand",
+ "{{ label }} standing on the plot": "{{ label }} auf dem Grundstück",
+ "Move the phone across the plot": "Smartphone über das Grundstück bewegen",
+ "Take a photo": "Foto aufnehmen",
+ "__raw__": [
+  [
+   "' photo' : ' photos') : '0 photos'",
+   "' Foto' : ' Fotos') : '0 Fotos'"
+  ]
+ ]
+}

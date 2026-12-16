@@ -7,16 +7,12 @@
  "Company": "Yritys",
  "House name": "Talon nimi",
  "E-mail": "Sähköposti",
- "Your website · optional": "Kotisivusi · vapaaehtoinen",
- "<small>We’ll show your house in your logo and colours.</small>": "<small>Näytämme talosi logollasi ja väreilläsi.</small>",
  "<b>Drop drawings or <u>browse</u></b> <small>IFC OR PDF · UP TO 8 FILES<br>PDF: PLANS, ELEVATIONS AND A SECTION</small>": "<b>Vedä piirustukset tähän tai <u>valitse tiedostot</u></b> <small>IFC TAI PDF · ENINTÄÄN 8 TIEDOSTOA<br>PDF: POHJAT, JULKISIVUT JA LEIKKAUS</small>",
- "Or paste your website": "Tai liitä kotisivujesi osoite",
  "Upload drawings": "Lataa piirustukset",
  "READY IN MINUTES, AT MOST A FEW HOURS": "VALMIS MINUUTEISSA, VIIMEISTÄÄN PARISSA TUNNISSA",
  "Your drawings stay private. Only you and our team see them, and you keep full ownership.": "Piirustuksesi pysyvät yksityisinä. Niitä näkevät vain sinä ja tiimimme, ja ne pysyvät kokonaan sinun omistuksessasi.",
  "Sume: the facade drawing on the left, the same house on a real plot on the right": "Sume: vasemmalla julkisivupiirustus, oikealla sama talo todellisella tontilla",
  "yourcompany.com": "yrityksesi.fi",
- "yourcompany.com/houses": "yrityksesi.fi/talot",
  "We have many houses in the works today. Please try again tomorrow.": "Meillä on tänään paljon taloja työn alla. Kokeile huomenna uudelleen.",
  "Check the e-mail address.": "Tarkista sähköpostiosoite.",
  "Add the company and house name.": "Lisää yrityksen ja talon nimi.",
@@ -28,7 +24,6 @@
  "Only IFC or PDF files.": "Vain IFC- tai PDF-tiedostoja.",
  "One file is over 24 MB.": "Yksi tiedosto on yli 24 Mt.",
  "Upload failed. Please try again.": "Lataus epäonnistui. Yritä uudelleen.",
- "<small>No drawings at hand? We look through your site and show you the houses we can build. You choose.</small>": "<small>Eikö piirustuksia ole käsillä? Käymme sivustosi läpi ja näytämme talot, joista voimme tehdä mallin. Sinä valitset.</small>",
  "<a>Start 7 days free</a>": "<a>Aloita 7 päivää ilmaiseksi</a>",
  "Find my houses": "Etsi taloni",
  "We couldn’t read <em>your website</em>": "Emme pystyneet lukemaan <em>sivustoasi</em>",
@@ -51,5 +46,7 @@
  "Build ⟦0⟧ houses": "Tee ⟦0⟧ taloa",
  "Build this house": "Tee tämä talo",
  "Could not start. Please try again.": "Aloitus ei onnistunut. Yritä uudelleen.",
- "You’ve used your free house. Start a plan to add more.": "Olet jo käyttänyt ilmaisen talosi. Ota paketti käyttöön, niin voit lisätä taloja."
+ "You’ve used your free house. Start a plan to add more.": "Olet jo käyttänyt ilmaisen talosi. Ota paketti käyttöön, niin voit lisätä taloja.",
+ "Your website": "Kotisivusi",
+ "<small>We’ll use your logo and brand colours.</small>": "<small>Käytämme logoasi ja brändisi värejä.</small>"
 }

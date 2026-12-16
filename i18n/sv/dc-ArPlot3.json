@@ -1,0 +1,15 @@
+{
+ "{{ label }} · true scale": "{{ label }} · i verklig storlek",
+ "Placed on the ground": "Placerat på marken",
+ "Drag to move the phone · tap the shutter": "Dra för att flytta telefonen · tryck på avtryckaren",
+ "An empty plot at the edge of a forest": "En tom tomt i skogskanten",
+ "{{ label }} standing on the plot": "{{ label }} på tomten",
+ "Move the phone across the plot": "Flytta telefonen över tomten",
+ "Take a photo": "Ta en bild",
+ "__raw__": [
+  [
+   "' photo' : ' photos') : '0 photos'",
+   "' bild' : ' bilder') : '0 bilder'"
+  ]
+ ]
+}

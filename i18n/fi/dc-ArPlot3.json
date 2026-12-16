@@ -1,0 +1,15 @@
+{
+ "{{ label }} · true scale": "{{ label }} · oikeassa koossa",
+ "Placed on the ground": "Sijoitettu maahan",
+ "Drag to move the phone · tap the shutter": "Liikuta puhelinta vetämällä · paina laukaisinta",
+ "An empty plot at the edge of a forest": "Tyhjä tontti metsän laidalla",
+ "{{ label }} standing on the plot": "{{ label }} tontilla",
+ "Move the phone across the plot": "Liikuta puhelinta tontin yli",
+ "Take a photo": "Ota kuva",
+ "__raw__": [
+  [
+   "' photo' : ' photos') : '0 photos'",
+   "' kuva' : ' kuvaa') : '0 kuvaa'"
+  ]
+ ]
+}

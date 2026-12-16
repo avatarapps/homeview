@@ -7,16 +7,12 @@
  "Company": "Företag",
  "House name": "Husets namn",
  "E-mail": "E-post",
- "Your website · optional": "Din webbplats · valfritt",
- "<small>We’ll show your house in your logo and colours.</small>": "<small>Vi visar ditt hus med din logotyp och dina färger.</small>",
  "<b>Drop drawings or <u>browse</u></b> <small>IFC OR PDF · UP TO 8 FILES<br>PDF: PLANS, ELEVATIONS AND A SECTION</small>": "<b>Släpp ritningarna här eller <u>välj filer</u></b> <small>IFC ELLER PDF · UPP TILL 8 FILER<br>PDF: PLANRITNINGAR, FASADER OCH EN SEKTION</small>",
- "Or paste your website": "Eller klistra in din webbadress",
  "Upload drawings": "Ladda upp ritningar",
  "READY IN MINUTES, AT MOST A FEW HOURS": "KLART PÅ NÅGRA MINUTER, SOM MEST NÅGRA TIMMAR",
  "Your drawings stay private. Only you and our team see them, and you keep full ownership.": "Dina ritningar förblir privata. Bara du och vårt team ser dem, och du behåller hela äganderätten.",
  "Sume: the facade drawing on the left, the same house on a real plot on the right": "Sume: fasadritningen till vänster, samma hus på en riktig tomt till höger",
  "yourcompany.com": "dittforetag.se",
- "yourcompany.com/houses": "dittforetag.se/hus",
  "We have many houses in the works today. Please try again tomorrow.": "Vi har många hus på gång i dag. Försök igen i morgon.",
  "Check the e-mail address.": "Kontrollera e-postadressen.",
  "Add the company and house name.": "Fyll i företagets och husets namn.",
@@ -28,7 +24,6 @@
  "Only IFC or PDF files.": "Bara IFC- eller PDF-filer.",
  "One file is over 24 MB.": "En fil är över 24 MB.",
  "Upload failed. Please try again.": "Uppladdningen misslyckades. Försök igen.",
- "<small>No drawings at hand? We look through your site and show you the houses we can build. You choose.</small>": "<small>Har du inga ritningar till hands? Vi går igenom din webbplats och visar husen vi kan bygga. Du väljer.</small>",
  "<a>Start 7 days free</a>": "<a>Prova 7 dagar gratis</a>",
  "Find my houses": "Hitta mina hus",
  "We couldn’t read <em>your website</em>": "Vi kunde inte läsa <em>din webbplats</em>",
@@ -51,5 +46,7 @@
  "Build ⟦0⟧ houses": "Bygg ⟦0⟧ hus",
  "Build this house": "Bygg det här huset",
  "Could not start. Please try again.": "Det gick inte att starta. Försök igen.",
- "You’ve used your free house. Start a plan to add more.": "Du har redan använt ditt gratishus. Välj ett paket för att lägga till fler."
+ "You’ve used your free house. Start a plan to add more.": "Du har redan använt ditt gratishus. Välj ett paket för att lägga till fler.",
+ "Your website": "Din webbplats",
+ "<small>We’ll use your logo and brand colours.</small>": "<small>Vi använder din logotyp och dina varumärkesfärger.</small>"
 }

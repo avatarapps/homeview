@@ -7,16 +7,12 @@
  "Company": "Ettevõte",
  "House name": "Maja nimi",
  "E-mail": "E-post",
- "Your website · optional": "Sinu koduleht · soovi korral",
- "<small>We’ll show your house in your logo and colours.</small>": "<small>Näitame maja sinu logo ja värvidega.</small>",
  "<b>Drop drawings or <u>browse</u></b> <small>IFC OR PDF · UP TO 8 FILES<br>PDF: PLANS, ELEVATIONS AND A SECTION</small>": "<b>Lohista joonised siia või <u>vali failid</u></b> <small>IFC VÕI PDF · KUNI 8 FAILI<br>PDF: PLAANID, VAATED JA LÕIGE</small>",
- "Or paste your website": "Või anna oma kodulehe aadress",
  "Upload drawings": "Laadi joonised üles",
  "READY IN MINUTES, AT MOST A FEW HOURS": "VALMIS MÕNE MINUTIGA, HILJEMALT PAARI TUNNIGA",
  "Your drawings stay private. Only you and our team see them, and you keep full ownership.": "Sinu joonised jäävad privaatseks. Neid näed ainult sina ja meie meeskond ning need jäävad täielikult sinu omaks.",
  "Sume: the facade drawing on the left, the same house on a real plot on the right": "Sume: vasakul fassaadijoonis, paremal sama maja päris krundil",
  "yourcompany.com": "sinufirma.ee",
- "yourcompany.com/houses": "sinufirma.ee/majad",
  "We have many houses in the works today. Please try again tomorrow.": "Täna on töös palju maju. Palun proovi homme uuesti.",
  "Check the e-mail address.": "Kontrolli e-posti aadressi.",
  "Add the company and house name.": "Lisa ettevõtte ja maja nimi.",
@@ -28,7 +24,6 @@
  "Only IFC or PDF files.": "Ainult IFC- või PDF-failid.",
  "One file is over 24 MB.": "Üks fail on üle 24 MB.",
  "Upload failed. Please try again.": "Üleslaadimine ebaõnnestus. Palun proovi uuesti.",
- "<small>No drawings at hand? We look through your site and show you the houses we can build. You choose.</small>": "<small>Jooniseid pole käepärast? Vaatame su kodulehe läbi ja näitame maju, mida saame teha. Valid ise.</small>",
  "<a>Start 7 days free</a>": "<a>Alusta 7 päeva tasuta</a>",
  "Find my houses": "Leia minu majad",
  "We couldn’t read <em>your website</em>": "Me ei saanud <em>su kodulehte</em> lugeda",
@@ -51,5 +46,7 @@
  "Build ⟦0⟧ houses": "Tee ⟦0⟧ maja",
  "Build this house": "Tee see maja",
  "Could not start. Please try again.": "Alustamine ei õnnestunud. Proovi uuesti.",
- "You’ve used your free house. Start a plan to add more.": "Tasuta maja on sul juba kasutatud. Rohkemate majade jaoks alusta paketti."
+ "You’ve used your free house. Start a plan to add more.": "Tasuta maja on sul juba kasutatud. Rohkemate majade jaoks alusta paketti.",
+ "Your website": "Sinu koduleht",
+ "<small>We’ll use your logo and brand colours.</small>": "<small>Kasutame sinu logo ja brändi värve.</small>"
 }

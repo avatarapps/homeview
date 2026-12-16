@@ -154,13 +154,14 @@ const C = {
     sent: 'Thank you. We’ll get back to you soon.', sending: 'Sending…', sentBtn: 'Sent ✓',
     sendFail: 'Could not send. Please try again.', sendFailNet: 'Could not send. Please check your connection.',
     inqNote: 'Try it — inquiries from this page go to {email}', madeWith: 'Made with Try a House',
+    demoInq: 'The inquiry goes to the e-mail you enter.',
   },
 };
 
 // /demo/?lang=et …: the demo in the language of the homepage it was opened from (h/i18n.js; Eva 16.12)
 if (/^\/demo\//.test(location.pathname)) {
   let L = ''; try { L = String(new URL(location.href).searchParams.get('lang') || '').toLowerCase(); } catch (e) {}
-  const P = L && L !== 'en' ? ((await import('/h/i18n.js?v=2')).default[L] || null) : null;
+  const P = L && L !== 'en' ? ((await import('/h/i18n.js?v=3')).default[L] || null) : null;
   if (P) {
     document.documentElement.lang = L === 'no' ? 'nb' : L;
     Object.assign(C.labels, P.labels || {}); Object.assign(C.texts, P.texts || {});
@@ -172,5 +173,8 @@ if (/^\/demo\//.test(location.pathname)) {
     }
     C.lang = L; C.publicUrl = 'https://tryahouse.com/demo/?lang=' + L;
   }
+  // the inquiry goes to the visitor's own address, as a maker gets it (Eva 16.12)
+  C.inquiryApi = '/api/tah/inquiry/demo?l=' + (C.lang || 'en');
+  C.inquiryNote = C.texts.demoInq;
 }
 export default C;

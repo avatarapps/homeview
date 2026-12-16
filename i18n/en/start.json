@@ -7,16 +7,12 @@
  "Company": "Company",
  "House name": "House name",
  "E-mail": "E-mail",
- "Your website · optional": "Your website · optional",
- "<small>We’ll show your house in your logo and colours.</small>": "<small>We’ll show your house in your logo and colours.</small>",
  "<b>Drop drawings or <u>browse</u></b> <small>IFC OR PDF · UP TO 8 FILES<br>PDF: PLANS, ELEVATIONS AND A SECTION</small>": "<b>Drop drawings or <u>browse</u></b> <small>IFC OR PDF · UP TO 8 FILES<br>PDF: PLANS, ELEVATIONS AND A SECTION</small>",
- "Or paste your website": "Or paste your website",
  "Upload drawings": "Upload drawings",
  "READY IN MINUTES, AT MOST A FEW HOURS": "READY IN MINUTES, AT MOST A FEW HOURS",
  "Your drawings stay private. Only you and our team see them, and you keep full ownership.": "Your drawings stay private. Only you and our team see them, and you keep full ownership.",
  "Sume: the facade drawing on the left, the same house on a real plot on the right": "Sume: the facade drawing on the left, the same house on a real plot on the right",
  "yourcompany.com": "yourcompany.com",
- "yourcompany.com/houses": "yourcompany.com/houses",
  "We have many houses in the works today. Please try again tomorrow.": "We have many houses in the works today. Please try again tomorrow.",
  "Check the e-mail address.": "Check the e-mail address.",
  "Add the company and house name.": "Add the company and house name.",
@@ -28,7 +24,6 @@
  "Only IFC or PDF files.": "Only IFC or PDF files.",
  "One file is over 24 MB.": "One file is over 24 MB.",
  "Upload failed. Please try again.": "Upload failed. Please try again.",
- "<small>No drawings at hand? We look through your site and show you the houses we can build. You choose.</small>": "<small>No drawings at hand? We look through your site and show you the houses we can build. You choose.</small>",
  "<a>Start 7 days free</a>": "<a>Start 7 days free</a>",
  "Find my houses": "Find my houses",
  "We couldn’t read <em>your website</em>": "We couldn’t read <em>your website</em>",
@@ -51,5 +46,7 @@
  "Build ⟦0⟧ houses": "Build ⟦0⟧ houses",
  "Build this house": "Build this house",
  "Could not start. Please try again.": "Could not start. Please try again.",
- "You’ve used your free house. Start a plan to add more.": "You’ve used your free house. Start a plan to add more."
+ "You’ve used your free house. Start a plan to add more.": "You’ve used your free house. Start a plan to add more.",
+ "Your website": "Your website",
+ "<small>We’ll use your logo and brand colours.</small>": "<small>We’ll use your logo and brand colours.</small>"
 }

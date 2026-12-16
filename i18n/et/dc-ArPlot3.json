@@ -1,0 +1,15 @@
+{
+ "{{ label }} · true scale": "{{ label }} · päris suuruses",
+ "Placed on the ground": "Paigutatud maapinnale",
+ "Drag to move the phone · tap the shutter": "Lohista telefoni · vajuta päästikule",
+ "An empty plot at the edge of a forest": "Tühi krunt metsa ääres",
+ "{{ label }} standing on the plot": "{{ label }} krundil",
+ "Move the phone across the plot": "Liiguta telefoni üle krundi",
+ "Take a photo": "Tee pilt",
+ "__raw__": [
+  [
+   "' photo' : ' photos') : '0 photos'",
+   "' pilt' : ' pilti') : '0 pilti'"
+  ]
+ ]
+}

@@ -22,6 +22,8 @@ HTML_LANG = {'en': 'en', 'et': 'et', 'fi': 'fi', 'sv': 'sv', 'no': 'nb', 'de': '
 PAGES = {
     'home': 'index.html', 'start': 'start/index.html', 'go': 'go/index.html', 'account': 'account/index.html',
     'terms': 'terms/index.html', 'privacy': 'privacy/index.html', 'refunds': 'refunds/index.html', 'dpa': 'dpa/index.html',
+    # the homepage's design components: a copy per language (their texts, and ./a/ files one level up)
+    'dc-ArPlot3': 'ArPlot3.dc.html', 'dc-Morph2': 'Morph2.dc.html', 'dc-Viewer3': 'Viewer3.dc.html', 'dc-Qr': 'Qr.dc.html',
 }
 INLINE = {'em', 'b', 'strong', 'i', 'u', 'small', 'a', 'br', 'code', 'sup', 'kbd'}
 ATTRS = ('alt', 'title', 'placeholder', 'aria-label')
@@ -306,6 +308,16 @@ def sitemap():
 def build():
     report = {}
     for name, rel in PAGES.items():
+        if name.startswith('dc-'):
+            src = page_src(name)
+            for lang in LANGS:
+                out, miss = translate(name, lang, src) if wanted(name) and load(lang, name) else (src, [])
+                out = re.sub(r'''(["'(])\./''', r'\1../', out)
+                for a, b in load(lang, name).get('__raw__', []): out = out.replace(a, b)
+                dst = os.path.join(SITE, lang, rel); os.makedirs(os.path.dirname(dst), exist_ok=True)
+                open(dst, 'w', encoding='utf-8').write(out)
+                if miss: report.setdefault(lang, {})[name] = miss
+            continue
         if not wanted(name): continue
         src = page_src(name)
         # the English page also gets hreflang (it is the x-default)
@@ -326,7 +338,7 @@ def build():
                 out = re.sub(r'''(["'(])\./''', r'\1../', out)
                 # the design components (*.dc.html) are fetched relative to the page: point them one level up
                 dcs = sorted(f for f in os.listdir(SITE) if f.endswith('.dc.html'))
-                out = out.replace('<script src="../support.js"></script>', '<script>window.__resources = %s;</script>\n<script src="../support.js"></script>' % json.dumps({'./' + f: '/' + f for f in dcs}), 1)
+                out = out.replace('<script src="../support.js"></script>', '<script>window.__resources = %s;</script>\n<script src="../support.js"></script>' % json.dumps({'./' + f: '/%s/%s' % (lang, f) for f in dcs}), 1)
             dst = os.path.join(SITE, lang, rel)
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             open(dst, 'w', encoding='utf-8').write(out)

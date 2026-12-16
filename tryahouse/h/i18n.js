@@ -109,6 +109,7 @@ export default {
    "hobe": "Hõbe"
   },
   "texts": {
+   "demoInq": "Päring läheb sinu sisestatud e-posti aadressile.",
    "arNo": "See telefon AR-vaadet ei toeta. Maja saad vaadata 3D-s.",
    "view3d": "Vaata 3D-s",
    "tagline": "proovi oma krundil",
@@ -277,6 +278,7 @@ export default {
    "hobe": "Kuu"
   },
   "texts": {
+   "demoInq": "Tarjouspyyntö lähtee antamaasi sähköpostiosoitteeseen.",
    "arNo": "Tämä puhelin ei tue AR-näkymää. Voit katsoa taloa 3D:nä.",
    "view3d": "Katso 3D:nä",
    "tagline": "kokeile omalla tontillasi",
@@ -445,6 +447,7 @@ export default {
    "hobe": "Måne"
   },
   "texts": {
+   "demoInq": "Förfrågan skickas till e-postadressen du anger.",
    "arNo": "Den här telefonen stöder inte AR. Du kan fortfarande se huset i 3D.",
    "view3d": "Visa i 3D",
    "tagline": "prova på din tomt",
@@ -613,6 +616,7 @@ export default {
    "hobe": "Måne"
   },
   "texts": {
+   "demoInq": "Forespørselen sendes til e-postadressen du oppgir.",
    "arNo": "Denne telefonen støtter ikke AR. Du kan fortsatt se huset i 3D.",
    "view3d": "Vis i 3D",
    "tagline": "prøv på din tomt",
@@ -781,6 +785,7 @@ export default {
    "hobe": "Mond"
   },
   "texts": {
+   "demoInq": "Die Anfrage geht an die E-Mail-Adresse, die Sie eingeben.",
    "arNo": "Dieses Smartphone unterstützt kein AR. Sie können das Haus aber in 3D ansehen.",
    "view3d": "In 3D ansehen",
    "tagline": "auf Ihrem Grundstück testen",

@@ -124,7 +124,7 @@
           <label><span class="k">Husets navn</span><input type="text" name="house" required maxlength="120"></label>
         </div>
         <label><span class="k">E-post</span><input type="email" name="email" autocomplete="email" required maxlength="200"></label>
-        <label><span class="k">Nettsiden din · valgfritt</span><input type="text" name="site" inputmode="url" autocomplete="url" maxlength="200" placeholder="dittfirma.no"><small class="hint">Vi viser huset ditt med logoen og fargene dine.</small></label>
+        <label><span class="k">Nettsiden din</span><input type="text" name="site" inputmode="url" autocomplete="url" maxlength="200" placeholder="dittfirma.no"><small class="hint">Vi bruker logoen din og fargene i merkevaren din.</small></label>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div>
           <div class="drop" id="drop" role="button" tabindex="0">
@@ -132,7 +132,6 @@
           </div>
           <input id="pick" type="file" accept=".pdf,.ifc,application/pdf" multiple hidden>
           <ul class="files" id="list" style="margin-top:8px"></ul>
-          <label class="orsite"><span class="k">Eller lim inn nettadressen din</span><input type="text" name="fromsite" inputmode="url" autocomplete="url" maxlength="200" placeholder="dittfirma.no/hus"><small class="hint">Har du ikke tegninger for hånden? Vi går gjennom nettsiden din og viser husene vi kan bygge. Du velger.</small></label>
         </div>
         <div class="err" id="err" role="alert"></div>
         <div class="act"><button class="go" id="go" type="submit">Last opp tegninger</button><span class="when">KLART PÅ NOEN MINUTTER, MAKS NOEN TIMER</span></div>
@@ -190,20 +189,20 @@ $('pick').onchange = (e) => { add(e.target.files); e.target.value = ''; };
 ['dragleave', 'drop'].forEach(t => $('drop').addEventListener(t, (e) => { e.preventDefault(); $('drop').classList.remove('over'); }));
 $('drop').addEventListener('drop', (e) => add(e.dataTransfer.files));
 
-// the button says what happens: drawings are uploaded, or we look for a house on the website
+// one website field (Eva 16.12): with drawings it gives the brand; without drawings we look for the houses on it
 const GO_FILES = 'Last opp tegninger', GO_SITE = 'Finn husene mine';
-function goLabel() { $('go').textContent = !files.length && $('f').fromsite.value.trim() ? GO_SITE : GO_FILES; }
-$('f').fromsite.addEventListener('input', goLabel);
+function goLabel() { $('go').textContent = !files.length && $('f').site.value.trim() ? GO_SITE : GO_FILES; }
+$('f').site.addEventListener('input', goLabel);
 const failEv = (m) => { tahEv('fail', m); return m; };
 $('f').onsubmit = (e) => {
   e.preventDefault();
   tahEv('attempt', files.length + ' f, ' + (files.reduce((a, f) => a + f.size, 0) / 1048576).toFixed(1) + ' MB');
   const fd = new FormData($('f')), err = $('err');
-  const site = String(fd.get('fromsite') || '').trim();
+  const site = String(fd.get('site') || '').trim();
   if (!fd.get('maker').trim() || (!fd.get('house').trim() && !(site && !files.length))) return err.textContent = failEv('Fyll inn firma- og husnavn.');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fd.get('email').trim())) return err.textContent = failEv('Sjekk e-postadressen.');
   if (!files.length && !/^(https?:\/\/)?[^\s/]+\.[a-z]{2,}/i.test(site)) return err.textContent = failEv('Legg til tegningene eller nettsiden din.');
-  if (files.length) fd.delete('fromsite');
+  if (!files.length) fd.append('fromsite', site);
   if (files.some(f => f.size > MAX_FILE)) return err.textContent = failEv('Én fil er over 24 MB.');
   if (files.reduce((a, f) => a + f.size, 0) > MAX_TOTAL) return err.textContent = failEv('Filene er over 60 MB til sammen.');
   files.forEach(f => fd.append('files', f, f.name));

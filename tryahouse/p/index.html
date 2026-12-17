@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Offer</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- tryahouse.com/p/<id>: an offer a maker sent a buyer (Eva 17.12). The house in 3D (and AR), the choices and prices,
+     the maker's lines (a discount…), the total, a message and a date. Download as PDF (print), accept. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --acc:#A5532E; --ink:#1B1D1C; --muted:#6A6E70; --line:#E3E0D7; --bg:#EEECE6; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:'Inter Tight',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+[hidden] { display:none !important; }
+.mono { font:500 11px 'IBM Plex Mono',monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+header { display:flex; align-items:center; gap:14px; padding:16px clamp(16px,3vw,40px); border-bottom:1px solid var(--line); }
+header img { display:block; max-height:36px; max-width:200px; }
+header b { font-weight:500; font-size:16px; }
+header .ct { margin-left:auto; font-size:14px; color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
+.view { position:relative; height:min(62vh,640px); min-height:340px; background:linear-gradient(#cfdbe6 0%,#e9edf0 55%,#e4e2dc 100%); }
+.view iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.view .ar { position:absolute; left:50%; bottom:18px; transform:translateX(-50%); background:var(--ink); color:#fff; text-decoration:none; font-size:15px; font-weight:500; padding:12px 18px; white-space:nowrap; }
+#shot { display:none; }
+main { max-width:1100px; margin:0 auto; padding:clamp(24px,4vw,48px) clamp(16px,3vw,40px) 64px; display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,420px); gap:clamp(24px,4vw,56px); align-items:start; }
+h1 { font:400 clamp(40px,6vw,64px)/1 'Instrument Serif',serif; letter-spacing:-.02em; margin:10px 0 18px; }
+h1 em { color:var(--acc); }
+.msg { font-size:17px; line-height:1.55; color:#33373A; white-space:pre-wrap; margin:0 0 20px; }
+.valid { font-size:14px; color:var(--muted); }
+.sum { background:#fff; border:1px solid var(--line); padding:20px; display:grid; gap:14px; }
+.rows { display:grid; grid-template-columns:auto 1fr auto; gap:6px 14px; font-size:14px; }
+.rows span { color:var(--muted); } .rows i { font-style:normal; text-align:right; white-space:nowrap; }
+.lines { display:grid; grid-template-columns:1fr auto; gap:6px 14px; font-size:15px; padding-top:12px; border-top:1px solid var(--line); }
+.lines i { font-style:normal; text-align:right; white-space:nowrap; }
+.tot { display:flex; justify-content:space-between; align-items:baseline; padding-top:12px; border-top:1px solid var(--ink); }
+.tot span { font-size:15px; } .tot small { display:block; font-size:12.5px; color:var(--muted); margin-top:2px; }
+.tot b { font:400 36px/1 'Instrument Serif',serif; }
+.go { border:0; background:var(--acc); color:#fff; font:500 16px 'Inter Tight',sans-serif; padding:15px 18px; cursor:pointer; }
+.go:disabled { opacity:.5; cursor:default; }
+.sec { border:1px solid var(--ink); background:none; color:var(--ink); font:500 15px 'Inter Tight',sans-serif; padding:12px 16px; cursor:pointer; }
+.done { background:#E5F0E8; color:#2F7A4B; padding:12px 14px; font-size:14.5px; }
+.na { max-width:640px; margin:18vh auto; padding:0 24px; font:400 32px/1.15 'Instrument Serif',serif; }
+footer { text-align:center; padding:0 0 32px; font-size:12px; color:var(--muted); } footer a { color:inherit; }
+@media (max-width:820px) { main { grid-template-columns:1fr; } }
+@media print {
+  @page { margin:14mm; }
+  body { background:#fff; }
+  .view { height:auto; min-height:0; background:none; }
+  .view iframe, .view .ar, .go, .sec, header .ct, footer { display:none !important; }
+  #shot { display:block; width:100%; max-height:95mm; object-fit:contain; }
+  main { display:block; padding:16px 0 0; }
+  .sum { border:0; padding:16px 0 0; }
+  h1 { font-size:40px; }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const T = {
+  en: { k: 'Offer', choices: 'Your choices', house: 'Price of the house', total: 'Total', vatIncl: 'VAT included', vatExcl: '+ VAT', askOne: '{n} price on request', askN: '{n} prices on request',
+    valid: 'Valid until {date}', expired: 'This offer was valid until {date}.', accept: 'Accept offer', accepted: 'You accepted this offer on {date}. {maker} will be in touch.',
+    pdf: 'Download PDF', ar: 'See it on your plot', contact: 'Contact {maker}', na: 'This offer is not available.', err: 'Something went wrong. Please try again.' },
+  et: { k: 'Pakkumine', choices: 'Sinu valikud', house: 'Maja hind', total: 'Kokku', vatIncl: 'Sisaldab käibemaksu', vatExcl: '+ käibemaks', askOne: '{n} hind päringul', askN: '{n} hinda päringul',
+    valid: 'Kehtib kuni {date}', expired: 'See pakkumine kehtis kuni {date}.', accept: 'Võtan pakkumise vastu', accepted: 'Võtsid pakkumise vastu {date}. {maker} võtab sinuga ühendust.',
+    pdf: 'Laadi alla PDF', ar: 'Vaata oma krundil', contact: 'Võta ühendust', na: 'See pakkumine pole saadaval.', err: 'Midagi läks valesti. Proovi uuesti.' },
+  fi: { k: 'Tarjous', choices: 'Valintasi', house: 'Talon hinta', total: 'Yhteensä', vatIncl: 'Sis. ALV', vatExcl: '+ ALV', askOne: '{n} hinta pyynnöstä', askN: '{n} hintaa pyynnöstä',
+    valid: 'Voimassa {date} asti', expired: 'Tarjous oli voimassa {date} asti.', accept: 'Hyväksy tarjous', accepted: 'Hyväksyit tarjouksen {date}. {maker} on sinuun yhteydessä.',
+    pdf: 'Lataa PDF', ar: 'Katso tontillasi', contact: 'Ota yhteyttä', na: 'Tarjous ei ole saatavilla.', err: 'Jokin meni vikaan. Yritä uudelleen.' },
+  sv: { k: 'Offert', choices: 'Dina val', house: 'Husets pris', total: 'Totalt', vatIncl: 'Inkl. moms', vatExcl: '+ moms', askOne: '{n} pris på förfrågan', askN: '{n} priser på förfrågan',
+    valid: 'Giltig till {date}', expired: 'Offerten gällde till {date}.', accept: 'Acceptera offerten', accepted: 'Du accepterade offerten {date}. {maker} hör av sig.',
+    pdf: 'Ladda ner PDF', ar: 'Se det på din tomt', contact: 'Kontakta {maker}', na: 'Offerten är inte tillgänglig.', err: 'Något gick fel. Försök igen.' },
+  no: { k: 'Tilbud', choices: 'Dine valg', house: 'Husets pris', total: 'Totalt', vatIncl: 'Inkl. mva.', vatExcl: '+ mva.', askOne: '{n} pris på forespørsel', askN: '{n} priser på forespørsel',
+    valid: 'Gyldig til {date}', expired: 'Tilbudet gjaldt til {date}.', accept: 'Godta tilbudet', accepted: 'Du godtok tilbudet {date}. {maker} tar kontakt.',
+    pdf: 'Last ned PDF', ar: 'Se det på tomten din', contact: 'Kontakt {maker}', na: 'Tilbudet er ikke tilgjengelig.', err: 'Noe gikk galt. Prøv igjen.' },
+  de: { k: 'Angebot', choices: 'Ihre Auswahl', house: 'Hauspreis', total: 'Gesamt', vatIncl: 'Inkl. MwSt.', vatExcl: 'zzgl. MwSt.', askOne: '{n} Preis auf Anfrage', askN: '{n} Preise auf Anfrage',
+    valid: 'Gültig bis {date}', expired: 'Das Angebot war bis {date} gültig.', accept: 'Angebot annehmen', accepted: 'Sie haben das Angebot am {date} angenommen. {maker} meldet sich bei Ihnen.',
+    pdf: 'PDF herunterladen', ar: 'Auf Ihrem Grundstück ansehen', contact: '{maker} kontaktieren', na: 'Das Angebot ist nicht verfügbar.', err: 'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.' },
+};
+const LOC = { en: 'en-GB', et: 'et-EE', fi: 'fi-FI', sv: 'sv-SE', no: 'nb-NO', de: 'de-DE' };
+const esc = (t) => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const $ = (s) => document.querySelector(s);
+const id = location.pathname.split('/')[2] || '';
+const X = new URLSearchParams(location.search).has('x');   // the maker's preview: nothing is counted
+let L = 'en';
+const t = (k, v = {}) => (T[L][k] || T.en[k]).replace(/\{(\w+)\}/g, (_, n) => v[n] ?? '');
+const day = (v) => new Date(typeof v === 'string' ? v + 'T12:00:00' : v).toLocaleDateString(LOC[L], { day: 'numeric', month: 'long', year: 'numeric' });
+
+(async () => {
+  const pl = (navigator.language || 'en').slice(0, 2);
+  const r = await fetch(`/api/tah/prop/${id}${X ? '?x=1' : ''}`, { cache: 'no-store' }).then(r => r.json()).catch(() => null);
+  if (!r || !r.ok) { L = T[pl] ? pl : 'en'; $('#app').innerHTML = `<p class="na">${t('na')}</p>`; return; }
+  L = T[r.lang] ? r.lang : 'en';
+  document.documentElement.lang = L;
+  const money = (n) => { try { return new Intl.NumberFormat(LOC[L], { style: 'currency', currency: r.cur || 'EUR', maximumFractionDigits: 0 }).format(n); } catch (e) { return Math.round(n) + ' ' + (r.cur || 'EUR'); } };
+  const b = r.brand || {}, acc = b.colors && /^#[0-9a-f]{3,8}$/i.test(b.colors.accent || '') ? b.colors.accent : '';
+  if (acc) document.documentElement.style.setProperty('--acc', acc);
+  document.title = `${t('k')}: ${r.house} – ${r.maker}`;
+  const logo = b.logo && /^https:\/\//.test(b.logo) ? b.logo : b.logo_svg ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(b.logo_svg) : '';
+  const expired = r.valid && new Date(r.valid + 'T23:59:59') < new Date();
+  const vat = r.vat === 'incl' ? t('vatIncl') : r.vat === 'excl' ? t('vatExcl') : '';
+  const lines = (r.lines || []).filter(x => x.text);
+  const src = `/h/${r.job}?pv=1&lang=${L}${r.cfg || ''}`, arSrc = `/h/${r.job}?ar=1&lang=${L}${r.cfg || ''}`;
+  $('#app').innerHTML = `
+    <header>${logo ? `<img src="${esc(logo)}" alt="${esc(r.maker)}">` : `<b>${esc(r.maker)}</b>`}${r.by ? `<a class="ct" href="mailto:${esc(r.by)}?subject=${encodeURIComponent(t('k') + ': ' + r.house)}">${esc(t('contact', { maker: r.maker }))}</a>` : ''}</header>
+    <div class="view"><iframe id="v" title="${esc(r.house)}" src="${esc(src)}" allow="xr-spatial-tracking; fullscreen"></iframe><img id="shot" alt=""><a class="ar" href="${esc(arSrc)}">${esc(t('ar'))}</a></div>
+    <main>
+      <div><span class="mono">${esc(t('k'))}${r.name ? ' · ' + esc(r.name) : ''}</span><h1>${esc(r.house)}</h1>
+        ${r.message ? `<p class="msg">${esc(r.message)}</p>` : ''}
+        ${r.valid ? `<p class="valid">${esc(t(expired ? 'expired' : 'valid', { date: day(r.valid) }))}</p>` : ''}</div>
+      <div class="sum">
+        <span class="mono">${esc(t('choices'))}</span>
+        <div class="rows">${(r.rows || []).map(x => `<span>${esc(x[0])}</span><b style="font-weight:400">${esc(x[1])}</b><i>${esc(x[2] || '')}</i>`).join('')}</div>
+        ${lines.length ? `<div class="lines">${r.base != null ? `<span>${esc(t('house'))}</span><i>${esc(money(r.base))}</i>` : ''}${lines.map(x => `<span>${esc(x.text)}</span><i>${x.price == null ? '' : esc(money(x.price))}</i>`).join('')}</div>` : ''}
+        <div class="tot"><span>${esc(t('total'))}<small>${esc([vat, r.ask ? t(r.ask === 1 ? 'askOne' : 'askN', { n: r.ask }) : ''].filter(Boolean).join(' · '))}</small></span><b>${esc(money(r.total || 0))}</b></div>
+        <div id="acc">${r.accepted ? `<p class="done">${esc(t('accepted', { date: day(r.accepted), maker: r.maker }))}</p>` : expired ? '' : `<button class="go" type="button" id="yes" style="width:100%">${esc(t('accept'))}</button>`}</div>
+        <button class="sec" type="button" id="pdf">${esc(t('pdf'))}</button>
+      </div>
+    </main>
+    <footer><a href="https://tryahouse.com/">Try a House</a></footer>`;
+  // the picture for the PDF: the 3D view as it is
+  const shot = () => { try { const hv = $('#v').contentWindow.hvEngine; if (hv && hv.view) $('#shot').src = hv.view.snapshot(); } catch (e) {} };
+  addEventListener('beforeprint', shot);
+  $('#pdf').onclick = () => { shot(); setTimeout(() => print(), 250); };
+  if ($('#yes')) $('#yes').onclick = async (e) => {
+    const btn = e.currentTarget; btn.disabled = true;
+    const x = await fetch(`/api/tah/prop/${id}/accept${X ? '?x=1' : ''}`, { method: 'POST' }).then(r => r.json()).catch(() => null);
+    if (!x || !x.ok) { btn.disabled = false; btn.textContent = t('err'); return; }
+    $('#acc').innerHTML = `<p class="done">${esc(t('accepted', { date: day(Date.now()), maker: r.maker }))}</p>`;
+  };
+})();
+</script>
+</body>
+</html>

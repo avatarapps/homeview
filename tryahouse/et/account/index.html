@@ -230,6 +230,29 @@
   .out { background:none; border:0; padding:0; font:13px 'Inter Tight', sans-serif; color:#55595A; text-decoration:underline; cursor:pointer; margin-top:28px; display:inline-block; }
   .msg { font-size:13.5px; color:#44484A; min-height:1.3em; margin-top:10px; }
   .wide { max-width:860px; margin-top:26px; display:grid; gap:16px; }
+  /* offers */
+  .pp tr.lk { cursor:pointer; } .pp tr.lk:hover td { background:#FAF9F6; }
+  .tag.ok2 { background:#2F7A4B; color:#fff; }
+  .of { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr); gap:20px; margin-top:22px; align-items:start; }
+  .of iframe { width:100%; height:calc(100vh - 150px); min-height:520px; border:1px solid #E3E0D7; background:#fff; position:sticky; top:20px; }
+  .of .card { display:grid; gap:12px; }
+  .of label { display:grid; gap:5px; font:500 11px 'IBM Plex Mono', monospace; letter-spacing:.06em; text-transform:uppercase; color:#55595A; }
+  .of input, .of select, .of textarea { font:14.5px 'Inter Tight', sans-serif; padding:9px 10px; border:1px solid #C9C5BA; background:#fff; border-radius:0; text-transform:none; letter-spacing:0; color:#1B1D1C; min-width:0; }
+  .of textarea { min-height:96px; resize:vertical; }
+  .of .two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .of .rows { font-size:13px; display:grid; grid-template-columns:auto 1fr auto; gap:4px 12px; padding:10px 0; border-top:1px solid #E3E0D7; border-bottom:1px solid #E3E0D7; }
+  .of .rows span { color:#6A6E70; } .of .rows i { font-style:normal; text-align:right; white-space:nowrap; }
+  .of .ln { display:grid; grid-template-columns:1fr 130px auto; gap:8px; }
+  .of .ln button { border:0; background:none; font-size:18px; cursor:pointer; color:#55595A; }
+  .of .add { justify-self:start; font-size:13px; padding:7px 11px; border:1px dashed #A5532E; color:#A5532E; background:#fff; cursor:pointer; }
+  .of .tot { display:flex; justify-content:space-between; align-items:baseline; font-size:15px; } .of .tot b { font:400 30px 'Instrument Serif', serif; }
+  .of .tot small { display:block; font-size:12.5px; color:#6A6E70; }
+  .of .acts { display:flex; gap:8px; flex-wrap:wrap; }
+  .of .st { font-size:13px; color:#44484A; } .of .del { background:none; border:0; padding:0; font-size:13px; text-decoration:underline; color:#55595A; cursor:pointer; justify-self:start; }
+  .iq .mo { grid-column:1/-1; justify-self:start; font-size:12.5px; padding:6px 10px; border:1px solid #1B1D1C; background:#fff; cursor:pointer; margin-top:4px; }
+  .crm label { display:grid; gap:5px; margin-top:12px; font:500 11px 'IBM Plex Mono', monospace; letter-spacing:.06em; text-transform:uppercase; color:#55595A; }
+  .crm input { font:14px 'Inter Tight', sans-serif; padding:8px 10px; border:1px solid #C9C5BA; background:#fff; text-transform:none; letter-spacing:0; }
+  @media (max-width: 1000px) { .of { grid-template-columns:1fr; } .of iframe { position:static; height:62vh; } }
   .guides { font-size:13.5px; color:#44484A; margin:10px 0 0; padding:0; list-style:none; display:grid; gap:4px; }
   .sws { display:flex; gap:14px; flex-wrap:wrap; margin-top:12px; }
   .sws label { display:flex; align-items:center; gap:8px; font-size:13.5px; }
@@ -344,7 +367,7 @@ const chipOf = (h) => ({ live: 'live', fix: 'fix', preview: 'read', off: '', end
 const optLabel = (k, v) => (/roof colou?r/i.test(k) ? _('{v} katus') : /front door/i.test(k) ? _('{v} uks') : /garage/i.test(k) ? _('{v} garaažiuks') : '{v}').replace('{v}', v);
 
 // ---- the frame: sidebar ---------------------------------------------------------------------------------------------------
-const NAV = [['', 'Majad'], ['inquiries', 'Päringud'], ['website', 'Sinu kodulehel'], ['brand', 'Bränd'], ['billing', 'Pakett ja arved'], ['team', 'Meeskond ja konto']];
+const NAV = [['', 'Majad'], ['inquiries', 'Päringud'], ['offers', 'Pakkumised'], ['website', 'Sinu kodulehel'], ['brand', 'Bränd'], ['billing', 'Pakett ja arved'], ['team', 'Meeskond ja konto']];
 function side() {
   const p = R.plan, L = live().length, c = R.company;
   const logo = c.brand && c.brand.logo && /^https:\/\//.test(c.brand.logo) ? c.brand.logo : c.brand && c.brand.logo_svg ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(c.brand.logo_svg) : '';
@@ -424,7 +447,8 @@ function inqHtml(q, full) {
   const extra = full ? [q.plot && 'Krunt:' + q.plot, q.stage && 'Valmidus:' + q.stage, q.timing && 'Millal:' + q.timing].filter(Boolean).join(' · ') : '';
   return `<div class="iq ${q.seen ? '' : 'new'}"><b>${esc(who)}</b><time title="${new Date(q.ts).toLocaleString(LOC)}">${ago(q.ts)}</time>
     ${full ? `<div class="ct">${q.email ? `<a href="mailto:${esc(q.email)}?subject=${encodeURIComponent('Sinu päring:' + q.house)}">${esc(q.email)}</a>` : ''}${q.phone ? `<a href="tel:${esc(q.phone.replace(/\s/g, ''))}">${esc(q.phone)}</a>` : ''}</div>` : ''}
-    <div class="c">${chips}${ph}</div>${extra ? `<p>${esc(extra)}</p>` : ''}${q.info ? `<p>${esc(full ? q.info : q.info.slice(0, 140))}</p>` : ''}<div class="photos" id="ph-${q.id}"></div></div>`;
+    <div class="c">${chips}${ph}</div>${extra ? `<p>${esc(extra)}</p>` : ''}${q.info ? `<p>${esc(full ? q.info : q.info.slice(0, 140))}</p>` : ''}<div class="photos" id="ph-${q.id}"></div>
+    ${full && !AS ? `<button type="button" class="mo" data-mo="${q.id}">Tee pakkumine</button>` : ''}</div>`;
 }
 function siteCard() {
   if (!R.plan) {
@@ -550,7 +574,7 @@ function addonsHtml() {
     ${X.map((x, i) => `<div class="xr" data-x="${i}"><input data-xn maxlength="80" placeholder="Name" value="${esc(x.name || '')}" aria-label="Name">
       <input class="pin" data-xp inputmode="decimal" placeholder="${on ? 'Hind' : '—'}" value="${esc(pv(x.price))}" aria-label="Price" ${on ? '' : 'disabled'}>
       <select data-xt aria-label="Tüüp"><option value="always" ${x.type === 'always' ? 'selected' : ''}>Alati sees</option><option value="check" ${x.type === 'check' ? 'selected' : ''}>Ostja saab valida</option><option value="one" ${x.type === 'one' ? 'selected' : ''}>Üks rühmast</option></select>
-      ${x.type === 'one' ? `<input data-xg maxlength="60" placeholder="Rühm, nt Vundament" value="${esc(x.group || '')}" aria-label="Group">` : '<span></span>'}
+      ${x.type === 'one' ? `<input data-xg maxlength="60" placeholder="Group, e.g. Foundation" value="${esc(x.group || '')}" aria-label="Group">` : '<span></span>'}
       <button type="button" data-xall>Lisa kõigile majadele</button><button type="button" class="x" data-xdel aria-label="Eemalda">×</button></div>`).join('')}
     <button type="button" class="op add" data-xadd>+ Lisa lisa</button></div>`;
 }
@@ -699,9 +723,30 @@ function wireOptions(id) {
 }
 function pageInquiries() {
   return `<div class="top"><div><span class="mono">Päringud</span><h1>${R.inquiries.length ? pl(R.inquiries.length, _('{n} <em>päring.</em>'), _('{n} <em>päringut.</em>')) : 'Päringuid <em>veel pole.</em>'}</h1></div></div>
-    <div class="wide"><div class="card">${R.inquiries.map(q => inqHtml(q, true)).join('') || '<p class="empty" style="border:0">Kui ostja saadab oma maja, jõuab see sinu postkasti ja siia.</p>'}</div></div>`;
+    <div class="wide"><div class="card">${R.inquiries.map(q => inqHtml(q, true)).join('') || '<p class="empty" style="border:0">Kui ostja saadab oma maja, jõuab see sinu postkasti ja siia.</p>'}</div>${crmCard()}</div>`;
+}
+// inquiries into the maker's own systems: more addresses, a webhook (Eva 17.12)
+function crmCard() {
+  const x = R.inqSet || {};
+  return `<form class="card crm" id="crm"><h3>Kuhu päringud lähevad</h3><p>Iga päring tuleb aadressile ${esc(R.email)}. Lisa teisi aadresse või saada päringud oma CRM-i.</p>
+    <label>Saada ka<input name="cc" value="${esc((x.cc || []).join(', '))}" placeholder="sales@yourcompany.com, …"></label>
+    <label>Webhook (sinu CRM, Zapier, Make)<input name="hook" type="url" value="${esc(x.hook || '')}" placeholder="https://"></label>
+    ${x.hook ? `<p>Saadame iga päringu JSON-ina (POST) päisega <b>x-tryahouse-secret: ${esc(x.secret)}</b></p>` : ''}
+    <div class="row"><button class="p" type="submit">Salvesta</button></div><p class="msg" id="cmsg"></p></form>`;
+}
+async function makeOffer(body) {
+  const x = await api('prop-new', { json: body });
+  if (!x.ok) { alertMsg(x.message || 'Pakkumist ei õnnestunud teha.'); return; }
+  location.hash = '#offers/' + x.id;
 }
 function wireInquiries() {
+  $$('[data-mo]').forEach(b => b.onclick = () => { b.disabled = true; makeOffer({ inq: b.dataset.mo }); });
+  if ($('#crm')) $('#crm').onsubmit = async (e) => {
+    e.preventDefault(); if (AS) return;
+    const f = e.target, x = await api('inq-settings', { json: { cc: f.cc.value, hook: f.hook.value.trim() } });
+    if (!x.ok) { $('#cmsg').textContent = x.message || 'Salvestamine ebaõnnestus.'; return; }
+    R.inqSet = x.inq; render(); setTimeout(() => { const m = $('#cmsg'); if (m) m.textContent = 'Salvestatud.'; }, 80);
+  };
   $$('[data-ph]').forEach(b => b.onclick = async () => {
     b.disabled = true; const box = $('#ph-' + b.dataset.ph);
     for (let i = 0; i < Number(b.dataset.n); i++) {
@@ -712,6 +757,92 @@ function wireInquiries() {
   });
   if (R.stats.fresh && !AS) api('seen', { json: {} }).then(() => { R.stats.fresh = 0; R.inquiries.forEach(q => q.seen = q.seen || 1); side(); });
 }
+// ---- offers (Eva 17.12): the maker puts a house together, adds lines and a message, sends it to the buyer ------------------
+const CUR = () => ((R.opts || {}).price || {}).cur || 'EUR';
+const money = (n) => { try { return new Intl.NumberFormat(LOC, { style: 'currency', currency: CUR(), maximumFractionDigits: 0 }).format(n); } catch (e) { return nf(n) + ' ' + CUR(); } };
+const OST = { draft: ['', _('Mustand')], sent: ['pe', _('Saadetud')], viewed: ['au', _('Avatud')], accepted: ['ok2', _('Vastu võetud')] };
+const offerable = () => R.houses.filter(h => ['live', 'off', 'preview', 'ended'].includes(h.state));
+function pageOffers() {
+  const P = R.props || [], hs = offerable();
+  return `<div class="top"><div><span class="mono">Pakkumised</span><h1>${P.length ? pl(P.length, _('{n} <em>pakkumine.</em>'), _('{n} <em>pakkumist.</em>')) : 'Pakkumisi <em>veel pole.</em>'}</h1></div>
+    ${hs.length && !AS ? `<form class="row" id="nof"><select name="h" aria-label="Maja">${hs.map(h => `<option value="${h.id}">${esc(h.house)}</option>`).join('')}</select><button class="btn" type="submit">Uus pakkumine</button></form>` : ''}</div>
+    ${P.length ? `<div class="pp"><table><tr><th>Ostja</th><th>Maja</th><th>Kokku</th><th>Olek</th><th>Muudetud</th></tr>
+    ${P.map(p => { const [c, l] = OST[p.status] || OST.draft; return `<tr class="lk" data-of="${p.id}"><td><b>${esc(p.name || p.email || '–')}</b>${p.name && p.email ? `<small>${esc(p.email)}</small>` : ''}</td><td>${esc(p.house || '')}</td><td>${p.total ? esc(money(p.total)) : '–'}</td><td><span class="tag ${c}">${l}</span></td><td>${esc(dayWord(p.updated).replace(/^./, x => x.toUpperCase()))}</td></tr>`; }).join('')}</table></div>`
+    : `<div class="wide"><p class="hint">${hs.length ? 'Pane ostjale maja kokku, lisa soodustus või muu rida ja saada. Ostja näeb maja 3D-s, AR-is oma krundil ja koos hinnaga.' : 'Pakkumisi saab teha, kui maja on valmis.'}</p></div>`}`;
+}
+function wireOffers() {
+  $$('[data-of]').forEach(r => r.onclick = () => { location.hash = '#offers/' + r.dataset.of; });
+  if ($('#nof')) $('#nof').onsubmit = (e) => { e.preventDefault(); e.target.querySelector('button').disabled = true; makeOffer({ job: e.target.h.value, lang: (R.langs || [])[0] || LANG }); };
+}
+let P = null, pManual = false;
+async function pageOffer(id) {
+  const x = await api('prop/' + id);
+  if (!x.ok) return `<div class="top"><div><span class="mono">Pakkumised</span><h1>Ei <em>leitud.</em></h1></div></div>`;
+  P = x.prop; pManual = false; dirty = false;
+  const langs = (R.langs && R.langs.length ? R.langs : ['en']).concat(R.langs && R.langs.includes(P.lang) ? [] : [P.lang]);
+  const [c, l] = OST[P.status] || OST.draft;
+  return `<div class="top"><div><span class="mono"><a href="#offers">Pakkumised</a> · ${esc(P.house || '')}</span><h1>${P.name ? esc(P.name) : 'Uus <em>pakkumine.</em>'}</h1></div><span class="tag ${c}">${l}</span></div>
+    <div class="of"><iframe id="ofr" title="House" src="/h/${P.job}?pm=1&lang=${P.lang}${esc(P.cfg || '')}"></iframe>
+    <form class="card" id="off" autocomplete="off">
+      <div class="two"><label>Ostja<input name="name" value="${esc(P.name || '')}"></label><label>E-post<input name="email" type="email" value="${esc(P.email || '')}"></label></div>
+      <label>Keel<select name="lang">${langs.map(k => `<option value="${k}" ${k === P.lang ? 'selected' : ''}>${LNAME[k] || k}</option>`).join('')}</select></label>
+      <div class="rows" id="prows"></div>
+      <label>Maja hind<input name="base" inputmode="decimal" value="${P.base == null ? '' : P.base}"></label>
+      <div id="plines"></div><button type="button" class="add" id="addl">Lisa rida</button>
+      <div class="tot"><span>Kokku<small id="pvat"></small></span><b id="ptot"></b></div>
+      <label>Sõnum<textarea name="message">${esc(P.message || '')}</textarea></label>
+      <label>Kehtib kuni<input name="valid" type="date" value="${esc(P.valid || '')}"></label>
+      <div class="acts"><button class="btn gh" type="button" id="psave">Salvesta</button><button class="btn gh" type="button" id="ppv">Eelvaade</button><button class="btn ac" type="button" id="psend">${P.sent ? 'Saada uuesti' : 'Saada ostjale'}</button></div>
+      <p class="st" id="pst">${P.accepted ? `${OST.accepted[1]} ${esc(dayWord(P.accepted))}` : P.viewed ? `${OST.viewed[1]} ${esc(dayWord(P.viewed))}` : P.sent ? `${OST.sent[1]} ${esc(dayWord(P.sent))}` : ''}</p>
+      <button type="button" class="del" id="pdel">Kustuta pakkumine</button>
+    </form></div>`;
+}
+function drawOffer() {
+  const f = $('#off'); if (!f || !P) return;
+  $('#prows').innerHTML = (P.rows || []).map(r => `<span>${esc(r[0])}</span><b style="font-weight:400">${esc(r[1])}</b><i>${esc(r[2] || '')}</i>`).join('');
+  const t = pnum(f.base.value) || 0, lines = P.lines.reduce((s, x) => s + (Number(x.price) || 0), 0);
+  $('#ptot').textContent = money(t + lines);
+  const vat = ((R.opts || {}).price || {}).vat || 'incl';
+  $('#pvat').textContent = [vat === 'incl' ? 'Sisaldab käibemaksu' : vat === 'excl' ? '+ käibemaks' : '', P.ask ? pl(P.ask, _('{n} hind päringul'), _('{n} hinda päringul')) : ''].filter(Boolean).join(' · ');
+}
+function drawLines() {
+  $('#plines').innerHTML = P.lines.map((x, i) => `<div class="ln"><input data-lt="${i}" value="${esc(x.text)}" placeholder="${_('Soodustus')}" aria-label="Line"><input data-lp="${i}" inputmode="decimal" value="${x.price == null ? '' : x.price}" placeholder="-5000" aria-label="Price"><button type="button" data-lx="${i}" aria-label="Remove">×</button></div>`).join('');
+  $$('[data-lt]').forEach(el => el.oninput = () => { P.lines[el.dataset.lt].text = el.value; dirty = true; });
+  $$('[data-lp]').forEach(el => el.oninput = () => { const t = String(el.value).replace(/[\s\u00a0']/g, '').replace(',', '.'); P.lines[el.dataset.lp].price = t === '' || t === '-' || !isFinite(Number(t)) ? null : Number(t); dirty = true; drawOffer(); });
+  $$('[data-lx]').forEach(b => b.onclick = () => { P.lines.splice(Number(b.dataset.lx), 1); dirty = true; drawLines(); drawOffer(); });
+}
+const offerBody = () => { const f = $('#off'); return { name: f.name.value.trim(), email: f.email.value.trim(), lang: f.lang.value, cfg: P.cfg, rows: P.rows, base: pnum(f.base.value), ask: P.ask, lines: P.lines, message: f.message.value, valid: f.valid.value }; };
+function wireOffer(id) {
+  const f = $('#off'); if (!f) return;
+  P.lines = P.lines || [];
+  drawLines(); drawOffer();
+  f.oninput = (e) => { dirty = true; if (e.target.name === 'base') { pManual = true; drawOffer(); } };
+  f.lang.onchange = () => { $('#ofr').src = `/h/${P.job}?pm=1&lang=${f.lang.value}${P.cfg || ''}`; };
+  $('#addl').onclick = () => { P.lines.push({ text: '', price: null }); drawLines(); const t = $$('[data-lt]').pop(); if (t) t.focus(); };
+  const st = (t) => { $('#pst').textContent = t; };
+  const save = async () => { const x = await api('prop-save/' + id, { json: offerBody() }); if (x.ok) dirty = false; return x; };
+  $('#psave').onclick = async () => { if (AS) return; st('Salvestan…'); const x = await save(); st(x.ok ? 'Salvestatud.' : x.message || 'Salvestamine ebaõnnestus.'); };
+  $('#ppv').onclick = async () => { const w = open('about:blank', '_blank'); if (!AS) await save(); if (w) w.location = `/p/${id}?x=1`; };
+  $('#psend').onclick = async (e) => {
+    if (AS) return; const b = e.currentTarget; b.disabled = true; st('Saadan…');
+    const x = await api('prop-send/' + id, { json: offerBody() });
+    b.disabled = false;
+    if (!x.ok) { st(x.message || 'Saatmine ebaõnnestus.'); return; }
+    dirty = false; st(_('Saadetud aadressile {email}.').replace('{email}', f.email.value.trim())); b.textContent = 'Saada uuesti';
+    const r = R.props && R.props.find(p => p.id === id); if (r && r.status === 'draft') r.status = 'sent';
+  };
+  $('#pdel').onclick = async () => { if (AS || !confirm('Kas kustutada see pakkumine?')) return; const x = await api('prop-del/' + id, { json: {} }); if (x.ok) { dirty = false; R.props = (R.props || []).filter(p => p.id !== id); location.hash = '#offers'; } };
+}
+// the configurator in the frame tells us the house as it is now
+addEventListener('message', (e) => {
+  if (e.origin !== location.origin || !e.data || e.data.type !== 'tah-cfg' || !P || !$('#off')) return;
+  const first = !P._seen; P._seen = true;
+  P.cfg = e.data.cfg; P.rows = e.data.rows || []; P.ask = e.data.ask || 0;
+  if (first && P.base != null && P.base !== e.data.base) pManual = true;   // a price the maker typed stays
+  if (!pManual && e.data.base != null) $('#off').base.value = e.data.base;
+  if (!first) dirty = true;
+  drawOffer();
+});
 function pageWebsite() {
   if (!R.plan) return `<div class="top"><div><span class="mono">Sinu kodulehel</span><h1>Üks rida, <em>kleebid ühe korra.</em></h1></div></div><div class="wide">${siteCard()}</div>`;
   const s = R.site;
@@ -876,7 +1007,9 @@ async function go() {
     $$('[data-v]').forEach(b => b.onclick = () => { pref('view', b.dataset.v); $$('[data-v]').forEach(x => x.classList.toggle('on', x === b)); fillHouses(); });
     return; }
   if (r === 'options') { m.innerHTML = await pageOptions(a); wireOptions(a); thumbs(); return; }
-  if (r === 'inquiries') { m.innerHTML = pageInquiries(); wireInquiries(); }
+  if (r === 'offers' && a) { m.innerHTML = await pageOffer(a); wireOffer(a); return; }
+  if (r === 'offers') { R.props = (await api('props').catch(() => ({}))).props || R.props || []; m.innerHTML = pageOffers(); wireOffers(); }
+  else if (r === 'inquiries') { m.innerHTML = pageInquiries(); wireInquiries(); }
   else if (r === 'website') { m.innerHTML = pageWebsite(); wireWebsite(); }
   else if (r === 'brand') { m.innerHTML = pageBrand(); wireBrand(); }
   else if (r === 'billing') { m.innerHTML = pageBilling(); wireBilling(); }

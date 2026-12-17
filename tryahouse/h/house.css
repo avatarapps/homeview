@@ -20,3 +20,10 @@
 /* the preview bar stays on top; the house sits under it */
 body.pv { padding-top:var(--mkh, 52px); }
 body.pv model-viewer { top:var(--mkh, 52px); }
+
+/* an offer (/p/<id>) shows the house only: no choices, no form (?pv=1) */
+html.pvw .panel, html.pvw .quote, html.pvw .spacer, html.pvw .made-with-foot, html.pvw .price-bar, html.pvw header, html.pvw .house-nav, html.pvw .qr-card { display:none !important; }
+html.pvw model-viewer { position:fixed !important; inset:0 !important; width:100% !important; height:100% !important; min-height:0 !important; }
+html.pvw body { padding:0 !important; }
+/* the dashboard's offer editor (?pm=1): the choices only; the offer has its own total */
+html.pmw .quote, html.pmw .price-bar, html.pmw .made-with-foot { display:none !important; }

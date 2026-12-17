@@ -126,7 +126,10 @@ const MK = (location.pathname.match(/^\/m\/([a-z0-9]{6,12})/) || [])[1] || '';
 let id = MK ? '' : location.pathname.split('/')[2] || '';
 const API = (p) => `/api/tah/${p}/${id}`;
 const QS = new URLSearchParams(location.search);
-const PREVIEW = QS.has('x');   // Eva's own look (admin link): no events, no hot signals
+const PREVIEW = QS.has('x') || QS.has('pm') || QS.has('pv');   // Eva's own look (admin link), the offer editor (pm) and an offer (pv): no events, no hot signals
+const PM = QS.has('pm'), PV = QS.has('pv');
+if (PV) document.documentElement.classList.add('pvw');
+if (PM) document.documentElement.classList.add('pmw');
 const SESSION = (v) => { try { if (v) localStorage.setItem('tah-s', v); return localStorage.getItem('tah-s') || ''; } catch (e) { return v || ''; } };
 const goLive = () => `/${I.lang === 'en' ? '' : I.lang + '/'}go/?h=${id}`;   // plan → Stripe Checkout (in the page's language)
 const ev = (s) => { try { if (!PREVIEW && window.tahEv) tahEv('h-' + s, id); } catch (e) {} };
@@ -227,7 +230,7 @@ async function boot(d, list) {
   // more than one language: a switch in the header (the page loads again in that language)
   const pk = I.picker(d.langs, (l) => { I.save('buyer', l); const u = new URL(location.href); u.searchParams.set('lang', l); location.replace(u); });
   if (pk) { const ar = hdr.querySelector('.hdr-ar'); ar ? ar.before(pk) : hdr.appendChild(pk); }
-  if (live) return;
+  if (live || PM || PV) return;
   // the bar on top. A prospect: put it on your website (claim). No plan yet: the 7 free days start with a plan and a card (Eva 14.12).
   // On a plan: this house is switched off.
   const bar = document.createElement('div'); bar.className = 'mk';

@@ -327,17 +327,24 @@ function encodeState() {
   s += (state.carport ? 1 : 0) + '' + (state.panels ? 1 : 0);
   s += Math.max(0, OPTIONS.garage.findIndex(o => o.id === state.garage)).toString(36);
   for (const [k, hex] of Object.entries(state.custom || {})) { const i = CORDER.indexOf(k); if (i >= 0) s += '-' + i.toString(36) + hex.replace('#', ''); }
+  // the add-ons the buyer picked (checks and one-of-group choices): ~ and their places in the list
+  const ax = addons().map((x, i) => x.type !== 'always' && axOn(x) && (x.type !== 'one' || (state.ax || {})['g:' + x.group]) ? i.toString(36) : '').filter(Boolean);
+  if (ax.length) s += '~' + ax.join('.');
   return s;
 }
 function loadState(s) {
   try {
-    const [main, ...cus] = s.split('-');
+    const [st, axs] = s.split('~');
+    const [main, ...cus] = st.split('-');
     if (main.length < ORDER.length + 2) return false;
     ORDER.forEach((k, i) => { const o = OPTIONS[k][parseInt(main[i], 36)]; if (o) state[k] = o.id; });
     state.carport = main[ORDER.length] === '1'; state.panels = main[ORDER.length + 1] === '1';
     state.garage = OPTIONS.garage[parseInt(main[ORDER.length + 2] || '0', 36)]?.id ?? OPTIONS.garage[0].id;
     state.custom = {};
     cus.forEach(c => { const k = CORDER[parseInt(c[0], 36)]; const hex = '#' + c.slice(1).toUpperCase(); if (k && /^#[0-9A-F]{6}$/.test(hex)) state.custom[k] = hex; });
+    state.ax = {};
+    const list = (house && house.prices && house.prices.extras) || [];   // addons() is defined further down
+    (axs || '').split('.').filter(Boolean).forEach(c => { const x = list[parseInt(c, 36)]; if (!x) return; if (x.type === 'one') state.ax['g:' + x.group] = x.id; else state.ax[x.id] = true; });
     return true;
   } catch { return false; }
 }
@@ -453,6 +460,14 @@ function renderAddons() {
     designed(); render();
   });
 }
+// the dashboard's offer editor has this page in a frame (?pm=1): it gets the house as it is now, rows and prices (Eva 17.12)
+const PM = new URLSearchParams(location.search).has('pm') && window.parent !== window;
+function postCfg() {
+  if (!PM) return;
+  const t = priceTotal(), rows = summaryRows();
+  if (t) rows.pop();   // the total: the offer adds it up itself
+  try { window.parent.postMessage({ type: 'tah-cfg', cfg: '#h' + hIdx() + encodeState(), rows, base: t ? t.total : null, ask: t ? t.ask : 0, house: house.name }, location.origin); } catch (e) {}
+}
 // the total, always in sight while prices are on
 function renderPriceBar() {
   const bar = document.getElementById('pbar'), t = priceTotal();
@@ -464,7 +479,7 @@ function renderPriceBar() {
 }
 const _render = render;
 render = function () {
-  _render(); renderAddons(); renderSummary(); renderPriceBar(); persist();
+  _render(); renderAddons(); renderSummary(); renderPriceBar(); persist(); postCfg();
   const sz = find('size', state.size);
   document.querySelector('h1 .hn').textContent = `${houseTitle(sz)}`;
   document.title = `${houseTitle(sz)} – ${T.tagline}`;
@@ -504,7 +519,7 @@ document.getElementById('qform').addEventListener('submit', async e => {
   const sz = find('size', state.size);
   const meta = {
     client: C.id, clientName: C.name,
-    house: `${houseTitle(sz)}`, summary: summaryRows(), link: configLink(),
+    house: `${houseTitle(sz)}`, summary: summaryRows(), link: configLink(), lang: C.lang || '',
     name: f.get('nimi'), email: f.get('email'), phone: f.get('tel'), plot: f.get('krunt'),
     stage: f.get('valmidus'), timing: f.get('aeg'), info: f.get('info'), website: f.get('website'), startedAt: STARTED,
   };

@@ -729,7 +729,7 @@ function pageInquiries() {
 function crmCard() {
   const x = R.inqSet || {};
   return `<form class="card crm" id="crm"><h3>Minne tarjouspyynnöt menevät</h3><p>Jokainen tarjouspyyntö tulee osoitteeseen ${esc(R.email)}. Lisää muita osoitteita tai ohjaa pyynnöt CRM-järjestelmääsi.</p>
-    <label>Lähetä myös<input name="cc" value="${esc((x.cc || []).join(', '))}" placeholder="sales@yourcompany.com, …"></label>
+    <label>Lähetä myös osoitteisiin<input name="cc" value="${esc((x.cc || []).join(', '))}" placeholder="sales@yourcompany.com, …"></label>
     <label>Webhook (CRM, Zapier, Make)<input name="hook" type="url" value="${esc(x.hook || '')}" placeholder="https://"></label>
     ${x.hook ? `<p>Lähetämme jokaisen tarjouspyynnön JSON-muodossa (POST) otsakkeella <b>x-tryahouse-secret: ${esc(x.secret)}</b></p>` : ''}
     <div class="row"><button class="p" type="submit">Tallenna</button></div><p class="msg" id="cmsg"></p></form>`;
@@ -791,7 +791,7 @@ async function pageOffer(id) {
       <div id="plines"></div><button type="button" class="add" id="addl">Lisää rivi</button>
       <div class="tot"><span>Yhteensä<small id="pvat"></small></span><b id="ptot"></b></div>
       <label>Viesti<textarea name="message">${esc(P.message || '')}</textarea></label>
-      <label>Voimassa asti<input name="valid" type="date" value="${esc(P.valid || '')}"></label>
+      <label>Voimassaolo päättyy<input name="valid" type="date" value="${esc(P.valid || '')}"></label>
       <div class="acts"><button class="btn gh" type="button" id="psave">Tallenna</button><button class="btn gh" type="button" id="ppv">Esikatselu</button><button class="btn ac" type="button" id="psend">${P.sent ? 'Lähetä uudelleen' : 'Lähetä ostajalle'}</button></div>
       <p class="st" id="pst">${P.accepted ? `${OST.accepted[1]} ${esc(dayWord(P.accepted))}` : P.viewed ? `${OST.viewed[1]} ${esc(dayWord(P.viewed))}` : P.sent ? `${OST.sent[1]} ${esc(dayWord(P.sent))}` : ''}</p>
       <button type="button" class="del" id="pdel">Poista tarjous</button>

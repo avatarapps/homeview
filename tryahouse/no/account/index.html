@@ -728,7 +728,7 @@ function pageInquiries() {
 // inquiries into the maker's own systems: more addresses, a webhook (Eva 17.12)
 function crmCard() {
   const x = R.inqSet || {};
-  return `<form class="card crm" id="crm"><h3>Hvor forespørslene går</h3><p>Hver forespørsel kommer til ${esc(R.email)}. Legg til flere adresser eller send dem til CRM-et deres.</p>
+  return `<form class="card crm" id="crm"><h3>Hvor forespørslene går</h3><p>Hver forespørsel kommer til ${esc(R.email)}. Legg til flere adresser eller send dem til CRM-et ditt.</p>
     <label>Send også til<input name="cc" value="${esc((x.cc || []).join(', '))}" placeholder="sales@yourcompany.com, …"></label>
     <label>Webhook (CRM, Zapier, Make)<input name="hook" type="url" value="${esc(x.hook || '')}" placeholder="https://"></label>
     ${x.hook ? `<p>Vi sender hver forespørsel som JSON (POST) med headeren <b>x-tryahouse-secret: ${esc(x.secret)}</b></p>` : ''}
@@ -768,7 +768,7 @@ function pageOffers() {
     ${hs.length && !AS ? `<form class="row" id="nof"><select name="h" aria-label="Hus">${hs.map(h => `<option value="${h.id}">${esc(h.house)}</option>`).join('')}</select><button class="btn" type="submit">Nytt tilbud</button></form>` : ''}</div>
     ${P.length ? `<div class="pp"><table><tr><th>Kjøper</th><th>Hus</th><th>Totalt</th><th>Status</th><th>Oppdatert</th></tr>
     ${P.map(p => { const [c, l] = OST[p.status] || OST.draft; return `<tr class="lk" data-of="${p.id}"><td><b>${esc(p.name || p.email || '–')}</b>${p.name && p.email ? `<small>${esc(p.email)}</small>` : ''}</td><td>${esc(p.house || '')}</td><td>${p.total ? esc(money(p.total)) : '–'}</td><td><span class="tag ${c}">${l}</span></td><td>${esc(dayWord(p.updated).replace(/^./, x => x.toUpperCase()))}</td></tr>`; }).join('')}</table></div>`
-    : `<div class="wide"><p class="hint">${hs.length ? 'Sett sammen et hus for en kjøper, legg til rabatt eller noe annet og send. Kjøperen ser huset i 3D, i AR på sin egen tomt og med pris.' : 'Tilbud kan lages når et hus er klart.'}</p></div>`}`;
+    : `<div class="wide"><p class="hint">${hs.length ? 'Sett sammen et hus for en kjøper, legg til rabatt eller andre linjer og send. Kjøperen ser huset i 3D, i AR på sin egen tomt og med pris.' : 'Tilbud kan lages når et hus er klart.'}</p></div>`}`;
 }
 function wireOffers() {
   $$('[data-of]').forEach(r => r.onclick = () => { location.hash = '#offers/' + r.dataset.of; });

@@ -729,7 +729,7 @@ function pageInquiries() {
 function crmCard() {
   const x = R.inqSet || {};
   return `<form class="card crm" id="crm"><h3>Wohin Anfragen gehen</h3><p>Jede Anfrage geht an ${esc(R.email)}. Fügen Sie weitere Adressen hinzu oder senden Sie Anfragen an Ihr CRM.</p>
-    <label>Auch senden an<input name="cc" value="${esc((x.cc || []).join(', '))}" placeholder="sales@yourcompany.com, …"></label>
+    <label>Zusätzlich senden an<input name="cc" value="${esc((x.cc || []).join(', '))}" placeholder="sales@yourcompany.com, …"></label>
     <label>Webhook (Ihr CRM, Zapier, Make)<input name="hook" type="url" value="${esc(x.hook || '')}" placeholder="https://"></label>
     ${x.hook ? `<p>Wir senden jede Anfrage als JSON (POST) mit dem Header <b>x-tryahouse-secret: ${esc(x.secret)}</b></p>` : ''}
     <div class="row"><button class="p" type="submit">Speichern</button></div><p class="msg" id="cmsg"></p></form>`;
@@ -768,7 +768,7 @@ function pageOffers() {
     ${hs.length && !AS ? `<form class="row" id="nof"><select name="h" aria-label="Haus">${hs.map(h => `<option value="${h.id}">${esc(h.house)}</option>`).join('')}</select><button class="btn" type="submit">Neues Angebot</button></form>` : ''}</div>
     ${P.length ? `<div class="pp"><table><tr><th>Käufer</th><th>Haus</th><th>Gesamt</th><th>Status</th><th>Geändert</th></tr>
     ${P.map(p => { const [c, l] = OST[p.status] || OST.draft; return `<tr class="lk" data-of="${p.id}"><td><b>${esc(p.name || p.email || '–')}</b>${p.name && p.email ? `<small>${esc(p.email)}</small>` : ''}</td><td>${esc(p.house || '')}</td><td>${p.total ? esc(money(p.total)) : '–'}</td><td><span class="tag ${c}">${l}</span></td><td>${esc(dayWord(p.updated).replace(/^./, x => x.toUpperCase()))}</td></tr>`; }).join('')}</table></div>`
-    : `<div class="wide"><p class="hint">${hs.length ? 'Stellen Sie ein Haus für einen Käufer zusammen, fügen Sie einen Rabatt oder anderes hinzu und senden Sie es. Der Käufer sieht das Haus in 3D, per AR auf dem eigenen Grundstück und mit Preis.' : 'Angebote sind möglich, sobald ein Haus fertig ist.'}</p></div>`}`;
+    : `<div class="wide"><p class="hint">${hs.length ? 'Stellen Sie ein Haus für einen Käufer zusammen, fügen Sie einen Rabatt oder weitere Positionen hinzu und senden Sie das Angebot. Der Käufer sieht das Haus in 3D, per AR auf dem eigenen Grundstück und mit Preis.' : 'Angebote sind möglich, sobald ein Haus fertig ist.'}</p></div>`}`;
 }
 function wireOffers() {
   $$('[data-of]').forEach(r => r.onclick = () => { location.hash = '#offers/' + r.dataset.of; });
@@ -792,7 +792,7 @@ async function pageOffer(id) {
       <div class="tot"><span>Gesamt<small id="pvat"></small></span><b id="ptot"></b></div>
       <label>Nachricht<textarea name="message">${esc(P.message || '')}</textarea></label>
       <label>Gültig bis<input name="valid" type="date" value="${esc(P.valid || '')}"></label>
-      <div class="acts"><button class="btn gh" type="button" id="psave">Speichern</button><button class="btn gh" type="button" id="ppv">Vorschau</button><button class="btn ac" type="button" id="psend">${P.sent ? 'Erneut senden' : 'An Käufer senden'}</button></div>
+      <div class="acts"><button class="btn gh" type="button" id="psave">Speichern</button><button class="btn gh" type="button" id="ppv">Vorschau</button><button class="btn ac" type="button" id="psend">${P.sent ? 'Erneut senden' : 'An den Käufer senden'}</button></div>
       <p class="st" id="pst">${P.accepted ? `${OST.accepted[1]} ${esc(dayWord(P.accepted))}` : P.viewed ? `${OST.viewed[1]} ${esc(dayWord(P.viewed))}` : P.sent ? `${OST.sent[1]} ${esc(dayWord(P.sent))}` : ''}</p>
       <button type="button" class="del" id="pdel">Angebot löschen</button>
     </form></div>`;

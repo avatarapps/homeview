@@ -330,5 +330,7 @@
  "Connect HubSpot": "Anslut HubSpot",
  "Connect Pipedrive": "Anslut Pipedrive",
  "Could not connect.": "Det gick inte att ansluta.",
- "Disconnect? New inquiries will no longer go there.": "Koppla från? Nya förfrågningar hamnar inte längre där."
+ "Disconnect? New inquiries will no longer go there.": "Koppla från? Nya förfrågningar hamnar inte längre där.",
+ "Continue to HubSpot": "Fortsätt till HubSpot",
+ "HubSpot will ask you to confirm, because our app is new in their marketplace.": "HubSpot ber dig bekräfta, eftersom vår app är ny på deras marknadsplats."
 }

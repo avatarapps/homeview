@@ -257,6 +257,7 @@
   .crms .cb { justify-self:start; font:500 14px 'Inter Tight', sans-serif; padding:9px 14px; border:1px solid #1B1D1C; background:#fff; cursor:pointer; }
   .crms .cr { display:flex; align-items:center; gap:12px; padding:10px 12px; border:1px solid #E3E0D7; background:#FBFAF7; font-size:14px; }
   .crms .cr span { color:#55595A; flex:1; } .crms .cr button { font-size:13px; padding:6px 10px; border:1px solid #C9C5BA; background:#fff; cursor:pointer; }
+  .crms .crmn { flex-basis:100%; margin:0; font-size:13px; color:#55595A; }
   .crms .cr.bad { border-color:#C0392B; background:#FDECEA; } .crms .cr.bad span { color:#C0392B; }
   .nav a span.bad { background:#C0392B !important; color:#fff !important; }
   .crm label { display:grid; gap:5px; margin-top:12px; font:500 11px 'IBM Plex Mono', monospace; letter-spacing:.06em; text-transform:uppercase; color:#55595A; }
@@ -761,7 +762,17 @@ async function makeOffer(body) {
 }
 function wireInquiries() {
   $$('[data-mo]').forEach(b => b.onclick = () => { b.disabled = true; makeOffer({ inq: b.dataset.mo }); });
-  $$('[data-crm]').forEach(b => b.onclick = async () => { if (AS) return; b.disabled = true; const x = await api('crm-connect', { json: { p: b.dataset.crm } }); if (x.ok && x.url) location.href = x.url; else { b.disabled = false; $('#cmsg').textContent = x.message || 'Verbindung fehlgeschlagen.'; } });
+  const crmGo = async (b, k) => { b.disabled = true; const x = await api('crm-connect', { json: { p: k } }); if (x.ok && x.url) location.href = x.url; else { b.disabled = false; $('#cmsg').textContent = x.message || _('Verbindung fehlgeschlagen.'); } };
+  $$('[data-crm]').forEach(b => b.onclick = () => {
+    if (AS) return;
+    // HubSpot shows new apps with a warning until they are in its marketplace: say so first (Eva 17.12)
+    if (b.dataset.crm === 'hubspot' && !b.dataset.ok) {
+      b.dataset.ok = '1'; b.textContent = _('Weiter zu HubSpot');
+      const n = document.createElement('p'); n.className = 'crmn'; n.textContent = _('HubSpot bittet Sie um eine Bestätigung, weil unsere App in deren Marketplace neu ist.'); b.after(n);
+      return;
+    }
+    crmGo(b, b.dataset.crm);
+  });
   $$('[data-crmoff]').forEach(b => b.onclick = async () => { if (AS || !confirm(_('Trennen? Neue Anfragen landen dann nicht mehr dort.'))) return; const x = await api('crm-off', { json: { p: b.dataset.crmoff } }); if (x.ok) { R.crm = x.crm; render(); } });
   if ($('#crm')) $('#crm').onsubmit = async (e) => {
     e.preventDefault(); if (AS) return;

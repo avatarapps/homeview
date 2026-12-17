@@ -330,5 +330,7 @@
  "Connect HubSpot": "Yhdistä HubSpot",
  "Connect Pipedrive": "Yhdistä Pipedrive",
  "Could not connect.": "Yhdistäminen ei onnistunut.",
- "Disconnect? New inquiries will no longer go there.": "Katkaistaanko yhteys? Uudet tarjouspyynnöt eivät enää mene sinne."
+ "Disconnect? New inquiries will no longer go there.": "Katkaistaanko yhteys? Uudet tarjouspyynnöt eivät enää mene sinne.",
+ "Continue to HubSpot": "Jatka HubSpotiin",
+ "HubSpot will ask you to confirm, because our app is new in their marketplace.": "HubSpot pyytää sinua vahvistamaan yhdistämisen, koska sovelluksemme on heidän markkinapaikallaan uusi."
 }

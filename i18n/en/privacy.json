@@ -1,4 +1,5 @@
 {
+ "<!doctype html>": "<!doctype html>",
  "Privacy – Try a House": "Privacy – Try a House",
  "Updated 11 December 2026": "Updated 11 December 2026",
  "Privacy": "Privacy",
@@ -9,12 +10,13 @@
  "Buyers who send an inquiry": "Buyers who send an inquiry",
  "When you send an inquiry from a house page, your name, contact details, message and the options you chose are sent to the house maker by e-mail. The house maker is the controller of this data; we process it on their behalf, only to deliver the inquiry, under our <a>Data Processing Agreement</a>. We keep a copy for at most 30 days to make sure the message was delivered. To see, correct or delete your inquiry, contact the house maker or write to us.": "When you send an inquiry from a house page, your name, contact details, message and the options you chose are sent to the house maker by e-mail. The house maker is the controller of this data; we process it on their behalf, only to deliver the inquiry, under our <a>Data Processing Agreement</a>. We keep a copy for at most 30 days to make sure the message was delivered. To see, correct or delete your inquiry, contact the house maker or write to us.",
  "Visitors": "Visitors",
- "We do not use advertising cookies. We count page visits and steps such as opening a house in AR with a random identifier that lasts for one browser tab, and we use Cloudflare Web Analytics, which does not use cookies.": "We do not use advertising cookies. We count page visits and steps such as opening a house in AR with a random identifier that lasts for one browser tab, and we use Cloudflare Web Analytics, which does not use cookies.",
+ "We do not use advertising cookies. We count page visits and steps such as opening a house in AR with a random identifier that lasts for one browser tab, and we use Cloudflare Web Analytics, which does not use cookies. To keep automated sign-ups out, the upload form uses Cloudflare Turnstile, which checks the browser without a puzzle; see the <a>Turnstile Privacy Addendum</a>.": "We do not use advertising cookies. We count page visits and steps such as opening a house in AR with a random identifier that lasts for one browser tab, and we use Cloudflare Web Analytics, which does not use cookies. To keep automated sign-ups out, the upload form uses Cloudflare Turnstile, which checks the browser without a puzzle; see the <a>Turnstile Privacy Addendum</a>.",
  "Who processes data for us": "Who processes data for us",
  "Cloudflare (hosting, storage and e-mail), Stripe (payments), GitHub (processing the drawings) and Anthropic (the AI that reads the drawings; it does not train on them). They act on our instructions.": "Cloudflare (hosting, storage and e-mail), Stripe (payments), GitHub (processing the drawings) and Anthropic (the AI that reads the drawings; it does not train on them). They act on our instructions.",
  "How long we keep it": "How long we keep it",
  "Files and house data are kept while your preview or plan is active and deleted within 30 days after it ends. Billing records are kept as long as accounting law requires.": "Files and house data are kept while your preview or plan is active and deleted within 30 days after it ends. Billing records are kept as long as accounting law requires.",
  "Your rights": "Your rights",
  "You can ask to see, correct or delete your data, or object to how we use it, by writing to hello@tryahouse.com. You can also complain to the Estonian Data Protection Inspectorate (aki.ee).": "You can ask to see, correct or delete your data, or object to how we use it, by writing to hello@tryahouse.com. You can also complain to the Estonian Data Protection Inspectorate (aki.ee).",
+ "Second Sun OÜ · reg. 12818929 · Kõrkja tee 3, 74009 Viimsi, Estonia": "Second Sun OÜ · reg. 12818929 · Kõrkja tee 3, 74009 Viimsi, Estonia",
  "<a>Terms</a><a>Privacy</a><a>Refunds</a><a>Contact</a>": "<a>Terms</a><a>Privacy</a><a>Refunds</a><a>Contact</a>"
 }

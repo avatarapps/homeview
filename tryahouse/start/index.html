@@ -196,7 +196,7 @@ function goLabel() { $('go').textContent = !files.length && $('f').site.value.tr
 $('f').site.addEventListener('input', goLabel);
 const failEv = (m) => { tahEv('fail', m); return m; };
 // Cloudflare Turnstile, invisible (Eva 17.12): honest makers see nothing; the worker checks the token once its secret is set
-const TS_KEY = '';
+const TS_KEY = '0x4AAAAAAG0FNpcrBFTdcdOx';
 let tsW = null, tsCb = null;
 if (TS_KEY) {
   window.tsReady = () => { const el = document.createElement('div'); el.style.cssText = 'position:fixed;bottom:0;right:0'; document.body.appendChild(el);

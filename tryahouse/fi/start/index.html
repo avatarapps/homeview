@@ -194,7 +194,21 @@ const GO_FILES = 'Lataa piirustukset', GO_SITE = 'Etsi taloni';
 function goLabel() { $('go').textContent = !files.length && $('f').site.value.trim() ? GO_SITE : GO_FILES; }
 $('f').site.addEventListener('input', goLabel);
 const failEv = (m) => { tahEv('fail', m); return m; };
-$('f').onsubmit = (e) => {
+// Cloudflare Turnstile, invisible (Eva 17.12): honest makers see nothing; the worker checks the token once its secret is set
+const TS_KEY = '0x4AAAAAAG0FNpcrBFTdcdOx';
+let tsW = null, tsCb = null;
+if (TS_KEY) {
+  window.tsReady = () => { const el = document.createElement('div'); el.style.cssText = 'position:fixed;bottom:0;right:0'; document.body.appendChild(el);
+    tsW = turnstile.render(el, { sitekey: TS_KEY, execution: 'execute', appearance: 'interaction-only', callback: (t) => { if (tsCb) tsCb(t); }, 'error-callback': () => { if (tsCb) tsCb(''); } }); };
+  const sc = document.createElement('script'); sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=tsReady&render=explicit'; sc.async = true; document.head.appendChild(sc);
+}
+const humanToken = () => new Promise((res) => {
+  if (!TS_KEY || !window.turnstile || tsW == null) return res('');
+  const t = setTimeout(() => res(''), 15000);
+  tsCb = (v) => { clearTimeout(t); tsCb = null; res(v); };
+  try { turnstile.reset(tsW); turnstile.execute(tsW); } catch (e) { res(''); }
+});
+$('f').onsubmit = async (e) => {
   e.preventDefault();
   tahEv('attempt', files.length + ' f, ' + (files.reduce((a, f) => a + f.size, 0) / 1048576).toFixed(1) + ' MB');
   const fd = new FormData($('f')), err = $('err');
@@ -208,6 +222,8 @@ $('f').onsubmit = (e) => {
   files.forEach(f => fd.append('files', f, f.name));
   fd.append('lang', window.TAH_PAGE_LANG || 'en');
   if (window.tahRef) fd.append('ref', window.tahRef);
+  $('go').disabled = true;
+  if (TS_KEY) { const t = await humanToken(); if (t) fd.append('cf-turnstile-response', t); }
   const xhr = new XMLHttpRequest();
   $('go').disabled = true; $('prog').hidden = false; err.textContent = '';
   xhr.upload.onprogress = (ev) => { if (ev.lengthComputable) $('prog').firstChild.style.width = (100 * ev.loaded / ev.total) + '%'; };

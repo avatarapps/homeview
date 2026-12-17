@@ -32,7 +32,7 @@
   .top { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:6px; }
   .top h1 { margin:4px 0 0; font-family:'Instrument Serif', serif; font-weight:400; font-size:50px; letter-spacing:-.03em; line-height:1; }
   .mono { font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:#6A6E70; }
-  .kpi { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border-top:1px solid #1B1D1C; border-bottom:1px solid #C9C5BA; margin-top:22px; }
+  .kpi { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); border-top:1px solid #1B1D1C; border-bottom:1px solid #C9C5BA; margin-top:22px; }
   .kp { padding:16px 18px; border-left:1px solid #C9C5BA; }
   .kp:first-child { border-left:0; padding-left:0; }
   .kp b { display:block; font-family:'Instrument Serif', serif; font-weight:400; font-size:44px; line-height:1; margin-top:8px; }
@@ -266,7 +266,8 @@ function makerRows(list, total) {
 }
 async function loadOV() { OV = await (await call('overview')).json(); return OV; }
 async function showOverview() {
-  const o = await loadOV(); nav('overview');
+  const [o, u] = await Promise.all([loadOV(), call('usage').then(r => r.json()).catch(() => ({}))]); nav('overview');
+  const usd = (v) => '$' + Number(v || 0).toFixed(2);
   const k = o.kpi, mix = Object.entries(k.mix || {}).map(([n, c]) => `${c} × ${n}`).join(' · ');
   const top = Math.max(1, ...o.funnel.map(f => f[1])), mtop = Math.max(1, ...o.made.map(r => r.n));
   $('page').innerHTML = `<div class="top"><div><span class="mono">${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</span><h1>Try a House today</h1></div></div>
@@ -275,6 +276,8 @@ async function showOverview() {
     <div class="kp"><span class="mono">Paying makers</span><b>${k.paying}</b><small>${mix || '–'}</small></div>
     <div class="kp"><span class="mono">Trials running</span><b>${k.trials}</b><small>${[k.endSoon ? `${k.endSoon} end in 2 days` : '', k.waitingCard ? `${k.waitingCard} waiting for a card` : ''].filter(Boolean).join(' · ') || 'with a card'}</small></div>
     <div class="kp"><span class="mono">Trial → paid</span><b>${k.conv == null ? '–' : k.conv + '%'}</b><small>last 30 days</small></div>
+    <div class="kp ${u.today >= u.limit ? 'hot' : ''}"><span class="mono">Builds today</span><b>${u.today ?? '–'}<small style="display:inline;font-size:14px"> / ${u.limit ?? '–'}</small></b><small>${[u.waiting ? `${u.waiting} waiting` : '', u.confirm ? `${u.confirm} not confirmed` : ''].filter(Boolean).join(' · ') || (u.turnstile ? 'Turnstile on' : 'Turnstile off')}</small></div>
+    <div class="kp"><span class="mono">Builds this month</span><b>${u.month ?? '–'}</b><small>AI ≈ ${usd(u.costMonth)} · today ${usd(u.costToday)}</small></div>
     <div class="kp ${k.waiting ? 'hot' : ''}"><span class="mono">Waiting for you</span><b>${k.waiting}</b><small>${k.oldest ? 'oldest ' + age(k.oldest) : 'nothing waiting'}</small></div>
   </div>
   <div class="g"><section>

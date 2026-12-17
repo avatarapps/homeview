@@ -323,13 +323,13 @@ async function showProspects() {
     </div>
     <div class="box" style="margin-top:16px"><div class="bh"><h2>Homeview demo → prospect</h2></div>
       <form id="hvf" class="hvf"><select name="folder">${HV_DEMOS.map(([f, n, e, w]) => `<option value="${f}" data-e="${esc(e)}" data-w="${esc(w)}">${esc(n)}</option>`).join('')}</select>
-        <input name="maker" placeholder="Tootja nimi"><input name="email" type="email" placeholder="Tootja e-post"><input name="website" placeholder="koduleht.ee">
+        <input name="maker" placeholder="Tootja nimi"><input name="email" type="email" placeholder="Tootja e-post, kui tead"><input name="website" placeholder="koduleht.ee">
         <select name="lang">${['et', 'en', 'fi', 'sv', 'no', 'de'].map(l => `<option>${l}</option>`).join('')}</select>
         <button class="sb" type="button" id="hvload">Näita maju</button></form>
       <div id="hvlist"></div></div>
     <div class="box" style="margin-top:16px"><div class="bh"><h2>Koduleht → prospekt</h2></div>
       <form id="wsf" class="hvf"><input name="site" placeholder="https://tootja.se/" style="min-width:260px"><input name="maker" placeholder="Tootja nimi">
-        <input name="email" type="email" placeholder="E-post (vaikimisi info@domeen)">
+        <input name="email" type="email" placeholder="Tootja e-post, kui tead">
         <select name="lang">${['sv', 'fi', 'no', 'de', 'et', 'en'].map(l => `<option>${l}</option>`).join('')}</select>
         <button class="sb" type="submit">Skänni</button> <input name="scan" placeholder="või skanni id" style="width:110px"></form>
       <div id="wslist"></div></div>
@@ -391,7 +391,6 @@ function wireHv() {
       <p><button class="sb" type="button" id="hvgo">Tee prospektimajad</button> <span id="hvmsg"></span></p>`;
     $('hvgo').onclick = async () => {
       const pick = [...document.querySelectorAll('#hvlist input[data-i]:checked')].map(i => rows[+i.dataset.i]);
-      if (!f.email.value.trim()) { $('hvmsg').textContent = 'Lisa tootja e-post.'; return; }
       $('hvgo').disabled = true; $('hvmsg').textContent = 'Teen…';
       const x = await (await call('import-hv', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ folder: f.folder.value, maker: f.maker.value, email: f.email.value, website: f.website.value, lang: f.lang.value, houses: pick }) })).json();
       if (!x.ok) { $('hvmsg').textContent = x.message || 'Ei õnnestunud.'; $('hvgo').disabled = false; return; }

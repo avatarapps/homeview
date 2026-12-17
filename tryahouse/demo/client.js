@@ -127,6 +127,14 @@ const C = {
     qrSub: 'Scan with your phone. The house opens with your choices, at true size.',
     arDist: 'Front of the house from you in AR',
     extras: 'Extras',
+    addons: "Add-ons",
+    onRequest: "price on request",
+    vatIncl: "incl. VAT",
+    vatExcl: "+ VAT",
+    askOne: "+ price on request: 1 item",
+    askN: "+ price on request: {n} items",
+    priceTotal: "Total",
+    priceNote: "Indicative price. {maker} makes the final offer.",
     areaA: 'gross',
     areaB: 'net',
     note: '',
@@ -161,7 +169,7 @@ const C = {
 // /demo/?lang=et …: the demo in the language of the homepage it was opened from (h/i18n.js; Eva 16.12)
 if (/^\/demo\//.test(location.pathname)) {
   let L = ''; try { L = String(new URL(location.href).searchParams.get('lang') || '').toLowerCase(); } catch (e) {}
-  const P = L && L !== 'en' ? ((await import('/h/i18n.js?v=3')).default[L] || null) : null;
+  const P = L && L !== 'en' ? ((await import('/h/i18n.js?v=4')).default[L] || null) : null;
   if (P) {
     document.documentElement.lang = L === 'no' ? 'nb' : L;
     Object.assign(C.labels, P.labels || {}); Object.assign(C.texts, P.texts || {});

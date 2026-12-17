@@ -2,7 +2,7 @@
 // index.html has already fetched the house (window.__H); texts and option names come from the Try a House demo.
 // ?draft=1: the dashboard's "Preview as a buyer" (unpublished choices from this browser).
 import demo from '/demo/client.js';
-import packs from '/h/i18n.js?v=3';   // the buyer's texts in the maker's languages (English = demo/client.js)
+import packs from '/h/i18n.js?v=4';   // the buyer's texts in the maker's languages (English = demo/client.js)
 const H = window.__H;
 const L = H.lang || 'en', P = (L !== 'en' && packs[L]) || {};
 const LIVE = H.status === 'live';
@@ -23,11 +23,12 @@ function defaultsFor(c) {
   for (const g of Object.keys(d)) if (options[g] && (off[g] || []).includes(d[g])) { const o = options[g].find(x => !(off[g] || []).includes(x.id)); if (o) d[g] = o.id; }
   return d;
 }
-const list = H.list || [{ id: H.id, slug: 'house', house: H.house, model: H.model, area: H.area, usdz: H.usdz, opts: H.opts }];
+const list = H.list || [{ id: H.id, slug: 'house', house: H.house, model: H.model, area: H.area, usdz: H.usdz, opts: H.opts, prices: H.prices }];
 export default {
   ...demo,
   id: 'h-' + (H.id || 'm'),
   name: H.maker,
+  maker: (H.brand && H.brand.name) || H.maker,
   publicUrl: location.origin + location.pathname,
   files: '/h/',
   build: 'h',
@@ -53,6 +54,7 @@ export default {
     sizes: [{ id: '1', name: '', short: h.area ? String(Math.round(h.area)) : '' }],
     cam: { '1': [0, 0, -28] },
     choices: { off: c.off || {}, hide: c.hide || [], noCustom: c.noCustom || [] },
+    prices: draft && h.id === H.id && draft.prices ? { ...draft.prices, ...(draft.pricing || {}), opt: draft.prices.on ? draft.prices.opt : {} } : h.prices,
     defaults: defaultsFor(c),
   }; }),
 };

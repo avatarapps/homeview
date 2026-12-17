@@ -109,6 +109,14 @@ export default {
    "hobe": "Hõbe"
   },
   "texts": {
+   "addons": "Lisad",
+   "onRequest": "hind päringul",
+   "vatIncl": "sh KM",
+   "vatExcl": "+ KM",
+   "askOne": "+ hind päringul: 1 asi",
+   "askN": "+ hind päringul: {n} asja",
+   "priceTotal": "Kokku",
+   "priceNote": "Soovituslik hind. Lõpliku pakkumise teeb {maker}.",
    "demoInq": "Päring läheb sinu sisestatud e-posti aadressile.",
    "arNo": "See telefon AR-vaadet ei toeta. Maja saad vaadata 3D-s.",
    "view3d": "Vaata 3D-s",
@@ -278,6 +286,14 @@ export default {
    "hobe": "Kuu"
   },
   "texts": {
+   "addons": "Lisävarusteet",
+   "onRequest": "hinta pyynnöstä",
+   "vatIncl": "sis. alv",
+   "vatExcl": "+ alv",
+   "askOne": "+ hinta pyynnöstä: 1 kohde",
+   "askN": "+ hinta pyynnöstä: {n} kohdetta",
+   "priceTotal": "Yhteensä",
+   "priceNote": "Suuntaa-antava hinta. Lopullisen tarjouksen tekee {maker}.",
    "demoInq": "Tarjouspyyntö lähtee antamaasi sähköpostiosoitteeseen.",
    "arNo": "Tämä puhelin ei tue AR-näkymää. Voit katsoa taloa 3D:nä.",
    "view3d": "Katso 3D:nä",
@@ -447,6 +463,14 @@ export default {
    "hobe": "Måne"
   },
   "texts": {
+   "addons": "Tillval",
+   "onRequest": "pris på förfrågan",
+   "vatIncl": "inkl. moms",
+   "vatExcl": "+ moms",
+   "askOne": "+ pris på förfrågan: 1 post",
+   "askN": "+ pris på förfrågan: {n} poster",
+   "priceTotal": "Totalt",
+   "priceNote": "Riktpris. Det slutliga erbjudandet lämnas av {maker}.",
    "demoInq": "Förfrågan skickas till e-postadressen du anger.",
    "arNo": "Den här telefonen stöder inte AR. Du kan fortfarande se huset i 3D.",
    "view3d": "Visa i 3D",
@@ -616,6 +640,14 @@ export default {
    "hobe": "Måne"
   },
   "texts": {
+   "addons": "Tillegg",
+   "onRequest": "pris på forespørsel",
+   "vatIncl": "inkl. mva",
+   "vatExcl": "+ mva",
+   "askOne": "+ pris på forespørsel: 1 post",
+   "askN": "+ pris på forespørsel: {n} poster",
+   "priceTotal": "Totalt",
+   "priceNote": "Veiledende pris. {maker} gir det endelige tilbudet.",
    "demoInq": "Forespørselen sendes til e-postadressen du oppgir.",
    "arNo": "Denne telefonen støtter ikke AR. Du kan fortsatt se huset i 3D.",
    "view3d": "Vis i 3D",
@@ -785,6 +817,14 @@ export default {
    "hobe": "Mond"
   },
   "texts": {
+   "addons": "Zusatzleistungen",
+   "onRequest": "Preis auf Anfrage",
+   "vatIncl": "inkl. MwSt.",
+   "vatExcl": "zzgl. MwSt.",
+   "askOne": "+ Preis auf Anfrage: 1 Position",
+   "askN": "+ Preis auf Anfrage: {n} Positionen",
+   "priceTotal": "Gesamt",
+   "priceNote": "Unverbindlicher Richtpreis. Das endgültige Angebot erstellt {maker}.",
    "demoInq": "Die Anfrage geht an die von Ihnen angegebene E-Mail-Adresse.",
    "arNo": "Dieses Smartphone unterstützt kein AR. Sie können das Haus aber in 3D ansehen.",
    "view3d": "In 3D ansehen",

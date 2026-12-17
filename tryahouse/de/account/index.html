@@ -170,6 +170,19 @@
   .hex button { font-size:13px; padding:8px 12px; background:#1B1D1C; color:#fff; border:0; }
   .note { font-size:13px; color:#44484A; margin:0 0 6px; }
   .hint2 { font-size:12.5px; color:#6A6E70; margin:-4px 0 10px; }
+  /* prices and add-ons (Eva 17.12) */
+  .opw { display:inline-flex; align-items:stretch; }
+  .opw .op { border-right:0; }
+  .pin { width:96px; font:inherit; font-size:13px; padding:6px 8px; border:1px solid #C9C5BA; background:#FBFAF7; text-align:right; font-variant-numeric:tabular-nums; }
+  .pin.s { width:78px; }
+  .prow { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin-bottom:10px; }
+  .prow label { display:grid; gap:4px; font-size:12px; color:#6A6E70; } .prow .pin { width:140px; text-align:left; }
+  .prow select { font:inherit; font-size:13px; padding:6px 8px; border:1px solid #C9C5BA; background:#fff; }
+  .xr { display:grid; grid-template-columns:minmax(0,1.3fr) 82px 132px minmax(0,1fr) auto auto; gap:6px; align-items:center; margin-bottom:6px; }
+  .xr input, .xr select { font:inherit; font-size:13px; padding:6px 8px; border:1px solid #C9C5BA; background:#fff; min-width:0; }
+  .xr button { font-size:11.5px; padding:6px 7px; border:1px solid #C9C5BA; background:#fff; cursor:pointer; white-space:nowrap; }
+  .xr button.x { border:0; font-size:17px; padding:0 6px; }
+  @media (max-width:760px) { .xr { grid-template-columns:1fr 90px; } .xr select, .xr input[data-xg] { grid-column:1/-1; } }
   .any { display:flex; align-items:center; gap:10px; margin-top:10px; padding:8px 10px; background:#fff; border:1px solid #E3E0D7; font-size:13px; color:#1B1D1C; }
   .any .ex { font:11.5px 'IBM Plex Mono', monospace; color:#6A6E70; padding:3px 6px; border:1px solid #E3E0D7; }
   .any.off { color:#8E9192; }
@@ -405,7 +418,7 @@ function alertMsg(t) { const m = $('#amsg'); if (m) { m.textContent = t; m.scrol
 
 // ---- pages ---------------------------------------------------------------------------------------------------------------------
 function inqHtml(q, full) {
-  const chips = (q.rows || []).filter(r => r[1] && !/^(—|-)$/.test(r[1])).slice(0, full ? 20 : 4).map(r => `<span>${esc(optLabel(r[0], r[1]))}</span>`).join('');
+  const chips = (q.rows || []).filter(r => r[1] && !/^(—|-)$/.test(r[1])).slice(0, full ? 20 : 4).map(r => `<span>${esc(optLabel(r[0], r[1]))}${r[2] ? ` · ${esc(r[2])}` : ''}</span>`).join('');
   const ph = q.photos ? (full ? `<button type="button" class="ph" data-ph="${q.id}" data-n="${q.photos}">${pl(q.photos, _('{n} Grundstücksfoto'), _('{n} Grundstücksfotos'))}</button>` : `<span class="ph">${pl(q.photos, _('{n} Grundstücksfoto'), _('{n} Grundstücksfotos'))}</span>`) : '';
   const who = [q.name || q.email || q.phone || 'Ein Käufer', q.house].filter(Boolean).join(' · ');
   const extra = full ? [q.plot && 'Grundstück:' + q.plot, q.stage && 'Ausbaustufe:' + q.stage, q.timing && 'Zeitpunkt:' + q.timing].filter(Boolean).join(' · ') : '';
@@ -516,11 +529,35 @@ function fillHouses() {
 let LIB = null, D = null, dirty = false;
 const OGROUPS = [['facadeMat', 'Fassadenmaterial'], ['facadeColor', 'Fassadenfarbe', 1], ['roofMat', 'Dacheindeckung'], ['roofColor', 'Dachfarbe', 1], ['frame', 'Fensterrahmen', 1],
   ['muntins', 'Sprossen'], ['fascia', 'Ortgang und Traufe'], ['door', 'Haustür', 1], ['garage', 'Garagentor', 1], ['deck', 'Terrassendielen', 1]];
-const draftOf = (h) => JSON.parse(JSON.stringify({ id: h && h.id, off: {}, hide: [], noCustom: [], ...((h && h.choices) || {}), own: (R.opts || {}).own || {} }));
+const draftOf = (h) => JSON.parse(JSON.stringify({ id: h && h.id, off: {}, hide: [], noCustom: [], ...((h && h.choices) || {}), own: (R.opts || {}).own || {},
+  prices: { on: false, base: null, opt: {}, extras: [], ...((h && h.prices) || {}) }, pricing: { cur: 'EUR', vat: 'incl', ...((R.opts || {}).price || {}) } }));
+const CURS = ['EUR', 'USD', 'GBP', 'SEK', 'NOK', 'DKK', 'CHF', 'PLN', 'CZK', 'AUD', 'NZD', 'CAD'];
+const pv = (v) => v == null ? '' : String(v);
+const pnum = (v) => { const t = String(v).replace(/[\s\u00a0']/g, '').replace(',', '.'); if (t === '') return null; const n = Number(t); return isFinite(n) && n >= 0 ? n : null; };
+// prices: one switch per house; base price + a field beside every option; currency and VAT for the whole company
+function pricesHtml() {
+  const P = D.prices, on = P.on;
+  return `<div class="grp" id="pz"><div class="hd"><b>Preise</b><button type="button" class="tog" data-prices>${on ? 'An' : 'Aus'} <i class="sw ${on ? '' : 'off'}"></i></button></div>
+    ${on ? `<div class="prow"><label>Grundpreis<input class="pin" data-base inputmode="decimal" value="${esc(pv(P.base))}" placeholder="0"></label>
+      <label>Währung<select data-cur>${CURS.map(c => `<option ${D.pricing.cur === c ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+      <label>MwSt.<select data-vat><option value="incl" ${D.pricing.vat === 'incl' ? 'selected' : ''}>Preise inkl. MwSt.</option><option value="excl" ${D.pricing.vat === 'excl' ? 'selected' : ''}>Preise zzgl. MwSt.</option><option value="hide" ${D.pricing.vat === 'hide' ? 'selected' : ''}>MwSt. nicht erwähnen</option></select></label></div>
+      <p class="hint2">Ihre Käufer sehen den Gesamtpreis, während sie wählen. Lassen Sie ein Feld leer für „Preis auf Anfrage“. Eine Gruppe ohne Preise ist im Grundpreis enthalten.</p>`
+    : '<p class="hint2">Zeigen Sie Ihren Käufern einen Gesamtpreis, der sich mit jeder Auswahl anpasst. Die Preise legen Sie fest.</p>'}</div>`;
+}
+function addonsHtml() {
+  const X = D.prices.extras, on = D.prices.on;
+  return `<div class="grp" id="xz"><div class="hd"><b>Zusatzleistungen</b></div><p class="hint2">Was nicht im 3D-Modell ist, etwa Transport, Solarmodule oder das Fundament.</p>
+    ${X.map((x, i) => `<div class="xr" data-x="${i}"><input data-xn maxlength="80" placeholder="Name" value="${esc(x.name || '')}" aria-label="Name">
+      <input class="pin" data-xp inputmode="decimal" placeholder="${on ? 'Preis' : '—'}" value="${esc(pv(x.price))}" aria-label="Price" ${on ? '' : 'disabled'}>
+      <select data-xt aria-label="Typ"><option value="always" ${x.type === 'always' ? 'selected' : ''}>Immer enthalten</option><option value="check" ${x.type === 'check' ? 'selected' : ''}>Käufer kann ankreuzen</option><option value="one" ${x.type === 'one' ? 'selected' : ''}>Eins aus einer Gruppe</option></select>
+      ${x.type === 'one' ? `<input data-xg maxlength="60" placeholder="Gruppe, z. B. Fundament" value="${esc(x.group || '')}" aria-label="Group">` : '<span></span>'}
+      <button type="button" data-xall>Allen Häusern hinzufügen</button><button type="button" class="x" data-xdel aria-label="Entfernen">×</button></div>`).join('')}
+    <button type="button" class="op add" data-xadd>+ Zusatzleistung hinzufügen</button></div>`;
+}
 async function pageOptions(id) {
   if (!LIB) {   // the option names in this page's language (the same names buyers see)
     LIB = structuredClone((await import('/demo/client.js')).default.options);
-    const P = LANG !== 'en' && (await import('/h/i18n.js?v=3')).default[LANG];
+    const P = LANG !== 'en' && (await import('/h/i18n.js?v=4')).default[LANG];
     if (P && P.options) for (const [g, names] of Object.entries(P.options)) for (const o of LIB[g] || []) if (names[o.id]) o.name = names[o.id];
   }
   const ok = R.houses.filter(h => ['live', 'preview', 'off'].includes(h.state));
@@ -535,15 +572,18 @@ async function pageOptions(id) {
     <div class="ed"><div class="pv" style="${h && thumb(h) ? `background-image:url(${thumb(h)})` : ''}" data-thumb="${h ? h.id : ''}"></div>
     <div><p class="note">Tippen Sie auf eine Option, um sie auszublenden. Eigene Farben fügen Sie per Farbcode hinzu. Käufer können auch selbst einen beliebigen Farbcode eingeben – schalten Sie das dort aus, wo Sie nicht jede Farbe anbieten. Änderungen erscheinen auf Ihrer Website, sobald Sie veröffentlichen.</p>
     <p class="msg" id="amsg" style="margin:0"></p>
+    ${pricesHtml()}
     ${OGROUPS.map(([g, label, custom]) => {
       const lib = LIB[g] || [], own = (D.own[g] || []).map(c => ({ id: 'own-' + c.hex.slice(1).toLowerCase(), name: c.name, hex: c.hex, own: 1 }));
       const list = [...lib, ...own], off = new Set(D.off[g] || []), hid = D.hide.includes(g), any = !D.noCustom.includes(g);
       return `<div class="grp ${hid ? 'hid' : ''}" data-g="${g}"><div class="hd"><b>${label} <span class="cnt">${list.length}</span></b><button type="button" class="tog" data-show="${g}">Anzeigen <i class="sw ${hid ? 'off' : ''}"></i></button></div>
         ${g === 'garage' ? '<p class="hint2">Nur bei Häusern mit Garage sichtbar.</p>' : ''}
-        <div class="opts">${list.map(o => `<button type="button" class="op ${'hex' in o && o.hex ? '' : 'nb'} ${off.has(o.id) ? 'off' : ''}" data-o="${esc(o.id)}" aria-pressed="${!off.has(o.id)}">${'hex' in o && o.hex ? `<i style="background:${esc(o.hex)}"></i>` : ''}${esc(name(o))}${o.own ? `<span class="x" data-del="${esc(o.hex)}" title="Remove">×</span>` : ''}</button>`).join('')}${custom ? '<button type="button" class="op add" data-add>+ Farbe hinzufügen</button>' : ''}</div>
+        <div class="opts">${list.map(o => { const chip = `<button type="button" class="op ${'hex' in o && o.hex ? '' : 'nb'} ${off.has(o.id) ? 'off' : ''}" data-o="${esc(o.id)}" aria-pressed="${!off.has(o.id)}">${'hex' in o && o.hex ? `<i style="background:${esc(o.hex)}"></i>` : ''}${esc(name(o))}${o.own ? `<span class="x" data-del="${esc(o.hex)}" title="Remove">×</span>` : ''}</button>`;
+          return D.prices.on && !off.has(o.id) ? `<span class="opw">${chip}<input class="pin s" data-pg="${g}" data-po="${esc(o.id)}" inputmode="decimal" placeholder="—" value="${esc(pv(((D.prices.opt || {})[g] || {})[o.id]))}" aria-label="Price"></span>` : chip; }).join('')}${custom ? '<button type="button" class="op add" data-add>+ Farbe hinzufügen</button>' : ''}</div>
         ${custom ? `<div class="hex" hidden><input type="color" value="#6B5B4B" aria-label="Farbe"><input type="text" value="#6B5B4B" maxlength="7" aria-label="Farbcode"><input type="text" class="n" placeholder="Name" maxlength="40" aria-label="Farbname"><button type="button" data-addok>Hinzufügen</button></div>
         <div class="any ${any ? '' : 'off'}"><span>Käufer können jeden Farbcode eingeben</span><span class="ex">#6B5B4B</span><button type="button" class="tog" data-any="${g}">${any ? 'An' : 'Aus'} <i class="sw ${any ? '' : 'off'}"></i></button></div>` : ''}</div>`;
     }).join('')}
+    ${addonsHtml()}
     <div class="grp"><div class="hd"><b>Etwas, das wir noch nicht anbieten?</b></div>
       <form class="ask" id="ask">
         <div class="box2"><textarea id="askt" name="text" maxlength="2000" placeholder="Was sollen Käufer wählen können?" aria-label="Was sollen Käufer wählen können?"></textarea>
@@ -584,11 +624,41 @@ function wireOptions(id) {
       D.own[g] = own; mark(); go();
     };
   });
+  // prices and add-ons
+  const P = D.prices;
+  $('[data-prices]', m).onclick = () => { P.on = !P.on; mark(); go(); };
+  if ($('[data-base]', m)) $('[data-base]', m).oninput = (e) => { P.base = pnum(e.target.value); mark(); };
+  if ($('[data-cur]', m)) $('[data-cur]', m).onchange = (e) => { D.pricing.cur = e.target.value; mark(); };
+  if ($('[data-vat]', m)) $('[data-vat]', m).onchange = (e) => { D.pricing.vat = e.target.value; mark(); };
+  $$('[data-pg]', m).forEach(i => { i.onclick = (e) => e.stopPropagation(); i.oninput = () => {
+    const g = i.dataset.pg, v = pnum(i.value); P.opt = P.opt || {}; P.opt[g] = P.opt[g] || {};
+    if (v == null) delete P.opt[g][i.dataset.po]; else P.opt[g][i.dataset.po] = v; mark();
+  }; });
+  $$('[data-x]', m).forEach(r => {
+    const x = P.extras[+r.dataset.x];
+    $('[data-xn]', r).oninput = (e) => { x.name = e.target.value; mark(); };
+    $('[data-xp]', r).oninput = (e) => { x.price = pnum(e.target.value); mark(); };
+    $('[data-xt]', r).onchange = (e) => { x.type = e.target.value; if (x.type === 'one' && !x.group) x.group = ''; mark(); go(); };
+    if ($('[data-xg]', r)) $('[data-xg]', r).oninput = (e) => { x.group = e.target.value; mark(); };
+    $('[data-xdel]', r).onclick = () => { P.extras.splice(+r.dataset.x, 1); mark(); go(); };
+    $('[data-xall]', r).onclick = async (e) => {
+      if (!(x.name || '').trim()) { $('[data-xn]', r).focus(); return; }
+      const b = e.currentTarget; b.disabled = true;
+      const y = await api('extra-all', { json: { extra: x } });
+      b.disabled = false;
+      if (!y.ok) return alertMsg(y.message || 'Hinzufügen fehlgeschlagen.');
+      alertMsg(_('{n} weiteren Häusern hinzugefügt.').replace('{n}', y.added));
+      const z = await api('home').catch(() => null); if (z && z.ok) { const keep = D; R = z; D = keep; }
+    };
+  });
+  $('[data-xadd]', m).onclick = () => { P.extras.push({ name: '', price: null, type: 'check' }); mark(); go().then(() => { const n = $$('[data-xn]'); if (n.length) n[n.length - 1].focus(); }); };
   $('#pub').onclick = async () => {
+    if (P.extras.some(x => x.type === 'one' && !(x.group || '').trim())) { alertMsg('Benennen Sie die Gruppe, z. B. Fundament.'); return; }
     const b = $('#pub'); b.disabled = true; b.textContent = 'Wird veröffentlicht…';
+    P.extras = P.extras.filter(x => (x.name || '').trim());
     const x = await api('opts', { json: { id: D.id, opts: D } });
     if (!x.ok) { b.disabled = false; b.textContent = 'Änderungen veröffentlichen'; alertMsg(x.message || 'Veröffentlichen fehlgeschlagen.'); return; }
-    R.opts = x.opts; const hh = R.houses.find(h => h.id === D.id); if (hh) hh.choices = x.choices;
+    R.opts = x.opts; const hh = R.houses.find(h => h.id === D.id); if (hh) { hh.choices = x.choices; hh.prices = x.prices; }
     dirty = false; b.textContent = 'Veröffentlicht ✓';
   };
   if ($('#pvb')) $('#pvb').onclick = () => {

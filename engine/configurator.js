@@ -103,6 +103,7 @@ ${TAH ? `<model-viewer id="mv" class="tah">
   </aside>
   ${GROUPS.filter(g => !HIDDEN.has(g.key)).map(groupHtml).join('\n  ')}
   ${C.dayNight && TAH ? `<div class="group" id="grp-mood"><div class="label">${esc(T.mood)}</div><div class="row">${T.moods.map((m, i) => `<button type="button" class="chip" data-mood="${i ? 'dusk' : 'day'}" aria-pressed="${!i}">${esc(m)}</button>`).join('')}</div></div>` : ''}
+  <div class="group" id="grp-addons" hidden><div class="label">${esc(T.addons || 'Add-ons')}</div><div class="addons" id="addons"></div></div>
   <div class="group"><div class="label">${esc(T.extras)}</div><div class="row" id="extras"></div></div>
   <p class="note">${esc(T.note)}</p>
   <div class="group">
@@ -131,6 +132,7 @@ ${TAH ? `<model-viewer id="mv" class="tah">
     <div class="sub" id="qmsg"></div>
   </form>
 </section>
+<div class="price-bar" id="pbar" hidden><div class="pt"><b id="ptot"></b> <span id="pvat"></span> <span id="pask"></span></div><small id="pnote"></small></div>
 ${C.madeWith === false ? '' : `<footer class="made-with-foot"><a class="made-with" href="https://tryahouse.com/?ref=${encodeURIComponent(C.id)}" target="_blank" rel="noopener">${esc(T.madeWith || 'Made with Try a House')}</a></footer>`}`);
 
 // ---- state -------------------------------------------------------------------------
@@ -354,7 +356,7 @@ function useHouse(h) {
   house = h; OPTIONS.size = h.sizes; logEv('house'); useChoices(h);
   const row = document.querySelector('.panel [data-bind="size"]'); if (row) buildRow(row);
 }
-const fresh = h => Object.assign(state, h.defaults, { custom:{} }, Object.fromEntries(EXTRAS.map(x => [x.id, false])));
+const fresh = h => Object.assign(state, h.defaults, { custom:{}, ax:{} }, Object.fromEntries(EXTRAS.map(x => [x.id, false])));
 function switchHouse(dir) {
   saved[house.id] = snapshot();
   const next = HOUSES[(hIdx() + dir + HOUSES.length) % HOUSES.length];
@@ -388,28 +390,81 @@ if (!OPTIONS.size.some(o => o.id === state.size)) fresh(house);
 // ---- summary -------------------------------------------------------------------------
 const labelOf = k => (C.labels || {})[k] || GROUPS.find(g => g.key === k).label;
 const SUMMARY = ['facadeMat','facadeColor','roofMat','roofColor','frame','muntins','door','fascia','deck'].filter(k => !HIDDEN.has(k));
+// ---- prices and add-ons (Eva 17.12): only the maker's own numbers, the configurator only adds them up -----------------------
+// house.prices = { on, base, opt: {group: {optionId: price}}, extras: [{id, name, price, type: 'always'|'check'|'one', group}], cur, vat: 'incl'|'excl'|'hide' }
+// A group without any prices is included in the base price; an option or add-on without a price is "price on request".
+const PR = () => house.prices || null;
+const prOn = () => !!(PR() && PR().on);
+const LOCALE = { en: 'en-GB', et: 'et-EE', fi: 'fi-FI', sv: 'sv-SE', no: 'nb-NO', de: 'de-DE' }[C.lang || 'et'] || 'en-GB';
+const isNum = v => typeof v === 'number' && isFinite(v);
+const money = n => { try { return new Intl.NumberFormat(LOCALE, { style: 'currency', currency: PR().cur || 'EUR', maximumFractionDigits: 0 }).format(n); } catch { return Math.round(n) + ' ' + (PR().cur || 'EUR'); } };
+const optPrice = k => {   // undefined: included; null: on request; a number
+  const g = prOn() && (PR().opt || {})[k]; if (!g || !Object.keys(g).length) return undefined;
+  if (state.custom[k]) return null;
+  return isNum(g[state[k]]) ? g[state[k]] : null;
+};
+const addons = () => (PR() && PR().extras) || [];
+const axOn = x => x.type === 'always' || (x.type === 'one' ? (state.ax || {})['g:' + x.group] === x.id || (!((state.ax || {})['g:' + x.group]) && addons().find(y => y.type === 'one' && y.group === x.group) === x) : !!(state.ax || {})[x.id]);
+const prText = v => v === undefined ? '' : v === null ? T.onRequest : money(v);
+function priceTotal() {
+  if (!prOn()) return null;
+  let total = 0, ask = 0;
+  if (isNum(PR().base)) total += PR().base; else ask++;
+  for (const k of [...SUMMARY, ...(hasGarage() ? ['garage'] : [])]) { if (HID.has(k) || HIDDEN.has(k)) continue; const v = optPrice(k); if (v === null) ask++; else if (isNum(v)) total += v; }
+  for (const x of addons()) if (axOn(x)) { if (isNum(x.price)) total += x.price; else ask++; }
+  return { total, ask };
+}
+const vatText = () => ({ incl: T.vatIncl, excl: T.vatExcl }[PR().vat || 'incl'] || '');
+const askText = n => n === 1 ? T.askOne : T.askN.replace('{n}', n);
 function summaryRows() {
-  const sz = find('size', state.size);
-  const rows = [[T.houseRow, `${houseTitle(sz)}` + (sz.brutto ? ` – ${T.areaA} ${sz.brutto} m²` : '') + (sz.netto ? `, ${T.areaB} ${sz.netto} m²` : '') + (hasGarage() ? T.withGarage : '')]];
+  const sz = find('size', state.size), on = prOn();
+  const rows = [[T.houseRow, `${houseTitle(sz)}` + (sz.brutto ? ` – ${T.areaA} ${sz.brutto} m²` : '') + (sz.netto ? `, ${T.areaB} ${sz.netto} m²` : '') + (hasGarage() ? T.withGarage : ''), on ? prText(isNum(PR().base) ? PR().base : null) : '']];
   for (const k of SUMMARY) {
     if (HID.has(k)) continue;
     const o = find(k, state[k]);
     const v = state.custom[k] ? `${T.ownTone} ${state.custom[k]}` : (o.name + (o.hex ? ` (${o.hex})` : ''));
-    rows.push([labelOf(k), v]);
+    rows.push([labelOf(k), v, prText(optPrice(k))]);
   }
   if (hasGarage() && !HIDDEN.has('garage') && !HID.has('garage')) {
     const o = find('garage', state.garage);
-    rows.push([labelOf('garage'), state.custom.garage ? `${T.ownTone} ${state.custom.garage}` : o.name + (o.hex ? ` (${o.hex})` : '')]);
+    rows.push([labelOf('garage'), state.custom.garage ? `${T.ownTone} ${state.custom.garage}` : o.name + (o.hex ? ` (${o.hex})` : ''), prText(optPrice('garage'))]);
   }
   if (house.extras.length) rows.push([T.extras, EXTRAS.filter(x => hasExtra(x.id)).map(x => x.name.toLowerCase()).join(', ') || T.none]);
-  return rows;
+  for (const x of addons()) if (axOn(x)) rows.push([x.type === 'one' ? x.group : (T.addons || 'Add-ons'), x.name, on ? prText(isNum(x.price) ? x.price : null) : '']);
+  const t = priceTotal();
+  if (t) rows.push([T.priceTotal, money(t.total) + (vatText() ? ' ' + vatText() : '') + (t.ask ? ' ' + askText(t.ask) : ''), '']);
+  return rows.map(r => r[2] ? r : r.slice(0, 2));
 }
 function renderSummary() {
-  document.getElementById('summary').innerHTML = summaryRows().map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
+  document.getElementById('summary').innerHTML = summaryRows().map(([a, b, c]) => `<dt>${esc(a)}</dt><dd>${esc(b)}${c ? ` <span class="pr">${esc(c)}</span>` : ''}</dd>`).join('');
+}
+// add-ons right after the 3D choices, no extra step: always included (a line), a tick, or one of a group
+function renderAddons() {
+  const list = addons(), box = document.getElementById('addons'), g = document.getElementById('grp-addons');
+  g.hidden = !list.length; if (!list.length) { box.innerHTML = ''; return; }
+  const on = prOn(), pr = x => on ? `<span class="pr">${esc(isNum(x.price) ? money(x.price) : T.onRequest)}</span>` : '';
+  const groups = [...new Set(list.filter(x => x.type === 'one').map(x => x.group))];
+  box.innerHTML = list.filter(x => x.type === 'always').map(x => `<div class="ad al"><span>${esc(x.name)}</span>${pr(x)}</div>`).join('')
+    + list.filter(x => x.type === 'check').map(x => `<button type="button" class="ad ck" data-ax="${esc(x.id)}" aria-pressed="${axOn(x)}"><i>${axOn(x) ? '✓' : ''}</i><span>${esc(x.name)}</span>${pr(x)}</button>`).join('')
+    + groups.map(gr => `<div class="ad-g"><div class="ad-gl">${esc(gr)}</div>${list.filter(x => x.type === 'one' && x.group === gr).map(x => `<button type="button" class="ad one" data-ag="${esc(gr)}" data-ax="${esc(x.id)}" aria-pressed="${axOn(x)}"><i></i><span>${esc(x.name)}</span>${pr(x)}</button>`).join('')}</div>`).join('');
+  box.querySelectorAll('[data-ax]').forEach(b => b.onclick = () => {
+    state.ax = state.ax || {};
+    if (b.dataset.ag) state.ax['g:' + b.dataset.ag] = b.dataset.ax; else state.ax[b.dataset.ax] = !state.ax[b.dataset.ax];
+    designed(); render();
+  });
+}
+// the total, always in sight while prices are on
+function renderPriceBar() {
+  const bar = document.getElementById('pbar'), t = priceTotal();
+  bar.hidden = !t; document.body.classList.toggle('has-pbar', !!t); if (!t) return;
+  document.getElementById('ptot').textContent = money(t.total);
+  document.getElementById('pvat').textContent = vatText();
+  document.getElementById('pask').textContent = t.ask ? askText(t.ask) : '';
+  document.getElementById('pnote').textContent = T.priceNote.replace('{maker}', C.maker || C.name || '');
 }
 const _render = render;
 render = function () {
-  _render(); renderSummary(); persist();
+  _render(); renderAddons(); renderSummary(); renderPriceBar(); persist();
   const sz = find('size', state.size);
   document.querySelector('h1 .hn').textContent = `${houseTitle(sz)}`;
   document.title = `${houseTitle(sz)} – ${T.tagline}`;

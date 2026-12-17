@@ -114,6 +114,14 @@ export const TEXTS = {
   qrSub: 'Skaneeri telefoniga – maja avaneb sinu valikutega päris suuruses.',
   arDist: 'Maja esikülg sinust AR-is',
   extras: 'Lisad',
+  addons: 'Lisad',
+  onRequest: "hind päringul",
+  vatIncl: "sh KM",
+  vatExcl: "+ KM",
+  askOne: "+ hind päringul: 1 asi",
+  askN: "+ hind päringul: {n} asja",
+  priceTotal: "Kokku",
+  priceNote: "Soovituslik hind. Lõpliku pakkumise teeb {maker}.",
   areaA: 'brutopind',           // size row in summary and enquiry: first area (sizes[].brutto)
   areaB: 'netopind',            // second area (sizes[].netto)
   note: 'Maja on päris mõõdus ja AR-is ei saa seda suuremaks ega väiksemaks teha – ainult liigutada ja pöörata. „Vaata oma krundil“ avab AR-i täpselt nende valikutega, mis siin tegid. Soovi korral lisa AR-is tehtud pilt päringule.',

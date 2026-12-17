@@ -175,6 +175,9 @@
   .opw .op { border-right:0; }
   .pin { width:96px; font:inherit; font-size:13px; padding:6px 8px; border:1px solid #C9C5BA; background:#FBFAF7; text-align:right; font-variant-numeric:tabular-nums; }
   .pin.s { width:78px; }
+  .pin.s::placeholder { color:#9A9D9E; font-size:11.5px; }
+  .pw { display:block; margin:-2px 0 10px; font:inherit; font-size:13px; color:#A5532E; background:#FBEDE5; border:1px solid #F6DCCD; padding:7px 10px; cursor:pointer; text-align:left; }
+  .pin.hl { animation:hl 2.4s ease; } @keyframes hl { 0%, 60% { background:#F6DCCD; border-color:#A5532E; } 100% { background:#FBFAF7; } }
   .prow { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin-bottom:10px; }
   .prow label { display:grid; gap:4px; font-size:12px; color:#6A6E70; } .prow .pin { width:140px; text-align:left; }
   .prow select { font:inherit; font-size:13px; padding:6px 8px; border:1px solid #C9C5BA; background:#fff; }
@@ -565,12 +568,12 @@ function pricesHtml() {
     ${on ? `<div class="prow"><label>Grundpris<input class="pin" data-base inputmode="decimal" value="${esc(pv(P.base))}" placeholder="0"></label>
       <label>Valuta<select data-cur>${CURS.map(c => `<option ${D.pricing.cur === c ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
       <label>Moms<select data-vat><option value="incl" ${D.pricing.vat === 'incl' ? 'selected' : ''}>Priser inkl. moms</option><option value="excl" ${D.pricing.vat === 'excl' ? 'selected' : ''}>Priser exkl. moms</option><option value="hide" ${D.pricing.vat === 'hide' ? 'selected' : ''}>Visa inte moms</option></select></label></div>
-      <p class="hint2">Köparen ser totalpriset medan hen väljer. Lämna fältet tomt för ”pris på förfrågan”. En grupp utan priser ingår i grundpriset.</p>`
+      <p class="hint2">Köparen ser totalen medan hen väljer. Tomt = ingår.</p><button type="button" class="pw" id="pwarn" hidden></button>`
     : '<p class="hint2">Visa köparen ett totalpris som uppdateras efter valen. Du bestämmer priserna.</p>'}</div>`;
 }
 function addonsHtml() {
   const X = D.prices.extras, on = D.prices.on;
-  return `<div class="grp" id="xz"><div class="hd"><b>Tillägg</b></div><p class="hint2">Sådant som inte finns i 3D-modellen, som transport, solpaneler eller grund.</p>
+  return `<div class="grp" id="xz"><div class="hd"><b>Tillägg</b></div><p class="hint2">Sådant som inte finns i 3D-modellen, som transport, solpaneler eller grund. Tomt pris = pris på förfrågan.</p>
     ${X.map((x, i) => `<div class="xr" data-x="${i}"><input data-xn maxlength="80" placeholder="Name" value="${esc(x.name || '')}" aria-label="Name">
       <input class="pin" data-xp inputmode="decimal" placeholder="${on ? 'Pris' : '—'}" value="${esc(pv(x.price))}" aria-label="Price" ${on ? '' : 'disabled'}>
       <select data-xt aria-label="Typ"><option value="always" ${x.type === 'always' ? 'selected' : ''}>Ingår alltid</option><option value="check" ${x.type === 'check' ? 'selected' : ''}>Köparen kan kryssa i</option><option value="one" ${x.type === 'one' ? 'selected' : ''}>Ett val ur en grupp</option></select>
@@ -603,7 +606,7 @@ async function pageOptions(id) {
       return `<div class="grp ${hid ? 'hid' : ''}" data-g="${g}"><div class="hd"><b>${label} <span class="cnt">${list.length}</span></b><button type="button" class="tog" data-show="${g}">Visa <i class="sw ${hid ? 'off' : ''}"></i></button></div>
         ${g === 'garage' ? '<p class="hint2">Visas bara på hus med garage.</p>' : ''}
         <div class="opts">${list.map(o => { const chip = `<button type="button" class="op ${'hex' in o && o.hex ? '' : 'nb'} ${off.has(o.id) ? 'off' : ''}" data-o="${esc(o.id)}" aria-pressed="${!off.has(o.id)}">${'hex' in o && o.hex ? `<i style="background:${esc(o.hex)}"></i>` : ''}${esc(name(o))}${o.own ? `<span class="x" data-del="${esc(o.hex)}" title="Remove">×</span>` : ''}</button>`;
-          return D.prices.on && !off.has(o.id) ? `<span class="opw">${chip}<input class="pin s" data-pg="${g}" data-po="${esc(o.id)}" inputmode="decimal" placeholder="—" value="${esc(pv(((D.prices.opt || {})[g] || {})[o.id]))}" aria-label="Price"></span>` : chip; }).join('')}${custom ? '<button type="button" class="op add" data-add>+ Lägg till färg</button>' : ''}</div>
+          return D.prices.on && !off.has(o.id) ? `<span class="opw">${chip}<input class="pin s" data-pg="${g}" data-po="${esc(o.id)}" inputmode="decimal" placeholder="${_('Ingår')}" title="${_('Tomt = ingår')}" value="${esc(pv(((D.prices.opt || {})[g] || {})[o.id]))}" aria-label="Price"></span>` : chip; }).join('')}${custom ? '<button type="button" class="op add" data-add>+ Lägg till färg</button>' : ''}</div>
         ${custom ? `<div class="hex" hidden><input type="color" value="#6B5B4B" aria-label="Färg"><input type="text" value="#6B5B4B" maxlength="7" aria-label="Färgkod"><input type="text" class="n" placeholder="Namn" maxlength="40" aria-label="Färgnamn"><button type="button" data-addok>Lägg till</button></div>
         <div class="any ${any ? '' : 'off'}"><span>Köparen kan ange valfri färgkod</span><span class="ex">#6B5B4B</span><button type="button" class="tog" data-any="${g}">${any ? 'På' : 'Av'} <i class="sw ${any ? '' : 'off'}"></i></button></div>` : ''}</div>`;
     }).join('')}
@@ -654,10 +657,15 @@ function wireOptions(id) {
   if ($('[data-base]', m)) $('[data-base]', m).oninput = (e) => { P.base = pnum(e.target.value); mark(); };
   if ($('[data-cur]', m)) $('[data-cur]', m).onchange = (e) => { D.pricing.cur = e.target.value; mark(); };
   if ($('[data-vat]', m)) $('[data-vat]', m).onchange = (e) => { D.pricing.vat = e.target.value; mark(); };
+  // options with no price are included (Eva 17.12): one note with how many, a click shows them
+  const pw = $('#pwarn', m), empties = () => $$('[data-po]', m).filter(i => !i.value.trim());
+  const warn = () => { if (!pw) return; const n = empties().length; pw.hidden = !n; pw.textContent = pl(n, _('{n} alternativ saknar pris – köparen ser det som inkluderat'), _('{n} alternativ saknar pris – köparen ser dem som inkluderade')); };
+  if (pw) pw.onclick = () => { const e = empties(); e.forEach(i => { i.classList.remove('hl'); void i.offsetWidth; i.classList.add('hl'); }); if (e[0]) { e[0].scrollIntoView({ block: 'center', behavior: 'smooth' }); e[0].focus({ preventScroll: true }); } };
   $$('[data-pg]', m).forEach(i => { i.onclick = (e) => e.stopPropagation(); i.oninput = () => {
     const g = i.dataset.pg, v = pnum(i.value); P.opt = P.opt || {}; P.opt[g] = P.opt[g] || {};
-    if (v == null) delete P.opt[g][i.dataset.po]; else P.opt[g][i.dataset.po] = v; mark();
+    if (v == null) delete P.opt[g][i.dataset.po]; else P.opt[g][i.dataset.po] = v; mark(); warn();
   }; });
+  warn();
   $$('[data-x]', m).forEach(r => {
     const x = P.extras[+r.dataset.x];
     $('[data-xn]', r).oninput = (e) => { x.name = e.target.value; mark(); };

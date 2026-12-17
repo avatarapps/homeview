@@ -315,5 +315,11 @@
  "Saving…": "Sparar…",
  "Delete this offer?": "Radera offerten?",
  "Discount": "Rabatt",
- "Sent to {email}.": "Skickad till {email}."
+ "Sent to {email}.": "Skickad till {email}.",
+ "Buyers see the total as they choose. Empty = included.": "Köparen ser totalen medan hen väljer. Tomt = ingår.",
+ "Things that aren’t in the 3D model, like transport, solar panels or the foundation. Empty price = price on request.": "Sådant som inte finns i 3D-modellen, som transport, solpaneler eller grund. Tomt pris = pris på förfrågan.",
+ "Included": "Ingår",
+ "Empty = included": "Tomt = ingår",
+ "{n} option has no price — buyers see it as included": "{n} alternativ saknar pris – köparen ser det som inkluderat",
+ "{n} options have no price — buyers see them as included": "{n} alternativ saknar pris – köparen ser dem som inkluderade"
 }

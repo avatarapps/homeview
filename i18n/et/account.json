@@ -315,5 +315,11 @@
  "Saving…": "Salvestan…",
  "Delete this offer?": "Kas kustutada see pakkumine?",
  "Discount": "Soodustus",
- "Sent to {email}.": "Saadetud aadressile {email}."
+ "Sent to {email}.": "Saadetud aadressile {email}.",
+ "Buyers see the total as they choose. Empty = included.": "Ostja näeb summat valikute tegemise ajal. Tühi = sisaldub hinnas.",
+ "Things that aren’t in the 3D model, like transport, solar panels or the foundation. Empty price = price on request.": "Asjad, mida 3D-mudelis pole: transport, päikesepaneelid, vundament. Tühi hind = hind päringul.",
+ "Included": "Sees",
+ "Empty = included": "Tühi = sisaldub hinnas",
+ "{n} option has no price — buyers see it as included": "{n} valikul pole hinda – ostja näeb, et see sisaldub hinnas",
+ "{n} options have no price — buyers see them as included": "{n} valikul pole hinda – ostja näeb, et need sisalduvad hinnas"
 }

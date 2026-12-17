@@ -315,5 +315,11 @@
  "Saving…": "Tallennetaan…",
  "Delete this offer?": "Poistetaanko tämä tarjous?",
  "Discount": "Alennus",
- "Sent to {email}.": "Lähetetty osoitteeseen {email}."
+ "Sent to {email}.": "Lähetetty osoitteeseen {email}.",
+ "Buyers see the total as they choose. Empty = included.": "Ostaja näkee loppusumman valintojen mukaan. Tyhjä = sisältyy hintaan.",
+ "Things that aren’t in the 3D model, like transport, solar panels or the foundation. Empty price = price on request.": "Asiat, jotka eivät näy 3D-mallissa, esim. kuljetus, aurinkopaneelit tai perustus. Tyhjä hinta = hinta pyynnöstä.",
+ "Included": "Sisältyy",
+ "Empty = included": "Tyhjä = sisältyy hintaan",
+ "{n} option has no price — buyers see it as included": "{n} vaihtoehdolla ei ole hintaa – ostaja näkee sen sisältyvän hintaan",
+ "{n} options have no price — buyers see them as included": "{n} vaihtoehdolla ei ole hintaa – ostaja näkee niiden sisältyvän hintaan"
 }

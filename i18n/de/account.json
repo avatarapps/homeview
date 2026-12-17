@@ -315,5 +315,11 @@
  "Saving…": "Wird gespeichert…",
  "Delete this offer?": "Dieses Angebot löschen?",
  "Discount": "Rabatt",
- "Sent to {email}.": "Gesendet an {email}."
+ "Sent to {email}.": "Gesendet an {email}.",
+ "Buyers see the total as they choose. Empty = included.": "Käufer sehen die Summe, während sie wählen. Leer = inklusive.",
+ "Things that aren’t in the 3D model, like transport, solar panels or the foundation. Empty price = price on request.": "Alles, was im 3D-Modell nicht zu sehen ist, etwa Transport, Solarmodule oder das Fundament. Leerer Preis = Preis auf Anfrage.",
+ "Included": "Inklusive",
+ "Empty = included": "Leer = inklusive",
+ "{n} option has no price — buyers see it as included": "{n} Option hat keinen Preis – Käufer sehen sie als inklusive",
+ "{n} options have no price — buyers see them as included": "{n} Optionen haben keinen Preis – Käufer sehen sie als inklusive"
 }

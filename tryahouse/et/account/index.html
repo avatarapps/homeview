@@ -175,6 +175,9 @@
   .opw .op { border-right:0; }
   .pin { width:96px; font:inherit; font-size:13px; padding:6px 8px; border:1px solid #C9C5BA; background:#FBFAF7; text-align:right; font-variant-numeric:tabular-nums; }
   .pin.s { width:78px; }
+  .pin.s::placeholder { color:#9A9D9E; font-size:11.5px; }
+  .pw { display:block; margin:-2px 0 10px; font:inherit; font-size:13px; color:#A5532E; background:#FBEDE5; border:1px solid #F6DCCD; padding:7px 10px; cursor:pointer; text-align:left; }
+  .pin.hl { animation:hl 2.4s ease; } @keyframes hl { 0%, 60% { background:#F6DCCD; border-color:#A5532E; } 100% { background:#FBFAF7; } }
   .prow { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin-bottom:10px; }
   .prow label { display:grid; gap:4px; font-size:12px; color:#6A6E70; } .prow .pin { width:140px; text-align:left; }
   .prow select { font:inherit; font-size:13px; padding:6px 8px; border:1px solid #C9C5BA; background:#fff; }
@@ -565,12 +568,12 @@ function pricesHtml() {
     ${on ? `<div class="prow"><label>Baashind<input class="pin" data-base inputmode="decimal" value="${esc(pv(P.base))}" placeholder="0"></label>
       <label>Valuuta<select data-cur>${CURS.map(c => `<option ${D.pricing.cur === c ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
       <label>Käibemaks<select data-vat><option value="incl" ${D.pricing.vat === 'incl' ? 'selected' : ''}>Hinnad sisaldavad käibemaksu</option><option value="excl" ${D.pricing.vat === 'excl' ? 'selected' : ''}>Hinnad + käibemaks</option><option value="hide" ${D.pricing.vat === 'hide' ? 'selected' : ''}>Käibemaksu ei maini</option></select></label></div>
-      <p class="hint2">Ostja näeb valides kogusummat. Jäta väli tühjaks, kui hind on päringul. Rühm, millel hindu pole, sisaldub baashinnas.</p>`
+      <p class="hint2">Ostja näeb summat valikute tegemise ajal. Tühi = sisaldub hinnas.</p><button type="button" class="pw" id="pwarn" hidden></button>`
     : '<p class="hint2">Näita ostjale kogusummat, mis valikute järgi muutub. Hinnad paned sina.</p>'}</div>`;
 }
 function addonsHtml() {
   const X = D.prices.extras, on = D.prices.on;
-  return `<div class="grp" id="xz"><div class="hd"><b>Lisad</b></div><p class="hint2">Asjad, mida 3D-mudelis pole: transport, päikesepaneelid, vundament.</p>
+  return `<div class="grp" id="xz"><div class="hd"><b>Lisad</b></div><p class="hint2">Asjad, mida 3D-mudelis pole: transport, päikesepaneelid, vundament. Tühi hind = hind päringul.</p>
     ${X.map((x, i) => `<div class="xr" data-x="${i}"><input data-xn maxlength="80" placeholder="Name" value="${esc(x.name || '')}" aria-label="Name">
       <input class="pin" data-xp inputmode="decimal" placeholder="${on ? 'Hind' : '—'}" value="${esc(pv(x.price))}" aria-label="Price" ${on ? '' : 'disabled'}>
       <select data-xt aria-label="Tüüp"><option value="always" ${x.type === 'always' ? 'selected' : ''}>Alati sees</option><option value="check" ${x.type === 'check' ? 'selected' : ''}>Ostja saab valida</option><option value="one" ${x.type === 'one' ? 'selected' : ''}>Üks rühmast</option></select>
@@ -603,7 +606,7 @@ async function pageOptions(id) {
       return `<div class="grp ${hid ? 'hid' : ''}" data-g="${g}"><div class="hd"><b>${label} <span class="cnt">${list.length}</span></b><button type="button" class="tog" data-show="${g}">Näita <i class="sw ${hid ? 'off' : ''}"></i></button></div>
         ${g === 'garage' ? '<p class="hint2">Näha ainult garaažiga majadel.</p>' : ''}
         <div class="opts">${list.map(o => { const chip = `<button type="button" class="op ${'hex' in o && o.hex ? '' : 'nb'} ${off.has(o.id) ? 'off' : ''}" data-o="${esc(o.id)}" aria-pressed="${!off.has(o.id)}">${'hex' in o && o.hex ? `<i style="background:${esc(o.hex)}"></i>` : ''}${esc(name(o))}${o.own ? `<span class="x" data-del="${esc(o.hex)}" title="Remove">×</span>` : ''}</button>`;
-          return D.prices.on && !off.has(o.id) ? `<span class="opw">${chip}<input class="pin s" data-pg="${g}" data-po="${esc(o.id)}" inputmode="decimal" placeholder="—" value="${esc(pv(((D.prices.opt || {})[g] || {})[o.id]))}" aria-label="Price"></span>` : chip; }).join('')}${custom ? '<button type="button" class="op add" data-add>+ Lisa värv</button>' : ''}</div>
+          return D.prices.on && !off.has(o.id) ? `<span class="opw">${chip}<input class="pin s" data-pg="${g}" data-po="${esc(o.id)}" inputmode="decimal" placeholder="${_('Sees')}" title="${_('Tühi = sisaldub hinnas')}" value="${esc(pv(((D.prices.opt || {})[g] || {})[o.id]))}" aria-label="Price"></span>` : chip; }).join('')}${custom ? '<button type="button" class="op add" data-add>+ Lisa värv</button>' : ''}</div>
         ${custom ? `<div class="hex" hidden><input type="color" value="#6B5B4B" aria-label="Värv"><input type="text" value="#6B5B4B" maxlength="7" aria-label="Värvikood"><input type="text" class="n" placeholder="Nimi" maxlength="40" aria-label="Värvi nimi"><button type="button" data-addok>Lisa</button></div>
         <div class="any ${any ? '' : 'off'}"><span>Ostja saab sisestada mis tahes värvikoodi</span><span class="ex">#6B5B4B</span><button type="button" class="tog" data-any="${g}">${any ? 'Sees' : 'Väljas'} <i class="sw ${any ? '' : 'off'}"></i></button></div>` : ''}</div>`;
     }).join('')}
@@ -654,10 +657,15 @@ function wireOptions(id) {
   if ($('[data-base]', m)) $('[data-base]', m).oninput = (e) => { P.base = pnum(e.target.value); mark(); };
   if ($('[data-cur]', m)) $('[data-cur]', m).onchange = (e) => { D.pricing.cur = e.target.value; mark(); };
   if ($('[data-vat]', m)) $('[data-vat]', m).onchange = (e) => { D.pricing.vat = e.target.value; mark(); };
+  // options with no price are included (Eva 17.12): one note with how many, a click shows them
+  const pw = $('#pwarn', m), empties = () => $$('[data-po]', m).filter(i => !i.value.trim());
+  const warn = () => { if (!pw) return; const n = empties().length; pw.hidden = !n; pw.textContent = pl(n, _('{n} valikul pole hinda – ostja näeb, et see sisaldub hinnas'), _('{n} valikul pole hinda – ostja näeb, et need sisalduvad hinnas')); };
+  if (pw) pw.onclick = () => { const e = empties(); e.forEach(i => { i.classList.remove('hl'); void i.offsetWidth; i.classList.add('hl'); }); if (e[0]) { e[0].scrollIntoView({ block: 'center', behavior: 'smooth' }); e[0].focus({ preventScroll: true }); } };
   $$('[data-pg]', m).forEach(i => { i.onclick = (e) => e.stopPropagation(); i.oninput = () => {
     const g = i.dataset.pg, v = pnum(i.value); P.opt = P.opt || {}; P.opt[g] = P.opt[g] || {};
-    if (v == null) delete P.opt[g][i.dataset.po]; else P.opt[g][i.dataset.po] = v; mark();
+    if (v == null) delete P.opt[g][i.dataset.po]; else P.opt[g][i.dataset.po] = v; mark(); warn();
   }; });
+  warn();
   $$('[data-x]', m).forEach(r => {
     const x = P.extras[+r.dataset.x];
     $('[data-xn]', r).oninput = (e) => { x.name = e.target.value; mark(); };

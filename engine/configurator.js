@@ -405,10 +405,10 @@ const prOn = () => !!(PR() && PR().on);
 const LOCALE = { en: 'en-GB', et: 'et-EE', fi: 'fi-FI', sv: 'sv-SE', no: 'nb-NO', de: 'de-DE' }[C.lang || 'et'] || 'en-GB';
 const isNum = v => typeof v === 'number' && isFinite(v);
 const money = n => { try { return new Intl.NumberFormat(LOCALE, { style: 'currency', currency: PR().cur || 'EUR', maximumFractionDigits: 0 }).format(n); } catch { return Math.round(n) + ' ' + (PR().cur || 'EUR'); } };
-const optPrice = k => {   // undefined: included; null: on request; a number
+const optPrice = k => {   // undefined: included (an empty price is included, Eva 17.12); null: on request (an own colour); a number
   const g = prOn() && (PR().opt || {})[k]; if (!g || !Object.keys(g).length) return undefined;
   if (state.custom[k]) return null;
-  return isNum(g[state[k]]) ? g[state[k]] : null;
+  return isNum(g[state[k]]) && g[state[k]] !== 0 ? g[state[k]] : undefined;
 };
 const addons = () => (PR() && PR().extras) || [];
 const axOn = x => x.type === 'always' || (x.type === 'one' ? (state.ax || {})['g:' + x.group] === x.id || (!((state.ax || {})['g:' + x.group]) && addons().find(y => y.type === 'one' && y.group === x.group) === x) : !!(state.ax || {})[x.id]);

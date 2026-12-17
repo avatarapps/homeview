@@ -519,7 +519,7 @@ document.getElementById('qform').addEventListener('submit', async e => {
   const sz = find('size', state.size);
   const meta = {
     client: C.id, clientName: C.name,
-    house: `${houseTitle(sz)}`, summary: summaryRows(), link: configLink(), lang: C.lang || '',
+    house: `${houseTitle(sz)}`, summary: summaryRows(), link: configLink(), lang: C.lang || '', ...(() => { const t = priceTotal(); return t && t.total ? { value: t.total, currency: PR().cur || 'EUR' } : {}; })(),
     name: f.get('nimi'), email: f.get('email'), phone: f.get('tel'), plot: f.get('krunt'),
     stage: f.get('valmidus'), timing: f.get('aeg'), info: f.get('info'), website: f.get('website'), startedAt: STARTED,
   };

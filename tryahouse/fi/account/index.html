@@ -253,6 +253,12 @@
   .of .acts { display:flex; gap:8px; flex-wrap:wrap; }
   .of .st { font-size:13px; color:#44484A; } .of .del { background:none; border:0; padding:0; font-size:13px; text-decoration:underline; color:#55595A; cursor:pointer; justify-self:start; }
   .iq .mo { grid-column:1/-1; justify-self:start; font-size:12.5px; padding:6px 10px; border:1px solid #1B1D1C; background:#fff; cursor:pointer; margin-top:4px; }
+  .crms { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; } .crms .cr { flex-basis:100%; }
+  .crms .cb { justify-self:start; font:500 14px 'Inter Tight', sans-serif; padding:9px 14px; border:1px solid #1B1D1C; background:#fff; cursor:pointer; }
+  .crms .cr { display:flex; align-items:center; gap:12px; padding:10px 12px; border:1px solid #E3E0D7; background:#FBFAF7; font-size:14px; }
+  .crms .cr span { color:#55595A; flex:1; } .crms .cr button { font-size:13px; padding:6px 10px; border:1px solid #C9C5BA; background:#fff; cursor:pointer; }
+  .crms .cr.bad { border-color:#C0392B; background:#FDECEA; } .crms .cr.bad span { color:#C0392B; }
+  .nav a span.bad { background:#C0392B !important; color:#fff !important; }
   .crm label { display:grid; gap:5px; margin-top:12px; font:500 11px 'IBM Plex Mono', monospace; letter-spacing:.06em; text-transform:uppercase; color:#55595A; }
   .crm input { font:14px 'Inter Tight', sans-serif; padding:8px 10px; border:1px solid #C9C5BA; background:#fff; text-transform:none; letter-spacing:0; }
   @media (max-width: 1000px) { .of { grid-template-columns:1fr; } .of iframe { position:static; height:62vh; } }
@@ -376,11 +382,12 @@ function side() {
   const logo = c.brand && c.brand.logo && /^https:\/\//.test(c.brand.logo) ? c.brand.logo : c.brand && c.brand.logo_svg ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(c.brand.logo_svg) : '';
   const route = (location.hash.slice(1).split('/')[0]) || '';
   const cur = route === 'houses' || route === 'options' ? '' : route;
-  const counts = { '': p ? `${L}/${p.houses}` : String(R.houses.length), inquiries: R.stats.fresh ? `${R.stats.fresh} uutta` : '' };
+  const crmBad = Object.values(R.crm || {}).some(x => x.broken);
+  const counts = { '': p ? `${L}/${p.houses}` : String(R.houses.length), inquiries: crmBad ? '!' : R.stats.fresh ? `${R.stats.fresh} uutta` : '' };
   const trialDays = p && p.status === 'trialing' && p.ends ? Math.max(0, Math.ceil((p.ends - Date.now()) / 864e5)) : null;
   $('#side').innerHTML = `<div><a class="logo" href="/fi/">Try <em>a</em> House</a>${AS ? '<span class="as">EVA · ADMIN VIEW</span>' : ''}</div>
     <div class="co"><i class="${logo ? 'lg' : ''}" style="${logo ? `background-image:url('${esc(logo)}')` : c.brand && c.brand.colors && c.brand.colors.accent ? `background-color:${esc(c.brand.colors.accent)}` : ''}"></i><div><b>${esc(c.name)}</b><small>${esc(c.domain || R.email)}</small></div></div>
-    <nav class="nav">${NAV.map(([k, l]) => `<a href="#${k}" class="${k === cur ? 'on' : ''}">${l}${counts[k] ? `<span>${esc(counts[k])}</span>` : ''}</a>`).join('')}</nav>
+    <nav class="nav">${NAV.map(([k, l]) => `<a href="#${k}" class="${k === cur ? 'on' : ''}">${l}${counts[k] ? `<span class="${counts[k] === '!' ? 'bad' : ''}">${esc(counts[k])}</span>` : ''}</a>`).join('')}</nav>
     <div class="plan"><span class="mono">Pakettisi</span>${p
       ? `<b>${pl(p.houses, _('{n} talo'), _('{n} taloa'))}</b><div class="meter"><i style="width:${Math.min(100, 100 * L / p.houses)}%"></i></div><p>${_('{n} kotisivuilla').replace('{n}', L)} · ${p.houses > L ? _('tilaa vielä {n} talolle').replace('{n}', p.houses - L) : _('täynnä')} · ${trialDays != null ? pl(trialDays, _('ilmainen vielä {n} päivän, sitten {price}'), _('ilmainen vielä {n} päivää, sitten {price}')).replace('{price}', esc(priceOf(p))) : esc(priceOf(p))}${p.status === 'past_due' ? ' · ' + _('maksu erääntynyt') : ''}</p>`
       : `<b>Ei aloitettu</b><p>7 päivää ilmaiseksi kotisivuillasi, sitten pakettisi alkaa</p><a class="go" href="/fi/go/${R.houses[0] ? '?h=' + R.houses[0].id : ''}">Aloita 7 päivää ilmaiseksi</a>`}</div>`;
@@ -736,7 +743,12 @@ function pageInquiries() {
 // inquiries into the maker's own systems: more addresses, a webhook (Eva 17.12)
 function crmCard() {
   const x = R.inqSet || {};
+  const C = R.crm || {}, NM = { hubspot: 'HubSpot', pipedrive: 'Pipedrive' };
+  const crmRows = Object.keys(C).map(k => C[k].on
+    ? `<div class="cr ${C[k].broken ? 'bad' : ''}"><b>${NM[k]}</b><span>${C[k].broken ? _('Yhteys katkesi – uudet tarjouspyynnöt eivät siirry sinne') : esc(C[k].account || _('Yhdistetty'))}</span>${C[k].broken ? `<button type="button" class="p" data-crm="${k}">${_('Yhdistä uudelleen')}</button>` : ''}<button type="button" data-crmoff="${k}">${_('Katkaise yhteys')}</button></div>`
+    : `<button type="button" class="cb" data-crm="${k}">${k === 'hubspot' ? _('Yhdistä HubSpot') : _('Yhdistä Pipedrive')}</button>`).join('');
   return `<form class="card crm" id="crm"><h3>Minne tarjouspyynnöt menevät</h3><p>Jokainen tarjouspyyntö tulee osoitteeseen ${esc(R.email)}. Lisää muita osoitteita tai ohjaa pyynnöt CRM-järjestelmääsi.</p>
+    ${crmRows ? `<div class="crms">${crmRows}</div>` : ''}
     <label>Lähetä myös osoitteisiin<input name="cc" value="${esc((x.cc || []).join(', '))}" placeholder="sales@yourcompany.com, …"></label>
     <label>Webhook (CRM, Zapier, Make)<input name="hook" type="url" value="${esc(x.hook || '')}" placeholder="https://"></label>
     ${x.hook ? `<p>Lähetämme jokaisen tarjouspyynnön JSON-muodossa (POST) otsakkeella <b>x-tryahouse-secret: ${esc(x.secret)}</b></p>` : ''}
@@ -749,6 +761,8 @@ async function makeOffer(body) {
 }
 function wireInquiries() {
   $$('[data-mo]').forEach(b => b.onclick = () => { b.disabled = true; makeOffer({ inq: b.dataset.mo }); });
+  $$('[data-crm]').forEach(b => b.onclick = async () => { if (AS) return; b.disabled = true; const x = await api('crm-connect', { json: { p: b.dataset.crm } }); if (x.ok && x.url) location.href = x.url; else { b.disabled = false; $('#cmsg').textContent = x.message || 'Yhdistäminen ei onnistunut.'; } });
+  $$('[data-crmoff]').forEach(b => b.onclick = async () => { if (AS || !confirm(_('Katkaistaanko yhteys? Uudet tarjouspyynnöt eivät enää mene sinne.'))) return; const x = await api('crm-off', { json: { p: b.dataset.crmoff } }); if (x.ok) { R.crm = x.crm; render(); } });
   if ($('#crm')) $('#crm').onsubmit = async (e) => {
     e.preventDefault(); if (AS) return;
     const f = e.target, x = await api('inq-settings', { json: { cc: f.cc.value, hook: f.hook.value.trim() } });

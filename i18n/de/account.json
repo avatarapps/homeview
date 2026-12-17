@@ -322,5 +322,13 @@
  "Empty = included": "Leer = inklusive",
  "{n} option has no price — buyers see it as included": "{n} Option hat keinen Preis – Käufer sehen sie als inklusive",
  "{n} options have no price — buyers see them as included": "{n} Optionen haben keinen Preis – Käufer sehen sie als inklusive",
- "Your Meta Pixel and Google Tag Manager see these events automatically: tah_configurator_open, tah_ar_open, tah_inquiry_sent.": "Ihr Meta Pixel und Google Tag Manager erhalten diese Ereignisse automatisch: tah_configurator_open, tah_ar_open, tah_inquiry_sent."
+ "Your Meta Pixel and Google Tag Manager see these events automatically: tah_configurator_open, tah_ar_open, tah_inquiry_sent.": "Ihr Meta Pixel und Google Tag Manager erhalten diese Ereignisse automatisch: tah_configurator_open, tah_ar_open, tah_inquiry_sent.",
+ "Disconnected — new inquiries don’t reach it": "Getrennt – neue Anfragen kommen dort nicht an",
+ "Connected": "Verbunden",
+ "Reconnect": "Neu verbinden",
+ "Disconnect": "Trennen",
+ "Connect HubSpot": "HubSpot verbinden",
+ "Connect Pipedrive": "Pipedrive verbinden",
+ "Could not connect.": "Verbindung fehlgeschlagen.",
+ "Disconnect? New inquiries will no longer go there.": "Trennen? Neue Anfragen landen dann nicht mehr dort."
 }

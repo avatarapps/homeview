@@ -322,5 +322,13 @@
  "Empty = included": "Tühi = sisaldub hinnas",
  "{n} option has no price — buyers see it as included": "{n} valikul pole hinda – ostja näeb, et see sisaldub hinnas",
  "{n} options have no price — buyers see them as included": "{n} valikul pole hinda – ostja näeb, et need sisalduvad hinnas",
- "Your Meta Pixel and Google Tag Manager see these events automatically: tah_configurator_open, tah_ar_open, tah_inquiry_sent.": "Sinu Meta Pixel ja Google Tag Manager näevad neid sündmusi automaatselt: tah_configurator_open, tah_ar_open, tah_inquiry_sent."
+ "Your Meta Pixel and Google Tag Manager see these events automatically: tah_configurator_open, tah_ar_open, tah_inquiry_sent.": "Sinu Meta Pixel ja Google Tag Manager näevad neid sündmusi automaatselt: tah_configurator_open, tah_ar_open, tah_inquiry_sent.",
+ "Disconnected — new inquiries don’t reach it": "Ühendus katkes – uued päringud sinna ei jõua",
+ "Connected": "Ühendatud",
+ "Reconnect": "Ühenda uuesti",
+ "Disconnect": "Katkesta ühendus",
+ "Connect HubSpot": "Ühenda HubSpot",
+ "Connect Pipedrive": "Ühenda Pipedrive",
+ "Could not connect.": "Ühendamine ei õnnestunud.",
+ "Disconnect? New inquiries will no longer go there.": "Kas katkestada ühendus? Uued päringud sinna enam ei lähe."
 }

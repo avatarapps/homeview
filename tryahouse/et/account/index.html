@@ -860,6 +860,7 @@ function pageWebsite() {
       <div class="row"><button class="p" type="button" data-copy="${esc(s.snippet)}">Kopeeri kood</button><button type="button" id="mailb">Saada paigaldusjuhend e-postiga</button><a href="mailto:hello@tryahouse.com?subject=${encodeURIComponent('Please install Try a House on our website')}">Paigaldame meie · 99 €</a></div>
       <form class="row" id="send" ${location.hash === '#website/mail' ? '' : 'hidden'}><input type="email" name="to" placeholder="Sinu veebimeistri e-post" required aria-label="E-post"><button class="p" type="submit">Saada</button></form>
       <ul class="guides"><li><b>WordPress</b> · lisa plokk „Kohandatud HTML“, kleebi, Uuenda.</li><li><b>Wix</b> · Add → Embed Code → Embed HTML, kleebi, tee täislaiuses, Publish.</li><li><b>Squarespace</b> · lisa Code-plokk, kleebi, Save.</li><li><b>Webflow</b> · lisa Code Embed, kleebi, Publish.</li></ul>
+      <p class="hint">Sinu Meta Pixel ja Google Tag Manager näevad neid sündmusi automaatselt: tah_configurator_open, tah_ar_open, tah_inquiry_sent.</p>
       <div class="row"><button type="button" data-copy="${esc(s.iframe)}">Kopeeri iframe’i versioon</button></div></div>
     <div class="card"><h3>Lingid</h3><div class="row"><input readonly value="${esc(s.page)}" aria-label="All houses"><button type="button" data-copy="${esc(s.page)}">Kopeeri</button></div>
       ${s.links.map(l => `<div class="row"><input readonly value="${esc(l.url)}" aria-label="${esc(l.house)}"><button type="button" data-copy="${esc(l.url)}">${esc(l.house)}</button></div>`).join('')}</div>

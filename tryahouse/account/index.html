@@ -860,6 +860,7 @@ function pageWebsite() {
       <div class="row"><button class="p" type="button" data-copy="${esc(s.snippet)}">Copy code</button><button type="button" id="mailb">Email setup instructions</button><a href="mailto:hello@tryahouse.com?subject=${encodeURIComponent('Please install Try a House on our website')}">We install it · €99</a></div>
       <form class="row" id="send" ${location.hash === '#website/mail' ? '' : 'hidden'}><input type="email" name="to" placeholder="Your web person’s email" required aria-label="Email"><button class="p" type="submit">Send</button></form>
       <ul class="guides"><li><b>WordPress</b> · add a “Custom HTML” block, paste, Update.</li><li><b>Wix</b> · Add → Embed Code → Embed HTML, paste, make it full width, Publish.</li><li><b>Squarespace</b> · add a Code block, paste, Save.</li><li><b>Webflow</b> · add a Code Embed, paste, Publish.</li></ul>
+      <p class="hint">Your Meta Pixel and Google Tag Manager see these events automatically: tah_configurator_open, tah_ar_open, tah_inquiry_sent.</p>
       <div class="row"><button type="button" data-copy="${esc(s.iframe)}">Copy iframe version</button></div></div>
     <div class="card"><h3>Links</h3><div class="row"><input readonly value="${esc(s.page)}" aria-label="All houses"><button type="button" data-copy="${esc(s.page)}">Copy</button></div>
       ${s.links.map(l => `<div class="row"><input readonly value="${esc(l.url)}" aria-label="${esc(l.house)}"><button type="button" data-copy="${esc(l.url)}">${esc(l.house)}</button></div>`).join('')}</div>

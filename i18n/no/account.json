@@ -321,5 +321,6 @@
  "Included": "Inkludert",
  "Empty = included": "Tomt = inkludert",
  "{n} option has no price — buyers see it as included": "{n} alternativ mangler pris – kjøperen ser det som inkludert",
- "{n} options have no price — buyers see them as included": "{n} alternativer mangler pris – kjøperen ser dem som inkludert"
+ "{n} options have no price — buyers see them as included": "{n} alternativer mangler pris – kjøperen ser dem som inkludert",
+ "Your Meta Pixel and Google Tag Manager see these events automatically: tah_configurator_open, tah_ar_open, tah_inquiry_sent.": "Meta Pixel og Google Tag Manager ser disse hendelsene automatisk: tah_configurator_open, tah_ar_open, tah_inquiry_sent."
 }

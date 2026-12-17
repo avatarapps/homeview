@@ -533,7 +533,7 @@ document.getElementById('qform').addEventListener('submit', async e => {
     if (res.ok && out.ok) {
       form.reset(); document.getElementById('thumbs').innerHTML = '';
       btn.textContent = T.sentBtn;
-      logEv('inquiry');
+      { const t = priceTotal(); logEv('inquiry', t && t.total ? { value: t.total, currency: PR().cur || 'EUR' } : {}); }
       msg.textContent = T.sent;
       return;
     }

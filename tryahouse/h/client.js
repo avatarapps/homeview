@@ -43,9 +43,17 @@ export default {
   hidden: ['size', 'garage'],
   extras: [],
   // h-open per house (switching houses on the maker's page counts too), h-design = the first option a buyer changes
-  onEvent: (ev) => {
+  onEvent: (ev, x = {}) => {
     const hv = window.hvEngine, s = ev === 'house' ? 'open' : ev;
     if (['open', 'design', 'ar', 'inquiry'].includes(s) && window.tahEv && !H.noEv) tahEv('h-' + s, (hv && hv.house && hv.house.jobId) || H.id || '');
+    // on the maker's own website (the code snippet): the page's Google Tag Manager and Meta Pixel get these (embed script, Eva 17.12)
+    const name = { open: 'tah_configurator_open', ar: 'tah_ar_open', inquiry: 'tah_inquiry_sent' }[s];
+    if (name && !H.noEv && window.parent !== window) {
+      const house = (hv && hv.house && hv.house.name) || H.house || '', k = name + '|' + house;
+      if (name === 'tah_configurator_open' && (window.tahSent ||= new Set()).has(k)) return;
+      if (name === 'tah_configurator_open') window.tahSent.add(k);
+      try { window.parent.postMessage({ type: 'tah-ev', event: name, house, ...(x.value ? { value: x.value, currency: x.currency } : {}) }, '*'); } catch (e) {}
+    }
   },
   inquiryApi: (house) => `/api/tah/inquiry/${house.jobId}`,
   inquiryNote: !LIVE && H.email ? ((P.texts && P.texts.inqNote) || demo.texts.inqNote).replace('{email}', H.email) : '',

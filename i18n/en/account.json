@@ -298,6 +298,7 @@
  "<b>Wix</b> · Add → Embed Code → Embed HTML, paste, make it full width, Publish.": "<b>Wix</b> · Add → Embed Code → Embed HTML, paste, make it full width, Publish.",
  "<b>Squarespace</b> · add a Code block, paste, Save.": "<b>Squarespace</b> · add a Code block, paste, Save.",
  "<b>Webflow</b> · add a Code Embed, paste, Publish.": "<b>Webflow</b> · add a Code Embed, paste, Publish.",
+ "Your Meta Pixel and Google Tag Manager see these events automatically: tah_configurator_open, tah_ar_open, tah_inquiry_sent.": "Your Meta Pixel and Google Tag Manager see these events automatically: tah_configurator_open, tah_ar_open, tah_inquiry_sent.",
  "Copy iframe version": "Copy iframe version",
  "Links": "Links",
  "Copy": "Copy",

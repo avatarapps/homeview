@@ -540,16 +540,16 @@ function pricesHtml() {
   return `<div class="grp" id="pz"><div class="hd"><b>Preise</b><button type="button" class="tog" data-prices>${on ? 'An' : 'Aus'} <i class="sw ${on ? '' : 'off'}"></i></button></div>
     ${on ? `<div class="prow"><label>Grundpreis<input class="pin" data-base inputmode="decimal" value="${esc(pv(P.base))}" placeholder="0"></label>
       <label>Währung<select data-cur>${CURS.map(c => `<option ${D.pricing.cur === c ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
-      <label>MwSt.<select data-vat><option value="incl" ${D.pricing.vat === 'incl' ? 'selected' : ''}>Preise inkl. MwSt.</option><option value="excl" ${D.pricing.vat === 'excl' ? 'selected' : ''}>Preise zzgl. MwSt.</option><option value="hide" ${D.pricing.vat === 'hide' ? 'selected' : ''}>MwSt. nicht erwähnen</option></select></label></div>
-      <p class="hint2">Ihre Käufer sehen den Gesamtpreis, während sie wählen. Lassen Sie ein Feld leer für „Preis auf Anfrage“. Eine Gruppe ohne Preise ist im Grundpreis enthalten.</p>`
+      <label>MwSt.<select data-vat><option value="incl" ${D.pricing.vat === 'incl' ? 'selected' : ''}>Preise inkl. MwSt.</option><option value="excl" ${D.pricing.vat === 'excl' ? 'selected' : ''}>Preise zzgl. MwSt.</option><option value="hide" ${D.pricing.vat === 'hide' ? 'selected' : ''}>MwSt. nicht anzeigen</option></select></label></div>
+      <p class="hint2">Ihre Käufer sehen den Gesamtpreis schon während der Auswahl. Für „Preis auf Anfrage“ lassen Sie das Feld leer. Eine Gruppe ohne Preise ist im Grundpreis enthalten.</p>`
     : '<p class="hint2">Zeigen Sie Ihren Käufern einen Gesamtpreis, der sich mit jeder Auswahl anpasst. Die Preise legen Sie fest.</p>'}</div>`;
 }
 function addonsHtml() {
   const X = D.prices.extras, on = D.prices.on;
-  return `<div class="grp" id="xz"><div class="hd"><b>Zusatzleistungen</b></div><p class="hint2">Was nicht im 3D-Modell ist, etwa Transport, Solarmodule oder das Fundament.</p>
+  return `<div class="grp" id="xz"><div class="hd"><b>Zusatzleistungen</b></div><p class="hint2">Alles, was im 3D-Modell nicht zu sehen ist, etwa Transport, Solarmodule oder das Fundament.</p>
     ${X.map((x, i) => `<div class="xr" data-x="${i}"><input data-xn maxlength="80" placeholder="Name" value="${esc(x.name || '')}" aria-label="Name">
       <input class="pin" data-xp inputmode="decimal" placeholder="${on ? 'Preis' : '—'}" value="${esc(pv(x.price))}" aria-label="Price" ${on ? '' : 'disabled'}>
-      <select data-xt aria-label="Typ"><option value="always" ${x.type === 'always' ? 'selected' : ''}>Immer enthalten</option><option value="check" ${x.type === 'check' ? 'selected' : ''}>Käufer kann ankreuzen</option><option value="one" ${x.type === 'one' ? 'selected' : ''}>Eins aus einer Gruppe</option></select>
+      <select data-xt aria-label="Typ"><option value="always" ${x.type === 'always' ? 'selected' : ''}>Immer enthalten</option><option value="check" ${x.type === 'check' ? 'selected' : ''}>Käufer kann ankreuzen</option><option value="one" ${x.type === 'one' ? 'selected' : ''}>Eine Option aus einer Gruppe</option></select>
       ${x.type === 'one' ? `<input data-xg maxlength="60" placeholder="Gruppe, z. B. Fundament" value="${esc(x.group || '')}" aria-label="Group">` : '<span></span>'}
       <button type="button" data-xall>Allen Häusern hinzufügen</button><button type="button" class="x" data-xdel aria-label="Entfernen">×</button></div>`).join('')}
     <button type="button" class="op add" data-xadd>+ Zusatzleistung hinzufügen</button></div>`;
@@ -557,7 +557,7 @@ function addonsHtml() {
 async function pageOptions(id) {
   if (!LIB) {   // the option names in this page's language (the same names buyers see)
     LIB = structuredClone((await import('/demo/client.js')).default.options);
-    const P = LANG !== 'en' && (await import('/h/i18n.js?v=4')).default[LANG];
+    const P = LANG !== 'en' && (await import('/h/i18n.js?v=5')).default[LANG];
     if (P && P.options) for (const [g, names] of Object.entries(P.options)) for (const o of LIB[g] || []) if (names[o.id]) o.name = names[o.id];
   }
   const ok = R.houses.filter(h => ['live', 'preview', 'off'].includes(h.state));
@@ -647,7 +647,7 @@ function wireOptions(id) {
       const y = await api('extra-all', { json: { extra: x } });
       b.disabled = false;
       if (!y.ok) return alertMsg(y.message || 'Hinzufügen fehlgeschlagen.');
-      alertMsg(_('{n} weiteren Häusern hinzugefügt.').replace('{n}', y.added));
+      alertMsg(_('Weiteren Häusern hinzugefügt: {n}').replace('{n}', y.added));
       const z = await api('home').catch(() => null); if (z && z.ok) { const keep = D; R = z; D = keep; }
     };
   });

@@ -557,7 +557,7 @@ function addonsHtml() {
 async function pageOptions(id) {
   if (!LIB) {   // the option names in this page's language (the same names buyers see)
     LIB = structuredClone((await import('/demo/client.js')).default.options);
-    const P = LANG !== 'en' && (await import('/h/i18n.js?v=4')).default[LANG];
+    const P = LANG !== 'en' && (await import('/h/i18n.js?v=5')).default[LANG];
     if (P && P.options) for (const [g, names] of Object.entries(P.options)) for (const o of LIB[g] || []) if (names[o.id]) o.name = names[o.id];
   }
   const ok = R.houses.filter(h => ['live', 'preview', 'off'].includes(h.state));

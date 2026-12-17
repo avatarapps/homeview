@@ -286,7 +286,7 @@ export default {
    "hobe": "Kuu"
   },
   "texts": {
-   "addons": "Lisävarusteet",
+   "addons": "Lisävarusteet ja -palvelut",
    "onRequest": "hinta pyynnöstä",
    "vatIncl": "sis. alv",
    "vatExcl": "+ alv",
@@ -463,14 +463,14 @@ export default {
    "hobe": "Måne"
   },
   "texts": {
-   "addons": "Tillval",
+   "addons": "Tillägg",
    "onRequest": "pris på förfrågan",
    "vatIncl": "inkl. moms",
-   "vatExcl": "+ moms",
+   "vatExcl": "exkl. moms",
    "askOne": "+ pris på förfrågan: 1 post",
    "askN": "+ pris på förfrågan: {n} poster",
    "priceTotal": "Totalt",
-   "priceNote": "Riktpris. Det slutliga erbjudandet lämnas av {maker}.",
+   "priceNote": "Riktpris. {maker} lämnar den slutliga offerten.",
    "demoInq": "Förfrågan skickas till e-postadressen du anger.",
    "arNo": "Den här telefonen stöder inte AR. Du kan fortfarande se huset i 3D.",
    "view3d": "Visa i 3D",
@@ -643,7 +643,7 @@ export default {
    "addons": "Tillegg",
    "onRequest": "pris på forespørsel",
    "vatIncl": "inkl. mva",
-   "vatExcl": "+ mva",
+   "vatExcl": "eks. mva",
    "askOne": "+ pris på forespørsel: 1 post",
    "askN": "+ pris på forespørsel: {n} poster",
    "priceTotal": "Totalt",

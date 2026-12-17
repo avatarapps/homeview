@@ -541,23 +541,23 @@ function pricesHtml() {
     ${on ? `<div class="prow"><label>Perushinta<input class="pin" data-base inputmode="decimal" value="${esc(pv(P.base))}" placeholder="0"></label>
       <label>Valuutta<select data-cur>${CURS.map(c => `<option ${D.pricing.cur === c ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
       <label>ALV<select data-vat><option value="incl" ${D.pricing.vat === 'incl' ? 'selected' : ''}>Hinnat sisältävät ALV:n</option><option value="excl" ${D.pricing.vat === 'excl' ? 'selected' : ''}>Hinnat + ALV</option><option value="hide" ${D.pricing.vat === 'hide' ? 'selected' : ''}>ALV:tä ei mainita</option></select></label></div>
-      <p class="hint2">Ostaja näkee kokonaishinnan valintojen mukaan. Jätä kenttä tyhjäksi, jos hinta on pyynnöstä. Ryhmä, jolla ei ole hintoja, sisältyy perushintaan.</p>`
-    : '<p class="hint2">Näytä ostajalle kokonaishinta, joka päivittyy valintojen mukaan. Hinnat asetat sinä.</p>'}</div>`;
+      <p class="hint2">Ostaja näkee kokonaishinnan, joka päivittyy valintojen mukaan. Jätä kenttä tyhjäksi, jos hinta on pyynnöstä. Jos ryhmälle ei ole annettu hintoja, se sisältyy perushintaan.</p>`
+    : '<p class="hint2">Näytä ostajalle kokonaishinta, joka päivittyy valintojen mukaan. Hinnat määrität itse.</p>'}</div>`;
 }
 function addonsHtml() {
   const X = D.prices.extras, on = D.prices.on;
-  return `<div class="grp" id="xz"><div class="hd"><b>Lisävarusteet</b></div><p class="hint2">Asiat, joita 3D-mallissa ei ole: kuljetus, aurinkopaneelit, perustus.</p>
+  return `<div class="grp" id="xz"><div class="hd"><b>Lisävarusteet ja -palvelut</b></div><p class="hint2">Asiat, jotka eivät näy 3D-mallissa, esim. kuljetus, aurinkopaneelit tai perustus.</p>
     ${X.map((x, i) => `<div class="xr" data-x="${i}"><input data-xn maxlength="80" placeholder="Name" value="${esc(x.name || '')}" aria-label="Name">
       <input class="pin" data-xp inputmode="decimal" placeholder="${on ? 'Hinta' : '—'}" value="${esc(pv(x.price))}" aria-label="Price" ${on ? '' : 'disabled'}>
       <select data-xt aria-label="Tyyppi"><option value="always" ${x.type === 'always' ? 'selected' : ''}>Aina mukana</option><option value="check" ${x.type === 'check' ? 'selected' : ''}>Ostaja voi valita</option><option value="one" ${x.type === 'one' ? 'selected' : ''}>Yksi ryhmästä</option></select>
       ${x.type === 'one' ? `<input data-xg maxlength="60" placeholder="Ryhmä, esim. Perustus" value="${esc(x.group || '')}" aria-label="Group">` : '<span></span>'}
       <button type="button" data-xall>Lisää kaikkiin taloihin</button><button type="button" class="x" data-xdel aria-label="Poista">×</button></div>`).join('')}
-    <button type="button" class="op add" data-xadd>+ Lisää lisävaruste</button></div>`;
+    <button type="button" class="op add" data-xadd>+ Lisää varuste tai palvelu</button></div>`;
 }
 async function pageOptions(id) {
   if (!LIB) {   // the option names in this page's language (the same names buyers see)
     LIB = structuredClone((await import('/demo/client.js')).default.options);
-    const P = LANG !== 'en' && (await import('/h/i18n.js?v=4')).default[LANG];
+    const P = LANG !== 'en' && (await import('/h/i18n.js?v=5')).default[LANG];
     if (P && P.options) for (const [g, names] of Object.entries(P.options)) for (const o of LIB[g] || []) if (names[o.id]) o.name = names[o.id];
   }
   const ok = R.houses.filter(h => ['live', 'preview', 'off'].includes(h.state));
@@ -647,7 +647,7 @@ function wireOptions(id) {
       const y = await api('extra-all', { json: { extra: x } });
       b.disabled = false;
       if (!y.ok) return alertMsg(y.message || 'Lisäys epäonnistui.');
-      alertMsg(_('Lisätty vielä {n} taloon.').replace('{n}', y.added));
+      alertMsg(_('Lisätty {n} muuhun taloon.').replace('{n}', y.added));
       const z = await api('home').catch(() => null); if (z && z.ok) { const keep = D; R = z; D = keep; }
     };
   });

@@ -113,7 +113,7 @@ body.st-body *{box-sizing:border-box}
 </style>
 <script src="/a/ev.js"></script>
 <script src="/a/i18n.js?v=1"></script>
-<script src="/a/t-h.js?v=1"></script>
+<script src="/a/t-h.js?v=2"></script>
 </head>
 <body class="st-body">
 <div id="app"></div>
@@ -243,7 +243,7 @@ async function boot(d, list) {
   new ResizeObserver(setMk).observe(bar); setMk();
   // every option is the maker's to choose
   const note = document.createElement('div'); note.className = 'note-ex';
-  note.innerHTML = d.prospect ? TH('prosNote', { house: d.house })
+  note.innerHTML = d.prospect ? TH(d.web ? 'prosNoteWeb' : 'prosNote', { house: d.house })
     : `${TH('note')}<label>${TH('addDrawings')}<input type="file" accept=".pdf,.ifc,application/pdf" multiple id="add2"></label> <span id="msg2"></span>`;
   const panel = document.querySelector('.panel'); if (panel) panel.prepend(note);
   if ($('#add2')) $('#add2').onchange = (e) => addFiles(e.target.files, $('#msg2'));

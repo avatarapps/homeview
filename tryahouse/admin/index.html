@@ -332,6 +332,7 @@ async function showProspects() {
         <input name="email" type="email" placeholder="Tootja e-post, kui tead">
         <select name="lang">${['sv', 'fi', 'no', 'de', 'et', 'en'].map(l => `<option>${l}</option>`).join('')}</select>
         <button class="sb" type="submit">Skänni</button> <input name="scan" placeholder="või skanni id" style="width:110px"></form>
+      <form id="wdf" class="hvf" style="margin-top:8px"><input name="url" placeholder="või maja leht: https://tootja.se/hus/x" style="min-width:300px"><input name="house" placeholder="Maja nimi"><button class="sb" type="submit">Tee prospekt otse</button> <span id="wdmsg"></span></form>
       <div id="wslist"></div></div>
     <div class="box" style="margin-top:16px">${P.length ? `<table><tr><th>Maker</th><th>House</th><th>Lang</th><th>Made</th><th>Sent</th><th class="n">Opened</th><th class="n">AR</th><th>Claimed</th><th>Plan</th><th class="n">Days left</th><th></th></tr>
       ${P.map(p => { const pl = PLAN[p.plan]; return `<tr${p.ar && !p.claimed ? ' style="background:#FBF1EA"' : ''}><td><b>${esc(p.maker)}</b><br><small style="color:#6A6E70">${esc(p.website || p.email)}</small></td>
@@ -364,6 +365,12 @@ function wireSite() {
       if (!r.id) { b.textContent = r.message || 'Ei õnnestunud'; return; }
       b.outerHTML = `<a class="sb" href="#${r.id}">Töö ${esc(r.id)}</a>${r.err ? ' <small>' + esc(r.err) + '</small>' : ''}`;
     });
+  };
+  // one house straight from its page (no scan): maker, e-mail and language from the form above
+  $('wdf').onsubmit = async (e) => {
+    e.preventDefault(); const g = e.target; $('wdmsg').textContent = 'Teen…';
+    const r = await (await call('site-prospect', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url: g.url.value.trim(), house: g.house.value.trim(), maker: f.maker.value, email: f.email.value, lang: f.lang.value }) })).json().catch(() => ({}));
+    $('wdmsg').innerHTML = r.id ? `<a class="sb" href="#${r.id}">Töö ${esc(r.id)}</a>${r.err ? ' ' + esc(r.err) : ''}` : esc(r.message || 'Ei õnnestunud');
   };
   f.onsubmit = async (e) => {
     e.preventDefault();

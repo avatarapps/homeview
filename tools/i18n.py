@@ -22,6 +22,7 @@ HTML_LANG = {'en': 'en', 'et': 'et', 'fi': 'fi', 'sv': 'sv', 'no': 'nb', 'de': '
 PAGES = {
     'home': 'index.html', 'start': 'start/index.html', 'go': 'go/index.html', 'account': 'account/index.html',
     'terms': 'terms/index.html', 'privacy': 'privacy/index.html', 'refunds': 'refunds/index.html', 'dpa': 'dpa/index.html',
+    'compare': 'compare/index.html',
     # the homepage's design components: a copy per language (their texts, and ./a/ files one level up)
     'dc-ArPlot3': 'ArPlot3.dc.html', 'dc-Morph2': 'Morph2.dc.html', 'dc-Viewer3': 'Viewer3.dc.html', 'dc-Qr': 'Qr.dc.html',
 }
@@ -284,7 +285,8 @@ def with_ld(s, lang):
     qa = []
     for i, k in enumerate(keys):
         if k.endswith('?') and i + 1 < len(keys) and k[0].isupper() and len(k) < 80 and not keys[i + 1].endswith('?'):
-            qa.append({'@type': 'Question', 'name': t(k), 'acceptedAnswer': {'@type': 'Answer', 'text': t(keys[i + 1])}})
+            ans = t(keys[i + 1]).replace('<a>', '<a href="https://tryahouse.com/%scompare/">' % ('' if lang == 'en' else lang + '/'))   # the comparison link (Eva 18.12)
+            qa.append({'@type': 'Question', 'name': t(k), 'acceptedAnswer': {'@type': 'Answer', 'text': ans}})
     desc = [k for k in keys if k.startswith('Your houses on your website in 3D')]
     ld = [{'@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': 'Try a House', 'applicationCategory': 'BusinessApplication',
            'operatingSystem': 'Web, iOS, Android', 'url': 'https://tryahouse.com/' + ('' if lang == 'en' else lang + '/'), 'inLanguage': HTML_LANG[lang],
@@ -297,7 +299,7 @@ def with_ld(s, lang):
 def sitemap():
     """tryahouse/sitemap.xml: the homepage and the legal pages in every language, with their alternates"""
     rows = []
-    for name in ['home', 'terms', 'privacy', 'refunds']:
+    for name in ['home', 'compare', 'terms', 'privacy', 'refunds']:
         path = os.path.dirname(PAGES[name])
         u = lambda l: 'https://tryahouse.com/' + ('' if l == 'en' else l + '/') + (path + '/' if path else '')
         langs = ['en'] + [l for l in LANGS if load(l, name)]

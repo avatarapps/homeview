@@ -1,6 +1,6 @@
 {
  "Your houses – Try a House": "Talosi – Try a House",
- "<a>Terms</a><a>Privacy</a><a>Refunds</a><a>Contact</a>": "<a>Ehdot</a><a>Tietosuoja</a><a>Palautukset</a><a>Yhteystiedot</a>",
+ "<a>Terms</a><a>Privacy</a><a>Refunds</a><a>Contact</a>": "<a>Ehdot</a><a>Tietosuoja</a><a>Hyvitykset</a><a>Yhteystiedot</a>",
  "{price} a year": "{price} vuodessa",
  "{price} a month": "{price} kuukaudessa",
  "Live": "Kotisivuilla",
@@ -197,7 +197,7 @@
  "· <b>payment due</b>": "· <b>maksu erääntynyt</b>",
  "⟦0⟧ of ⟦1⟧ houses live⟦2⟧⟦3⟧. Prices excl. VAT.": "⟦0⟧ / ⟦1⟧ taloa kotisivuilla⟦2⟧⟦3⟧. Hinnat ilman arvonlisäveroa.",
  "Not started": "Ei aloitettu",
- "Your first plan starts with 7 days free · every plan has every feature · no setup fee · prices excl. VAT": "Ensimmäinen paketti alkaa 7 ilmaisella päivällä · jokaisessa paketissa kaikki ominaisuudet · ei avausmaksua · hinnat ilman arvonlisäveroa",
+ "Your first plan starts with 7 days free · every plan has every feature · no setup fee · prices excl. VAT": "Ensimmäinen paketti alkaa 7 ilmaisella päivällä · jokaisessa paketissa kaikki ominaisuudet · ei käyttöönottomaksua · hinnat ilman arvonlisäveroa",
  "⟦0⟧ a month · ⟦1⟧ a year": "⟦0⟧ kuukaudessa · ⟦1⟧ vuodessa",
  "Plan &amp; billing": "Paketti ja laskutus",
  "Opening billing…": "Avataan laskutusta…",

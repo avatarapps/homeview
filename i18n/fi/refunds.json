@@ -1,7 +1,7 @@
 {
- "Refunds – Try a House": "Palautukset – Try a House",
+ "Refunds – Try a House": "Hyvitykset – Try a House",
  "Updated 14 December 2026": "Päivitetty 14. joulukuuta 2026",
- "Refunds": "Palautukset",
+ "Refunds": "Hyvitykset",
  "This page is a translation for convenience. The <a>English version</a> is binding.": "Tämä sivu on käännös käytön helpottamiseksi. Sitova on <a>englanninkielinen versio</a>.",
  "Cancel any time": "Peru milloin tahansa",
  "You can cancel your plan whenever you like. It stays active until the end of the month or year you have paid for and does not renew.": "Voit perua pakettisi milloin haluat. Se pysyy voimassa maksamasi kuukauden tai vuoden loppuun eikä uusiudu.",
@@ -9,7 +9,7 @@
  "Payments are not refunded for the part of the period that is left. If you were charged by mistake, for example after you had cancelled, we refund it.": "Jakson jäljellä olevasta osasta ei palauteta maksuja. Jos sinua on veloitettu virheellisesti, esimerkiksi peruutuksen jälkeen, palautamme veloitetun summan.",
  "Installation": "Asennus",
  "If you paid us to install the configurator on your website and we have not done it, we refund that fee in full.": "Jos maksoit meille konfiguraattorin asentamisesta kotisivuillesi emmekä ole tehneet sitä, palautamme maksun kokonaan.",
- "How refunds are paid": "Miten palautukset maksetaan",
- "Refunds go back to the card or account you paid with, usually within 5–10 business days.": "Palautukset maksetaan sille kortille tai tilille, jolla maksoit, yleensä 5–10 arkipäivän kuluessa.",
- "<a>Terms</a><a>Privacy</a><a>Refunds</a><a>Contact</a>": "<a>Ehdot</a><a>Tietosuoja</a><a>Palautukset</a><a>Yhteystiedot</a>"
+ "How refunds are paid": "Miten hyvitykset maksetaan",
+ "Refunds go back to the card or account you paid with, usually within 5–10 business days.": "Hyvitykset maksetaan sille kortille tai tilille, jolla maksoit, yleensä 5–10 arkipäivän kuluessa.",
+ "<a>Terms</a><a>Privacy</a><a>Refunds</a><a>Contact</a>": "<a>Ehdot</a><a>Tietosuoja</a><a>Hyvitykset</a><a>Yhteystiedot</a>"
 }

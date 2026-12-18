@@ -304,7 +304,7 @@
 <main class="solo" id="solo"></main>
 <footer><div class="bar">
   <span>Second Sun OÜ · reg. 12818929 · Kõrkja tee 3, 74009 Viimsi, Estonia</span>
-  <span class="links"><a href="/fi/terms/">Ehdot</a><a href="/fi/privacy/">Tietosuoja</a><a href="/fi/refunds/">Palautukset</a><a href="mailto:hello@tryahouse.com">Yhteystiedot</a></span>
+  <span class="links"><a href="/fi/terms/">Ehdot</a><a href="/fi/privacy/">Tietosuoja</a><a href="/fi/refunds/">Hyvitykset</a><a href="mailto:hello@tryahouse.com">Yhteystiedot</a></span>
 </div></footer>
 <div class="app">
   <aside class="side" id="side"></aside>
@@ -931,7 +931,7 @@ function pageBilling() {
   return `<div class="top"><div><span class="mono">Paketti ja laskutus</span><h1>${p ? (p.period === 'y' ? _('{n} taloa, <em>vuosimaksu.</em>') : _('{n} taloa, <em>kuukausimaksu.</em>')).replace('{n}', p.houses) : 'Sinun <em>pakettisi.</em>'}</h1></div>
     <div class="acts">${p ? '<button class="btn gh" type="button" id="bill">Invoices &amp; card</button>' : ''}</div></div>
     <div class="wide"><div class="card">${p ? `<h3>${esc(priceOf(p))}</h3><p>${live().length} / ${p.houses} taloa kotisivuilla${p.ends ? ` · renews ${new Date(p.ends).toLocaleDateString(LOC, { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}${p.status === 'past_due' ? ' · <b>payment due</b>' : ''}. Hinnat ilman arvonlisäveroa.</p>`
-      : `<h3>Ei aloitettu</h3><p>Ensimmäinen paketti alkaa 7 ilmaisella päivällä · jokaisessa paketissa kaikki ominaisuudet · ei avausmaksua · hinnat ilman arvonlisäveroa</p>`}
+      : `<h3>Ei aloitettu</h3><p>Ensimmäinen paketti alkaa 7 ilmaisella päivällä · jokaisessa paketissa kaikki ominaisuudet · ei käyttöönottomaksua · hinnat ilman arvonlisäveroa</p>`}
       <div class="plans3">${P.map(([n, m, y]) => `<a href="${p ? '#' : `/fi/go/?n=${n}${first ? '&h=' + first.id : ''}`}" data-plan="${n}" class="${p && p.houses === n ? 'cur' : ''}"><b>${n} houses</b><span>${m} kuukaudessa · ${y} vuodessa</span></a>`).join('')}</div>
       ${p ? '<p>To change your plan, open Invoices &amp; card.</p>' : ''}</div><p class="msg" id="amsg"></p></div>`;
 }

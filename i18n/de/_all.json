@@ -17,12 +17,12 @@
    ">590 €<"
   ],
   [
-   "<a href=\"mailto:hello@tryahouse.com\" class=\"g2-l\">Kontakt</a>",
-   "<a href=\"mailto:hello@tryahouse.com\" class=\"g2-l\">Kontakt</a><a href=\"/de/impressum/\" class=\"g2-l\">Impressum</a>"
+   "<a href=\"/de/contact/\" class=\"g2-l\">Kontakt</a>",
+   "<a href=\"/de/contact/\" class=\"g2-l\">Kontakt</a><a href=\"/de/impressum/\" class=\"g2-l\">Impressum</a>"
   ],
   [
-   "<a href=\"mailto:hello@tryahouse.com\">Kontakt</a></span>",
-   "<a href=\"mailto:hello@tryahouse.com\">Kontakt</a><a href=\"/de/impressum/\">Impressum</a></span>"
+   "<a href=\"/de/contact/\">Kontakt</a></span>",
+   "<a href=\"/de/contact/\">Kontakt</a><a href=\"/de/impressum/\">Impressum</a></span>"
   ]
  ]
 }

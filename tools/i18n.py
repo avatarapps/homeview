@@ -22,7 +22,7 @@ HTML_LANG = {'en': 'en', 'et': 'et', 'fi': 'fi', 'sv': 'sv', 'no': 'nb', 'de': '
 PAGES = {
     'home': 'index.html', 'start': 'start/index.html', 'go': 'go/index.html', 'account': 'account/index.html',
     'terms': 'terms/index.html', 'privacy': 'privacy/index.html', 'refunds': 'refunds/index.html', 'dpa': 'dpa/index.html',
-    'compare': 'compare/index.html',
+    'compare': 'compare/index.html', 'contact': 'contact/index.html',
     # the homepage's design components: a copy per language (their texts, and ./a/ files one level up)
     'dc-ArPlot3': 'ArPlot3.dc.html', 'dc-Morph2': 'Morph2.dc.html', 'dc-Viewer3': 'Viewer3.dc.html', 'dc-Qr': 'Qr.dc.html',
 }
@@ -299,7 +299,7 @@ def with_ld(s, lang):
 def sitemap():
     """tryahouse/sitemap.xml: the homepage and the legal pages in every language, with their alternates"""
     rows = []
-    for name in ['home', 'compare', 'terms', 'privacy', 'refunds']:
+    for name in ['home', 'compare', 'contact', 'terms', 'privacy', 'refunds']:
         path = os.path.dirname(PAGES[name])
         u = lambda l: 'https://tryahouse.com/' + ('' if l == 'en' else l + '/') + (path + '/' if path else '')
         langs = ['en'] + [l for l in LANGS if load(l, name)]

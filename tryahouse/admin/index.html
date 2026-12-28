@@ -322,7 +322,7 @@ async function showPlans() {
       <div style="display:flex;gap:12px;flex-wrap:wrap;padding:12px 0">${p.pics.map(x => `<a href="${x.src}" target="_blank" rel="noopener" style="display:block;width:220px"><img src="${x.src}" style="width:100%;border:1px solid #ddd;background:#fff"><small>${esc(lab[x.label] || 'Floor')}${x.cropped === false ? ' <span class="t mk" title="cropped: no – the whole sheet, not cut to the plan">whole sheet</span>' : ''}</small></a>`).join('') || '<small>No pictures yet.</small>'}</div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         ${p.review ? '<button class="sb" data-approve>Approve</button>' : ''}
-        <input data-pages placeholder="Pages, e.g. ${p.pages ? esc(p.pages.join(',')) : '2,3'}" style="width:170px"><button class="ghost" data-redo>Redo with these pages</button>
+        <input data-pages placeholder="Pages, e.g. ${p.pages ? esc(p.pages.join(',')) : '2,3'}" style="width:170px"><button class="sb" data-redo>Redo with these pages</button>
         <small style="color:#6A6E70">${p.pages ? 'Sheets of this house: ' + esc(p.pages.join(', ')) : ''}</small></div></div>`).join('') || '<div class="box" style="margin-top:16px">No floor plans yet.</div>'}`;
   $('page').querySelectorAll('[data-id]').forEach(box => {
     const id = box.dataset.id, a = $('page').querySelector(`[data-id="${id}"] [data-approve]`), rd = box.querySelector('[data-redo]');

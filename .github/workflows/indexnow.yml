@@ -21,7 +21,7 @@ jobs:
           BEFORE='${{ github.event.before }}'
           git cat-file -e "$BEFORE" 2>/dev/null || BEFORE=HEAD~1
           git diff --name-only "$BEFORE" HEAD -- tryahouse \
-            | grep -E '^tryahouse/((et|fi|sv|no|de)/)?((compare|contact|terms|privacy|refunds)/)?index\.html$' \
+            | grep -E '^tryahouse/((et|fi|sv|no|de)/)?((check|compare|contact|terms|privacy|refunds)/)?index\.html$' \
             | sed -E 's#^tryahouse/##; s#index\.html$##; s#^#https://tryahouse.com/#' > urls.txt || true
           cat urls.txt; echo "n=$(wc -l < urls.txt)" >> "$GITHUB_OUTPUT"
       - name: Wait for the new pages, then ping

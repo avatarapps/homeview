@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#EEECE6">
+<title>Tasuta kodulehe kontroll majatootjale – Try a House</title>
+<meta name="description" content="Vaata mõne minutiga, kuidas ostjad sinu maju veebis näevad: 3D, AR oma krundil, hinnad, päringud, mobiil ja põhiplaanid. Tasuta ja ühe sinu majaga 3D-s.">
+<link rel="canonical" href="https://tryahouse.com/et/check/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/legal.css">
+<style>
+[hidden]{display:none!important}
+main{max-width:760px}
+.lead{font-size:18px;line-height:1.5;margin-bottom:28px}
+form{display:grid;gap:16px;margin:0 0 8px}
+label{display:grid;gap:6px;font:500 11px/1.3 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+input{font:16px/1.5 'Inter Tight',system-ui,sans-serif;color:var(--ink);background:#F7F6F2;border:1px solid var(--ink);border-radius:0;padding:12px 14px;width:100%}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:620px){.two{grid-template-columns:1fr}}
+button,.go{justify-self:start;display:inline-block;font:500 15px 'Inter Tight',system-ui,sans-serif;background:var(--ink);color:var(--paper);border:0;padding:14px 26px;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.5;cursor:default}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:var(--accent)}
+.wait{border-top:1px solid var(--ink);padding-top:24px;margin-top:8px}
+.wait p{font:400 28px/1.2 'Instrument Serif',serif;margin:0 0 14px}
+.prog{height:3px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width 1s linear}
+.res{border-top:1px solid var(--ink);padding-top:24px;margin-top:8px}
+.grade{display:flex;align-items:baseline;gap:10px;margin:0 0 18px}
+.grade b{font:400 clamp(72px,12vw,120px)/0.9 'Instrument Serif',serif;letter-spacing:-0.03em}
+.grade span{font:500 13px 'IBM Plex Mono',monospace;color:var(--mute)}
+.rows{list-style:none;margin:0 0 28px;padding:0;border-top:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:28px 1fr;gap:4px 10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.rows .m{font:500 18px/1.2 'IBM Plex Mono',monospace}
+.rows .yes .m{color:#2F6B45}.rows .no .m{color:var(--accent)}
+.rows b{font-weight:600}.rows p{grid-column:2;margin:0;color:#2b2e2d}
+.rows .stat{font-size:14px;color:var(--mute)}
+.house{background:#F7F6F2;border:1px solid var(--ink);padding:20px 22px;margin:0 0 24px}
+.house h2{font:400 30px/1.1 'Instrument Serif',serif;letter-spacing:-0.01em;text-transform:none;margin:0 0 10px}
+.what{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.what li{padding:12px 0;border-bottom:1px solid var(--line)}
+.what b{display:block;font-weight:600}
+</style>
+<link rel="alternate" hreflang="en" href="https://tryahouse.com/check/"><link rel="alternate" hreflang="et" href="https://tryahouse.com/et/check/"><link rel="alternate" hreflang="fi" href="https://tryahouse.com/fi/check/"><link rel="alternate" hreflang="sv" href="https://tryahouse.com/sv/check/"><link rel="alternate" hreflang="nb" href="https://tryahouse.com/no/check/"><link rel="alternate" hreflang="de" href="https://tryahouse.com/de/check/"><link rel="alternate" hreflang="x-default" href="https://tryahouse.com/check/">
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="/et/">Try <em>a</em> House<span>1:1</span></a></div></header>
+<main>
+<p class="k">Tasuta kodulehe kontroll</p>
+<h1>Kuidas ostjad sinu maju veebis näevad?</h1>
+<p class="lead">Sisesta oma koduleht. Mõne minutiga kontrollime 6 asja, mida ostja otsib, ja teeme ühe sinu majadest tasuta 3D-sse.</p>
+<form id="f" novalidate>
+<div class="two">
+<label>Sinu koduleht<input name="url" inputmode="url" autocomplete="url" placeholder="yourcompany.com" required maxlength="200"></label>
+<label>E-post<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+</div>
+<div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+<div id="ts"></div>
+<button type="submit">Kontrolli mu kodulehte</button>
+<p class="err" id="bad" hidden>Lisa oma koduleht ja e-posti aadress.</p>
+<p class="err" id="busy" hidden>Täna on kontrolle palju. Proovi palun homme uuesti.</p>
+<p class="err" id="err" hidden>Midagi läks valesti. Proovi uuesti.</p>
+</form>
+
+<section class="wait" id="wait" hidden>
+<p>Kontrollime 6 asja, mida ostja otsib…</p>
+<div class="prog"><i id="pb"></i></div>
+<small>See võtab 1–3 minutit. Võid lehe lahti jätta.</small>
+</section>
+
+<section class="res" id="res" hidden>
+<div class="grade"><b id="g"></b><span>/ 100</span></div>
+<ul class="rows" id="rows"></ul>
+<div class="house" id="hb" hidden>
+<h2 id="ht"></h2>
+<p id="hp"></p>
+<a class="go" id="hl" hidden>Vaata 3D-s</a>
+</div>
+<div class="house" id="blocked" hidden>
+<h2>Me ei saanud sinu kodulehte lugeda.</h2>
+<p>Laadi selle asemel üles oma joonised ja teeme su maja tasuta 3D-sse.</p>
+<a class="go" href="/et/start/">Laadi joonised üles</a>
+</div>
+<div class="house" id="nohouse" hidden>
+<h2>Me ei leidnud jooniseid, millest maja teha.</h2>
+<p>Laadi üles oma joonised ja teeme su maja tasuta 3D-sse.</p>
+<a class="go" href="/et/start/">Laadi joonised üles</a>
+</div>
+<div class="house" id="failed" hidden>
+<h2>Kontroll ei jõudnud lõpuni.</h2>
+<p>Proovi uuesti või laadi üles oma joonised ja teeme su maja tasuta 3D-sse.</p>
+<a class="go" href="/et/start/">Laadi joonised üles</a>
+</div>
+</section>
+
+<h2>Mida me kontrollime</h2>
+<ul class="what">
+<li><b>3D-vaade</b>Kas ostja saab maja keerata ja vaadata seda igast küljest?</li>
+<li><b>AR oma krundil</b>Kas ostja saab panna maja telefoniga oma krundile, päris mõõtudes?</li>
+<li><b>Hind</b>Kas maja lehel on näha, mis maja maksab?</li>
+<li><b>Päring</b>Kas ostja saab küsida pakkumist otse maja lehelt?</li>
+<li><b>Mobiil</b>Kas sinu koduleht töötab telefonis?</li>
+<li><b>Põhiplaanid</b>Kas ostja näeb sinu majade põhiplaane?</li>
+</ul>
+
+<div id="tx" hidden>
+<span data-k="three_d1">Ostja saab maja 3D-s keerata.</span>
+<span data-k="three_d0">Ostja näeb sinu maju ainult piltidel, mitte 3D-s.</span>
+<span data-k="ar1">Ostja näeb maja oma krundil.</span>
+<span data-k="ar0">Ostja ei näe maja oma krundil.</span>
+<span data-k="price1">Ostja näeb, mis maja maksab.</span>
+<span data-k="price0">Ostja ei näe, mis maja maksab.</span>
+<span data-k="inquiry1">Ostja saab maja lehelt pakkumist küsida.</span>
+<span data-k="inquiry0">Ostja ei saa maja lehelt pakkumist küsida.</span>
+<span data-k="mobile1">Sinu koduleht töötab telefonis.</span>
+<span data-k="mobile0">Sinu kodulehte on telefonis raske kasutada.</span>
+<span data-k="drawings1">Ostja näeb sinu põhiplaane.</span>
+<span data-k="drawings0">Ostja ei näe sinu põhiplaane.</span>
+<span data-k="three_dN">3D-vaade</span>
+<span data-k="arN">AR oma krundil</span>
+<span data-k="priceN">Hind</span>
+<span data-k="inquiryN">Päring</span>
+<span data-k="mobileN">Mobiil</span>
+<span data-k="drawingsN">Põhiplaanid</span>
+<span data-k="ready">Sinu {house}, tehtud sinu kodulehe põhjal</span>
+<span data-k="readyP">Keera seda 3D-s, vaheta värve ja vaata oma krundil.</span>
+<span data-k="building">Teeme sinu kodulehe põhjal maja {house}</span>
+<span data-k="buildingP">Tavaliselt võtab see mõne minuti. Saadame kirja, kui maja on valmis.</span>
+<span data-k="confirm">Järgmisena tuleb sinu {house}</span>
+<span data-k="confirmP">Saatsime sulle kirja. Klõpsa selles olevat linki ja hakkame maja tegema.</span>
+</div>
+</main>
+<footer><div class="bar">
+  <span>Second Sun OÜ · reg. 12818929 · Kõrkja tee 3, 74009 Viimsi, Estonia</span>
+  <span class="links"><a href="/et/terms/">Tingimused</a><a href="/et/privacy/">Privaatsus</a><a href="/et/refunds/">Tagasimaksed</a><a href="/et/contact/">Kontakt</a></span>
+</div></footer>
+<script>
+const TS_KEY = '0x4AAAAAAG0FNpcrBFTdcdOx';
+let tsW = null, tsCb = null;
+window.tsReady = () => { tsW = turnstile.render('#ts', { sitekey: TS_KEY, execution: 'execute', appearance: 'interaction-only', callback: (t) => { if (tsCb) tsCb(t); }, 'error-callback': () => { if (tsCb) tsCb(''); } }); };
+const sc = document.createElement('script'); sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=tsReady&render=explicit'; sc.async = true; document.head.appendChild(sc);
+const humanToken = () => new Promise((res) => {
+  if (!window.turnstile || tsW == null) return res('');
+  const t = setTimeout(() => res(''), 8000);
+  tsCb = (v) => { clearTimeout(t); res(v); };
+  try { turnstile.reset(tsW); turnstile.execute(tsW); } catch (e) { res(''); }
+});
+const $ = (id) => document.getElementById(id), f = $('f');
+const TX = Object.fromEntries([...$('tx').children].map(e => [e.dataset.k, e.textContent]));
+const ORDER = ['three_d', 'ar', 'price', 'inquiry', 'mobile', 'drawings'];
+const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const lang = document.documentElement.lang === 'nb' ? 'no' : document.documentElement.lang;
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+let started = 0;
+function progress() {   // 1–3 minutes: the bar fills over ~2 minutes and waits at 92 % for the answer
+  const s = (Date.now() - started) / 1000; $('pb').style.width = Math.min(92, s / 120 * 92) + '%';
+}
+function showResult(r) {
+  $('wait').hidden = true; $('res').hidden = false;
+  const c = r.check || {};
+  if (r.status === 'failed' && !c.blocked) { $('failed').hidden = false; $('g').textContent = '–'; return; }
+  if (c.blocked) { $('blocked').hidden = false; $('g').parentNode.hidden = true; return; }
+  $('g').textContent = c.grade;
+  const sg = c.signals || {};
+  $('rows').innerHTML = ORDER.map(k => `<li class="${sg[k] ? 'yes' : 'no'}"><span class="m">${sg[k] ? '✓' : '✗'}</span><b>${esc(TX[k + 'N'])}</b><p>${esc(TX[k + (sg[k] ? '1' : '0')])}</p><p class="stat" data-stat="${k}" hidden></p></li>`).join('');
+  house(r);
+}
+function house(r) {
+  const h = r.house;
+  if (!h) { $('nohouse').hidden = !!r.best; return; }
+  const k = h.ready ? 'ready' : h.confirm ? 'confirm' : 'building';
+  $('hb').hidden = false; $('ht').textContent = TX[k].replace('{house}', h.name || ''); $('hp').textContent = TX[k + 'P'];
+  if (h.ready) { const a = $('hl'); a.href = '/h/' + h.id; a.hidden = false; }
+}
+async function poll(id, o) {
+  const url = `/api/tah/scan/${id}?o=${encodeURIComponent(o)}`;
+  for (let i = 0; i < 120; i++) {   // the check: up to ~6 minutes
+    progress();
+    const r = await fetch(url, { cache: 'no-store' }).then(x => x.json()).catch(() => ({}));
+    if (r.ok && r.status !== 'working') {
+      showResult(r);
+      for (let j = 0; j < 60 && r.house && !r.house.ready && !r.house.confirm; j++) {   // the house: up to ~10 minutes more, then the e-mail
+        await sleep(10000);
+        const n = await fetch(url, { cache: 'no-store' }).then(x => x.json()).catch(() => null);
+        if (n && n.ok) { r.house = n.house; house(n); }
+      }
+      return;
+    }
+    await sleep(3000);
+  }
+  showResult({ status: 'failed' });
+}
+f.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  ['bad', 'busy', 'err'].forEach(x => $(x).hidden = true);
+  const v = Object.fromEntries(new FormData(f));
+  if (!v.url.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())) { $('bad').hidden = false; return; }
+  const b = f.querySelector('button'); b.disabled = true;
+  try {
+    const token = await humanToken();
+    const r = await fetch('/api/tah/sitecheck', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ url: v.url.trim(), email: v.email.trim(), website: v.website, token, lang, ref: new URLSearchParams(location.search).get('ref') || '' }) });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 429) { $('busy').hidden = false; b.disabled = false; return; }
+    if (!j.ok) { $(j.error === 'url' || j.error === 'email' ? 'bad' : 'err').hidden = false; b.disabled = false; return; }
+    f.hidden = true; $('wait').hidden = false; started = Date.now(); progress();
+    history.replaceState(null, '', `#${j.id}.${j.o}`);
+    poll(j.id, j.o);
+  } catch (x) { $('err').hidden = false; b.disabled = false; }
+});
+// back on the page (the link in the address bar): show the same check
+if (/^#[a-z0-9]{8,12}\.[a-z0-9]{10,40}$/.test(location.hash)) {
+  const [id, o] = location.hash.slice(1).split('.');
+  f.hidden = true; $('wait').hidden = false; started = Date.now() - 60000; progress(); poll(id, o);
+}
+</script>
+</body>
+</html>

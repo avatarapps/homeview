@@ -176,7 +176,12 @@ export default {
    "sendFail": "Saatmine ebaõnnestus. Proovi uuesti.",
    "sendFailNet": "Saatmine ebaõnnestus – kontrolli internetiühendust ja proovi uuesti.",
    "inqNote": "Proovi – selle lehe päringud lähevad aadressile {email}",
-   "madeWith": "Tehtud Try a House’iga"
+   "madeWith": "Tehtud Try a House’iga",
+   "planTab": "Põhiplaan",
+   "floorN": "{n}. korrus",
+   "floorGround": "1. korrus",
+   "floorUpper": "2. korrus",
+   "floorBasement": "Kelder"
   }
  },
  "fi": {
@@ -353,7 +358,12 @@ export default {
    "sendFail": "Lähetys epäonnistui. Yritä uudelleen.",
    "sendFailNet": "Lähetys epäonnistui. Tarkista verkkoyhteys.",
    "inqNote": "Kokeile – tämän sivun tarjouspyynnöt menevät osoitteeseen {email}",
-   "madeWith": "Tehty Try a Housella"
+   "madeWith": "Tehty Try a Housella",
+   "planTab": "Pohjapiirustus",
+   "floorN": "{n}. kerros",
+   "floorGround": "1. kerros",
+   "floorUpper": "2. kerros",
+   "floorBasement": "Kellari"
   }
  },
  "sv": {
@@ -530,7 +540,12 @@ export default {
    "sendFail": "Kunde inte skicka. Försök igen.",
    "sendFailNet": "Kunde inte skicka. Kontrollera din uppkoppling.",
    "inqNote": "Provperiod – förfrågningar från den här sidan går till {email}",
-   "madeWith": "Gjort med Try a House"
+   "madeWith": "Gjort med Try a House",
+   "planTab": "Planritning",
+   "floorN": "Plan {n}",
+   "floorGround": "Entréplan",
+   "floorUpper": "Övre plan",
+   "floorBasement": "Källare"
   }
  },
  "no": {
@@ -707,7 +722,12 @@ export default {
    "sendFail": "Kunne ikke sende. Prøv igjen.",
    "sendFailNet": "Kunne ikke sende. Sjekk internettforbindelsen.",
    "inqNote": "Prøveperiode – forespørsler fra denne siden går til {email}",
-   "madeWith": "Laget med Try a House"
+   "madeWith": "Laget med Try a House",
+   "planTab": "Plantegning",
+   "floorN": "{n}. etasje",
+   "floorGround": "1. etasje",
+   "floorUpper": "2. etasje",
+   "floorBasement": "Kjeller"
   }
  },
  "de": {
@@ -884,7 +904,12 @@ export default {
    "sendFail": "Senden fehlgeschlagen. Bitte versuchen Sie es erneut.",
    "sendFailNet": "Senden fehlgeschlagen. Bitte prüfen Sie Ihre Verbindung.",
    "inqNote": "Testen Sie es – Anfragen von dieser Seite gehen an {email}",
-   "madeWith": "Erstellt mit Try a House"
+   "madeWith": "Erstellt mit Try a House",
+   "planTab": "Grundriss",
+   "floorN": "{n}. Geschoss",
+   "floorGround": "Erdgeschoss",
+   "floorUpper": "Obergeschoss",
+   "floorBasement": "Keller"
   }
  }
 };

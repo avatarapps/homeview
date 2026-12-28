@@ -1,7 +1,6 @@
 {
  "Try a House compared with Tiny Easy, Plattar, SaleSqueze and VividWorks": "Try a House võrreldes Tiny Easy, Plattari, SaleSqueze ja VividWorksiga",
  "Try a House compared with other house configurators": "Try a House võrreldes teiste majakonfiguraatoritega",
- "Last updated: 18 Dec 2026": "Viimati uuendatud: 18.12.2026",
  "Try a House compared": "Try a House võrdluses",
  "Try a House turns a builder’s plans or website into a 3D and AR house configurator in minutes. From €149 a month for five houses, no setup fee.": "Try a House teeb tootja joonistest või kodulehest minutitega 3D- ja AR-majakonfiguraatori. Alates 149 € kuus viie maja eest, ilma liitumistasuta.",
  "For": "Kellele",
@@ -56,5 +55,15 @@
  "<a>Make your first house free</a>": "<a>Tee oma esimene maja tasuta</a>",
  "<a>Terms</a><a>Privacy</a><a>Refunds</a><a>Contact</a>": "<a>Tingimused</a><a>Privaatsus</a><a>Tagasimaksed</a><a>Kontakt</a>",
  "3–7 days": "3–7 päeva",
- "How Try a House compares with other house configurators: what you need before launch, AR on the buyer’s plot, buyer prices, offers, CRM and monthly price.": "Kuidas Try a House võrdub teiste majakonfiguraatoritega: mida on vaja enne käivitamist, AR ostja krundil, hinnad ostjale, pakkumised, CRM ja kuuhind."
+ "How Try a House compares with other house configurators: what you need before launch, AR on the buyer’s plot, buyer prices, offers, CRM and monthly price.": "Kuidas Try a House võrdub teiste majakonfiguraatoritega: mida on vaja enne käivitamist, AR ostja krundil, hinnad ostjale, pakkumised, CRM ja kuuhind.",
+ "Last updated: 28 Dec 2026": "Viimati uuendatud: 28. detsember 2026",
+ "Floor plan: yes · Interior: no": "Põhiplaan: jah · Interjöör: ei",
+ "Which house configurator shows the house on the buyer’s plot without an app?": "Milline majakonfiguraator näitab maja ostja krundil ilma äppi paigaldamata?",
+ "Try a House does. The buyer opens the house from a link and places it on their own plot at true scale: as an App Clip on iPhone, in the browser with WebXR on Android, with nothing to install. Plattar, SaleSqueze and VividWorks also offer AR, as part of a project with them. Tiny Easy has no AR.": "Try a House. Ostja avab maja lingist ja paneb selle oma krundile päris mõõtudes: iPhone’is App Clipina, Androidis brauseris WebXR-iga, ilma midagi paigaldamata. AR-i pakuvad ka Plattar, SaleSqueze ja VividWorks, aga nende puhul on see osa nendega tehtavast projektist. Tiny Easyl AR-i pole.",
+ "What do I need to start with Try a House?": "Mida on vaja, et Try a House’iga alustada?",
+ "Only the drawings you already have: floor plans, elevations and a section as PDF or IFC, or the address of your website. There is no 3D model to order and no project to set up. Your first house is made free, usually within minutes. To put it on your website, add one line of code and pick a plan.": "Ainult joonised, mis sul juba olemas on: plaanid, vaated ja lõige PDF- või IFC-failina, või sinu kodulehe aadress. 3D-mudelit pole vaja tellida ega projekti üles seada. Esimese maja teeme tasuta, tavaliselt mõne minutiga. Kodulehele panemiseks lisa üks koodirida ja vali pakett.",
+ "How is Try a House priced compared with Tiny Easy, Plattar, SaleSqueze and VividWorks?": "Kuidas on Try a House’i hind võrreldes Tiny Easy, Plattari, SaleSqueze’i ja VividWorksiga?",
+ "Try a House costs €149 a month for 5 houses, €299 for 15 and €590 for 50, with no setup fee and every feature in every plan. Tiny Easy goes from $245 a month for 2 models to $1,038. SaleSqueze starts from $399 and VividWorks from $697 a month. Plattar prices on quote. All prices are without VAT.": "Try a House maksab 149 € kuus 5 maja eest, 299 € 15 ja 590 € 50 maja eest. Käivitustasu pole ja igas paketis on kõik võimalused. Tiny Easy maksab 245 $ kuus 2 mudeli eest kuni 1 038 $. SaleSqueze algab 399 $ ja VividWorks 697 $ kuus. Plattar annab hinna pakkumisega. Kõik hinnad on ilma käibemaksuta.",
+ "Where are other configurators better?": "Milles on teised konfiguraatorid paremad?",
+ "Inside the house. Tiny Easy and VividWorks show the interior in 3D, so buyers see the rooms too. Try a House shows the outside in 3D and AR and your own floor plan drawing, but no 3D interior. Tiny Easy also lets you set up your own pricing rules, and VividWorks suits large modular and steel buildings.": "Maja sisemuses. Tiny Easy ja VividWorks näitavad interjööri 3D-s, nii et ostja näeb ka tube. Try a House näitab maja väljast 3D-s ja AR-is ning sinu enda põhiplaani joonist, aga 3D-interjööri mitte. Tiny Easyga saad ka ise hinnareegleid seada ja VividWorks sobib suurtele moodul- ja terashoonetele."
 }

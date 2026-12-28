@@ -88,6 +88,8 @@ ${TAH ? `<model-viewer id="mv" class="tah">
   <button class="house-nav prev" type="button" id="nav-prev" aria-label="${esc(T.navPrev)}"><span class="arr">←</span><span class="nm"></span></button>
   <button class="house-nav next" type="button" id="nav-next" aria-label="${esc(T.navNext)}"><span class="nm"></span><span class="arr">→</span></button>
   <span class="lock">${esc(T.lock)}</span>
+  <div class="plan-tabs" id="plan-tabs" hidden><button type="button" data-pv="3d" aria-pressed="true">3D</button><button type="button" data-pv="plan" aria-pressed="false">${esc(T.planTab || 'Floor plan')}</button></div>
+  <div class="plan-view" id="plan-view" hidden><a id="plan-link" target="_blank" rel="noopener"><img id="plan-img" alt="${esc(T.planTab || 'Floor plan')}"></a><div class="plan-floors" id="plan-floors"></div></div>
   <button slot="ar-button" class="ar-btn">${esc(T.arButton)}</button>
   <div class="ar-bar">
     <div class="row" data-bind="facadeColor" data-compact></div>
@@ -359,8 +361,38 @@ function persist() {
   try { history.replaceState(null, '', location.pathname + location.search + '#h' + hIdx() + enc); } catch {}
   updateQR();
 }
+// ---- floor plan (Eva 28.12): the maker's own plan sheets beside the 3D view; no plans = no tab ----
+// house.plans = [{ src, label: 'ground'|'upper'|'basement'|null }]
+let planOn = false, planIx = 0;
+const planName = (p, i) => ({ ground: T.floorGround, upper: T.floorUpper, basement: T.floorBasement })[p.label] || (T.floorN || 'Floor {n}').replace('{n}', i + 1);
+function showPlans() {
+  const tabs = document.getElementById('plan-tabs'), list = house.plans || [];
+  if (!tabs) return;
+  tabs.hidden = !list.length; planIx = 0;
+  if (!list.length) planOn = false;
+  renderPlan();
+}
+function renderPlan() {
+  const list = house.plans || [], v = document.getElementById('plan-view');
+  document.querySelectorAll('#plan-tabs [data-pv]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.pv === 'plan') === planOn)));
+  v.hidden = !planOn; document.body.classList.toggle('plan-on', planOn);
+  if (!planOn || !list.length) return;
+  const p = list[Math.min(planIx, list.length - 1)];
+  document.getElementById('plan-img').src = p.src; document.getElementById('plan-link').href = p.src;
+  const f = document.getElementById('plan-floors');
+  f.innerHTML = list.length > 1 ? list.map((x, i) => `<button type="button" class="chip" data-pf="${i}" aria-pressed="${i === planIx}">${esc(planName(x, i))}</button>`).join('') : '';
+}
+document.getElementById('plan-tabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-pv]'); e.stopPropagation(); if (!b) return;
+  planOn = b.dataset.pv === 'plan'; renderPlan();
+});
+document.getElementById('plan-view').addEventListener('click', e => {
+  const b = e.target.closest('[data-pf]'); if (b) { e.preventDefault(); e.stopPropagation(); planIx = +b.dataset.pf; renderPlan(); }
+});
+['pointerdown', 'touchstart', 'wheel'].forEach(t => document.getElementById('plan-view').addEventListener(t, e => e.stopPropagation(), { passive: true }));
 function useHouse(h) {
   house = h; OPTIONS.size = h.sizes; logEv('house'); useChoices(h);
+  showPlans();
   const row = document.querySelector('.panel [data-bind="size"]'); if (row) buildRow(row);
 }
 const fresh = h => Object.assign(state, h.defaults, { custom:{}, ax:{} }, Object.fromEntries(EXTRAS.map(x => [x.id, false])));

@@ -151,3 +151,14 @@
 .price-bar .pt { font-size:15px; } .price-bar b { font-size:19px; font-variant-numeric:tabular-nums; }
 .price-bar small { font-size:12px; opacity:.7; }
 body.has-pbar { padding-bottom:78px; }
+
+  /* floor plan (Eva 28.12) */
+  .plan-tabs { position:absolute; top:calc(var(--hh, 50px) + 10px); right:10px; z-index:4; display:flex; background:rgba(255,255,255,.92); border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+  .plan-tabs button { border:0; background:none; font:inherit; font-size:13px; padding:7px 13px; cursor:pointer; color:var(--ink); }
+  .plan-tabs button[aria-pressed="true"] { background:var(--ink); color:#fff; }
+  .plan-view { position:absolute; inset:0; z-index:3; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:calc(var(--hh, 50px) + 52px) 12px 64px; box-sizing:border-box; }
+  .plan-view a { flex:1 1 auto; min-height:0; width:100%; display:flex; align-items:center; justify-content:center; cursor:zoom-in; }
+  .plan-view img { max-width:100%; max-height:100%; object-fit:contain; display:block; }
+  .plan-floors { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:10px; }
+  .plan-floors:empty { display:none; }
+  body.plan-on .house-nav, body.plan-on .lock, body.plan-on .ar-btn, body.plan-on .ar-bar { visibility:hidden; }

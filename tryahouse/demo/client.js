@@ -120,6 +120,7 @@ const C = {
   texts: {
     tagline: 'try it on your plot',
     arButton: 'See it on your plot',
+    planTab: 'Floor plan', floorN: 'Floor {n}', floorGround: 'Ground floor', floorUpper: 'Upper floor', floorBasement: 'Basement',
     arNo: "This phone can't show AR. You can still look at the house in 3D.",
     view3d: 'View in 3D',
     lock: 'True size · 1:1',

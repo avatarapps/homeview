@@ -27,3 +27,7 @@ html.pvw model-viewer { position:fixed !important; inset:0 !important; width:100
 html.pvw body { padding:0 !important; }
 /* the dashboard's offer editor (?pm=1): the choices only; the offer has its own total */
 html.pmw .quote, html.pmw .price-bar, html.pmw .made-with-foot { display:none !important; }
+.plan-tabs { border-radius:0; border-color:var(--ink); font-family:'Inter Tight', sans-serif; }
+.plan-tabs button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+.plan-view { background:#fff; }
+@media (max-width:760px) { .plan-view { padding-top:calc(var(--hh, 50px) + 48px); padding-bottom:20px; } }

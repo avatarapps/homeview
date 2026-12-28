@@ -291,8 +291,16 @@ def page_ld(s, lang, url):
     ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': title.group(1) if title else 'Try a House', 'url': url, 'inLanguage': HTML_LANG[lang],
           'isPartOf': {'@type': 'WebSite', 'name': 'Try a House', 'url': 'https://tryahouse.com/'}, 'publisher': {'@id': 'https://tryahouse.com/#org'}}
     if m: ld['dateModified'] = '%s-%02d-%02d' % (m.group(3), MONTHS[m.group(2)], int(m.group(1)))
+    out = [ld]
+    # the questions under the table (H2 + answer), as on the page (Eva 28.12)
+    tr = {} if lang == 'en' else {**load(lang, '_all'), **load(lang, 'compare')}
+    t = lambda k: tr.get(k, k)
+    keys = list(wanted('compare'))
+    qa = [{'@type': 'Question', 'name': t(k), 'acceptedAnswer': {'@type': 'Answer', 'text': t(keys[i + 1])}}
+          for i, k in enumerate(keys) if k.endswith('?') and i + 1 < len(keys) and not keys[i + 1].endswith('?')]
+    if qa: out.append({'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': HTML_LANG[lang], 'mainEntity': qa})
     s = re.sub(r'\s*<script type="application/ld\+json" id="ld">.*?</script>', '', s, flags=re.S)
-    return s.replace('</head>', '<script type="application/ld+json" id="ld">%s</script>\n</head>' % json.dumps(ld, ensure_ascii=False), 1)
+    return s.replace('</head>', '<script type="application/ld+json" id="ld">%s</script>\n</head>' % json.dumps(out, ensure_ascii=False), 1)
 
 def with_ld(s, lang):
     """JSON-LD for search engines: the product and the FAQ, in the page's language"""

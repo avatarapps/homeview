@@ -332,5 +332,6 @@
  "Could not connect.": "Verbindung fehlgeschlagen.",
  "Disconnect? New inquiries will no longer go there.": "Trennen? Neue Anfragen landen dann nicht mehr dort.",
  "Continue to HubSpot": "Weiter zu HubSpot",
- "HubSpot will ask you to confirm, because our app is new in their marketplace.": "HubSpot bittet Sie um eine Bestätigung, weil unsere App in deren Marketplace neu ist."
+ "HubSpot will ask you to confirm, because our app is new in their marketplace.": "HubSpot bittet Sie um eine Bestätigung, weil unsere App in deren Marketplace neu ist.",
+ "<b>Show floor plan to buyers</b>": "<b>Grundriss für Käufer anzeigen</b>"
 }

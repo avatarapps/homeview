@@ -2,7 +2,7 @@
 // index.html has already fetched the house (window.__H); texts and option names come from the Try a House demo.
 // ?draft=1: the dashboard's "Preview as a buyer" (unpublished choices from this browser).
 import demo from '/demo/client.js';
-import packs from '/h/i18n.js?v=5';   // the buyer's texts in the maker's languages (English = demo/client.js)
+import packs from '/h/i18n.js?v=6';   // the buyer's texts in the maker's languages (English = demo/client.js)
 const H = window.__H;
 const L = H.lang || 'en', P = (L !== 'en' && packs[L]) || {};
 const LIVE = H.status === 'live';
@@ -23,7 +23,7 @@ function defaultsFor(c) {
   for (const g of Object.keys(d)) if (options[g] && (off[g] || []).includes(d[g])) { const o = options[g].find(x => !(off[g] || []).includes(x.id)); if (o) d[g] = o.id; }
   return d;
 }
-const list = H.list || [{ id: H.id, slug: 'house', house: H.house, model: H.model, area: H.area, usdz: H.usdz, opts: H.opts, prices: H.prices }];
+const list = H.list || [{ id: H.id, slug: 'house', house: H.house, model: H.model, area: H.area, usdz: H.usdz, opts: H.opts, prices: H.prices, plans: H.plans }];
 export default {
   ...demo,
   id: 'h-' + (H.id || 'm'),
@@ -58,7 +58,7 @@ export default {
   inquiryApi: (house) => `/api/tah/inquiry/${house.jobId}`,
   inquiryNote: !LIVE && H.email ? ((P.texts && P.texts.inqNote) || demo.texts.inqNote).replace('{email}', H.email) : '',
   houses: list.map(h => { const c = draft && h.id === H.id ? draft : (h.opts || {}); return {
-    id: h.slug, jobId: h.id, name: h.house, glb: h.model, usdz: h.usdz, extras: [],
+    id: h.slug, jobId: h.id, name: h.house, glb: h.model, usdz: h.usdz, extras: [], plans: h.plans || [],
     sizes: [{ id: '1', name: '', short: h.area ? String(Math.round(h.area)) : '' }],
     cam: { '1': [0, 0, -28] },
     choices: { off: c.off || {}, hide: c.hide || [], noCustom: c.noCustom || [] },

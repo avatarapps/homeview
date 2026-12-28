@@ -1,0 +1,34 @@
+# Tells Bing, Yandex and others (IndexNow) which public tryahouse.com pages changed, after each push (Eva 28.12).
+name: indexnow
+on:
+  push:
+    branches: [main]
+    paths: ['tryahouse/**']
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Changed public pages
+        id: urls
+        run: |
+          BEFORE='${{ github.event.before }}'
+          git cat-file -e "$BEFORE" 2>/dev/null || BEFORE=HEAD~1
+          git diff --name-only "$BEFORE" HEAD -- tryahouse \
+            | grep -E '^tryahouse/((et|fi|sv|no|de)/)?((compare|contact|terms|privacy|refunds)/)?index\.html$' \
+            | sed -E 's#^tryahouse/##; s#index\.html$##; s#^#https://tryahouse.com/#' > urls.txt || true
+          cat urls.txt; echo "n=$(wc -l < urls.txt)" >> "$GITHUB_OUTPUT"
+      - name: Wait for the new pages, then ping
+        if: steps.urls.outputs.n != '0'
+        run: |
+          sleep 120
+          KEY=566d46a30a33842d130122ba0ec0692d
+          python3 - "$KEY" <<'PY'
+          import json, sys, urllib.request
+          key = sys.argv[1]
+          urls = [u.strip() for u in open('urls.txt') if u.strip()]
+          body = json.dumps({'host': 'tryahouse.com', 'key': key, 'keyLocation': f'https://tryahouse.com/{key}.txt', 'urlList': urls}).encode()
+          req = urllib.request.Request('https://api.indexnow.org/indexnow', body, {'content-type': 'application/json; charset=utf-8'})
+          with urllib.request.urlopen(req) as r: print('IndexNow', r.status, len(urls), 'URLs')
+          PY

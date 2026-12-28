@@ -274,9 +274,26 @@ def head_tags(s, name, lang):
     og = '<meta property="og:url" content="%s"><meta property="og:locale" content="%s">' % (url(lang), OG_LOCALE[lang]) if 'og:title' in s else ''
     s = s.replace('</head>', alt + og + '\n</head>', 1)
     if name == 'home': s = with_ld(s, lang)
+    if name == 'compare': s = page_ld(s, lang, url(lang))
     return s
 
+# who is behind Try a House, for search engines and AI answers (Eva 28.12); sameAs gets G2, Capterra, LinkedIn when they exist
+ORG = {'@context': 'https://schema.org', '@type': 'Organization', '@id': 'https://tryahouse.com/#org', 'name': 'Try a House', 'legalName': 'Second Sun OÜ',
+       'url': 'https://tryahouse.com/', 'logo': 'https://tryahouse.com/icon-512.png', 'email': 'hello@tryahouse.com',
+       'address': {'@type': 'PostalAddress', 'streetAddress': 'Kõrkja tee 3', 'postalCode': '74009', 'addressLocality': 'Viimsi', 'addressCountry': 'EE'},
+       'sameAs': []}
 OG_LOCALE = {'en': 'en_GB', 'et': 'et_EE', 'fi': 'fi_FI', 'sv': 'sv_SE', 'no': 'nb_NO', 'de': 'de_DE'}
+MONTHS = {m: i + 1 for i, m in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])}
+def page_ld(s, lang, url):
+    """The comparison page as a WebPage with dateModified = its „Last updated“ date (read from the English page)"""
+    m = re.search(r'Last updated: (\d{1,2}) ([A-Z][a-z]{2}) (\d{4})', page_src('compare'))
+    title = re.search(r'<title>([^<]*)</title>', s)
+    ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': title.group(1) if title else 'Try a House', 'url': url, 'inLanguage': HTML_LANG[lang],
+          'isPartOf': {'@type': 'WebSite', 'name': 'Try a House', 'url': 'https://tryahouse.com/'}, 'publisher': {'@id': 'https://tryahouse.com/#org'}}
+    if m: ld['dateModified'] = '%s-%02d-%02d' % (m.group(3), MONTHS[m.group(2)], int(m.group(1)))
+    s = re.sub(r'\s*<script type="application/ld\+json" id="ld">.*?</script>', '', s, flags=re.S)
+    return s.replace('</head>', '<script type="application/ld+json" id="ld">%s</script>\n</head>' % json.dumps(ld, ensure_ascii=False), 1)
+
 def with_ld(s, lang):
     """JSON-LD for search engines: the product and the FAQ, in the page's language"""
     tr = {} if lang == 'en' else {**load(lang, '_all'), **load(lang, 'home')}
@@ -291,7 +308,8 @@ def with_ld(s, lang):
     ld = [{'@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': 'Try a House', 'applicationCategory': 'BusinessApplication',
            'operatingSystem': 'Web, iOS, Android', 'url': 'https://tryahouse.com/' + ('' if lang == 'en' else lang + '/'), 'inLanguage': HTML_LANG[lang],
            'description': t(desc[0]) if desc else '', 'offers': {'@type': 'Offer', 'price': '149', 'priceCurrency': 'EUR'},
-           'publisher': {'@type': 'Organization', 'name': 'Second Sun OÜ', 'url': 'https://tryahouse.com/'}},
+           'publisher': {'@id': 'https://tryahouse.com/#org'}},
+          ORG,
           {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': HTML_LANG[lang], 'mainEntity': qa}]
     s = re.sub(r'\s*<script type="application/ld\+json" id="ld">.*?</script>', '', s, flags=re.S)
     return s.replace('</head>', '<script type="application/ld+json" id="ld">%s</script>\n</head>' % json.dumps(ld, ensure_ascii=False), 1)

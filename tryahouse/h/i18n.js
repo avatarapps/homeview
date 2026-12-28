@@ -906,7 +906,7 @@ export default {
    "inqNote": "Testen Sie es – Anfragen von dieser Seite gehen an {email}",
    "madeWith": "Erstellt mit Try a House",
    "planTab": "Grundriss",
-   "floorN": "{n}. Geschoss",
+   "floorN": "Ebene {n}",
    "floorGround": "Erdgeschoss",
    "floorUpper": "Obergeschoss",
    "floorBasement": "Keller"

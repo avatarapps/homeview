@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths: ['tryahouse/**']
+  workflow_dispatch:   # by hand: every page in the sitemap
 jobs:
   ping:
     runs-on: ubuntu-latest
@@ -13,6 +14,10 @@ jobs:
       - name: Changed public pages
         id: urls
         run: |
+          if [ '${{ github.event_name }}' = workflow_dispatch ]; then
+            grep -o '<loc>[^<]*' tryahouse/sitemap.xml | sed 's#<loc>##' > urls.txt
+            echo "n=$(wc -l < urls.txt)" >> "$GITHUB_OUTPUT"; exit 0
+          fi
           BEFORE='${{ github.event.before }}'
           git cat-file -e "$BEFORE" 2>/dev/null || BEFORE=HEAD~1
           git diff --name-only "$BEFORE" HEAD -- tryahouse \
@@ -22,7 +27,7 @@ jobs:
       - name: Wait for the new pages, then ping
         if: steps.urls.outputs.n != '0'
         run: |
-          sleep 120
+          [ '${{ github.event_name }}' = workflow_dispatch ] || sleep 120
           KEY=566d46a30a33842d130122ba0ec0692d
           python3 - "$KEY" <<'PY'
           import json, sys, urllib.request

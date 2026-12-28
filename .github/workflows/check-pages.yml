@@ -1,0 +1,16 @@
+# Every tryahouse.com page: inline scripts parse (node --check) and JSON-LD is JSON (Eva 28.12).
+# Red here = a broken page went out; the Cloudflare Pages build command runs the same check and refuses to publish.
+name: check-pages
+on:
+  push:
+    branches: [main]
+    paths: ['tryahouse/**', 'tools/check_pages.py']
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: python3 tools/check_pages.py

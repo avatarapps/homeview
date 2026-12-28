@@ -460,7 +460,17 @@ class Component extends DCLogic {
     const R = { black: ['Musta', '#1C1D1F', '1'], graphite: ['Grafiitti', '#2E3136', '2'], silver: ['Hopea', '#A7AAAD', '5'], red: ['Punainen', '#8E3B2A', '7'], green: ['Vihreä', '#2F3D33', '9'] };
     const AR = { sume: [0, 0], kuma: [0, 0], sade: [0, 0], hobe: [0, 0] };
     const ARFB = { sume: '../a/c92022c53263fec277ea2464ad474f50.jpg', kuma: '../a/3a8990564b6470802b6e1fe5ad8d2788.jpg', sade: '../a/9463401dbeb6b2f51a085b5fee17d45a.jpg', hobe: '../a/8680f646e12acf200a8381bfc633e0e8.jpg' };
-    const POST = { sume: '../a/3ea191dd0062a3ec7dcfcbaef47c302e.jpg', kuma: '../a/fb3029a81f11423ab7a67fb8d82ffc7b.jpg', sade: '../a/ef31ba6778d4cdda18e20feb8db63160.jpg', hobe: '../a/12e8828ab2ffcef9634bd1d71 with choices, photos and contact', 'Katselut taloittain hallintapaneelissasi', 'Kotisivuillasi, brändilläsi, hänen kielellään'], bg: '#E2E7E9', fg: '#1B1D1C', rule: '#B9C2C6' },
+    const POST = { sume: '../a/3ea191dd0062a3ec7dcfcbaef47c302e.jpg', kuma: '../a/fb3029a81f11423ab7a67fb8d82ffc7b.jpg', sade: '../a/ef31ba6778d4cdda18e20feb8db63160.jpg', hobe: '../a/12e8828ab2ffcef9634bd1d717f2f9d3.jpg' };
+    const hi = H.findIndex(h => h[0] === s.house), h = H[hi];
+    const state = hi + '0' + M[s.mat][1] + F[s.facade][2] + (s.roofMat === 'metaltile' ? '2' : '1') + R[s.roof][2] + h[6];
+    const link = 'https://tryahouse.com/demo/' + LQ + '#h' + state;
+    const arl = 'https://tryahouse.com/demo/' + (LQ ? LQ + '&' : '?') + 'ar=1#h' + state;   // QR code and AR buttons: the phone opens straight into AR
+    const roofMatName = s.roofMat === 'metaltile' ? 'tiilikuviopelti' : 'konesaumapelti';
+    const sw = (on, hex, size) => 'width: ' + size + 'px; height: ' + size + 'px; padding: 0; cursor: pointer; background: ' + hex + '; border: 1px solid rgba(27,29,28,0.28); outline: ' + (on ? '1.5px solid #1B1D1C' : '1.5px solid transparent') + '; outline-offset: ' + (on ? 3 : 0) + 'px';
+    const P = [
+      { day: 'TIISTAI', dayShort: 'TI', time: '21:40', line: 'Hän suunnittelee taloaan sohvalla.', gains: ['Ostajat kokeilevat kaikki vaihtoehdot itse', 'Vähemmän yksittäisiä havainnekuvapyyntöjä'], bg: '#18211D', fg: '#ECEAE2', rule: 'rgba(236,234,226,0.25)' },
+      { day: 'LAUANTAI', dayShort: 'LA', time: '10:15', line: 'Hän seisoo omalla tontillaan ja katsoo taloaan.', gains: ['Oikea koko, ostajan tontilla', 'Ei asennettavaa sovellusta'], bg: '#F3F0E8', fg: '#1B1D1C', rule: '#C9C5BA' },
+      { day: 'MAANANTAI', dayShort: 'MA', time: '08:30', line: 'Hänen tarjouspyyntönsä odottaa sähköpostissasi. Valinnat ja kuvat mukana.', gains: ['Tarjouspyynnöt valintoineen, kuvineen ja yhteystietoineen', 'Katselut taloittain hallintapaneelissasi', 'Kotisivuillasi, brändilläsi, hänen kielellään'], bg: '#E2E7E9', fg: '#1B1D1C', rule: '#B9C2C6' },
     ];
     const pl = P[s.plate];
     const FAQ = [

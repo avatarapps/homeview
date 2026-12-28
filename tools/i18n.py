@@ -384,6 +384,9 @@ if __name__ == '__main__':
     elif cmd == 'build':
         r = build(); sitemap()
         print(json.dumps({l: {p: len(m) for p, m in x.items()} for l, x in r.items()}, indent=1) if r else 'all translated')
+        import check_pages   # every inline script must parse and every JSON-LD must be JSON, or nothing is published (Eva 28.12)
+        _, bad = check_pages.check()
+        if bad: print('BROKEN PAGES – do not publish:\n  ' + '\n  '.join(bad), file=sys.stderr); sys.exit(1)
     elif cmd == 'missing':
         for name in PAGES:
             w = wanted(name)

@@ -7,8 +7,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#EEECE6">
-<title>Gratis nettsidesjekk for husprodusenter – Try a House</title>
-<meta name="description" content="Se på noen minutter hvordan kjøpere ser husene dine på nett: 3D, AR på egen tomt, priser, forespørsler, mobil og plantegninger. Gratis, med ett av husene dine i 3D.">
+<title>Gratis nettsidesjekk for husleverandører – Try a House</title>
+<meta name="description" content="Se på noen minutter hvordan kjøpere ser husene dine på nett: 3D, AR på kjøperens tomt, priser, forespørsler, mobil og plantegninger. Gratis, med ett av husene dine i 3D.">
 <link rel="canonical" href="https://tryahouse.com/no/check/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -64,7 +64,7 @@ button:disabled{opacity:.5;cursor:default}
 <div id="ts"></div>
 <button type="submit">Sjekk nettsiden min</button>
 <p class="err" id="bad" hidden>Fyll inn nettsiden din og e-postadressen din.</p>
-<p class="err" id="busy" hidden>Vi har mange sjekker i dag. Prøv igjen i morgen.</p>
+<p class="err" id="busy" hidden>Dagens sjekker er brukt opp. Prøv igjen i morgen.</p>
 <p class="err" id="err" hidden>Noe gikk galt. Prøv igjen.</p>
 </form>
 
@@ -88,7 +88,7 @@ button:disabled{opacity:.5;cursor:default}
 <a class="go" href="/no/start/">Last opp tegninger</a>
 </div>
 <div class="house" id="nohouse" hidden>
-<h2>Vi fant ingen tegninger å lage et hus fra.</h2>
+<h2>Vi fant ingen tegninger vi kan lage et hus ut fra.</h2>
 <p>Last opp tegningene dine, så lager vi huset ditt i 3D gratis.</p>
 <a class="go" href="/no/start/">Last opp tegninger</a>
 </div>
@@ -101,16 +101,16 @@ button:disabled{opacity:.5;cursor:default}
 
 <h2>Dette sjekker vi</h2>
 <ul class="what">
-<li><b>3D-visning</b>Kan kjøperen snu huset og se det fra alle sider?</li>
-<li><b>AR på egen tomt</b>Kan kjøperen plassere huset på sin egen tomt i full skala med mobilen?</li>
-<li><b>Pris</b>Viser en husside hva huset koster?</li>
+<li><b>3D-visning</b>Kan kjøperen rotere huset og se det fra alle sider?</li>
+<li><b>AR på kjøperens tomt</b>Kan kjøperen plassere huset på sin egen tomt i full størrelse med mobilen?</li>
+<li><b>Pris</b>Viser hussiden hva huset koster?</li>
 <li><b>Forespørsel</b>Kan kjøperen be om tilbud rett fra hussiden?</li>
 <li><b>Mobil</b>Fungerer nettsiden din på mobil?</li>
 <li><b>Plantegninger</b>Kan kjøperen se plantegningene til husene dine?</li>
 </ul>
 
 <div id="tx" hidden>
-<span data-k="three_d1">Kjøperen kan snu huset ditt i 3D.</span>
+<span data-k="three_d1">Kjøperen kan rotere huset ditt i 3D.</span>
 <span data-k="three_d0">Kjøperen ser bare bilder av husene dine, ikke huset i 3D.</span>
 <span data-k="ar1">Kjøperen kan se huset ditt på sin egen tomt.</span>
 <span data-k="ar0">Kjøperen kan ikke se huset ditt på sin egen tomt.</span>
@@ -123,17 +123,17 @@ button:disabled{opacity:.5;cursor:default}
 <span data-k="drawings1">Kjøperen kan se plantegningene dine.</span>
 <span data-k="drawings0">Kjøperen kan ikke se plantegningene dine.</span>
 <span data-k="three_dN">3D-visning</span>
-<span data-k="arN">AR på egen tomt</span>
+<span data-k="arN">AR på kjøperens tomt</span>
 <span data-k="priceN">Pris</span>
 <span data-k="inquiryN">Forespørsel</span>
 <span data-k="mobileN">Mobil</span>
 <span data-k="drawingsN">Plantegninger</span>
-<span data-k="ready">Ditt {house}, laget ut fra nettsiden din</span>
-<span data-k="readyP">Snu det i 3D, bytt farger og se det på din egen tomt.</span>
-<span data-k="building">Vi lager ditt {house} ut fra nettsiden din</span>
+<span data-k="ready">{house}, laget ut fra nettsiden din</span>
+<span data-k="readyP">Roter det i 3D, bytt farger og se det på din egen tomt.</span>
+<span data-k="building">Vi lager huset {house} ut fra nettsiden din</span>
 <span data-k="buildingP">Det tar vanligvis noen minutter. Vi sender deg en e-post når det er klart.</span>
-<span data-k="confirm">Ditt {house} står for tur</span>
-<span data-k="confirmP">Vi har sendt deg en e-post. Klikk på lenken i den, så begynner vi å lage huset ditt.</span>
+<span data-k="confirm">Huset {house} står for tur</span>
+<span data-k="confirmP">Vi har sendt deg en e-post. Klikk på lenken i e-posten, så begynner vi å lage huset ditt.</span>
 </div>
 </main>
 <footer><div class="bar">

@@ -8,7 +8,6 @@
  "E-mail": "E-post",
  "Check my website": "Kontrolli mu kodulehte",
  "Please add your website and e-mail address.": "Lisa oma koduleht ja e-posti aadress.",
- "We have many checks today. Please try again tomorrow.": "Täna on kontrolle palju. Proovi palun homme uuesti.",
  "Something went wrong. Please try again.": "Midagi läks valesti. Proovi uuesti.",
  "Checking 6 things a buyer looks for…": "Kontrollime 6 asja, mida ostja otsib…",
  "<small>This takes 1–3 minutes. You can keep this page open.</small>": "<small>See võtab 1–3 minutit. Võid lehe lahti jätta.</small>",
@@ -51,5 +50,6 @@
  "It usually takes a few minutes. We’ll e-mail you when it’s ready.": "Tavaliselt võtab see mõne minuti. Saadame kirja, kui maja on valmis.",
  "Your {house} is next": "Järgmisena tuleb sinu {house}",
  "We sent you an e-mail. Click the link in it and we start building your house.": "Saatsime sulle kirja. Klõpsa selles olevat linki ja hakkame maja tegema.",
- "<a>Terms</a><a>Privacy</a><a>Refunds</a><a>Contact</a>": "<a>Tingimused</a><a>Privaatsus</a><a>Tagasimaksed</a><a>Kontakt</a>"
+ "<a>Terms</a><a>Privacy</a><a>Refunds</a><a>Contact</a>": "<a>Tingimused</a><a>Privaatsus</a><a>Tagasimaksed</a><a>Kontakt</a>",
+ "Today’s free checks are used up. Please try again tomorrow.": "Tänased tasuta kontrollid on otsas. Proovi palun homme uuesti."
 }

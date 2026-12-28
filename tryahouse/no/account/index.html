@@ -612,7 +612,7 @@ async function pageOptions(id) {
     <div class="ed"><div class="pv" style="${h && thumb(h) ? `background-image:url(${thumb(h)})` : ''}" data-thumb="${h ? h.id : ''}"></div>
     <div><p class="note">Trykk på et valg for å skru det av. Legg til egne farger med en kode. Kjøperen kan også skrive inn en hvilken som helst fargekode — skru det av der du ikke kan lage alle farger. Endringene vises på nettsiden når du publiserer.</p>
     <p class="msg" id="amsg" style="margin:0"></p>
-    ${h && h.plans ? planHtml(h) : ''}
+    ${h && h.plans && !h.planReview ? planHtml(h) : ''}
     ${pricesHtml()}
     ${OGROUPS.map(([g, label, custom]) => {
       const lib = LIB[g] || [], own = (D.own[g] || []).map(c => ({ id: 'own-' + c.hex.slice(1).toLowerCase(), name: c.name, hex: c.hex, own: 1 }));

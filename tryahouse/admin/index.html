@@ -224,7 +224,7 @@ async function showOne(id) {
   }
 }
 
-const PAGES = ['overview', 'queue', 'checks', 'prospects', 'makers', 'trials', 'requests', 'contacts', 'traffic', 'payments'];
+const PAGES = ['overview', 'queue', 'checks', 'plans', 'prospects', 'makers', 'trials', 'requests', 'contacts', 'traffic', 'payments'];
 async function route() {
   $('login').hidden = !needLogin; $('list').hidden = true; $('one').hidden = true; $('page').hidden = true;
   if (needLogin) return;
@@ -238,6 +238,7 @@ async function route() {
     else if (id === 'requests') { $('page').hidden = false; await showRequests(); }
     else if (id === 'prospects') { $('page').hidden = false; await showProspects(); }
     else if (id === 'checks') { $('page').hidden = false; await showChecks(); }
+    else if (id === 'plans') { $('page').hidden = false; await showPlans(); }
     else if (id === 'contacts') { $('page').hidden = false; $('page').innerHTML = '<div class="top"><div><span class="mono">Contacts &amp; emails</span><h1>Contacts</h1></div></div><div id="contacts" style="margin-top:16px"></div>'; await showContacts(); }
     else if (id === 'traffic') { $('page').hidden = false; $('page').innerHTML = '<div class="top"><div><span class="mono">Traffic &amp; ?ref</span><h1>Traffic</h1></div></div><div id="funnel" style="margin-top:16px"></div>'; await showFunnel(); }
     else if (/^[a-z0-9]{8,12}$/.test(id)) { $('one').hidden = false; await showOne(id); }
@@ -252,7 +253,7 @@ const nf = (n) => Number(n || 0).toLocaleString('en-US');
 function nav(cur) {
   const o = OV || { queue: [], makers: [], kpi: {}, requests: 0 };
   const c = { queue: o.kpi.waiting || '', makers: o.makers.length || '', trials: o.kpi.trials || '', requests: o.requests || '' };
-  const L = [['overview', 'Overview'], ['queue', 'Review queue'], ['checks', 'Checks'], ['prospects', 'Prospects'], ['makers', 'Makers'], ['trials', 'Trials'], ['requests', 'Option requests'], ['contacts', 'Contacts &amp; emails'], ['traffic', 'Traffic &amp; ?ref'], ['payments', 'Payments']];
+  const L = [['overview', 'Overview'], ['queue', 'Review queue'], ['checks', 'Checks'], ['plans', 'Plans'], ['prospects', 'Prospects'], ['makers', 'Makers'], ['trials', 'Trials'], ['requests', 'Option requests'], ['contacts', 'Contacts &amp; emails'], ['traffic', 'Traffic &amp; ?ref'], ['payments', 'Payments']];
   $('nav').innerHTML = L.map(([k, l]) => `<a href="#${k}" class="${k === cur ? 'on' : ''}">${l}${c[k] ? `<span>${c[k]}</span>` : ''}</a>`).join('');
 }
 const asLink = (co) => `/account/?as=${encodeURIComponent(co)}`;
@@ -310,6 +311,30 @@ async function showRequests() {
   for (const el of document.querySelectorAll('[data-img]')) { const u = await blobUrl('request-img/' + el.dataset.img); if (u) el.innerHTML = `<a href="${u}" target="_blank"><img src="${u}" alt=""></a>`; }
   document.querySelectorAll('[data-done]').forEach(b => b.onclick = async () => { await call('request-done', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: b.dataset.done, undo: !!b.dataset.undo }) }); OV = null; showRequests(); });
 }
+// ---- floor plans for buyers (Eva 28.12): pictures from the plans_only runs wait here until approved -------------------------
+async function showPlans() {
+  const r = await (await call('plans')).json(); nav('plans');
+  const P = r.plans || [], wait = P.filter(p => p.review || p.running).length;
+  const lab = { ground: 'Ground floor', upper: 'Upper floor', basement: 'Basement' };
+  $('page').innerHTML = `<div class="top"><div><span class="mono">Floor plans · buyers see them only after approve</span><h1>${wait} to look at · ${P.length} houses</h1></div></div>
+    ${P.map(p => `<div class="box" style="margin-top:16px" data-id="${p.id}"><div class="bh"><h2>${esc(p.house)} <small style="color:#6A6E70;font-weight:400">${esc(p.maker || p.co || '')} · <a href="/h/${p.id}" target="_blank" rel="noopener">house page</a></small></h2>
+      <span class="t ${p.running ? 'tr' : p.review ? 'mk' : p.off ? 'ex' : 'pd'}">${p.running ? 'Running' : p.review ? 'To look at' : p.off ? 'Hidden by maker' : 'Buyers see it'}</span></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;padding:12px 0">${p.pics.map(x => `<a href="${x.src}" target="_blank" rel="noopener" style="display:block;width:220px"><img src="${x.src}" style="width:100%;border:1px solid #ddd;background:#fff"><small>${esc(lab[x.label] || 'Floor')}</small></a>`).join('') || '<small>No pictures yet.</small>'}</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        ${p.review ? '<button class="sb" data-approve>Approve</button>' : ''}
+        <input data-pages placeholder="Pages, e.g. ${p.pages ? esc(p.pages.join(',')) : '2,3'}" style="width:170px"><button class="ghost" data-redo>Redo with these pages</button>
+        <small style="color:#6A6E70">${p.pages ? 'Sheets of this house: ' + esc(p.pages.join(', ')) : ''}</small></div></div>`).join('') || '<div class="box" style="margin-top:16px">No floor plans yet.</div>'}`;
+  $('page').querySelectorAll('[data-id]').forEach(box => {
+    const id = box.dataset.id, a = $('page').querySelector(`[data-id="${id}"] [data-approve]`), rd = box.querySelector('[data-redo]');
+    if (a) a.onclick = async () => { a.disabled = true; await call('plans-approve', { method: 'POST', body: JSON.stringify({ id }) }); showPlans(); };
+    rd.onclick = async () => {
+      const pages = box.querySelector('[data-pages]').value.split(/[^0-9]+/).filter(Boolean).map(Number);
+      if (!pages.length) { box.querySelector('[data-pages]').focus(); return; }
+      rd.disabled = true; await call('plans-run', { method: 'POST', body: JSON.stringify({ ids: [id], pages }) }); showPlans();
+    };
+  });
+}
+
 // ---- tryahouse.com/check: website checks (Eva 28.12) -------------------------------------------------------------------------
 async function showChecks() {
   const r = await (await call('checks')).json(); nav('checks');

@@ -612,7 +612,7 @@ async function pageOptions(id) {
     <div class="ed"><div class="pv" style="${h && thumb(h) ? `background-image:url(${thumb(h)})` : ''}" data-thumb="${h ? h.id : ''}"></div>
     <div><p class="note">Tryck på ett val för att stänga av det. Lägg till egna färger med en kod. Köparen kan också ange valfri färgkod – stäng av det där du inte kan leverera alla färger. Ändringarna syns på din webbplats när du publicerar.</p>
     <p class="msg" id="amsg" style="margin:0"></p>
-    ${h && h.plans ? planHtml(h) : ''}
+    ${h && h.plans && !h.planReview ? planHtml(h) : ''}
     ${pricesHtml()}
     ${OGROUPS.map(([g, label, custom]) => {
       const lib = LIB[g] || [], own = (D.own[g] || []).map(c => ({ id: 'own-' + c.hex.slice(1).toLowerCase(), name: c.name, hex: c.hex, own: 1 }));

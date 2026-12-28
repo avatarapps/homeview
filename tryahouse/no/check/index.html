@@ -41,6 +41,9 @@ button:disabled{opacity:.5;cursor:default}
 .rows .yes .m{color:#2F6B45}.rows .no .m{color:var(--accent)}
 .rows b{font-weight:600}.rows p{grid-column:2;margin:0;color:#2b2e2d}
 .rows .stat{font-size:14px;color:var(--mute)}
+.typ{font:500 13px 'IBM Plex Mono',monospace;color:var(--mute);margin:-8px 0 18px}
+.src{font:400 12px/1.5 'IBM Plex Mono',monospace;color:var(--mute);margin:32px 0 0}
+.study{margin:0 0 32px}.study p{font-size:17px;margin:0 0 10px}
 .house{background:#F7F6F2;border:1px solid var(--ink);padding:20px 22px;margin:0 0 24px}
 .house h2{font:400 30px/1.1 'Instrument Serif',serif;letter-spacing:-0.01em;text-transform:none;margin:0 0 10px}
 .what{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
@@ -76,6 +79,7 @@ button:disabled{opacity:.5;cursor:default}
 
 <section class="res" id="res" hidden>
 <div class="grade"><b id="g"></b><span>/ 100</span></div>
+<p class="typ" id="typ">Typisk nettside hos en husleverandør: 35/100</p>
 <ul class="rows" id="rows"></ul>
 <div class="house" id="hb" hidden>
 <h2 id="ht"></h2>
@@ -99,6 +103,12 @@ button:disabled{opacity:.5;cursor:default}
 </div>
 </section>
 
+<h2>Dette fant vi</h2>
+<div class="study">
+<p>Vi gikk gjennom nettsidene til 159 husleverandører i Norden, USA og Australia. Bare 4 % viste et hus i 3D. Ingen lot kjøperen se huset på sin egen tomt i AR.</p>
+<p>Over halvparten publiserer allerede plantegninger – mer trenger vi ikke for å lage 3D- og AR-visningen.</p>
+<p>I Norden viser bare omtrent én av fem leverandører en pris.</p>
+</div>
 <h2>Dette sjekker vi</h2>
 <ul class="what">
 <li><b>3D-visning</b>Kan kjøperen rotere huset og se det fra alle sider?</li>
@@ -108,6 +118,8 @@ button:disabled{opacity:.5;cursor:default}
 <li><b>Mobil</b>Fungerer nettsiden din på mobil?</li>
 <li><b>Plantegninger</b>Kan kjøperen se plantegningene til husene dine?</li>
 </ul>
+
+<p class="src">Kilde: Try a House-undersøkelse, desember 2026, nettsidene til 159 husleverandører i Norden, USA og Australia.</p>
 
 <div id="tx" hidden>
 <span data-k="three_d1">Kjøperen kan rotere huset ditt i 3D.</span>
@@ -122,6 +134,12 @@ button:disabled{opacity:.5;cursor:default}
 <span data-k="mobile0">Nettsiden din er vanskelig å bruke på mobil.</span>
 <span data-k="drawings1">Kjøperen kan se plantegningene dine.</span>
 <span data-k="drawings0">Kjøperen kan ikke se plantegningene dine.</span>
+<span data-k="three_dS">96 % av husleverandørene viser ikke husene sine i 3D.</span>
+<span data-k="arS">Ingen av de 159 leverandørene vi gikk gjennom lar kjøperen se et hus på sin egen tomt i AR.</span>
+<span data-k="priceS">63 % viser ingen pris, og kjøperen drar videre for å finne en.</span>
+<span data-k="inquiryS">28 % har ikke forespørselsskjema eller tilbudsknapp på hussiden.</span>
+<span data-k="mobileS">13 % fungerer ikke godt på mobil.</span>
+<span data-k="drawingsS">43 % viser ikke plantegninger.</span>
 <span data-k="three_dN">3D-visning</span>
 <span data-k="arN">AR på kjøperens tomt</span>
 <span data-k="priceN">Pris</span>
@@ -164,11 +182,11 @@ function progress() {   // 1–3 minutes: the bar fills over ~2 minutes and wait
 function showResult(r) {
   $('wait').hidden = true; $('res').hidden = false;
   const c = r.check || {};
-  if (r.status === 'failed' && !c.blocked) { $('failed').hidden = false; $('g').textContent = '–'; return; }
-  if (c.blocked) { $('blocked').hidden = false; $('g').parentNode.hidden = true; return; }
+  if (r.status === 'failed' && !c.blocked) { $('failed').hidden = false; $('g').parentNode.hidden = $('typ').hidden = true; return; }
+  if (c.blocked) { $('blocked').hidden = false; $('g').parentNode.hidden = true; $('typ').hidden = true; return; }
   $('g').textContent = c.grade;
   const sg = c.signals || {};
-  $('rows').innerHTML = ORDER.map(k => `<li class="${sg[k] ? 'yes' : 'no'}"><span class="m">${sg[k] ? '✓' : '✗'}</span><b>${esc(TX[k + 'N'])}</b><p>${esc(TX[k + (sg[k] ? '1' : '0')])}</p><p class="stat" data-stat="${k}" hidden></p></li>`).join('');
+  $('rows').innerHTML = ORDER.map(k => `<li class="${sg[k] ? 'yes' : 'no'}"><span class="m">${sg[k] ? '✓' : '✗'}</span><b>${esc(TX[k + 'N'])}</b><p>${esc(TX[k + (sg[k] ? '1' : '0')])}</p>${!sg[k] && TX[k + 'S'] ? `<p class="stat">${esc(TX[k + 'S'])}</p>` : ''}</li>`).join('');
   house(r);
 }
 function house(r) {

@@ -51,5 +51,17 @@
  "Your {house} is next": "Järgmisena tuleb sinu {house}",
  "We sent you an e-mail. Click the link in it and we start building your house.": "Saatsime sulle kirja. Klõpsa selles olevat linki ja hakkame maja tegema.",
  "<a>Terms</a><a>Privacy</a><a>Refunds</a><a>Contact</a>": "<a>Tingimused</a><a>Privaatsus</a><a>Tagasimaksed</a><a>Kontakt</a>",
- "Today’s free checks are used up. Please try again tomorrow.": "Tänased tasuta kontrollid on otsas. Proovi palun homme uuesti."
+ "Today’s free checks are used up. Please try again tomorrow.": "Tänased tasuta kontrollid on otsas. Proovi palun homme uuesti.",
+ "We reviewed 159 house makers’ websites in the Nordics, the US and Australia. Only 4% showed a house in 3D. None let buyers see the house on their own plot in AR.": "Vaatasime läbi 159 majatootja kodulehte Põhjamaades, USA-s ja Austraalias. Ainult 4 % näitas maja 3D-s. Mitte ükski ei lasknud ostjal näha maja AR-is oma krundil.",
+ "Over half already publish floor plans – that is all we need to build the 3D and AR view.": "Üle poole avaldab juba põhiplaanid – rohkem meil 3D- ja AR-vaate tegemiseks vaja polegi.",
+ "In the Nordics, only about one in five makers shows a price.": "Põhjamaades näitab hinda ainult umbes iga viies tootja.",
+ "Typical maker site: 35/100": "Tavaline tootja koduleht: 35/100",
+ "What we found": "Mida me leidsime",
+ "96% of house makers don’t show their houses in 3D.": "96 % majatootjatest ei näita oma maju 3D-s.",
+ "None of the 159 makers we reviewed let buyers see a house on their own plot in AR.": "Mitte ükski 159 tootjast, kelle kodulehe läbi vaatasime, ei lase ostjal näha maja AR-is oma krundil.",
+ "63% don’t show a price, and buyers leave to find one.": "63 % ei näita hinda ja ostja läheb seda mujalt otsima.",
+ "28% have no inquiry form or quote button on the house page.": "28 % maja lehel pole päringuvormi ega pakkumise nuppu.",
+ "13% don’t work well on a phone.": "13 % kodulehtedest ei tööta telefonis hästi.",
+ "43% don’t show floor plans.": "43 % ei näita põhiplaane.",
+ "Source: Try a House study, December 2026, 159 house maker websites in the Nordics, the US and Australia.": "Allikas: Try a House’i uuring, detsember 2026, 159 majatootja kodulehte Põhjamaades, USA-s ja Austraalias."
 }

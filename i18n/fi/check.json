@@ -51,5 +51,17 @@
  "Your {house} is next": "Seuraavaksi vuorossa on talosi {house}",
  "We sent you an e-mail. Click the link in it and we start building your house.": "Lähetimme sinulle sähköpostin. Klikkaa siinä olevaa linkkiä, niin aloitamme talosi tekemisen.",
  "<a>Terms</a><a>Privacy</a><a>Refunds</a><a>Contact</a>": "<a>Ehdot</a><a>Tietosuoja</a><a>Hyvitykset</a><a>Yhteystiedot</a>",
- "Today’s free checks are used up. Please try again tomorrow.": "Tämän päivän tarkistukset ovat loppuneet. Yritä huomenna uudelleen."
+ "Today’s free checks are used up. Please try again tomorrow.": "Tämän päivän tarkistukset ovat loppuneet. Yritä huomenna uudelleen.",
+ "We reviewed 159 house makers’ websites in the Nordics, the US and Australia. Only 4% showed a house in 3D. None let buyers see the house on their own plot in AR.": "Kävimme läpi 159 talotoimittajan kotisivut Pohjoismaissa, Yhdysvalloissa ja Australiassa. Vain 4 % näytti talon 3D:nä. Yksikään ei antanut ostajan nähdä taloa AR:nä omalla tontillaan.",
+ "Over half already publish floor plans – that is all we need to build the 3D and AR view.": "Yli puolet julkaisee jo pohjapiirustukset – muuta emme tarvitse 3D- ja AR-näkymän tekemiseen.",
+ "In the Nordics, only about one in five makers shows a price.": "Pohjoismaissa vain noin joka viides toimittaja näyttää hinnan.",
+ "Typical maker site: 35/100": "Tyypillinen talotoimittajan sivusto: 35/100",
+ "What we found": "Mitä löysimme",
+ "96% of house makers don’t show their houses in 3D.": "96 % talotoimittajista ei näytä talojaan 3D:nä.",
+ "None of the 159 makers we reviewed let buyers see a house on their own plot in AR.": "Yksikään tarkistamastamme 159 toimittajasta ei anna ostajan nähdä taloa AR:nä omalla tontillaan.",
+ "63% don’t show a price, and buyers leave to find one.": "63 % ei näytä hintaa, ja ostaja lähtee etsimään sitä muualta.",
+ "28% have no inquiry form or quote button on the house page.": "28 %:lla ei ole talon sivulla yhteydenottolomaketta tai tarjouspyyntöpainiketta.",
+ "13% don’t work well on a phone.": "13 % sivustoista ei toimi hyvin puhelimessa.",
+ "43% don’t show floor plans.": "43 % ei näytä pohjapiirustuksia.",
+ "Source: Try a House study, December 2026, 159 house maker websites in the Nordics, the US and Australia.": "Lähde: Try a House -tutkimus, joulukuu 2026, 159 talotoimittajan verkkosivustoa Pohjoismaissa, Yhdysvalloissa ja Australiassa."
 }

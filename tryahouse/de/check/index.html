@@ -41,6 +41,9 @@ button:disabled{opacity:.5;cursor:default}
 .rows .yes .m{color:#2F6B45}.rows .no .m{color:var(--accent)}
 .rows b{font-weight:600}.rows p{grid-column:2;margin:0;color:#2b2e2d}
 .rows .stat{font-size:14px;color:var(--mute)}
+.typ{font:500 13px 'IBM Plex Mono',monospace;color:var(--mute);margin:-8px 0 18px}
+.src{font:400 12px/1.5 'IBM Plex Mono',monospace;color:var(--mute);margin:32px 0 0}
+.study{margin:0 0 32px}.study p{font-size:17px;margin:0 0 10px}
 .house{background:#F7F6F2;border:1px solid var(--ink);padding:20px 22px;margin:0 0 24px}
 .house h2{font:400 30px/1.1 'Instrument Serif',serif;letter-spacing:-0.01em;text-transform:none;margin:0 0 10px}
 .what{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
@@ -76,6 +79,7 @@ button:disabled{opacity:.5;cursor:default}
 
 <section class="res" id="res" hidden>
 <div class="grade"><b id="g"></b><span>/ 100</span></div>
+<p class="typ" id="typ">Typische Anbieter-Website: 35/100</p>
 <ul class="rows" id="rows"></ul>
 <div class="house" id="hb" hidden>
 <h2 id="ht"></h2>
@@ -99,6 +103,12 @@ button:disabled{opacity:.5;cursor:default}
 </div>
 </section>
 
+<h2>Was wir gefunden haben</h2>
+<div class="study">
+<p>Wir haben die Websites von 159 Hausanbietern in den nordischen Ländern, den USA und Australien geprüft. Nur 4 % zeigten ein Haus in 3D. Keine ließ Käufer das Haus per AR auf ihrem eigenen Grundstück sehen.</p>
+<p>Über die Hälfte veröffentlicht bereits Grundrisse – mehr brauchen wir nicht, um die 3D- und AR-Ansicht zu erstellen.</p>
+<p>In den nordischen Ländern zeigt nur etwa jeder fünfte Anbieter einen Preis.</p>
+</div>
 <h2>Was wir prüfen</h2>
 <ul class="what">
 <li><b>3D-Ansicht</b>Können Käufer Ihr Haus drehen und von allen Seiten ansehen?</li>
@@ -108,6 +118,8 @@ button:disabled{opacity:.5;cursor:default}
 <li><b>Mobil</b>Funktioniert Ihre Website auf dem Handy?</li>
 <li><b>Grundrisse</b>Können Käufer die Grundrisse Ihrer Häuser sehen?</li>
 </ul>
+
+<p class="src">Quelle: Try-a-House-Studie, Dezember 2026, Websites von 159 Hausanbietern in den nordischen Ländern, den USA und Australien.</p>
 
 <div id="tx" hidden>
 <span data-k="three_d1">Käufer können Ihr Haus in 3D drehen.</span>
@@ -122,6 +134,12 @@ button:disabled{opacity:.5;cursor:default}
 <span data-k="mobile0">Ihre Website ist auf dem Handy schwer zu bedienen.</span>
 <span data-k="drawings1">Käufer sehen Ihre Grundrisse.</span>
 <span data-k="drawings0">Käufer sehen Ihre Grundrisse nicht.</span>
+<span data-k="three_dS">96 % der Hausanbieter zeigen ihre Häuser nicht in 3D.</span>
+<span data-k="arS">Keiner der 159 geprüften Anbieter lässt Käufer ein Haus per AR auf ihrem eigenen Grundstück sehen.</span>
+<span data-k="priceS">63 % zeigen keinen Preis, und Käufer suchen ihn woanders.</span>
+<span data-k="inquiryS">28 % haben auf der Hausseite kein Anfrageformular und keinen Angebotsbutton.</span>
+<span data-k="mobileS">13 % funktionieren auf dem Handy nicht gut.</span>
+<span data-k="drawingsS">43 % zeigen keine Grundrisse.</span>
 <span data-k="three_dN">3D-Ansicht</span>
 <span data-k="arN">AR auf dem eigenen Grundstück</span>
 <span data-k="priceN">Preis</span>
@@ -164,11 +182,11 @@ function progress() {   // 1–3 minutes: the bar fills over ~2 minutes and wait
 function showResult(r) {
   $('wait').hidden = true; $('res').hidden = false;
   const c = r.check || {};
-  if (r.status === 'failed' && !c.blocked) { $('failed').hidden = false; $('g').textContent = '–'; return; }
-  if (c.blocked) { $('blocked').hidden = false; $('g').parentNode.hidden = true; return; }
+  if (r.status === 'failed' && !c.blocked) { $('failed').hidden = false; $('g').parentNode.hidden = $('typ').hidden = true; return; }
+  if (c.blocked) { $('blocked').hidden = false; $('g').parentNode.hidden = true; $('typ').hidden = true; return; }
   $('g').textContent = c.grade;
   const sg = c.signals || {};
-  $('rows').innerHTML = ORDER.map(k => `<li class="${sg[k] ? 'yes' : 'no'}"><span class="m">${sg[k] ? '✓' : '✗'}</span><b>${esc(TX[k + 'N'])}</b><p>${esc(TX[k + (sg[k] ? '1' : '0')])}</p><p class="stat" data-stat="${k}" hidden></p></li>`).join('');
+  $('rows').innerHTML = ORDER.map(k => `<li class="${sg[k] ? 'yes' : 'no'}"><span class="m">${sg[k] ? '✓' : '✗'}</span><b>${esc(TX[k + 'N'])}</b><p>${esc(TX[k + (sg[k] ? '1' : '0')])}</p>${!sg[k] && TX[k + 'S'] ? `<p class="stat">${esc(TX[k + 'S'])}</p>` : ''}</li>`).join('');
   house(r);
 }
 function house(r) {

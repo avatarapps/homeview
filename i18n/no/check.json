@@ -51,5 +51,17 @@
  "Your {house} is next": "Huset {house} står for tur",
  "We sent you an e-mail. Click the link in it and we start building your house.": "Vi har sendt deg en e-post. Klikk på lenken i e-posten, så begynner vi å lage huset ditt.",
  "<a>Terms</a><a>Privacy</a><a>Refunds</a><a>Contact</a>": "<a>Vilkår</a><a>Personvern</a><a>Refusjon</a><a>Kontakt</a>",
- "Today’s free checks are used up. Please try again tomorrow.": "Dagens sjekker er brukt opp. Prøv igjen i morgen."
+ "Today’s free checks are used up. Please try again tomorrow.": "Dagens sjekker er brukt opp. Prøv igjen i morgen.",
+ "We reviewed 159 house makers’ websites in the Nordics, the US and Australia. Only 4% showed a house in 3D. None let buyers see the house on their own plot in AR.": "Vi gikk gjennom nettsidene til 159 husleverandører i Norden, USA og Australia. Bare 4 % viste et hus i 3D. Ingen lot kjøperen se huset på sin egen tomt i AR.",
+ "Over half already publish floor plans – that is all we need to build the 3D and AR view.": "Over halvparten publiserer allerede plantegninger – mer trenger vi ikke for å lage 3D- og AR-visningen.",
+ "In the Nordics, only about one in five makers shows a price.": "I Norden viser bare omtrent én av fem leverandører en pris.",
+ "Typical maker site: 35/100": "Typisk nettside hos en husleverandør: 35/100",
+ "What we found": "Dette fant vi",
+ "96% of house makers don’t show their houses in 3D.": "96 % av husleverandørene viser ikke husene sine i 3D.",
+ "None of the 159 makers we reviewed let buyers see a house on their own plot in AR.": "Ingen av de 159 leverandørene vi gikk gjennom lar kjøperen se et hus på sin egen tomt i AR.",
+ "63% don’t show a price, and buyers leave to find one.": "63 % viser ingen pris, og kjøperen drar videre for å finne en.",
+ "28% have no inquiry form or quote button on the house page.": "28 % har ikke forespørselsskjema eller tilbudsknapp på hussiden.",
+ "13% don’t work well on a phone.": "13 % fungerer ikke godt på mobil.",
+ "43% don’t show floor plans.": "43 % viser ikke plantegninger.",
+ "Source: Try a House study, December 2026, 159 house maker websites in the Nordics, the US and Australia.": "Kilde: Try a House-undersøkelse, desember 2026, nettsidene til 159 husleverandører i Norden, USA og Australia."
 }
